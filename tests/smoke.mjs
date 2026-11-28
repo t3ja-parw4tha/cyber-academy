@@ -1,9 +1,9 @@
-// Headless smoke test: node tests/smoke.mjs [baseURL]. Needs playwright-core + a Chrome/Chromium binary (CHROME_PATH).
+// Headless smoke test: node tests/smoke.mjs [baseURL]. Extra Chrome flags: CHROME_ARGS='--flag1|--flag2'. Needs playwright-core + a Chrome/Chromium binary (CHROME_PATH).
 import { chromium } from 'playwright-core';
 const BASE = process.argv[2] || 'http://localhost:8765/';
 const exe = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const results = []; const ok = (n, c, d = '') => { results.push([c ? 'PASS' : 'FAIL', n, d]); };
-const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
+const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox', ...(process.env.CHROME_ARGS ? process.env.CHROME_ARGS.split('|') : [])] });
 for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { name: 'desktop', width: 1280, height: 900, mobile: false }]) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.mobile, hasTouch: vp.mobile, acceptDownloads: true });
   const page = await ctx.newPage(); const errs = [];

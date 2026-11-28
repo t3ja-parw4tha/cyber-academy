@@ -2,7 +2,7 @@
 
 A free, offline-capable cybersecurity learning app (PWA) - 13-week, 12-module curriculum from SOC/SIEM to DevSecOps, with interactive visuals, labs, projects, quizzes, flashcards and interview prep.
 
-**Live:** https://t3ja-parw4tha.github.io/cyber-academy/
+**Live:** GitHub Pages is built and deployed from `main`, but this account's user site has the custom domain `tejaparwatha.me`. GitHub therefore redirects `t3ja-parw4tha.github.io/cyber-academy/` to `tejaparwatha.me/cyber-academy/`, and that domain's DNS points to another host, so the public URL does not serve the app yet. See roadmap.md, Hosting.
 
 ## Status (Phase 1)
 - All 13 weeks / 78 lessons navigable (stable IDs `w01-d1`..`w13-d6`). **Week 1 (6 lessons) and the bonus DDoS lesson (`w07-b1`) are complete**; the other 72 are outlines clearly labeled "Outline - full lesson pending" with concept, lab, interview question and verified resources.

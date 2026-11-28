@@ -3,6 +3,12 @@
 ## Phase 1 (done)
 Architecture + collaboration system, Week 1 complete, DDoS bonus lesson, 78 outlines, verified media catalog, Project 1 Week 1, PWA/offline, GitHub Pages, CI validation.
 
+## Hosting (blocker)
+The Pages build succeeds and passes the smoke test at GitHub's edge. The public URL needs one of these:
+1. A subdomain such as `academy.tejaparwatha.me`: add a DNS CNAME to `t3ja-parw4tha.github.io` and set it as this repo's Pages custom domain.
+2. Point the apex domain's `/cyber-academy` path at GitHub Pages on the current host.
+3. A free static host (Cloudflare Pages / Netlify) connected to this repo.
+
 ## Phase 2 (delegated - see `.collab/tasks/`)
 - Lessons w02-w13 (ChatGPT, T102-T113) + review days (T120)
 - Media research Weeks 2-13 (Gemini 1, T201-T203)

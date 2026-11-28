@@ -1,0 +1,423 @@
+{
+ "schemaVersion": 1,
+ "id": "w02-d6",
+ "legacyId": 12,
+ "week": 2,
+ "day": 6,
+ "title": "SOC milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "A finished detection is reproducible: the data, the query, the expected rows, a benign test, and a short report another person can follow. Week 2 of the SOC lab adds the endpoint CSV, two queries, a triage note, a containment decision, and a README that calls the work a home lab. Nothing in the repo should be described as production experience.",
+ "prerequisites": [
+  "Week 1 Project 1 artifacts if you started them",
+  "w02-d1 through w02-d5 notes"
+ ],
+ "objectives": [
+  "List what makes a detection reproducible",
+  "Assemble the Week 2 endpoint artifacts into the SOC lab folder",
+  "Write a README limitation section that a stranger can trust",
+  "Practice a two-minute explanation that does not over-claim"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>A milestone is a package, not a feeling that you understood the week. For this endpoint slice the package is small. The <b>data</b> is <code>endpoint-week2.csv</code>. The <b>queries</b> are the process-tree filter and the KQL datatable. The <b>expected result</b> is two encoded-command rows with different parents. The <b>report</b> is the triage checklist plus the containment decision. A <b>README</b> says how to repeat it and says the users and addresses are fake.</p><p>If a file is missing, the milestone is not done. Slides without the query do not count. A screenshot of a real employer's console does not belong in this folder.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Reproducible means someone else, or you in two weeks, can start from the README and get the same rows. Write the time filter, the file name, and the expected count. Include the benign row in the test, not only the scary one. Map the lead to T1059.001 and write one sentence on a gap: the CSV has no hash and no mailbox artifact.</p><p>A dashboard for this week can be a screenshot of a spreadsheet chart or a mock panel list: encoded commands by parent, events over the morning, hosts touched. Label it synthetic. If you build it in Splunk from Week 1, point the panel at this CSV in the <code>cyberlab</code> index and keep the same honesty rule. Do not connect an employer forwarder.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>The interview version of this milestone is five sentences. What you built. The lead and the benign contrast. The containment choice and why you did not wipe anything. What the lab cannot prove. What you would add in a real SOC: prevention policy, identity logs, and an approval path you do not personally own. Stop there. Adding fictional employers, on-call shifts, or customer names is a credibility problem, not a flourish.</p><p>Before any public git push, read the folder for secrets, real hostnames, and copies of vendor PDFs you do not have rights to redistribute. Link to Microsoft, CrowdStrike, Jamf, NIST, and MITRE. Do not upload their manuals. The service worker in this app caches your lesson files for offline study. It does not cache those external sites.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Reproducible detection",
+   "definition": "Documented data, query, expected result, and test conditions someone else can rerun."
+  },
+  {
+   "term": "Benign test",
+   "definition": "A known-good or authorized event that the detection also matches, used to force a tuning decision."
+  },
+  {
+   "term": "README limitation",
+   "definition": "An explicit statement of what the lab did not prove and what data was synthetic."
+  },
+  {
+   "term": "Portfolio honesty",
+   "definition": "Describing lab work as lab work, including tools you only studied from docs."
+  }
+ ],
+ "useCases": [
+  "A hiring exercise asks you to walk through a detection you wrote. You show the CSV, both query hits, and the containment note.",
+  "A peer follows your README and gets the same two-row result without asking you which filter you meant."
+ ],
+ "visuals": [
+  {
+   "component": "pipeline",
+   "title": "Detection package",
+   "teaches": "A gate fails the package if the benign case or the expected count is missing.",
+   "config": {
+    "stages": [
+     {
+      "label": "Data",
+      "tools": "endpoint-week2.csv"
+     },
+     {
+      "label": "Query",
+      "tools": "filter + KQL",
+      "gate": true,
+      "catches": true,
+      "failNote": "The query must return both encoded rows, not only the lead."
+     },
+     {
+      "label": "Triage",
+      "tools": "checklist"
+     },
+     {
+      "label": "Decision",
+      "tools": "containment note",
+      "gate": true,
+      "catches": true,
+      "failNote": "A missing approver or a wipe-first plan fails the gate."
+     },
+     {
+      "label": "README",
+      "tools": "limits + how to rerun"
+     }
+    ]
+   }
+  },
+  {
+   "component": "layers",
+   "title": "What to keep",
+   "teaches": "The durable part of the week is the evidence trail, not the feeling of being done.",
+   "config": {
+    "layers": [
+     {
+      "label": "README",
+      "note": "How to rerun, what is fake, what you did not prove."
+     },
+     {
+      "label": "Decisions",
+      "note": "Triage and containment, with unknowns."
+     },
+     {
+      "label": "Queries",
+      "note": "They return the expected rows."
+     },
+     {
+      "label": "Data",
+      "note": "Synthetic CSV only."
+     }
+    ],
+    "topLabel": "What a stranger reads",
+    "bottomLabel": "What you measured"
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Test cases that must pass",
+   "teaches": "A reproducible detection has more than one expected outcome.",
+   "caption": "The decoy is any row that should not match, such as riley's browser event. Illustrative of the test design.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Lead row",
+     "Benign row",
+     "Empty decoy"
+    ],
+    "series": [
+     {
+      "name": "Expected matches",
+      "values": [
+       1,
+       1,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "Week 2 deliverables",
+   "teaches": "The order to assemble the folder so the README is last and accurate.",
+   "caption": "Synthetic training scenario, not a real incident.",
+   "config": {
+    "events": [
+     {
+      "t": "Day 1",
+      "label": "Process tree",
+      "detail": "Drawn from lab-win-04.",
+      "severity": "info"
+     },
+     {
+      "t": "Day 2",
+      "label": "KQL datatable",
+      "detail": "Both -enc rows.",
+      "severity": "info"
+     },
+     {
+      "t": "Day 4",
+      "label": "Checklist",
+      "detail": "Lead and benign columns.",
+      "severity": "medium"
+     },
+     {
+      "t": "Day 5",
+      "label": "Containment",
+      "detail": "Isolate versus monitor.",
+      "severity": "medium"
+     },
+     {
+      "t": "Day 6",
+      "label": "README",
+      "detail": "Synthetic label and gaps.",
+      "severity": "info",
+      "tag": "publish"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "oIWxJzPfpyY",
+   "role": "intro"
+  },
+  {
+   "ref": "2EUxOc_LNd8",
+   "role": "deep"
+  },
+  {
+   "ref": "UeLmrQg9wrU",
+   "role": "demo"
+  },
+  {
+   "ref": "pHxb6EyjhPw",
+   "role": "demo"
+  },
+  {
+   "ref": "li-cybersecurity-foundations-incident-response",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "nist-61",
+  "mitre",
+  "t1059-001",
+  "cs-edr",
+  "ads"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w02-d6",
+   "title": "Publish the Week 2 SOC lab slice",
+   "environment": "A local folder. Public git only after you review it.",
+   "cost": "Free",
+   "steps": [
+    "Create or reuse a folder <code>soc-lab</code> with <code>data/</code>, <code>queries/</code>, and <code>reports/</code>. Copy in <code>endpoint-week2.csv</code>.",
+    "Save two queries: a process-tree filter (spreadsheet steps or SPL if you already run the Week 1 Splunk lab) and the KQL datatable from w02-d2. Name the files in the README.",
+    "Add the triage checklist and the containment decision. Title both \"synthetic training scenario\".",
+    "Add a dashboard note or a simple chart: count of <code>-enc</code> rows by <code>parent_process</code>. A spreadsheet chart is enough. A Splunk panel is optional.",
+    "Write a README with five headings: goal, how to rerun, expected rows, what is simulated, what this does not prove.",
+    "Search the folder for real names, employer hostnames, and secrets before you even consider a public push."
+   ],
+   "expected": "A stranger can rerun the filter and get jordan/outlook.exe and it_deploy/lab-deploy.exe. The README says the data is fictional and that no production console was used.",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Your query returns only one encoded row.",
+   "cause": "The filter also required the Outlook parent, so the benign test disappeared.",
+   "fix": "Keep a broad query that returns both rows, and a second note that explains how you separate them. Hiding the benign row is not tuning."
+  },
+  {
+   "problem": "The README sounds like a job you held.",
+   "cause": "Verbs such as \"we responded in production\" crept in.",
+   "fix": "Change them to \"in this lab I\". Delete any customer or employer reference."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What makes a detection reproducible?",
+   "a": "The data set, the query, the expected result, and the test conditions are written down, including at least one benign or authorized match. Another person can run it and get the same rows. A screenshot without the query is not reproducible, and a query that only works on your laptop's unsaved buffer is not either.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Walk through your Week 2 endpoint lab.",
+   "a": "I used a synthetic process CSV. One encoded PowerShell was started by outlook.exe for the user jordan, with discovery children and a scheduled task. A second encoded command was started by a fictional deployer. I isolated the first host on paper and monitored the second. I did not have a production EDR tenant. The gaps are hashes, mailbox evidence, and a real approval chain.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What would you add before this detection was production?",
+   "a": "A longer benign sample from real admin activity, identity logs to see if jordan's account was used elsewhere, a written approver for isolation, and a test that the prevention policy does not break the deployment account. I would also log false-positive feedback. I would not start by pasting the lab CSV into a company SIEM.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Reproducible means",
+   "back": "Data, query, expected result, and test conditions that someone else can rerun."
+  },
+  {
+   "front": "Required benign test",
+   "back": "The it_deploy row must show up and be explained, not filtered out of the story."
+  },
+  {
+   "front": "README must say",
+   "back": "The data is synthetic and the work is a home lab, plus what you did not prove."
+  },
+  {
+   "front": "Do not publish",
+   "back": "Employer logs, real hostnames, secrets, or redistributed vendor manuals."
+  },
+  {
+   "front": "Two expected encoded rows",
+   "back": "jordan with parent outlook.exe, and it_deploy with parent lab-deploy.exe."
+  },
+  {
+   "front": "Portfolio verb",
+   "back": "\"In this lab I\" rather than \"in production we\"."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "The pipeline's first gate fails if the query does what?",
+   "options": [
+    "Returns both encoded rows",
+    "Returns only the lead and hides the deployer",
+    "Is saved in queries/",
+    "Mentions T1059.001"
+   ],
+   "answer": 1,
+   "explain": "The gate exists so the benign match is part of the test, not an inconvenience.",
+   "topic": "Reproducible detection",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart expects the decoy browser row to match how many times?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "riley's normal browser event is a negative test. It should not match the encoded-PowerShell query.",
+   "topic": "Test design",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Milestone",
+   "q": "Order the package.",
+   "items": [
+    "Put the synthetic CSV in data/",
+    "Save the two queries",
+    "Write triage and containment",
+    "Update the README with expected rows and limits"
+   ],
+   "explain": "The README is last so the expected results match the queries you actually saved."
+  },
+  {
+   "type": "label",
+   "topic": "SOC milestone",
+   "q": "Label the package from the bottom of the stack.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Data",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Queries",
+    "c": "README"
+   },
+   "choices": [
+    "Queries",
+    "README",
+    "Production SIEM",
+    "Customer names"
+   ],
+   "explain": "Queries sit on the data. The README tells a stranger how to rerun them."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Honesty",
+   "q": "Tap the step that does not belong in the public README.",
+   "steps": [
+    "How to rerun the CSV filter",
+    "Expected parents for both hits",
+    "Employer incident number",
+    "What the lab cannot prove"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "An employer incident number is someone else's data. The other steps are the point of the README."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Week 2 day 6: README, two queries, a dashboard note, and the endpoint section of the incident report."
+  }
+ ],
+ "completion": [
+  "Folder contains data, two queries, triage, containment, and README",
+  "Both encoded rows are the documented expected result",
+  "The README uses lab language only"
+ ],
+ "certObjectives": [
+  "Security+ documentation and reporting concepts",
+  "Detection engineering test-design concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

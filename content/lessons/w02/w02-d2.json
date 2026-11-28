@@ -1,0 +1,454 @@
+{
+ "schemaVersion": 1,
+ "id": "w02-d2",
+ "legacyId": 8,
+ "week": 2,
+ "day": 2,
+ "title": "Defender XDR",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "Microsoft Defender XDR correlates endpoint, identity, email, and cloud alerts into incidents. Advanced hunting is KQL over tables such as DeviceProcessEvents. You can practice the query shape on a datatable copied from the synthetic CSV without a Defender tenant. A tenant trial can create cost, so the free path is the default in this lesson.",
+ "prerequisites": [
+  "Week 1 KQL: where, project, and summarize",
+  "w02-d1 process-tree questions"
+ ],
+ "objectives": [
+  "Define XDR as correlation across security domains, not a single agent",
+  "Name the core DeviceProcessEvents fields used in process hunts",
+  "Write a KQL filter for an encoded PowerShell command and its parent",
+  "Explain why an incident is not the same thing as one alert"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>XDR</b> means extended detection and response: detections from more than one domain are correlated. Defender XDR brings together signals from endpoints (Defender for Endpoint), identity, email, and cloud apps into <b>incidents</b>. An incident is the story. An alert is one signal inside that story.</p><p>You hunt with <b>KQL</b> in advanced hunting. A query starts with a table name, then pipes rows through <code>where</code>, <code>project</code>, and <code>summarize</code>. The table for process starts is <code>DeviceProcessEvents</code>. This lesson does not require a Microsoft 365 tenant. You will run the same shape of query against a <code>datatable</code> you paste yourself.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Fields you will use constantly on <code>DeviceProcessEvents</code>: <code>Timestamp</code>, <code>DeviceName</code>, <code>AccountName</code>, <code>FileName</code>, <code>ProcessCommandLine</code>, <code>InitiatingProcessFileName</code>, and <code>InitiatingProcessCommandLine</code>. The initiating process is the parent. Filtering on <code>FileName == \"powershell.exe\"</code> is only the start. Add the parent and a command-line test.</p><p>A teaching query looks like this. It is meant for the lab datatable, whose column names match the idea of the product table, not a live tenant schema dump:</p><pre>DeviceProcess\n| where FileName == \"powershell.exe\"\n| where ProcessCommandLine has \"-enc\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, ProcessCommandLine</pre><p><code>has</code> is a case-insensitive token-style search. <code>contains</code> is a substring. For a lab string like <code>-enc</code>, either is fine if you know which one you used. Do not treat a hit as compromise until you read the parent and the account.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Real investigations join tables. <code>DeviceNetworkEvents</code> shows connections by process. <code>DeviceLogonEvents</code> shows logons. The incident graph in the portal is a product view of those links. Advanced hunting is how you test a hypothesis the graph does not answer: \"Did this parent spawn encoded PowerShell on any other device today?\"</p><p>Query cost and timeouts are real in a large tenant. Filter on time and device early. Microsoft's advanced hunting training (the Tracking the adversary series) is the free deep dive. If you open a Defender trial, set expectations: some trials sit on a paid tenant. Prefer the datatable path here unless you already control a lab tenant and understand the bill. Never paste employer data into a personal lab.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "XDR",
+   "definition": "Extended detection and response: correlated detections across endpoint, identity, email, and cloud."
+  },
+  {
+   "term": "Incident",
+   "definition": "A grouped investigation story made of one or more alerts and the assets involved."
+  },
+  {
+   "term": "DeviceProcessEvents",
+   "definition": "Advanced hunting table of process-creation events from onboarded devices."
+  },
+  {
+   "term": "Initiating process",
+   "definition": "The parent process that started the process in the row."
+  },
+  {
+   "term": "Advanced hunting",
+   "definition": "KQL queries over Defender XDR telemetry for investigation and detection."
+  }
+ ],
+ "useCases": [
+  "A tier-2 analyst opens one incident that already links a mailbox alert and an endpoint alert, then confirms the process lineage in advanced hunting.",
+  "A detection engineer prototypes an encoded-PowerShell hunt on a datatable before promoting a filtered version into a scheduled rule."
+ ],
+ "visuals": [
+  {
+   "component": "layers",
+   "title": "From alert to hunt",
+   "teaches": "An incident is a correlation layer above individual alerts. Hunting tests what the incident view leaves open.",
+   "config": {
+    "layers": [
+     {
+      "label": "Hunt",
+      "note": "A KQL question you still need to answer."
+     },
+     {
+      "label": "Incident",
+      "note": "Correlated alerts, devices, and users."
+     },
+     {
+      "label": "Alert",
+      "note": "One detection from one domain."
+     }
+    ],
+    "topLabel": "Question you ask",
+    "bottomLabel": "Signal that arrived"
+   }
+  },
+  {
+   "component": "sequence",
+   "title": "How an XDR incident is worked",
+   "teaches": "Correlation first, then a query that proves or challenges the story.",
+   "caption": "Press Next. This is a teaching sequence, not a live product console.",
+   "config": {
+    "actors": [
+     "Device",
+     "XDR",
+     "Analyst"
+    ],
+    "steps": [
+     {
+      "from": "Device",
+      "to": "XDR",
+      "label": "process event",
+      "note": "The sensor records powershell.exe and its parent."
+     },
+     {
+      "from": "XDR",
+      "to": "Analyst",
+      "label": "incident",
+      "note": "Related alerts are grouped with the device and the user."
+     },
+     {
+      "from": "Analyst",
+      "to": "XDR",
+      "label": "KQL hunt",
+      "note": "Advanced hunting checks command line, parent, and scope."
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Alerts grouped into incidents",
+   "teaches": "Several alerts can be one incident. Counting alerts alone overstates the number of stories.",
+   "caption": "Illustrative, not a tenant export. The point is grouping, not the bar heights.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Mon",
+     "Tue",
+     "Wed"
+    ],
+    "series": [
+     {
+      "name": "Alerts",
+      "values": [
+       8,
+       6,
+       9
+      ]
+     },
+     {
+      "name": "Incidents",
+      "values": [
+       2,
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Process event fields",
+   "teaches": "The columns that make a process hunt specific.",
+   "caption": "Tap a box. Packet motion is illustrative.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "f",
+      "label": "FileName",
+      "x": 80,
+      "y": 70,
+      "detail": "The process image, such as powershell.exe."
+     },
+     {
+      "id": "c",
+      "label": "Command",
+      "x": 250,
+      "y": 70,
+      "detail": "ProcessCommandLine, including flags such as -enc.",
+      "sub": "line"
+     },
+     {
+      "id": "p",
+      "label": "Parent",
+      "x": 420,
+      "y": 70,
+      "detail": "InitiatingProcessFileName, such as outlook.exe."
+     },
+     {
+      "id": "a",
+      "label": "Account",
+      "x": 580,
+      "y": 70,
+      "detail": "AccountName and DeviceName scope who and where."
+     },
+     {
+      "id": "n",
+      "label": "Network",
+      "x": 250,
+      "y": 160,
+      "detail": "Join DeviceNetworkEvents when you need the destination.",
+      "sub": "other table"
+     }
+    ],
+    "edges": [
+     {
+      "source": "f",
+      "target": "c"
+     },
+     {
+      "source": "c",
+      "target": "p"
+     },
+     {
+      "source": "p",
+      "target": "a"
+     },
+     {
+      "source": "c",
+      "target": "n",
+      "label": "join"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "pSHAANTfIm0",
+   "role": "intro"
+  },
+  {
+   "ref": "0D9TkGjeJwM",
+   "role": "deep"
+  },
+  {
+   "ref": "2EUxOc_LNd8",
+   "role": "demo"
+  },
+  {
+   "ref": "8gCUtYEpTe8",
+   "role": "deep"
+  }
+ ],
+ "docs": [
+  "defender-xdr",
+  "adv-hunting",
+  "device-process-events",
+  "ah-kql",
+  "ah-training"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w02-d2",
+   "title": "Hunt encoded PowerShell on a KQL datatable",
+   "environment": "Any text editor. Optional: Azure Data Explorer help cluster (free Microsoft account, no subscription).",
+   "cost": "Free. A Defender or Azure trial can bill you. Do not create one for this lab.",
+   "steps": [
+    "Open <code>endpoint-week2.csv</code> and find every row where <code>command_line</code> contains <code>-enc</code>.",
+    "Paste this datatable into a note. It is a subset with lab column names, not a live Defender table.",
+    "<pre>let DeviceProcess = datatable(Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, ProcessCommandLine:string, InitiatingProcessFileName:string)\n[\n  datetime(2026-11-28T09:04:00Z), \"lab-win-04\", \"jordan\", \"powershell.exe\", \"powershell.exe -nop -w hidden -enc lab-not-a-real-payload\", \"outlook.exe\",\n  datetime(2026-11-28T09:10:00Z), \"lab-win-02\", \"it_deploy\", \"powershell.exe\", \"powershell.exe -nop -enc lab-software-install\", \"lab-deploy.exe\"\n];\nDeviceProcess\n| where FileName == \"powershell.exe\" and ProcessCommandLine has \"-enc\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, ProcessCommandLine</pre>",
+    "Run it in the Azure Data Explorer help cluster if you already have a free Microsoft account. Otherwise execute the filter by hand and write the two result rows.",
+    "Explain in two sentences why the <code>it_deploy</code> row is a benign true positive candidate and the <code>jordan</code> row is the lead.",
+    "Add one sentence on the next table you would join if this were a real tenant, and why."
+   ],
+   "expected": "Two rows: jordan/outlook.exe and it_deploy/lab-deploy.exe. The parent is what separates the lead from the software-install pattern.",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "KQL says the table DeviceProcessEvents is unknown.",
+   "cause": "You are not in a Defender advanced hunting workspace. The help cluster does not have that table.",
+   "fix": "Use the datatable named DeviceProcess from the lab. Do not invent a tenant to make the product table appear."
+  },
+  {
+   "problem": "has \"-enc\" returns nothing.",
+   "cause": "The command line in your datatable does not contain that token, or the quotes were curly quotes from a slide.",
+   "fix": "Retype the command line with straight quotes and confirm the CSV cell actually contains -enc."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is XDR?",
+   "a": "Extended detection and response correlates security signals across domains such as endpoint, identity, email, and cloud, then presents them as incidents an analyst can investigate. It is not just a new name for one antivirus agent. Defender XDR is Microsoft's product family that does this and adds advanced hunting in KQL.",
+   "followups": [
+    "How is an incident different from an alert?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Which DeviceProcessEvents fields identify an encoded PowerShell launch?",
+   "a": "Filter FileName to powershell.exe and ProcessCommandLine for the encoded flag, then project InitiatingProcessFileName, AccountName, DeviceName, and Timestamp. The parent and the account stop you from treating every encoded command as the same incident.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why can alert counts mislead an XDR program?",
+   "a": "XDR groups related alerts into incidents. Reporting raw alerts double-counts one intrusion and hides whether correlation is working. Track incidents, time to triage, and how often hunting changes the scope.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "XDR in one sentence",
+   "back": "Correlated detection and response across endpoint, identity, email, and cloud."
+  },
+  {
+   "front": "Incident vs alert",
+   "back": "An alert is one signal. An incident is the grouped story and the assets in it."
+  },
+  {
+   "front": "Parent column in DeviceProcessEvents",
+   "back": "InitiatingProcessFileName and InitiatingProcessCommandLine."
+  },
+  {
+   "front": "has versus contains",
+   "back": "has looks for tokens, contains looks for a substring. Know which you used."
+  },
+  {
+   "front": "Why filter time and device early?",
+   "back": "It cuts data scanned and avoids timeouts on large tenants."
+  },
+  {
+   "front": "Free practice path",
+   "back": "A KQL datatable. A Defender trial is optional and may cost money."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "The chart compares alerts with incidents. What mistake does it illustrate?",
+   "options": [
+    "Incidents should always outnumber alerts",
+    "Counting alerts can overstate how many distinct stories you have",
+    "Incidents cannot contain email alerts",
+    "KQL cannot filter by device"
+   ],
+   "answer": 1,
+   "explain": "Grouping is the point of the chart. Several alerts can be one incident.",
+   "topic": "XDR incidents",
+   "visualRef": 2
+  },
+  {
+   "type": "mcq",
+   "q": "Which field is the parent process?",
+   "options": [
+    "FileName",
+    "ProcessCommandLine",
+    "InitiatingProcessFileName",
+    "ReportId"
+   ],
+   "answer": 2,
+   "explain": "InitiatingProcessFileName is the process that started this one.",
+   "topic": "DeviceProcessEvents"
+  },
+  {
+   "type": "order",
+   "topic": "Advanced hunting",
+   "q": "Order the hunt steps.",
+   "items": [
+    "Start from DeviceProcessEvents or a lab datatable",
+    "Filter file name and command line",
+    "Project parent, account, and device",
+    "Compare the two hits before you call either one malicious"
+   ],
+   "explain": "Filter, then project the context, then interpret. The benign deploy row is why the last step exists."
+  },
+  {
+   "type": "label",
+   "topic": "DeviceProcessEvents",
+   "q": "Label the process-event ideas.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "FileName",
+      "x": 80,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 430,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Command line",
+    "c": "Parent"
+   },
+   "choices": [
+    "Command line",
+    "Parent",
+    "Mailbox rule",
+    "TLS cert"
+   ],
+   "explain": "Command line shows the flags. Parent shows who launched the process."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Hunt scope",
+   "q": "Tap the step where you would still be wrong if you stopped.",
+   "steps": [
+    "Filter powershell.exe",
+    "Keep rows with -enc",
+    "Stop and declare both rows malicious",
+    "Read the parent and the account"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Both rows match -enc. The parent and the account are what separate jordan from it_deploy."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Week 2 day 2: KQL datatable hunt for encoded PowerShell saved in queries/kql-endpoint.md."
+  }
+ ],
+ "completion": [
+  "You can define XDR and incident versus alert",
+  "The datatable query returns both -enc rows",
+  "You can say why the deploy parent changes the conclusion"
+ ],
+ "certObjectives": [
+  "SC-200 advanced hunting concepts",
+  "Security+ detection and analysis concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

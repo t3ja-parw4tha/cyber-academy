@@ -213,8 +213,8 @@
      "legacyId": 7,
      "day": 1,
      "title": "CrowdStrike Falcon",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w02/w02-d1.json",
      "outline": {
       "concept": "EDR connects process, file, identity and network telemetry to detections.",
       "lab": "Draw a process tree from a hypothetical alert; identify evidence needed before containment.",
@@ -242,8 +242,8 @@
      "legacyId": 8,
      "day": 2,
      "title": "Defender XDR",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w02/w02-d2.json",
      "outline": {
       "concept": "Advanced hunting uses KQL across endpoint and identity telemetry.",
       "lab": "Write a hunting query outline using DeviceProcessEvents and explain its fields.",
@@ -271,8 +271,8 @@
      "legacyId": 9,
      "day": 3,
      "title": "Jamf",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w02/w02-d3.json",
      "outline": {
       "concept": "MDM manages device configuration, inventory and compliance; Jamf focuses on Apple devices.",
       "lab": "Design a macOS baseline covering encryption, updates and inventory.",
@@ -300,8 +300,8 @@
      "legacyId": 10,
      "day": 4,
      "title": "Endpoint triage",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w02/w02-d4.json",
      "outline": {
       "concept": "Parent-child processes and command lines provide context, not automatic proof of compromise.",
       "lab": "Build an evidence checklist for suspicious PowerShell activity.",
@@ -329,8 +329,8 @@
      "legacyId": 11,
      "day": 5,
      "title": "Containment",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w02/w02-d5.json",
      "outline": {
       "concept": "Containment limits impact while preserving evidence and business continuity.",
       "lab": "Compare isolation, account disablement and monitoring in a fictional incident.",
@@ -358,8 +358,8 @@
      "legacyId": 12,
      "day": 6,
      "title": "SOC milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w02/w02-d6.json",
      "outline": {
       "concept": "A useful detection is reproducible and has known limitations.",
       "lab": "Publish a sanitized README, two queries, a dashboard screenshot or mockup, and incident report.",
@@ -386,7 +386,7 @@
    "review": {
     "id": "w02-r",
     "title": "Week 2 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2546,6 +2546,36 @@
     "How would you reduce false positives on the encoded PowerShell rule?",
     "What is the difference between brute force and password spraying, and why does it matter for detection?",
     "What would you do differently if this were a production incident?"
+   ]
+  },
+  "w02-r": {
+   "id": "w2d7",
+   "week": 2,
+   "day": 7,
+   "title": "Week 2 review and assessment",
+   "review": true,
+   "summary": "Retake the endpoint flashcards, complete the Week 2 assessment drawn from the six lessons, and finish the Project 1 Week 2 folder: process tree, KQL datatable, triage checklist, containment decision, and README.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due flashcards for Week 2",
+    "Score at least 80% on the Week 2 assessment",
+    "Redraw the lab-win-04 process tree from memory, then check the CSV",
+    "Re-run the KQL datatable and confirm both encoded-command rows",
+    "Read your containment note and check that eradication is not mixed into the first action",
+    "Update the SOC lab README so a stranger can rerun the filter",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "What is endpoint isolation, and what does it leave behind on the host?",
+    "How does MDM differ from EDR, using Jamf and a process tree as the example?",
+    "Walk through DeviceProcessEvents fields for an encoded PowerShell hunt.",
+    "Why is the it_deploy row a benign true positive candidate?",
+    "When would you monitor instead of isolate?",
+    "What makes your Week 2 detection reproducible, and what must the README not claim?"
    ]
   }
  }

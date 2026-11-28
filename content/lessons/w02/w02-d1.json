@@ -1,0 +1,467 @@
+{
+ "schemaVersion": 1,
+ "id": "w02-d1",
+ "legacyId": 7,
+ "week": 2,
+ "day": 1,
+ "title": "CrowdStrike Falcon",
+ "status": "complete",
+ "difficulty": "Foundations / intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Endpoint detection and response records process, file, network, and identity activity and lets an analyst investigate it. CrowdStrike Falcon is a cloud-delivered EDR platform: a sensor on the host, detections and a process tree in the console, and response actions such as host containment. A home lab can practice the reasoning on synthetic process events without a Falcon tenant.",
+ "prerequisites": [
+  "Week 1: what a SIEM is and why endpoint telemetry matters",
+  "Comfort reading a parent and child process name"
+ ],
+ "objectives": [
+  "Explain how EDR differs from signature antivirus",
+  "Describe the sensor, cloud, and console path in Falcon at a conceptual level",
+  "Read a process tree and say what evidence is still missing",
+  "State what endpoint isolation does and what it does not prove"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Antivirus looks for known bad files.</b> Endpoint detection and response (EDR) keeps a record of what programs did: which process started which other process, the command line, the user, file writes, and network connections. That record is what lets an analyst investigate after the fact, not only block a file that already has a signature.</p><p><b>Falcon</b> is CrowdStrike's endpoint platform. A small <b>sensor</b> on the computer sends telemetry to CrowdStrike's cloud. Analysts work in a <b>console</b>: detections, a process tree, and response actions. You do not need a Falcon subscription to learn the ideas. This lesson uses a synthetic CSV. If you later use a vendor trial, label it as a lab and watch for any charges.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>A useful process tree answers four questions. <b>Parent:</b> what launched this process? Mail client, browser, and explorer are common parents for user activity; a remote management tool or Office app spawning a shell deserves a closer look. <b>Command line:</b> arguments show intent better than the file name alone. <code>powershell.exe</code> by itself is normal; an encoded command is a clue, not a verdict. <b>User and host:</b> a deploy account on a build server is a different story from a salesperson's laptop. <b>What happened next:</b> child processes, network destinations, and persistence such as a new scheduled task.</p><p>Falcon detections are behavior- and intelligence-led and are often mapped to MITRE ATT&CK. The console can show prevention (the sensor blocked it) or detection only (it was recorded). Detection-only mode is useful in demos so the full chain stays visible. In a real prevention policy, the same chain might stop at the first malicious step.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p><b>Endpoint isolation</b> (containment) restricts the host's network access while leaving a management channel so the sensor can still receive commands, where the product supports that. Isolation limits an active intrusion. It is not eradication: scheduled tasks, files, and stolen credentials can remain. It is also not proof. Isolate when the evidence and the business impact meet the response policy, and record who approved it.</p><p>False positives are normal. Software installers, management agents, and developers run encoded or obfuscated commands. Compare the parent process and the account with what your IT team expects. CrowdStrike also sells managed hunting (OverWatch) and cross-domain incident views. Those are product capabilities. This course does not assume you have them. The skill to practice is: draw the tree, list the evidence you have, and list the evidence you still need before you contain.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "EDR",
+   "definition": "Endpoint detection and response: telemetry, detections, investigation, and response on hosts."
+  },
+  {
+   "term": "Sensor",
+   "definition": "The endpoint agent that records activity and enforces policy."
+  },
+  {
+   "term": "Process tree",
+   "definition": "Parent and child processes showing how a program was launched."
+  },
+  {
+   "term": "Containment",
+   "definition": "Restricting a host's connectivity to limit an active threat while management access remains where supported."
+  },
+  {
+   "term": "Detection vs prevention",
+   "definition": "Detection records a suspicious action; prevention blocks it before or as it runs."
+  }
+ ],
+ "useCases": [
+  "A SOC uses Falcon detections as one source in the SIEM and pivots back to the process tree for command-line evidence.",
+  "An analyst sees Outlook spawn PowerShell on a laptop and checks the user, the command line, and later child processes before recommending isolation."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "Antivirus and EDR",
+   "teaches": "Signature antivirus and EDR answer different questions.",
+   "config": {
+    "columns": [
+     {
+      "title": "Antivirus",
+      "points": [
+       "Matches known malware",
+       "Quarantines a file",
+       "Weak on legitimate tools used badly"
+      ],
+      "example": "A known trojan hash"
+     },
+     {
+      "title": "EDR",
+      "points": [
+       "Records process behavior",
+       "Supports investigation",
+       "Can detect and respond"
+      ],
+      "example": "Outlook spawned PowerShell"
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Falcon telemetry path",
+   "teaches": "Sensor data is analyzed in the cloud and investigated in the console.",
+   "caption": "Tap a box. Packet motion is illustrative.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "h",
+      "label": "Host",
+      "x": 70,
+      "y": 110,
+      "detail": "Laptop or server where the activity happens.",
+      "sub": "sensor"
+     },
+     {
+      "id": "c",
+      "label": "Cloud",
+      "x": 250,
+      "y": 110,
+      "detail": "Telemetry is stored and detections are produced.",
+      "sub": "analysis"
+     },
+     {
+      "id": "u",
+      "label": "Console",
+      "x": 430,
+      "y": 110,
+      "detail": "Analyst reviews the detection and process tree.",
+      "sub": "investigate"
+     },
+     {
+      "id": "r",
+      "label": "Response",
+      "x": 590,
+      "y": 110,
+      "detail": "Contain host, kill process, or collect more data.",
+      "sub": "act"
+     }
+    ],
+    "edges": [
+     {
+      "source": "h",
+      "target": "c",
+      "label": "telemetry",
+      "animate": true
+     },
+     {
+      "source": "c",
+      "target": "u",
+      "label": "detection"
+     },
+     {
+      "source": "u",
+      "target": "r",
+      "label": "action"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "What the tree shows",
+   "teaches": "A single detection fans out into evidence types you still have to check.",
+   "caption": "Illustrative counts for the synthetic Outlook-to-PowerShell alert, not a customer dashboard.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Parent",
+     "Command",
+     "Child",
+     "Network",
+     "Persist"
+    ],
+    "series": [
+     {
+      "name": "Evidence items",
+      "values": [
+       1,
+       1,
+       2,
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "Synthetic Falcon-style alert",
+   "teaches": "Order of the lab scenario you will draw as a process tree.",
+   "caption": "Synthetic training scenario, not a real incident.",
+   "config": {
+    "events": [
+     {
+      "t": "09:02",
+      "label": "Outlook opens",
+      "detail": "jordan on lab-win-04 starts the mail client.",
+      "severity": "info",
+      "tag": "benign"
+     },
+     {
+      "t": "09:04",
+      "label": "PowerShell child",
+      "detail": "outlook.exe starts powershell.exe with an encoded-command flag.",
+      "severity": "high",
+      "tag": "T1059.001"
+     },
+     {
+      "t": "09:05",
+      "label": "Discovery",
+      "detail": "Child processes run whoami and a user listing.",
+      "severity": "medium",
+      "tag": "discovery"
+     },
+     {
+      "t": "09:06",
+      "label": "Scheduled task",
+      "detail": "schtasks.exe creates a task. Persistence is a hypothesis until you confirm the task name and the account.",
+      "severity": "high",
+      "tag": "persist"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "55GaIolVVqI",
+   "role": "intro"
+  },
+  {
+   "ref": "tgryLPiVGLE",
+   "role": "deep"
+  },
+  {
+   "ref": "GjR4p7ajR74",
+   "role": "demo"
+  },
+  {
+   "ref": "YKYG3sWZ8UY",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "cs-edr",
+  "mde-overview",
+  "t1059-001",
+  "mitre"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w02-d1",
+   "title": "Draw the process tree from the synthetic endpoint CSV",
+   "environment": "Spreadsheet or Python on your own computer. No Falcon tenant required.",
+   "cost": "Free",
+   "steps": [
+    "Download <code>endpoint-week2.csv</code>. Every host, user, and IP is fictional. Addresses are documentation ranges (RFC 5737).",
+    "Filter to <code>host=lab-win-04</code> and sort by <code>timestamp</code>.",
+    "On paper or in a note, draw parent to child for each <code>process_start</code> row. Start at <code>explorer.exe</code>.",
+    "Mark the row whose command line contains <code>-enc</code>. Write the parent process and the user next to it.",
+    "List three facts the CSV proves and three facts it does not prove (file hash, whether the sensor blocked it, whether the scheduled task still exists).",
+    "Optional Python: <code>import pandas as pd; df=pd.read_csv('endpoint-week2.csv'); print(df[df.host=='lab-win-04'][['timestamp','parent_process','process','user']])</code>. Label the output as a simulation."
+   ],
+   "expected": "A tree: explorer to outlook, outlook to powershell, powershell to whoami, net.exe, and schtasks. The encoded command's parent is outlook.exe and the user is jordan.",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The tree has processes with no parent in the file.",
+   "cause": "The CSV only includes the rows chosen for the scenario, not a full boot.",
+   "fix": "Treat a missing parent as unknown, not as proof the process was started by the kernel. Note the gap in your write-up."
+  },
+  {
+   "problem": "You cannot tell whether Falcon would have blocked the PowerShell.",
+   "cause": "The CSV is not a Falcon export and has no prevention result.",
+   "fix": "Say so. Prevention depends on policy. Your job here is the investigation reasoning, not a product claim."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is endpoint isolation?",
+   "a": "Endpoint isolation, or containment, restricts a device's network connectivity so an active threat has less room to move, while a supported management channel can remain so the sensor still answers. It limits impact. It does not remove files, scheduled tasks, or stolen credentials, and it should follow the response policy rather than a single alert.",
+   "followups": [
+    "What would you preserve before isolating?",
+    "How is isolation different from disabling the user account?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Why is a process tree more useful than the child file name alone?",
+   "a": "The file name powershell.exe is common and legitimate. The parent, the command line, the user, and the children tell you how it was launched and what it did next. Outlook spawning an encoded PowerShell is a different lead from a software-deployment parent doing the same thing.",
+   "followups": [
+    "What would make you call the Outlook case a false positive?"
+   ],
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "How would you describe Falcon experience if you have only done this lab?",
+   "a": "Say you studied the architecture from CrowdStrike's public material and practiced process-tree triage on synthetic events. Do not say you operated a production Falcon tenant or ran a customer incident. If you complete a personal trial later, call that a lab and describe only what you actually clicked.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "EDR versus antivirus",
+   "back": "Antivirus matches known bad files. EDR records behavior and supports investigation and response."
+  },
+  {
+   "front": "What does a Falcon sensor do?",
+   "back": "It collects endpoint telemetry and enforces policy, then reports to the cloud console."
+  },
+  {
+   "front": "Four process-tree questions",
+   "back": "Parent, command line, user and host, and what happened next."
+  },
+  {
+   "front": "Endpoint isolation",
+   "back": "Network containment of a host, with management access retained where the product supports it. Not eradication."
+  },
+  {
+   "front": "Detection-only mode",
+   "back": "The sensor records the chain instead of blocking the first step, which is useful for demos and tuning."
+  },
+  {
+   "front": "ATT&CK technique for PowerShell",
+   "back": "T1059.001 Command and Scripting Interpreter: PowerShell."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the telemetry diagram, which box is the analyst's working surface?",
+   "options": [
+    "Host",
+    "Cloud",
+    "Console",
+    "Response"
+   ],
+   "answer": 2,
+   "explain": "The console is where the analyst reviews the detection and the process tree.",
+   "topic": "Falcon architecture",
+   "visualRef": 1
+  },
+  {
+   "type": "mcq",
+   "q": "The chart's 'Persist' bar is there to remind you to check which evidence?",
+   "options": [
+    "A new scheduled task or other startup change",
+    "The user's email signature",
+    "Disk free space",
+    "The monitor size"
+   ],
+   "answer": 0,
+   "explain": "Persistence evidence is things like a scheduled task, a Run key, or a service. The chart's categories are the evidence checklist.",
+   "topic": "Endpoint evidence",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Process tree",
+   "q": "Put the synthetic lab-win-04 chain in order.",
+   "items": [
+    "explorer.exe is already running",
+    "outlook.exe starts",
+    "powershell.exe starts with -enc",
+    "whoami and schtasks run as children"
+   ],
+   "explain": "Parent before child. Outlook is the parent of the encoded PowerShell."
+  },
+  {
+   "type": "label",
+   "topic": "Falcon architecture",
+   "q": "Label the Falcon path.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Host",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 230,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 400,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "d",
+      "label": "Response",
+      "x": 520,
+      "y": 90
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     },
+     {
+      "source": "c",
+      "target": "d"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Cloud",
+    "c": "Console"
+   },
+   "choices": [
+    "Cloud",
+    "Console",
+    "Firewall",
+    "SIEM"
+   ],
+   "explain": "Telemetry is analyzed in the cloud. Analysts work in the console, then take a response action."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Attack path",
+   "q": "Tap the step where the encoded PowerShell first appears.",
+   "steps": [
+    "User opens mail",
+    "Outlook starts PowerShell -enc",
+    "whoami runs",
+    "Scheduled task is created"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "The encoded interpreter is the second step. Earlier is just the mail client; later steps are children."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Week 2 day 1: process tree drawn from endpoint-week2.csv."
+  }
+ ],
+ "completion": [
+  "You can contrast antivirus and EDR in two sentences",
+  "Process tree for lab-win-04 is drawn and labeled synthetic",
+  "You can define endpoint isolation without claiming a production console"
+ ],
+ "certObjectives": [
+  "Security+ endpoint and incident-response concepts",
+  "SC-200 threat investigation concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

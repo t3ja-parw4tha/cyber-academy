@@ -1,0 +1,12 @@
+timestamp,host,user,parent_process,process,command_line,action,src_ip,dst_ip,note
+2026-11-28T09:00:00Z,lab-win-04,jordan,explorer.exe,explorer.exe,explorer.exe,process_start,198.51.100.24,,session start
+2026-11-28T09:02:00Z,lab-win-04,jordan,explorer.exe,outlook.exe,outlook.exe,process_start,198.51.100.24,,mail client
+2026-11-28T09:04:00Z,lab-win-04,jordan,outlook.exe,powershell.exe,powershell.exe -nop -w hidden -enc lab-not-a-real-payload,process_start,198.51.100.24,,encoded flag is a lab token not a payload
+2026-11-28T09:04:30Z,lab-win-04,jordan,powershell.exe,whoami.exe,whoami.exe,process_start,198.51.100.24,,discovery child
+2026-11-28T09:05:00Z,lab-win-04,jordan,powershell.exe,net.exe,net user,process_start,198.51.100.24,,discovery child
+2026-11-28T09:05:30Z,lab-win-04,jordan,powershell.exe,powershell.exe,powershell.exe -nop -w hidden -enc lab-not-a-real-payload,network,198.51.100.24,192.0.2.50,documentation address only
+2026-11-28T09:06:00Z,lab-win-04,jordan,powershell.exe,schtasks.exe,schtasks.exe /create /tn lab-demo-task /tr lab-not-a-real-payload,process_start,198.51.100.24,,persistence hypothesis
+2026-11-28T09:10:00Z,lab-win-02,it_deploy,lab-deploy.exe,powershell.exe,powershell.exe -nop -enc lab-software-install,process_start,198.51.100.10,,benign deploy comparison
+2026-11-28T09:12:00Z,lab-win-02,it_deploy,lab-deploy.exe,lab-deploy.exe,lab-deploy.exe --job weekly-tools,process_start,198.51.100.10,,installer parent
+2026-11-28T09:15:00Z,lab-mac-01,riley,launchd,Safari,Safari,process_start,198.51.100.30,,normal browser no encoded command
+2026-11-28T09:20:00Z,lab-win-04,jordan,explorer.exe,chrome.exe,chrome.exe,process_start,198.51.100.24,,unrelated browser

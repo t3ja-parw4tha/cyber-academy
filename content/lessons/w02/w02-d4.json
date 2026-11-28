@@ -1,0 +1,490 @@
+{
+ "schemaVersion": 1,
+ "id": "w02-d4",
+ "legacyId": 10,
+ "week": 2,
+ "day": 4,
+ "title": "Endpoint triage",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Parent, command line, user, children, network, and persistence are the triage checklist for a suspicious process. Encoded PowerShell mapped to ATT&CK T1059.001 is a lead. The same flag from a deployment parent can be a benign true positive. Sysmon and Process Explorer are free ways to see a process tree on a machine you own. The lab uses the synthetic CSV only.",
+ "prerequisites": [
+  "w02-d1 process tree",
+  "w02-d2 encoded-command filter"
+ ],
+ "objectives": [
+  "Apply a six-point evidence checklist to a PowerShell alert",
+  "Explain why the parent process changes the conclusion",
+  "Separate the malicious-looking lead from the benign deploy row",
+  "Name a free local tool that shows a process tree without calling it a production EDR"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>Triage is a checklist, not a guess. For a suspicious process, write down: <b>parent</b>, <b>command line</b>, <b>user</b>, <b>child processes</b>, <b>network destinations</b>, and <b>persistence</b> (a new scheduled task, service, or logon item). If a box is empty, the honest entry is \"not in the evidence,\" not \"nothing happened.\"</p><p>PowerShell is a normal Windows tool. Attackers use it because it is already there. MITRE ATT&CK <b>T1059.001</b> describes that technique. A detection that only says \"PowerShell ran\" will drown the SOC. The command line and the parent are the minimum extra context.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>On <code>lab-win-04</code> the parent of the encoded PowerShell is <code>outlook.exe</code> and the user is <code>jordan</code>. Children include discovery commands and <code>schtasks.exe</code>. One row shows a connection to <code>192.0.2.50</code>, which is a documentation address in this dataset, not a live server. That package is a lead: mail client to shell to discovery to a task.</p><p>On <code>lab-win-02</code> the same <code>-enc</code> flag appears, but the parent is <code>lab-deploy.exe</code> and the account is <code>it_deploy</code>. That is your benign comparison. Triage writes both. It does not delete the benign row to make the story cleaner. Sysmon Event ID 1, on a machine you own, logs process creation with parent command line and a hash. Process Explorer shows the live tree. Neither tool is a substitute for a managed EDR deployment, and you should not install agents on an employer PC for this course.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Living-off-the-land is the reason file reputation is not enough. The binary is signed and expected. The lineage is not. When you brief someone, separate observation from interpretation. Observation: outlook.exe started powershell.exe with <code>-enc</code>. Interpretation: this matches a common intrusion pattern and is not explained by the deploy account. Confidence: medium until you know whether the task is still present and whether the mailbox was phished. The CSV cannot tell you those last two facts.</p><p>A good checklist also has a stop rule. If the parent is the known deployer, the command matches a change ticket, and there is no unexpected child or external address, you can close it as a benign true positive and cite the ticket. If any one of those is missing, you keep the lead open. Do not \"clean up\" by deleting prefetch or logs. That destroys the evidence you just said you needed.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Triage",
+   "definition": "The first structured pass that decides whether an alert is a lead, a benign match, or unknown."
+  },
+  {
+   "term": "LOLBin",
+   "definition": "A legitimate binary, such as powershell.exe, used for a malicious purpose."
+  },
+  {
+   "term": "Benign true positive",
+   "definition": "The detection matched as designed, and the activity is authorized."
+  },
+  {
+   "term": "Sysmon Event ID 1",
+   "definition": "Process creation, including command lines for the process and its parent, plus a hash."
+  },
+  {
+   "term": "T1059.001",
+   "definition": "ATT&CK technique for PowerShell as a command and scripting interpreter."
+  }
+ ],
+ "useCases": [
+  "Tier 1 fills the six-point checklist and escalates only the Outlook parent, attaching the deploy row as the contrast.",
+  "A detection engineer uses the two rows to show why a parent-process exclusion is safer than ignoring every encoded command."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Triage checklist",
+   "teaches": "Walk the evidence in an order that stops you from skipping the parent.",
+   "caption": "Tap a box. Packet motion is illustrative.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "p",
+      "label": "Parent",
+      "x": 70,
+      "y": 80,
+      "detail": "Who launched it? outlook.exe versus lab-deploy.exe."
+     },
+     {
+      "id": "c",
+      "label": "Command",
+      "x": 230,
+      "y": 80,
+      "detail": "Flags and arguments. -enc is a clue."
+     },
+     {
+      "id": "u",
+      "label": "User",
+      "x": 400,
+      "y": 80,
+      "detail": "jordan versus it_deploy."
+     },
+     {
+      "id": "k",
+      "label": "Children",
+      "x": 560,
+      "y": 80,
+      "detail": "Discovery commands and schtasks."
+     },
+     {
+      "id": "n",
+      "label": "Network",
+      "x": 230,
+      "y": 160,
+      "detail": "Destination such as 192.0.2.50 in this lab."
+     },
+     {
+      "id": "s",
+      "label": "Persist",
+      "x": 430,
+      "y": 160,
+      "detail": "Scheduled task or other startup change."
+     }
+    ],
+    "edges": [
+     {
+      "source": "p",
+      "target": "c",
+      "animate": true
+     },
+     {
+      "source": "c",
+      "target": "u"
+     },
+     {
+      "source": "u",
+      "target": "k"
+     },
+     {
+      "source": "c",
+      "target": "n"
+     },
+     {
+      "source": "k",
+      "target": "s"
+     }
+    ]
+   }
+  },
+  {
+   "component": "attackpath",
+   "title": "Where the chain can be stopped",
+   "teaches": "Controls break or detect different steps. Toggle them.",
+   "caption": "Toggle a control. Green means the step is blocked; amber means detect-only.",
+   "config": {
+    "steps": [
+     {
+      "id": "mail",
+      "label": "Mail client",
+      "tactic": "Initial access"
+     },
+     {
+      "id": "ps",
+      "label": "PowerShell -enc",
+      "tactic": "Execution"
+     },
+     {
+      "id": "disc",
+      "label": "whoami",
+      "tactic": "Discovery"
+     },
+     {
+      "id": "task",
+      "label": "Scheduled task",
+      "tactic": "Persistence"
+     }
+    ],
+    "controls": [
+     {
+      "id": "blockps",
+      "label": "Block encoded PowerShell",
+      "breaks": [
+       "ps"
+      ],
+      "note": "Stops the interpreter. May also stop legitimate deploy scripts. That is why the benign row matters."
+     },
+     {
+      "id": "edr",
+      "label": "EDR alert only",
+      "breaks": [
+       "ps",
+       "task"
+      ],
+      "detectOnly": true,
+      "note": "You see it. Nothing is blocked until a person or a response rule acts."
+     },
+     {
+      "id": "app",
+      "label": "Application control",
+      "breaks": [
+       "ps"
+      ],
+      "note": "Constrains which scripts can run. Tuning is the hard part."
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Two encoded commands",
+   "teaches": "Same flag, different parents. The chart is the reason you do not count hits blindly.",
+   "caption": "Exact counts from endpoint-week2.csv: one lead and one benign comparison.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "outlook parent",
+     "deploy parent"
+    ],
+    "series": [
+     {
+      "name": "Rows with -enc",
+      "values": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "Evidence order for jordan",
+   "teaches": "Fill the checklist in time order so the write-up matches the file.",
+   "caption": "Synthetic training scenario, not a real incident.",
+   "config": {
+    "events": [
+     {
+      "t": "09:04",
+      "label": "Encoded PowerShell",
+      "detail": "Parent outlook.exe, user jordan.",
+      "severity": "high",
+      "tag": "lead"
+     },
+     {
+      "t": "09:05",
+      "label": "Discovery children",
+      "detail": "whoami and net.exe.",
+      "severity": "medium",
+      "tag": "children"
+     },
+     {
+      "t": "09:06",
+      "label": "Network and task",
+      "detail": "Connection to 192.0.2.50 and schtasks.exe.",
+      "severity": "high",
+      "tag": "scope"
+     },
+     {
+      "t": "09:10",
+      "label": "Deploy contrast",
+      "detail": "it_deploy on lab-win-02. Same flag, different parent.",
+      "severity": "info",
+      "tag": "benign?"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "kESndPO5Fig",
+   "role": "intro"
+  },
+  {
+   "ref": "6W6pXp6EojY",
+   "role": "deep"
+  },
+  {
+   "ref": "ZqZvzA4OGDA",
+   "role": "demo"
+  },
+  {
+   "ref": "55GaIolVVqI",
+   "role": "intro"
+  }
+ ],
+ "docs": [
+  "sysmon",
+  "t1059-001",
+  "ev-4688",
+  "device-process-events"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w02-d4",
+   "title": "Complete a PowerShell evidence checklist",
+   "environment": "Spreadsheet and endpoint-week2.csv. Optional Sysmon only on a personal lab VM you own.",
+   "cost": "Free",
+   "steps": [
+    "Copy this header into a note: parent, command line, user, children, network, persistence, confidence, open questions.",
+    "Fill one column for the <code>jordan</code> / <code>lab-win-04</code> encoded PowerShell using only the CSV.",
+    "Fill a second column for <code>it_deploy</code> / <code>lab-win-02</code>.",
+    "Mark which cells are unknown. Hashes and the mailbox contents are unknown. Do not invent them.",
+    "Write a three-sentence escalation: what you would hand to tier 2, which row is the contrast, and what you would not do to the host yet.",
+    "Optional, personal VM only: skim the Sysmon Event ID 1 documentation and note which CSV columns map to parent image and command line. Do not run anything against a network."
+   ],
+   "expected": "Two completed columns. jordan is the lead because the parent is outlook.exe. it_deploy is the benign comparison because the parent is lab-deploy.exe. Unknowns are explicit.",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Every PowerShell alert looks critical.",
+   "cause": "The rule has no parent or account context.",
+   "fix": "Add those fields to the checklist and to the hunt from w02-d2 before you tune by deleting the rule."
+  },
+  {
+   "problem": "Sysmon shows nothing on your daily laptop.",
+   "cause": "It is not installed, or you are reading the wrong log channel.",
+   "fix": "Use the CSV for this assignment. Install Sysmon only on an isolated personal VM, with the vendor documentation, and never on an employer image for this course."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why inspect the parent process?",
+   "a": "The parent is how the child was launched. powershell.exe under outlook.exe is a different investigation from powershell.exe under a known software-deployment agent. Without the parent you only know that a legitimate tool ran, which is true for both attacks and administration.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What is a benign true positive?",
+   "a": "The detection logic matched the activity it was written to match, and that activity is authorized. The it_deploy row is the teaching example: -enc is present, and the parent is the fictional deployer. You document it. You do not pretend the rule failed.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What should a tier-1 checklist refuse to conclude?",
+   "a": "That a file is malware, that credentials were stolen, or that the host must be wiped, when the evidence is only a command line. State observations, the ATT&CK hypothesis, the confidence, and the missing artifacts. Deleting logs to be helpful destroys the case.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Six triage fields",
+   "back": "Parent, command line, user, children, network, persistence."
+  },
+  {
+   "front": "T1059.001",
+   "back": "PowerShell as a command and scripting interpreter."
+  },
+  {
+   "front": "Why the Outlook parent matters",
+   "back": "A mail client launching a shell is not an expected admin pattern."
+  },
+  {
+   "front": "Benign true positive",
+   "back": "The rule matched, and the activity is authorized. Document it."
+  },
+  {
+   "front": "Sysmon Event ID 1",
+   "back": "Process create with parent command line and a hash."
+  },
+  {
+   "front": "Unknown is an allowed value",
+   "back": "Say when the CSV or the alert does not contain a fact. Do not invent the hash."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the checklist diagram, which node answers how PowerShell was launched?",
+   "options": [
+    "Parent",
+    "Network",
+    "Persist",
+    "Children"
+   ],
+   "answer": 0,
+   "explain": "The parent is the launcher. Children are what it started afterward.",
+   "topic": "Triage",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows one row in each category. Which statement is fair?",
+   "options": [
+    "Both rows are equally safe",
+    "Both rows match -enc, so the parent has to break the tie",
+    "The deploy row is an exploit",
+    "Counts this small cannot be discussed"
+   ],
+   "answer": 1,
+   "explain": "Equal counts are why you read the parent instead of ranking by volume.",
+   "topic": "Encoded PowerShell",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Triage",
+   "q": "Order the checklist.",
+   "items": [
+    "Identify the parent",
+    "Read the command line and the user",
+    "List children, network, and persistence",
+    "State what is still unknown"
+   ],
+   "explain": "Context before a verdict. Unknowns are part of the answer."
+  },
+  {
+   "type": "label",
+   "topic": "Triage",
+   "q": "Label the evidence flow.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Parent",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 440,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Command line",
+    "c": "Children"
+   },
+   "choices": [
+    "Command line",
+    "Children",
+    "FileVault",
+    "SPF record"
+   ],
+   "explain": "Command line is the arguments. Children are what the process started."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Benign contrast",
+   "q": "Tap the step that makes it_deploy a benign candidate.",
+   "steps": [
+    "Command contains -enc",
+    "User is it_deploy",
+    "Parent is lab-deploy.exe",
+    "Host is lab-win-02"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The deployment parent is the reason this pattern can be authorized. The flag alone is not."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Week 2 day 4: PowerShell evidence checklist for the lead and the benign deploy row."
+  }
+ ],
+ "completion": [
+  "Checklist filled for both CSV rows",
+  "Unknowns are written down",
+  "You can define a benign true positive"
+ ],
+ "certObjectives": [
+  "Security+ analyzing indicators",
+  "SC-200 threat investigation concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

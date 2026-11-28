@@ -1,0 +1,440 @@
+{
+ "schemaVersion": 1,
+ "id": "w02-d5",
+ "legacyId": 11,
+ "week": 2,
+ "day": 5,
+ "title": "Containment",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Containment limits damage while you keep evidence and the business running. For the synthetic laptop alert, the realistic options are host isolation, disabling the account, or monitored watching. Each option fails a different way. NIST SP 800-61 frames response as contain, eradicate, and recover. Isolation is not the same as wiping the disk, and it should be escalated when the evidence and the impact meet the written policy.",
+ "prerequisites": [
+  "w02-d4 checklist for the jordan and it_deploy rows",
+  "Week 1 idea of an incident versus an alert"
+ ],
+ "objectives": [
+  "Compare isolation, account disablement, and monitoring",
+  "Pick a containment action for the fictional lead and justify it",
+  "Explain when isolation should be escalated",
+  "Separate containment from eradication"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>Containment buys time. The process may still be running, the account cookie may still be valid, and other hosts may already be involved. Three options cover most early endpoint cases. <b>Isolate the host</b> so it cannot talk to the rest of the network. <b>Disable or reset the account</b> so the password or token cannot be reused. <b>Monitor</b> when you are not sure and the host is critical, and you can watch with a tighter query.</p><p>Doing all three at once on a hunch creates an outage you cannot explain. Pick from the evidence you wrote down in the triage checklist, and write the reason next to the action.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>For <code>jordan</code> on <code>lab-win-04</code>, isolation matches the evidence: a mail parent, an encoded shell, discovery children, a documentation IP, and a scheduled task. Account disablement is additional if you think the password was typed into a phishing page. The CSV does not show a password prompt, so say that the account action is precautionary, not proven. Monitoring alone is a weak fit because the task suggests the activity already tried to persist.</p><p>For <code>it_deploy</code>, isolation would break software installs to chase a benign pattern. Monitoring or a ticket to the deployment owner is the matching action. NIST SP 800-61 describes containment, eradication, and recovery after detection. Revision 3 also lines incident response up with the Cybersecurity Framework functions. Interviewers still ask for the classic phases. Know both, and do not quote a control number you have not opened.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Escalate isolation when three things are true together: the evidence is specific (not a single generic PowerShell alert), the impact of waiting is worse than the impact of cutting the host off, and the response policy says your role may do it or names the person who must approve it. A laptop at 09:06 with a clear chain is a different call from a payroll server at month end with one ambiguous alert.</p><p>Containment is not eradication. After the host is isolated you still remove the scheduled task, reset credentials that were actually exposed, and decide whether the image is rebuilt. Wiping first deletes the process tree you have not finished reading. Record the clock time, the action, the approver, and what you expected to see afterward. Defender's device response actions and Falcon's host containment are product implementations of this decision. The decision itself is the skill.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Containment",
+   "definition": "Actions that limit an incident's spread while investigation continues."
+  },
+  {
+   "term": "Eradication",
+   "definition": "Removing the adversary's access and artifacts after containment."
+  },
+  {
+   "term": "Isolation",
+   "definition": "Cutting a host off from normal network paths while keeping management where supported."
+  },
+  {
+   "term": "Account disablement",
+   "definition": "Blocking an identity so it cannot authenticate, without by itself stopping a process already running."
+  },
+  {
+   "term": "NIST SP 800-61",
+   "definition": "NIST's incident handling guidance, including containment, eradication, and recovery."
+  }
+ ],
+ "useCases": [
+  "A SOC isolates one laptop and disables the user only after the checklist shows a mail-to-shell chain, then calls the business owner.",
+  "The same playbook tells tier 1 not to isolate a deployment server when the parent process is the known installer and a change ticket exists."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "Three first actions",
+   "teaches": "Each action stops a different thing and breaks a different business process.",
+   "config": {
+    "columns": [
+     {
+      "title": "Isolate host",
+      "points": [
+       "Stops network from the laptop",
+       "Process can still run locally",
+       "User cannot work online"
+      ],
+      "example": "lab-win-04"
+     },
+     {
+      "title": "Disable account",
+      "points": [
+       "Stops new logons",
+       "Does not kill a running process",
+       "May lock the person out of mail"
+      ],
+      "example": "jordan"
+     },
+     {
+      "title": "Monitor",
+      "points": [
+       "No outage",
+       "Threat can continue",
+       "Fits low confidence"
+      ],
+      "example": "it_deploy"
+     }
+    ]
+   }
+  },
+  {
+   "component": "heatmap",
+   "title": "When to escalate isolation",
+   "teaches": "High confidence plus high impact is the escalate cell. Low confidence on a critical host is the monitor cell.",
+   "caption": "Illustrative placement for a training scenario, not a scored risk register.",
+   "config": {
+    "xLabel": "Confidence",
+    "yLabel": "Business impact",
+    "items": [
+     {
+      "label": "lab-win-04 lead",
+      "x": 4,
+      "y": 3
+     },
+     {
+      "label": "it_deploy pattern",
+      "x": 2,
+      "y": 4
+     },
+     {
+      "label": "Single generic alert",
+      "x": 1,
+      "y": 2
+     }
+    ]
+   }
+  },
+  {
+   "component": "attackpath",
+   "title": "What isolation actually breaks",
+   "teaches": "Isolation blocks later network steps. It does not undo the process that already ran.",
+   "caption": "Toggle a control. Green means the step is blocked; amber means detect-only.",
+   "config": {
+    "steps": [
+     {
+      "id": "ps",
+      "label": "PowerShell ran",
+      "tactic": "Execution"
+     },
+     {
+      "id": "c2",
+      "label": "Call 192.0.2.50",
+      "tactic": "Command and control"
+     },
+     {
+      "id": "spread",
+      "label": "Touch another host",
+      "tactic": "Lateral movement"
+     }
+    ],
+    "controls": [
+     {
+      "id": "iso",
+      "label": "Isolate host",
+      "breaks": [
+       "c2",
+       "spread"
+      ],
+      "note": "New connections fail. The process and the scheduled task are still on disk until eradication."
+     },
+     {
+      "id": "acct",
+      "label": "Disable account",
+      "breaks": [
+       "spread"
+      ],
+      "detectOnly": true,
+      "note": "Stops interactive reuse of jordan. A process already running may keep its token until you remove it."
+     }
+    ]
+   }
+  },
+  {
+   "component": "sequence",
+   "title": "Decide, approve, act, record",
+   "teaches": "Containment is a short procedure, not a reflex.",
+   "caption": "Press Next. This is a teaching sequence, not a live product console.",
+   "config": {
+    "actors": [
+     "Analyst",
+     "Approver",
+     "Control"
+    ],
+    "steps": [
+     {
+      "from": "Analyst",
+      "to": "Approver",
+      "label": "recommendation",
+      "note": "Checklist, confidence, and the outage you expect."
+     },
+     {
+      "from": "Approver",
+      "to": "Analyst",
+      "label": "decision",
+      "note": "Policy says who may isolate a laptop."
+     },
+     {
+      "from": "Analyst",
+      "to": "Control",
+      "label": "isolate",
+      "note": "Product action or a simulated note in this lab."
+     },
+     {
+      "from": "Analyst",
+      "to": "Analyst",
+      "label": "record",
+      "note": "Time, action, and what eradication is still left."
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "pSHAANTfIm0",
+   "role": "intro"
+  },
+  {
+   "ref": "umhUNzMqZto",
+   "role": "deep"
+  },
+  {
+   "ref": "GjR4p7ajR74",
+   "role": "demo"
+  },
+  {
+   "ref": "li-cybersecurity-foundations-incident-response",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "nist-61",
+  "device-response",
+  "xdr-incidents",
+  "cisa-practices"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w02-d5",
+   "title": "Choose containment for the fictional incident",
+   "environment": "Notes. Do not isolate a real device.",
+   "cost": "Free",
+   "steps": [
+    "Re-read your w02-d4 checklist for <code>jordan</code> and <code>it_deploy</code>.",
+    "For each row, pick one primary action: isolate, disable the account, or monitor. Add a second action only if you can say what extra evidence would justify it.",
+    "Write the outage each action would cause if the host were real.",
+    "State whether you would escalate isolation, using the rule in the advanced section: specific evidence, impact of waiting, and an approver.",
+    "List eradication steps you are explicitly not doing yet, so containment is not confused with cleanup.",
+    "Add a timestamp and the words \"synthetic training scenario\" at the top of the note."
+   ],
+   "expected": "jordan: isolate, with account disablement marked as precautionary because the CSV does not show credential theft. it_deploy: monitor or ask the deployment owner, not isolation. Eradication items are listed separately.",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Isolation did not remove the scheduled task.",
+   "cause": "Isolation limits the network. It does not delete files or tasks.",
+   "fix": "Keep eradication as a later, documented step. Confirm the task in the evidence before you remove anything, and only on systems you own."
+  },
+  {
+   "problem": "Disabling the account felt like it should stop PowerShell.",
+   "cause": "A process that is already running can keep working with the token it has.",
+   "fix": "Pair account actions with a host action when a process is live. Say which one you are counting on."
+  }
+ ],
+ "interview": [
+  {
+   "q": "When should isolation be escalated?",
+   "a": "When the evidence is specific, the impact of waiting outweighs the outage of cutting the host off, and the response policy says you may isolate or names the approver. A clear mail-to-shell chain on a laptop meets that bar more easily than one generic alert on a payroll server. Escalation means a named decision, not a louder message.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "How do isolation and account disablement differ?",
+   "a": "Isolation restricts the host's network so the machine cannot keep talking to other systems. Disabling the account stops that identity from signing in again. A running process is not automatically killed by an account disable, and a stolen session on another host is not fixed by isolating the first laptop.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why is wiping the laptop a bad first containment step?",
+   "a": "Wiping is eradication or recovery, and it destroys volatile evidence and the artifacts you have not listed yet. Contain first, record the image or the telemetry you need, then eradicate under the policy. In this lab you only write the plan. You do not wipe anything.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Three early containment options",
+   "back": "Isolate the host, disable the account, or monitor."
+  },
+  {
+   "front": "Isolation does not",
+   "back": "Delete malware, remove a scheduled task, or reset a password by itself."
+  },
+  {
+   "front": "Account disable does not",
+   "back": "Stop a process that is already running."
+  },
+  {
+   "front": "Containment versus eradication",
+   "back": "Containment limits spread. Eradication removes access and artifacts."
+  },
+  {
+   "front": "NIST SP 800-61 response core",
+   "back": "Contain, eradicate, and recover, after detection and analysis."
+  },
+  {
+   "front": "Synthetic lead action",
+   "back": "Isolate lab-win-04. Do not isolate the deploy host on the same flag alone."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which compare-card matches a running process that must stop talking to the network?",
+   "options": [
+    "Isolate host",
+    "Disable account",
+    "Monitor",
+    "FileVault"
+   ],
+   "answer": 0,
+   "explain": "Isolation is the host network control. Account disablement does not cut an existing process off the network by itself.",
+   "topic": "Containment",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "On the heat map, the deploy pattern sits at high impact and lower confidence. Why is isolation a poor default?",
+   "options": [
+    "Deploy servers are immune",
+    "You would cause a high-impact outage to chase a known installer parent",
+    "Heat maps ban account actions",
+    "NIST forbids monitoring"
+   ],
+   "answer": 1,
+   "explain": "The it_deploy point is a reminder that impact without a specific malicious parent is a reason to be careful.",
+   "topic": "Containment decision",
+   "visualRef": 1
+  },
+  {
+   "type": "order",
+   "topic": "Containment",
+   "q": "Order the procedure.",
+   "items": [
+    "Finish the evidence checklist",
+    "Recommend an action and the outage",
+    "Get the decision your policy requires",
+    "Record the action and the eradication still left"
+   ],
+   "explain": "Evidence, recommendation, approval, record. Eradication is named so it is not skipped or done too early."
+  },
+  {
+   "type": "label",
+   "topic": "Containment",
+   "q": "Label the decision path.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Analyst",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Approver",
+    "c": "Isolate"
+   },
+   "choices": [
+    "Approver",
+    "Isolate",
+    "Reimage first",
+    "Ignore"
+   ],
+   "explain": "Someone authorized by policy approves, then the host is isolated. Reimaging is not the first box."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Isolation limits",
+   "q": "Tap the step isolation does not undo.",
+   "steps": [
+    "PowerShell already ran",
+    "New connection to 192.0.2.50",
+    "Copy to a second host"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "The process already executed. Isolation is aimed at later network steps."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Week 2 day 5: containment decision record for jordan and it_deploy."
+  }
+ ],
+ "completion": [
+  "Decision note written for both rows",
+  "Eradication steps are listed and not performed",
+  "You can say when isolation should be escalated"
+ ],
+ "certObjectives": [
+  "Security+ incident response concepts",
+  "NIST SP 800-61 containment concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

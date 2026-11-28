@@ -83,15 +83,18 @@ const SECRET = [/AKIA[0-9A-Z]{16}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /gh[po
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['.git', 'node_modules'].includes(e.name)) continue; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.(json|js|mjs|md|html|csv|yaml|yml|txt|css)$/.test(e.name)) { const t = fs.readFileSync(p, 'utf8'); SECRET.forEach(re => { if (re.test(t) && !p.endsWith('validate.mjs')) err(path.relative(root, p), 'possible secret / private identifier: ' + re); }); } } })(root);
 // task manifest
 const STATUSES = ['pending', 'assigned', 'in_progress', 'completed', 'validation', 'accepted', 'blocked'];
-const tdir = path.join(root, '.collab/tasks'); const tids = new Set(); const tdeps = [];
-for (const f of fs.readdirSync(tdir).filter(f => f.endsWith('.yaml'))) {
+// Historical task files live in archive/collab. The live queue is TASK_QUEUE.md.
+const tdir = path.join(root, 'archive/collab/tasks'); const tids = new Set(); const tdeps = [];
+if (!fs.existsSync(tdir)) err('archive/collab/tasks', 'missing historical task manifest');
+else for (const f of fs.readdirSync(tdir).filter(f => f.endsWith('.yaml'))) {
   const t = fs.readFileSync(path.join(tdir, f), 'utf8'); const get = k => (t.match(new RegExp(`^${k}:\\s*"?([^"\\n]*)"?`, 'm')) || [])[1];
-  ['id', 'title', 'owner', 'depends_on', 'status', 'inputs', 'outputs', 'acceptance'].forEach(k => { if (!new RegExp(`^${k}:`, 'm').test(t)) err('.collab/tasks/' + f, `missing ${k}`); });
-  if (!STATUSES.includes(get('status'))) err('.collab/tasks/' + f, `status must be one of ${STATUSES.join('|')}`);
-  if (get('id') + '.yaml' !== f) err('.collab/tasks/' + f, 'file name must equal id');
+  ['id', 'title', 'owner', 'depends_on', 'status', 'inputs', 'outputs', 'acceptance'].forEach(k => { if (!new RegExp(`^${k}:`, 'm').test(t)) err('archive/collab/tasks/' + f, `missing ${k}`); });
+  if (!STATUSES.includes(get('status'))) err('archive/collab/tasks/' + f, `status must be one of ${STATUSES.join('|')}`);
+  if (get('id') + '.yaml' !== f) err('archive/collab/tasks/' + f, 'file name must equal id');
   tids.add(get('id')); const dm = t.match(/^depends_on:\n((?:  - .*\n)*)/m); if (dm) dm[1].split('\n').filter(Boolean).forEach(l => tdeps.push([f, l.replace(/^\s*- "?|"?$/g, '')]));
 }
-tdeps.forEach(([f, d]) => { if (!tids.has(d)) err('.collab/tasks/' + f, `depends_on unknown task ${d}`); });
+tdeps.forEach(([f, d]) => { if (!tids.has(d)) err('archive/collab/tasks/' + f, `depends_on unknown task ${d}`); });
+if (!fs.existsSync(path.join(root, 'TASK_QUEUE.md'))) warn('TASK_QUEUE.md', 'live task queue is missing');
 console.log(`Lessons: ${complete} complete, ${outline} outline. Videos: ${vids.videos.length} YouTube + ${vids.courses.length} LinkedIn Learning. Resources: ${res.resources.length}. Labs: ${labs.labs.length}.`);
 warns.forEach(w => console.log('WARN  ' + w)); errors.forEach(e => console.log('ERROR ' + e));
 const strict = process.argv.includes('--strict');

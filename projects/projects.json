@@ -8,17 +8,19 @@
     1,
     2
    ],
-   "status": "complete-weeks-1",
+   "status": "complete-weeks-1-2",
    "objective": "Build a home SOC investigation lab in Splunk (with KQL equivalents) using synthetic and public datasets: ingestion, detections, ATT&CK mapping, a dashboard, and a written incident investigation you can walk an interviewer through.",
    "honesty": "This is a lab/simulation built on synthetic or public data. Describe it as a home lab project - never as production or enterprise experience.",
-   "architecture": "Laptop -> Splunk Enterprise (trial/Free) single instance: index cyberlab <- CSV uploads (soc-sample.csv, soc-week1-extended.csv) and optionally BOTSv3. Saved searches + lookup (known_ips.csv) -> Dashboard Studio. Sigma rules in a Git repo converted with sigma-cli. KQL equivalents tested in the Azure Data Explorer help cluster via datatable. Week 2 adds endpoint telemetry (Sysmon on a lab VM or public datasets).",
+   "architecture": "Laptop -> Splunk Enterprise (trial/Free) single instance: index cyberlab <- CSV uploads (soc-sample.csv, soc-week1-extended.csv) and optionally BOTSv3. Saved searches + lookup (known_ips.csv) -> Dashboard Studio. Sigma rules in a Git repo converted with sigma-cli. KQL equivalents tested in the Azure Data Explorer help cluster via datatable. Week 2 adds endpoint telemetry (Sysmon on a lab VM or public datasets). Week 2 adds labs/datasets/endpoint-week2.csv: a fictional process tree for lab-win-04 (Outlook to encoded PowerShell) and a benign deploy contrast on lab-win-02. No Falcon or Defender tenant is required.",
    "software": [
     "Splunk Enterprise 60-day trial (converts to Free 500 MB/day)",
     "Python 3 + pandas (CSV-only fallback)",
     "sigma-cli + Splunk backend",
     "ATT&CK Navigator (browser)",
     "Git + GitHub (public repo only after review)",
-    "Optional: VirtualBox/Hyper-V Windows VM with Sysmon (week 2)"
+    "Optional: VirtualBox/Hyper-V Windows VM with Sysmon (week 2)",
+    "Spreadsheet or Python 3 for endpoint-week2.csv",
+    "Optional: personal lab VM only, for Sysmon reading"
    ],
    "hardware": "Any laptop with 8 GB RAM (16 GB recommended if you add a VM) and ~20 GB free disk.",
    "freeAlternatives": [
@@ -68,8 +70,33 @@
     },
     {
      "week": 2,
+     "day": 1,
+     "text": "Process tree drawn from endpoint-week2.csv for the fictional Outlook-to-PowerShell alert"
+    },
+    {
+     "week": 2,
+     "day": 2,
+     "text": "KQL datatable query for encoded PowerShell, including the benign parent, saved in queries/"
+    },
+    {
+     "week": 2,
+     "day": 3,
+     "text": "macOS baseline checklist (encryption, updates, inventory), labeled as a design, not a live Jamf tenant"
+    },
+    {
+     "week": 2,
+     "day": 4,
+     "text": "PowerShell evidence checklist for jordan and it_deploy, with explicit unknowns"
+    },
+    {
+     "week": 2,
+     "day": 5,
+     "text": "Containment decision: isolate the lead, do not isolate the deploy host, eradication listed separately"
+    },
+    {
+     "week": 2,
      "day": 6,
-     "text": "Endpoint telemetry added, EDR-style triage write-up, final README (outline - Week 2 content pending)"
+     "text": "README, two queries, a dashboard note or chart, and an endpoint section in the incident report. Synthetic label required."
     }
    ],
    "steps": [
@@ -84,7 +111,13 @@
     "Build a dashboard: failures over time, top sources with labels, detections fired.",
     "Investigate the extended scenario end to end; build a timeline.",
     "Write the incident report (template below) and an ADS for one detection.",
-    "Write README: goal, architecture diagram, how to reproduce, what is simulated, lessons learned."
+    "Write README: goal, architecture diagram, how to reproduce, what is simulated, lessons learned.",
+    "Load endpoint-week2.csv and draw the lab-win-04 process tree.",
+    "Save the KQL datatable hunt and confirm both -enc rows.",
+    "Write the macOS baseline as a design for lab-mac-01.",
+    "Complete the six-field triage checklist for the lead and the deploy contrast.",
+    "Record containment without wiping or isolating a real device.",
+    "Update README: how to rerun, expected rows, simulated data, gaps."
    ],
    "expectedOutputs": [
     "queries/queries.md with SPL + KQL for 5 detections",
@@ -93,13 +126,19 @@
     "dashboards/screenshot.png (synthetic data only)",
     "reports/incident-report.md",
     "reports/ads-password-spraying.md",
-    "README.md"
+    "README.md",
+    "data/endpoint-week2.csv",
+    "queries/kql-endpoint.md",
+    "reports/endpoint-triage.md",
+    "reports/containment-decision.md"
    ],
    "testing": [
     "Each detection returns the expected rows on the extended dataset (spray: 203.0.113.50 / 12 users; encoded PowerShell: lab-win-03 and the benign it_deploy event)",
     "False-positive review: explain why it_deploy's encoded command is a benign true positive and how you would suppress it",
     "Re-run all searches from a clean index to prove reproducibility",
-    "Ask someone (or yourself a day later) to follow the README from scratch"
+    "Ask someone (or yourself a day later) to follow the README from scratch",
+    "Encoded-command filter returns jordan/outlook.exe and it_deploy/lab-deploy.exe",
+    "riley's Safari row does not match the encoded-command filter"
    ],
    "troubleshooting": [
     "0 results: time picker / wrong index",
@@ -126,7 +165,10 @@
     "Dashboard screenshot",
     "Incident report + ADS",
     "README reviewed for secrets / private data",
-    "Portfolio publication only after your approval"
+    "Portfolio publication only after your approval",
+    "Week 2 process tree and both query hits documented",
+    "Containment decision separated from eradication",
+    "README still says home lab, not production"
    ]
   },
   {

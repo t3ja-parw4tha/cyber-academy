@@ -23,3 +23,22 @@ jobs:
       - name: Link check (warnings only)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node tools/check_links.mjs || true
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Google Chrome
+        run: |
+          wget -q -O /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get update
+          sudo apt-get install -y /tmp/chrome.deb
+      - name: Install playwright-core
+        run: npm install --no-save playwright-core
+      - name: Headless smoke (iPhone and desktop)
+        run: |
+          python3 -m http.server 8765 >/tmp/http.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/ >/dev/null && break; sleep 0.3; done
+          node tests/smoke.mjs http://127.0.0.1:8765/

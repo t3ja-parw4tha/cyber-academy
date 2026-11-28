@@ -173,55 +173,127 @@
    "id": "lab-w02-d1",
    "lesson": "w02-d1",
    "week": 2,
-   "title": "Draw a process tree from a hypothetical alert; identify evidence needed before containment.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw the process tree from the synthetic endpoint CSV",
+   "status": "complete",
+   "steps": [
+    "Download <code>endpoint-week2.csv</code>. Every host, user, and IP is fictional. Addresses are documentation ranges (RFC 5737).",
+    "Filter to <code>host=lab-win-04</code> and sort by <code>timestamp</code>.",
+    "On paper or in a note, draw parent to child for each <code>process_start</code> row. Start at <code>explorer.exe</code>.",
+    "Mark the row whose command line contains <code>-enc</code>. Write the parent process and the user next to it.",
+    "List three facts the CSV proves and three facts it does not prove (file hash, whether the sensor blocked it, whether the scheduled task still exists).",
+    "Optional Python: <code>import pandas as pd; df=pd.read_csv('endpoint-week2.csv'); print(df[df.host=='lab-win-04'][['timestamp','parent_process','process','user']])</code>. Label the output as a simulation."
+   ],
+   "expected": "A tree: explorer to outlook, outlook to powershell, powershell to whoami, net.exe, and schtasks. The encoded command's parent is outlook.exe and the user is jordan.",
+   "environment": "Spreadsheet or Python on your own computer. No Falcon tenant required.",
+   "cost": "Free",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
   },
   {
    "id": "lab-w02-d2",
    "lesson": "w02-d2",
    "week": 2,
-   "title": "Write a hunting query outline using DeviceProcessEvents and explain its fields.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Hunt encoded PowerShell on a KQL datatable",
+   "status": "complete",
+   "steps": [
+    "Open <code>endpoint-week2.csv</code> and find every row where <code>command_line</code> contains <code>-enc</code>.",
+    "Paste this datatable into a note. It is a subset with lab column names, not a live Defender table.",
+    "<pre>let DeviceProcess = datatable(Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, ProcessCommandLine:string, InitiatingProcessFileName:string)\n[\n  datetime(2026-11-28T09:04:00Z), \"lab-win-04\", \"jordan\", \"powershell.exe\", \"powershell.exe -nop -w hidden -enc lab-not-a-real-payload\", \"outlook.exe\",\n  datetime(2026-11-28T09:10:00Z), \"lab-win-02\", \"it_deploy\", \"powershell.exe\", \"powershell.exe -nop -enc lab-software-install\", \"lab-deploy.exe\"\n];\nDeviceProcess\n| where FileName == \"powershell.exe\" and ProcessCommandLine has \"-enc\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, ProcessCommandLine</pre>",
+    "Run it in the Azure Data Explorer help cluster if you already have a free Microsoft account. Otherwise execute the filter by hand and write the two result rows.",
+    "Explain in two sentences why the <code>it_deploy</code> row is a benign true positive candidate and the <code>jordan</code> row is the lead.",
+    "Add one sentence on the next table you would join if this were a real tenant, and why."
+   ],
+   "expected": "Two rows: jordan/outlook.exe and it_deploy/lab-deploy.exe. The parent is what separates the lead from the software-install pattern.",
+   "environment": "Any text editor. Optional: Azure Data Explorer help cluster (free Microsoft account, no subscription).",
+   "cost": "Free. A Defender or Azure trial can bill you. Do not create one for this lab.",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
   },
   {
    "id": "lab-w02-d3",
    "lesson": "w02-d3",
    "week": 2,
-   "title": "Design a macOS baseline covering encryption, updates and inventory.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Design a macOS baseline for a fictional Mac",
+   "status": "complete",
+   "steps": [
+    "Create a one-page baseline for fictional device <code>lab-mac-01</code>, owner <code>riley</code>. State that the device is synthetic.",
+    "Add three required settings: FileVault on, OS updates within 14 days, and an inventory check-in newer than 7 days. You may tighten the numbers if you explain why.",
+    "Add a column for evidence: what an MDM inventory record would show. Do not claim you collected a live record.",
+    "Write two sentences on what this baseline cannot see. Use the Windows incident on <code>lab-win-04</code> as the contrast: encryption would not explain the PowerShell parent.",
+    "Name who would be allowed to send a remote lock in your design, and who would not.",
+    "Link the Apple deployment guide and the Jamf Learning Hub from your notes rather than pasting copyrighted manual pages."
+   ],
+   "expected": "A baseline with encryption, updates, and inventory, an explicit MDM-versus-EDR limit, and a named role for remote commands.",
+   "environment": "Notes or a spreadsheet. No Jamf cloud account.",
+   "cost": "Free",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
   },
   {
    "id": "lab-w02-d4",
    "lesson": "w02-d4",
    "week": 2,
-   "title": "Build an evidence checklist for suspicious PowerShell activity.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Complete a PowerShell evidence checklist",
+   "status": "complete",
+   "steps": [
+    "Copy this header into a note: parent, command line, user, children, network, persistence, confidence, open questions.",
+    "Fill one column for the <code>jordan</code> / <code>lab-win-04</code> encoded PowerShell using only the CSV.",
+    "Fill a second column for <code>it_deploy</code> / <code>lab-win-02</code>.",
+    "Mark which cells are unknown. Hashes and the mailbox contents are unknown. Do not invent them.",
+    "Write a three-sentence escalation: what you would hand to tier 2, which row is the contrast, and what you would not do to the host yet.",
+    "Optional, personal VM only: skim the Sysmon Event ID 1 documentation and note which CSV columns map to parent image and command line. Do not run anything against a network."
+   ],
+   "expected": "Two completed columns. jordan is the lead because the parent is outlook.exe. it_deploy is the benign comparison because the parent is lab-deploy.exe. Unknowns are explicit.",
+   "environment": "Spreadsheet and endpoint-week2.csv. Optional Sysmon only on a personal lab VM you own.",
+   "cost": "Free",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
   },
   {
    "id": "lab-w02-d5",
    "lesson": "w02-d5",
    "week": 2,
-   "title": "Compare isolation, account disablement and monitoring in a fictional incident.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Choose containment for the fictional incident",
+   "status": "complete",
+   "steps": [
+    "Re-read your w02-d4 checklist for <code>jordan</code> and <code>it_deploy</code>.",
+    "For each row, pick one primary action: isolate, disable the account, or monitor. Add a second action only if you can say what extra evidence would justify it.",
+    "Write the outage each action would cause if the host were real.",
+    "State whether you would escalate isolation, using the rule in the advanced section: specific evidence, impact of waiting, and an approver.",
+    "List eradication steps you are explicitly not doing yet, so containment is not confused with cleanup.",
+    "Add a timestamp and the words \"synthetic training scenario\" at the top of the note."
+   ],
+   "expected": "jordan: isolate, with account disablement marked as precautionary because the CSV does not show credential theft. it_deploy: monitor or ask the deployment owner, not isolation. Eradication items are listed separately.",
+   "environment": "Notes. Do not isolate a real device.",
+   "cost": "Free",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
   },
   {
    "id": "lab-w02-d6",
    "lesson": "w02-d6",
    "week": 2,
-   "title": "Publish a sanitized README, two queries, a dashboard screenshot or mockup, and incident report.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Publish the Week 2 SOC lab slice",
+   "status": "complete",
+   "steps": [
+    "Create or reuse a folder <code>soc-lab</code> with <code>data/</code>, <code>queries/</code>, and <code>reports/</code>. Copy in <code>endpoint-week2.csv</code>.",
+    "Save two queries: a process-tree filter (spreadsheet steps or SPL if you already run the Week 1 Splunk lab) and the KQL datatable from w02-d2. Name the files in the README.",
+    "Add the triage checklist and the containment decision. Title both \"synthetic training scenario\".",
+    "Add a dashboard note or a simple chart: count of <code>-enc</code> rows by <code>parent_process</code>. A spreadsheet chart is enough. A Splunk panel is optional.",
+    "Write a README with five headings: goal, how to rerun, expected rows, what is simulated, what this does not prove.",
+    "Search the folder for real names, employer hostnames, and secrets before you even consider a public push."
+   ],
+   "expected": "A stranger can rerun the filter and get jordan/outlook.exe and it_deploy/lab-deploy.exe. The README says the data is fictional and that no production console was used.",
+   "environment": "A local folder. Public git only after you review it.",
+   "cost": "Free",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
   },
   {
    "id": "lab-w03-d1",

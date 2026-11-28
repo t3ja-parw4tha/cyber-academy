@@ -1,0 +1,420 @@
+{
+ "schemaVersion": 1,
+ "id": "w02-d3",
+ "legacyId": 9,
+ "week": 2,
+ "day": 3,
+ "title": "Jamf",
+ "status": "complete",
+ "difficulty": "Foundations",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 90
+ },
+ "summary": "Mobile device management configures Apple devices: enrollment, inventory, profiles, apps, and updates. Jamf Pro is an MDM focused on Apple. MDM is not EDR. A Mac can be encrypted and up to date and still run a malicious process until endpoint telemetry or the user reports it. This lesson is a paper baseline. It does not require a Jamf server.",
+ "prerequisites": [
+  "w02-d1: what EDR records",
+  "Awareness that macOS is managed differently from a Windows domain"
+ ],
+ "objectives": [
+  "Explain what MDM does on Apple devices",
+  "Separate Jamf-style configuration management from EDR",
+  "Design a small macOS baseline: encryption, updates, and inventory",
+  "Say what a compliance benchmark does not detect"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>MDM</b> is how an organization sends settings to Apple devices: Mac, iPhone, and iPad. The device enrolls, then the MDM server can collect inventory and install configuration profiles, apps, and update policies. <b>Jamf Pro</b> is a widely used MDM for Apple fleets. Jamf's own training (Jamf 100) is the free official intro on YouTube.</p><p>MDM answers \"is this Mac configured the way we require?\" EDR answers \"what did a process do?\" You want both. This lesson designs the configuration half on paper so you are not blocked on a paid Jamf instance.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>A starter macOS baseline for a lab write-up has three checks. <b>Encryption:</b> FileVault encrypts the disk. Jamf can report FileVault status and escrow a recovery key in a real deployment. <b>Updates:</b> the OS and critical apps are not left months behind. <b>Inventory:</b> the device has an owner, a serial number, and a last-check-in time. A device that has not checked in is an exception, not a pass.</p><p>Apple's push service wakes the device. The management payload comes from the MDM server, not through the push message itself. That is enough architecture for this week. Compliance benchmarks in Jamf compare a Mac with a published setting list. A failed benchmark is a configuration gap. It is not a malware detection.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Pair the tools on purpose. Jamf (or another MDM) enrolls <code>lab-mac-01</code>, enforces FileVault, and keeps inventory. Falcon or Defender on that Mac is what would show a shell, a browser exploit, or a stolen token. A green compliance dashboard does not clear an EDR alert, and an EDR agent does not turn FileVault on.</p><p>Do not invent console clicks you have not performed. If your write-up says \"would configure in Jamf Pro,\" keep the verb hypothetical. Remote commands such as lock or erase are powerful. A lab design should say who is allowed to send them. Never point a practice command at a device you do not own.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "MDM",
+   "definition": "Mobile device management: enroll devices and deliver configuration, apps, and inventory."
+  },
+  {
+   "term": "Jamf Pro",
+   "definition": "An Apple-focused MDM used to configure and inventory Macs and mobile devices."
+  },
+  {
+   "term": "FileVault",
+   "definition": "macOS full-disk encryption."
+  },
+  {
+   "term": "Configuration profile",
+   "definition": "A payload of settings delivered to an enrolled Apple device."
+  },
+  {
+   "term": "Compliance benchmark",
+   "definition": "A check that settings match a standard. It does not investigate a running process."
+  }
+ ],
+ "useCases": [
+  "A company requires FileVault and a maximum OS lag before a Mac is allowed to reach internal apps, and uses Jamf inventory to find exceptions.",
+  "The SOC asks the Mac admin whether a host in an EDR alert is encrypted and who owns it. That answer comes from MDM inventory, not from the process tree."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "MDM and EDR",
+   "teaches": "Configuration management and threat detection are different controls.",
+   "config": {
+    "columns": [
+     {
+      "title": "MDM (Jamf)",
+      "points": [
+       "Enrollment and inventory",
+       "Profiles, apps, updates",
+       "FileVault reporting"
+      ],
+      "example": "Is the disk encrypted?"
+     },
+     {
+      "title": "EDR",
+      "points": [
+       "Process and network telemetry",
+       "Detections and response",
+       "Incident investigation"
+      ],
+      "example": "Which process opened the shell?"
+     }
+    ]
+   }
+  },
+  {
+   "component": "sequence",
+   "title": "Enroll then configure",
+   "teaches": "MDM setup order for a lab design. No live server is required to learn the order.",
+   "caption": "Press Next. This is a teaching sequence, not a live product console.",
+   "config": {
+    "actors": [
+     "Admin",
+     "MDM",
+     "Mac"
+    ],
+    "steps": [
+     {
+      "from": "Admin",
+      "to": "MDM",
+      "label": "define baseline",
+      "note": "Encryption, updates, and inventory fields."
+     },
+     {
+      "from": "MDM",
+      "to": "Mac",
+      "label": "enroll",
+      "note": "The Mac becomes a managed device with an owner."
+     },
+     {
+      "from": "MDM",
+      "to": "Mac",
+      "label": "profile",
+      "note": "Settings such as FileVault requirements are delivered."
+     },
+     {
+      "from": "Mac",
+      "to": "MDM",
+      "label": "inventory",
+      "note": "Check-in reports encryption and OS version."
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Baseline results",
+   "teaches": "A small fleet will have exceptions. Inventory is how you see them.",
+   "caption": "Illustrative five-Mac lab, not Jamf customer data.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Encrypted",
+     "Updated",
+     "Checked in"
+    ],
+    "series": [
+     {
+      "name": "Pass",
+      "values": [
+       4,
+       3,
+       5
+      ]
+     },
+     {
+      "name": "Fail",
+      "values": [
+       1,
+       2,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "layers",
+   "title": "Controls on one Mac",
+   "teaches": "Compliance sits under detection. Neither replaces the other.",
+   "config": {
+    "layers": [
+     {
+      "label": "EDR telemetry",
+      "note": "Process, file, and network evidence."
+     },
+     {
+      "label": "MDM baseline",
+      "note": "Encryption, updates, inventory."
+     },
+     {
+      "label": "Device",
+      "note": "lab-mac-01, user riley, fictional."
+     }
+    ],
+    "topLabel": "What happened",
+    "bottomLabel": "What was required"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "g9a4EM59CVQ",
+   "role": "intro"
+  },
+  {
+   "ref": "SJpYEdNNdG4",
+   "role": "deep"
+  },
+  {
+   "ref": "_OAP97porhk",
+   "role": "demo"
+  },
+  {
+   "ref": "GmQVQ7IJcfM",
+   "role": "deep"
+  },
+  {
+   "ref": "w-J7knNRrFc",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "jamf-learn",
+  "apple-mdm",
+  "filevault",
+  "cs-edr"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w02-d3",
+   "title": "Design a macOS baseline for a fictional Mac",
+   "environment": "Notes or a spreadsheet. No Jamf cloud account.",
+   "cost": "Free",
+   "steps": [
+    "Create a one-page baseline for fictional device <code>lab-mac-01</code>, owner <code>riley</code>. State that the device is synthetic.",
+    "Add three required settings: FileVault on, OS updates within 14 days, and an inventory check-in newer than 7 days. You may tighten the numbers if you explain why.",
+    "Add a column for evidence: what an MDM inventory record would show. Do not claim you collected a live record.",
+    "Write two sentences on what this baseline cannot see. Use the Windows incident on <code>lab-win-04</code> as the contrast: encryption would not explain the PowerShell parent.",
+    "Name who would be allowed to send a remote lock in your design, and who would not.",
+    "Link the Apple deployment guide and the Jamf Learning Hub from your notes rather than pasting copyrighted manual pages."
+   ],
+   "expected": "A baseline with encryption, updates, and inventory, an explicit MDM-versus-EDR limit, and a named role for remote commands.",
+   "datasets": [
+    "labs/datasets/endpoint-week2.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "A compliance benchmark is green and the user still reports a suspicious prompt.",
+   "cause": "Benchmarks check settings, not process behavior.",
+   "fix": "Pivot to EDR or unified logs. Do not close the report because FileVault is on."
+  },
+  {
+   "problem": "You have no Jamf Pro server for the lab.",
+   "cause": "The lesson is a design lab on purpose.",
+   "fix": "Finish the paper baseline. A personal Jamf trial is optional and must stay on devices you own."
+  }
+ ],
+ "interview": [
+  {
+   "q": "How does MDM differ from EDR?",
+   "a": "MDM manages configuration: enrollment, inventory, profiles, apps, and encryption settings. EDR detects and responds to threat activity using process, file, and network telemetry. Jamf is an MDM for Apple devices. A compliant Mac can still be compromised, and an EDR agent does not by itself enforce FileVault.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What belongs in a minimal macOS security baseline?",
+   "a": "Disk encryption with FileVault, a patch expectation for the OS, and inventory that shows an owner and a recent check-in. Add application deployment and local account rules as you mature. Each item needs an evidence source and an exception path.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does a failed compliance benchmark tell you?",
+   "a": "A required setting is missing or not reported. It does not identify the process, the user intent, or whether data moved. Treat it as a configuration ticket unless an EDR alert says otherwise.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "MDM in one line",
+   "back": "Enroll Apple devices and deliver configuration, apps, and inventory."
+  },
+  {
+   "front": "Jamf Pro's focus",
+   "back": "Apple device management, not Windows domain services and not EDR."
+  },
+  {
+   "front": "FileVault",
+   "back": "macOS full-disk encryption."
+  },
+  {
+   "front": "What a benchmark does not do",
+   "back": "It does not investigate a running process or prove an alert is false."
+  },
+  {
+   "front": "Push versus payload",
+   "back": "Apple push wakes the device. The MDM server sends the management payload."
+  },
+  {
+   "front": "Why pair Jamf with EDR",
+   "back": "Configuration and inventory from MDM; process evidence and response from EDR."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "The compare diagram says encryption status comes from which side?",
+   "options": [
+    "EDR process tree",
+    "MDM inventory",
+    "The mail gateway",
+    "CloudTrail"
+   ],
+   "answer": 1,
+   "explain": "FileVault status is configuration and inventory, which is the MDM side.",
+   "topic": "MDM vs EDR",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows one Mac failing encryption. What is the right next product question?",
+   "options": [
+    "Which process spawned PowerShell",
+    "Whether inventory reports FileVault off, and who owns the Mac",
+    "Which ATT&CK tactic is T1046",
+    "Whether the SIEM license expired"
+   ],
+   "answer": 1,
+   "explain": "A baseline failure is a configuration question. The process question belongs to EDR.",
+   "topic": "Baseline",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "MDM",
+   "q": "Order a simple enrollment design.",
+   "items": [
+    "Write the baseline",
+    "Enroll the Mac",
+    "Deliver the profile",
+    "Read inventory and exceptions"
+   ],
+   "explain": "Requirements before enrollment. Inventory is how you know the profile landed."
+  },
+  {
+   "type": "label",
+   "topic": "Mac controls",
+   "q": "Label the Mac control stack.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Device",
+      "x": 80,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 270,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 460,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "MDM baseline",
+    "c": "EDR telemetry"
+   },
+   "choices": [
+    "MDM baseline",
+    "EDR telemetry",
+    "BGP route",
+    "DNS sinkhole"
+   ],
+   "explain": "MDM is the configuration layer. EDR is the telemetry above it."
+  },
+  {
+   "type": "spotpath",
+   "topic": "MDM limits",
+   "q": "Tap the step a FileVault check cannot see.",
+   "steps": [
+    "Disk encryption off",
+    "OS update missing",
+    "outlook.exe starts powershell.exe",
+    "Inventory check-in is old"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The process launch is EDR evidence. The other steps are configuration or inventory."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Week 2 day 3: macOS baseline checklist, labeled as a design rather than a live Jamf tenant."
+  }
+ ],
+ "completion": [
+  "Baseline written for lab-mac-01",
+  "You can separate MDM from EDR out loud",
+  "Remote-command authority is named in the design"
+ ],
+ "certObjectives": [
+  "Security+ endpoint configuration concepts",
+  "Apple platform management concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

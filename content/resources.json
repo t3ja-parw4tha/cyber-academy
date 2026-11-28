@@ -1071,6 +1071,96 @@
    "access": "free",
    "kind": "docs",
    "note": ""
+  },
+  {
+   "id": "mde-overview",
+   "title": "Microsoft Defender for Endpoint overview",
+   "url": "https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "device-process-events",
+   "title": "DeviceProcessEvents table",
+   "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "device-response",
+   "title": "Defender for Endpoint device response actions",
+   "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "xdr-incidents",
+   "title": "Defender XDR incidents overview",
+   "url": "https://learn.microsoft.com/en-us/defender-xdr/incidents-overview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "ah-kql",
+   "title": "Advanced hunting query language",
+   "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-query-language",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "ah-training",
+   "title": "Advanced hunting expert training",
+   "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-expert-training",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "apple-mdm",
+   "title": "Apple Platform Deployment: device management",
+   "url": "https://support.apple.com/guide/deployment/intro-to-device-management-depc0aadd3fe/web",
+   "provider": "Apple",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "filevault",
+   "title": "Apple Platform Security: FileVault",
+   "url": "https://support.apple.com/guide/security/volume-encryption-with-filevault-sec4c6dc1b6e/web",
+   "provider": "Apple",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "t1562-001",
+   "title": "T1562.001 Disable or Modify Tools",
+   "url": "https://attack.mitre.org/techniques/T1562/001/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "cisa-practices",
+   "title": "CISA cybersecurity best practices",
+   "url": "https://www.cisa.gov/topics/cybersecurity-best-practices",
+   "provider": "CISA",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
   }
  ]
 }

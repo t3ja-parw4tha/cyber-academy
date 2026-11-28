@@ -38,6 +38,36 @@ Learners use https://cyber-academy-4t1.pages.dev/, a Cloudflare Pages `pages.dev
 
 `content/curriculum.json` sets week 3 `project` to `p2`, not `p1`. Project 1 was left as it was after Week 2. Week 3 milestones were added to the Project 2 outline only. The full Project 2 guide, including GCP, stays a later task (T402) because it also depends on Week 4.
 
+## Search input lag
+
+Typing in the search box called `route()` on every `input` event. `route()` assigned `app.innerHTML` for the whole view, including a new `#sq`. `wire()` then focused that new node and moved the caret to the end with `setSelectionRange`. The field flickered, and an edit in the middle of the query jumped to the end. `main > *` also replays a 250ms fade on each new child, so the replacement read as a lag after each key. The same path rebuilt the search set on every key: it walked every lesson, stripped section HTML, `JSON.stringify`'d outlines, stripped library HTML, and rebuilt the interview list. It did not refetch lesson JSON. `load()` already fetches each lesson file once.
+
+Measured in Chrome before the fix, on the Week 3 tree (19 lesson files), iPhone 390×844 and desktop 1280×900, while typing `password` and then inserting one character at index 4:
+
+| | iPhone | Desktop |
+|---|---|---|
+| Input node replaced | 9/9 keystrokes | 9/9 keystrokes |
+| Caret after a mid-word insert | stuck at the end (9, not 5) | stuck at the end (9, not 5) |
+| Time from input to the `#app` mutation | median 2.4ms, max 7.1ms | median 2.2ms, max 4.9ms |
+| Lesson JSON requests during typing | 0 (19 at load) | 0 (19 at load) |
+| Long tasks over 50ms | none | none |
+
+The visible hitch was the node swap and the fade, not a multi-frame script stall.
+
+After the fix, same browser and viewports, typing `password` then inserting at index 4:
+
+| | iPhone | Desktop |
+|---|---|---|
+| Input node replaced | 0 | 0 |
+| Caret after the insert | 5, in `passXword` | 5, in `passXword` |
+| Keystroke handler | median 0.1ms | median 0.1ms |
+| Results paint | 0.2ms | 0.3ms |
+| 5× index (3,560 rows) query median | 0.4ms | 0.5ms |
+| Lesson JSON requests during typing | 0 | 0 |
+| `password spraying` results | 7 | 7 |
+
+The fix keeps one input node. A lowercase haystack is built once, on first focus or idle, from curriculum entries, lesson titles, tags, summaries, terms, and resource titles, plus the other short catalog fields (videos, labs, library tags, interview prompts, flashcard fronts). Section HTML is stripped only inside that build, then clipped. The cache key is a fingerprint of ids, titles, tags, resource ids, and summaries, and it is dropped when that fingerprint changes. Keystrokes only update the hash and schedule a results paint (100ms, then a frame). The results list is a keyed `DocumentFragment` update of `#sresults`. IME composition does not paint until `compositionend`.
+
 ## Links
 
 Only URLs that returned a real page, or YouTube IDs that oEmbed resolved, were added. Runtimes are recorded only when a primary page stated them. `unknown` is used otherwise, instead of a guessed length. LinkedIn Learning courses were added only when the course URL returned the course title. The one confirmed course was already in `content/videos.json`.

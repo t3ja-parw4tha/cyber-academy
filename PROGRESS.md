@@ -80,6 +80,10 @@ LinkedIn Learning, HTTP 200 and course title: AWS Administration: Security Funda
 
 https://cyber-academy-4t1.pages.dev/ returned HTTP 200 and the title Cyber Academy.
 
+## QA
+
+Standard QA before merge is `node tools/validate.mjs`, `node tools/check_links.mjs`, and `node tests/smoke.mjs` (iPhone 390×844 and desktop 1280×900). Smoke includes search responsiveness: the input keeps focus, value, and caret while typing, the input node is not replaced, lesson JSON is not fetched again per keystroke, keystroke work stays under the long-task budget, and route changes stay responsive. Those checks run in CI on every pull request (`.github/workflows/validate.yml`).
+
 ## Next executable assignment
 
 Week 4, GCP and SIEM: `w04-d1` through `w04-d6`, review `w04-r`, and the Week 4 labs. Do not start it in the Week 3 pull request. Details are the first open item in TASK_QUEUE.md.

@@ -146,23 +146,178 @@
     return `<h1>Notes & bookmarks</h1><section><h3>General notes</h3><textarea data-note="general" placeholder="Weak topics, questions, ideas...">${esc(st().notes.general || '')}</textarea></section><section><h3>Bookmarks (${b.length})</h3>${b.length ? `<ul>${b.map(([k, x]) => `<li><a href="${esc(x.route)}">${esc(x.title)}</a> <button class="mini" data-bm="${esc(k)}">remove</button></li>`).join('')}</ul>` : '<p class="muted">Use ☆ Bookmark on lessons and library articles.</p>'}</section><section><h3>Lesson notes (${n.filter(([k]) => k !== 'general').length})</h3>${n.filter(([k]) => k !== 'general').map(([k, t]) => `<details><summary>${esc(k.replace('lesson:', ''))}</summary><p>${esc(t)}</p><a href="#/lesson/${esc(k.replace('lesson:', ''))}">Open lesson</a></details>`).join('') || '<p class="muted">No lesson notes yet.</p>'}</section>`; };
   V.settings = () => `<h1>Settings & backup</h1><section><h3>Appearance</h3><div class="chips">${['system', 'light', 'dark'].map(t => `<button class="chip${st().settings.theme === t ? ' on' : ''}" data-theme="${t}">${t}</button>`).join('')}</div></section><section><h3>Learning mode</h3><div class="chips">${Object.entries(MODES).map(([k, t]) => `<button class="chip${mode() === k ? ' on' : ''}" data-mode="${k}">${t}</button>`).join('')}</div></section><section><h3>My familiarity (private, this device only)</h3><p class="small muted">Mark technologies as refresher or new. Stored only in local storage - never in the public repo.</p>${['Splunk', 'Sentinel/KQL', 'CrowdStrike', 'AWS', 'GCP', 'Okta', 'Elastic', 'QRadar', 'CyberArk', 'SailPoint', 'Palo Alto', 'Fortinet', 'Zscaler', 'Rapid7', 'ISO 27001', 'FedRAMP', 'ServiceNow', 'Kubernetes', 'Terraform', 'Wiz', 'Java', 'Go'].map(t => `<div class="fam"><span>${t}</span>${['new', 'refresher'].map(v => `<button class="chip${st().settings.familiarity[t] === v ? ' on' : ''}" data-fam="${t}" data-v="${v}">${v}</button>`).join('')}</div>`).join('')}</section><section><h3>Backup</h3><p class="small muted">Progress lives in this browser. Export regularly; import on another device. Do not commit backups to GitHub.</p><div class="row"><button class="btn primary" id="exp">Export progress (JSON)</button><label class="btn">Import<input type="file" id="imp" accept="application/json" hidden></label><button class="btn danger" id="rst">Reset all progress</button></div></section><section><h3>About</h3><p class="small">Static PWA, no backend, no tracking, no paid APIs. Content: <a href="https://github.com/t3ja-parw4tha/cyber-academy" target="_blank" rel="noopener">GitHub repo</a>. Lessons: ${Object.keys(D.lessons).length} complete, ${D.all.length - Object.keys(D.lessons).length} outline.</p></section>`;
   V.more = () => `<h1>All modules</h1><div class="grid">${MODULES.map(([r, t]) => `<a class="tile" href="#/${r}"><b>${t}</b></a>`).join('')}</div>`;
-  V.search = q => { q = (q || '').trim(); const res = q.length < 2 ? [] : search(q); return `<h1>Search</h1><input id="sq" type="search" placeholder="Search lessons, videos, questions, labs..." value="${esc(q)}" autofocus><p class="muted small">${q.length < 2 ? 'Type at least 2 characters.' : res.length + ' results'}</p><div class="stack">${res.slice(0, 60).map(r => `<a class="lesson-row" href="${esc(r.route)}"><span>${esc(r.title)}</span><small class="muted">${esc(r.type)}</small></a>`).join('')}</div>`; };
-  function search(q) { const terms = q.toLowerCase().split(/\s+/).filter(Boolean), out = [];
-    const add = (type, title, route, text) => { const t = (title + ' ' + text).toLowerCase(); if (terms.every(x => t.includes(x))) out.push({ type, title, route, score: terms.reduce((a, x) => a + (title.toLowerCase().includes(x) ? 3 : 1), 0) }); };
-    D.all.forEach(l => { const L = D.lessons[l.id]; add('Lesson', l.title, '#/lesson/' + l.id, L ? [L.summary, L.objectives.join(' '), L.sections.map(s => (s.html || s.markdown || '').replace(/<[^>]+>/g, ' ')).join(' '), L.terms.map(t => t.term + ' ' + t.definition).join(' ')].join(' ') : JSON.stringify(l.outline)); });
-    D.vids.videos.concat(D.vids.courses).forEach(v => add('Video', v.title, '#/videos', v.creator + ' ' + (v.topic || '')));
-    D.lib.articles.forEach(a => add('Library', a.title, '#/library/' + a.id, a.html.replace(/<[^>]+>/g, ' ')));
-    D.labs.labs.forEach(l => add('Lab', l.title, '#/lab/' + l.id, (l.steps || []).join(' ')));
-    allQuestions().forEach(x => add('Interview', x.q, '#/interview', x.a));
-    Object.values(D.lessons).forEach(L => L.flashcards.forEach(f => add('Flashcard', f.front, '#/lesson/' + L.id + '/practice', f.back)));
-    return out.sort((a, b) => b.score - a.score); }
+  // Search shell only. Results paint into #sresults so #sq is never recreated.
+  const SEARCH_DEBOUNCE = 100, RESULT_CAP = 40, HAY_CAP = 1600;
+  const searchPerf = { inputMs: [], paintMs: [] };
+  let searchIndex = null, searchTimer = 0;
+  const plain = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&[#a-z0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  const clip = s => s.length > HAY_CAP ? s.slice(0, HAY_CAP) : s;
+  V.search = q => { q = q || ''; return `<h1>Search</h1><input id="sq" type="search" placeholder="Search lessons, videos, questions, labs..." value="${esc(q)}" autocomplete="off" enterkeyhint="search" aria-label="Search" aria-controls="sresults"><p id="smeta" class="muted small"></p><div id="sresults" class="stack"></div>`; };
+  function hashVersion() {
+    const parts = [String(D.cur && D.cur.schemaVersion)];
+    for (const l of D.all || []) parts.push(l.id, l.title, l.status, (l.tags || []).join(','), l.outline && l.outline.concept || '');
+    for (const id of Object.keys(D.lessons).sort()) { const L = D.lessons[id]; parts.push(id, L.title || '', L.summary || '', (L.tags || []).join(','), (L.docs || []).join(',')); }
+    for (const r of (D.res && D.res.resources) || []) parts.push(r.id, r.title);
+    for (const v of ((D.vids && D.vids.videos) || []).concat((D.vids && D.vids.courses) || [])) parts.push(v.id, v.title);
+    let h = 2166136261; const s = parts.join('\n');
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return 'cv-' + (h >>> 0).toString(16);
+  }
+  function contentVersion() { if (!D._searchVer) D._searchVer = hashVersion(); return D._searchVer; }
+  function invalidateSearch() { D._searchVer = null; searchIndex = null; }
+  function indexItem(type, title, route, text) {
+    const titleHay = plain(title);
+    return { type, title: String(title || ''), route, titleHay, hay: clip(titleHay + ' ' + plain(text)) };
+  }
+  function buildIndex(version) {
+    const items = [];
+    const weekOf = w => { const wk = D.cur.weeks[w - 1]; return wk ? wk.title + ' ' + (wk.focus || '') : ''; };
+    for (const l of D.all) {
+      const L = D.lessons[l.id], bits = [weekOf(l.week), (l.tags || []).join(' ')];
+      if (l.outline) bits.push(l.outline.concept, l.outline.lab, l.outline.question, l.outline.answer);
+      if (L) {
+        bits.push(L.summary, (L.objectives || []).join(' '), (L.tags || []).join(' '));
+        for (const t of L.terms || []) bits.push(t.term, t.definition);
+        for (const id of L.docs || []) { const r = D.resource[id]; bits.push(r ? (r.title + ' ' + r.provider + ' ' + r.id + ' ' + (r.note || '')) : id); }
+        for (const f of L.flashcards || []) bits.push(f.front);
+        for (const q of L.interview || []) bits.push(q.q);
+        for (const s of L.sections || []) bits.push(s.heading, s.html || s.markdown || '');
+      }
+      items.push(indexItem('Lesson', l.title, '#/lesson/' + l.id, bits.join(' ')));
+    }
+    for (const [id, r] of Object.entries(D.cur.reviews || {})) items.push(indexItem('Review', r.title, '#/review/' + id, [r.summary, ...(r.mock || []), ...(r.checklist || [])].join(' ')));
+    for (const v of D.vids.videos.concat(D.vids.courses)) items.push(indexItem('Video', v.title, '#/videos', (v.creator || '') + ' ' + (v.topic || '') + ' ' + (v.reason || '')));
+    for (const a of D.lib.articles) items.push(indexItem('Library', a.title, '#/library/' + a.id, (a.tags || []).join(' ') + ' ' + (a.html || '')));
+    for (const l of D.labs.labs) items.push(indexItem('Lab', l.title, '#/lab/' + l.id, (l.steps || []).join(' ')));
+    for (const p of D.projects.projects) items.push(indexItem('Project', p.title, '#/project/' + p.id, [p.objective, p.deliverables, ...(p.milestones || []).map(m => m && (m.text || m))].join(' ')));
+    for (const r of D.res.resources) items.push(indexItem('Resource', r.title, r.url, (r.provider || '') + ' ' + r.id + ' ' + (r.note || '') + ' ' + (r.kind || '')));
+    for (const x of allQuestions()) items.push(indexItem('Interview', x.q, '#/interview', x.a || ''));
+    for (const L of Object.values(D.lessons)) (L.flashcards || []).forEach(f => items.push(indexItem('Flashcard', f.front, '#/lesson/' + L.id + '/practice', f.back || '')));
+    return { version, items };
+  }
+  function ensureIndex() {
+    const version = contentVersion();
+    if (!searchIndex || searchIndex.version !== version) searchIndex = buildIndex(version);
+    return searchIndex;
+  }
+  function queryItems(items, q, cap) {
+    const terms = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
+    const out = [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      let match = true;
+      for (let t = 0; t < terms.length; t++) if (it.hay.indexOf(terms[t]) < 0) { match = false; break; }
+      if (!match) continue;
+      let score = 0;
+      for (let t = 0; t < terms.length; t++) score += it.titleHay.indexOf(terms[t]) >= 0 ? 3 : 1;
+      out.push({ type: it.type, title: it.title, route: it.route, score });
+    }
+    out.sort((a, b) => b.score - a.score || (a.title < b.title ? -1 : a.title > b.title ? 1 : 0));
+    if (out.length > cap) out.length = cap;
+    return out;
+  }
+  function search(q) { const trimmed = String(q || '').trim(); return trimmed.length < 2 ? [] : queryItems(ensureIndex().items, trimmed, RESULT_CAP); }
+  function benchSearch(mult) {
+    const base = ensureIndex();
+    const items = [];
+    for (let n = 0; n < mult; n++) for (let i = 0; i < base.items.length; i++) items.push(base.items[i]);
+    const qs = ['password spraying', 'splunk', 'cloudtrail', 'siem', 'iam'];
+    const times = [];
+    for (let r = 0; r < 8; r++) for (const q of qs) { const t0 = performance.now(); queryItems(items, q, RESULT_CAP); times.push(performance.now() - t0); }
+    times.sort((a, b) => a - b);
+    return { base: base.items.length, items: items.length, median: times[Math.floor(times.length / 2)], max: times[times.length - 1] };
+  }
+  function paintSearch(raw) {
+    const t0 = performance.now();
+    const meta = $('#smeta'), box = $('#sresults');
+    if (!meta || !box) { searchPerf.paintMs.push(performance.now() - t0); return; }
+    const q = String(raw || '').trim();
+    if (q.length < 2) {
+      meta.textContent = 'Type at least 2 characters.';
+      if (box.childElementCount) box.replaceChildren();
+      box._keys = '';
+      searchPerf.paintMs.push(performance.now() - t0);
+      return;
+    }
+    const res = search(q);
+    meta.textContent = res.length + (res.length === 1 ? ' result' : ' results');
+    const frag = document.createDocumentFragment(), have = new Map(), keys = [], seen = new Set();
+    for (const el of box.children) have.set(el.dataset.k, el);
+    for (let i = 0; i < res.length; i++) {
+      const r = res[i];
+      let k = r.type + '\n' + r.route + '\n' + r.title;
+      if (seen.has(k)) k += '#' + i;
+      seen.add(k); keys.push(k);
+      let a = have.get(k);
+      if (!a) {
+        a = document.createElement('a');
+        a.className = 'lesson-row';
+        a.dataset.k = k;
+        a.href = r.route;
+        if (/^https?:/i.test(r.route)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        const span = document.createElement('span'); span.textContent = r.title;
+        const small = document.createElement('small'); small.className = 'muted'; small.textContent = r.type;
+        a.append(span, small);
+      }
+      frag.appendChild(a);
+    }
+    const sig = keys.join('\u0001');
+    if (sig !== box._keys) { box._keys = sig; box.replaceChildren(frag); }
+    searchPerf.paintMs.push(performance.now() - t0);
+  }
+  function queueSearch(i) {
+    const t0 = performance.now();
+    route.typing = true;
+    try {
+      const q = i.value;
+      const next = '#/search/' + encodeURIComponent(q);
+      if (location.hash !== next) history.replaceState(null, '', next);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { requestAnimationFrame(() => paintSearch(q)); }, SEARCH_DEBOUNCE);
+    } finally { route.typing = false; }
+    searchPerf.inputMs.push(performance.now() - t0);
+  }
+  function mountSearch(q) {
+    const i = $('#sq'); if (!i) return;
+    if (i.value !== q && document.activeElement !== i) i.value = q;
+    if (!i.dataset.wired) {
+      i.dataset.wired = '1';
+      i.addEventListener('compositionstart', () => { i._composing = true; });
+      i.addEventListener('compositionend', () => { i._composing = false; queueSearch(i); });
+      i.addEventListener('input', e => { if (i._composing || e.isComposing) return; queueSearch(i); });
+      i.addEventListener('focus', () => { ensureIndex(); });
+      if (document.activeElement !== i) {
+        i.focus({ preventScroll: true });
+        const n = i.value.length;
+        try { i.setSelectionRange(n, n); } catch (err) {}
+      }
+    }
+    paintSearch(i.value);
+  }
 
   // ---------- router + post-render wiring ----------
+  function markNav(name) {
+    document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('on', x.dataset.nav === name || (name === 'lesson' && x.dataset.nav === 'curriculum') || (['flashcards', 'assess', 'labs', 'interview', 'projects', 'practice'].includes(name) && x.dataset.nav === 'practice')));
+  }
   function route() {
     const h = location.hash.replace(/^#\/?/, '') || 'today', [name, a, b] = h.split('/');
+    if (name === 'search' && $('#sq')) {
+      if (!route.typing) {
+        const q = decodeURIComponent(a || ''), i = $('#sq');
+        if (i.value !== q) {
+          i.value = q;
+          if (document.activeElement === i) { const n = q.length; try { i.setSelectionRange(n, n); } catch (err) {} }
+        }
+        paintSearch(i.value);
+      }
+      markNav(name);
+      if (!route.keep) window.scrollTo(0, 0); route.keep = false;
+      return;
+    }
     const fn = V[name] || V.today;
     app.innerHTML = fn(decodeURIComponent(a || ''), b);
-    document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('on', x.dataset.nav === name || (name === 'lesson' && x.dataset.nav === 'curriculum') || (['flashcards', 'assess', 'labs', 'interview', 'projects', 'practice'].includes(name) && x.dataset.nav === 'practice')));
+    markNav(name);
     wire(name, a, b); if (!route.keep) window.scrollTo(0, 0); route.keep = false;
   }
   function wire(name, a, b) {
@@ -173,7 +328,7 @@
     if (name === 'lesson' && a && D.lessons[a]) S.touchLesson(a, { mode: mode(), lastTab: b || 'learn', status: st().completed[a] ? 'complete' : 'in_progress' });
     if (name === 'interview') { ['#fcat', '#ftech', '#fdiff'].forEach(s => $(s).onchange = drawIQ); drawIQ(); }
     if (name === 'flashcards') { drawCard(); $('#addall').onclick = () => { Object.keys(D.lessons).forEach(addCards); route(); }; }
-    if (name === 'search') { const i = $('#sq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); i.oninput = () => { history.replaceState(null, '', '#/search/' + encodeURIComponent(i.value)); route.keep = true; route(); }; }
+    if (name === 'search') mountSearch(decodeURIComponent(a || ''));
     if (name === 'today') { $('#logbtn').onclick = () => { const m = +$('#mins').value; if (m > 0) { st().studyLog.push({ date: new Date().toISOString().slice(0, 10), minutes: m, note: $('#mnote').value.slice(0, 200) }); save(); toast('Logged'); route(); } }; }
     if (name === 'labs') { $('#dtbtn').onclick = async () => { const csv = await fetch('labs/datasets/soc-sample.csv').then(r => r.text()); const rows = csv.trim().split('\n').slice(1).map(r => r.split(',')); const pre = $('#dt'); pre.hidden = false; pre.textContent = `let auth = datatable(timestamp:datetime, user:string, src_ip:string, action:string, host:string)[\n${rows.map(r => `  datetime(${r[0]}), "${r[1]}", "${r[2]}", "${r[3]}", "${r[4]}"`).join(',\n')}\n];\nauth | where action == "failure" | summarize count() by user, src_ip`; }; }
     if (name === 'settings') {
@@ -204,7 +359,11 @@
   $('#side').innerHTML = MODULES.map(([r, t]) => `<a data-nav="${r}" href="#/${r}">${t}</a>`).join('');
   $('#themebtn').onclick = () => { const cur = document.documentElement.dataset.theme; st().settings.theme = cur === 'dark' ? 'light' : 'dark'; save(); applyTheme(); };
   applyTheme();
-  load().then(() => { window.addEventListener('hashchange', route); route(); document.body.classList.add('ready'); }).catch(e => { app.innerHTML = `<section class="panel warn"><h2>Could not load content</h2><p>${esc(e.message)}</p><p>If you are offline, open the app once online so it can cache content.</p></section>`; });
+  load().then(() => {
+    window.addEventListener('hashchange', route); route(); document.body.classList.add('ready');
+    const warm = () => { try { ensureIndex(); } catch (err) { /* content not ready */ } };
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 1500 }); else setTimeout(warm, 400);
+  }).catch(e => { app.innerHTML = `<section class="panel warn"><h2>Could not load content</h2><p>${esc(e.message)}</p><p>If you are offline, open the app once online so it can cache content.</p></section>`; });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
-  window.CAApp = { D, route };
+  window.CAApp = { D, route, contentVersion, ensureSearchIndex: ensureIndex, invalidateSearch, query: search, perf: searchPerf, benchSearch, searchIndex: () => searchIndex };
 })();

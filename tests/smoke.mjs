@@ -54,6 +54,84 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await page.waitForTimeout(1500); await ctx.setOffline(true); await page.goto(BASE + '#/lesson/w01-d3/learn').catch(() => {}); await page.waitForSelector('body.ready', { timeout: 8000 }).catch(() => {}); ok('offline: lesson loads from cache', (await page.locator('#tab').innerText().catch(() => '')).length > 50); await ctx.setOffline(false);
     ok('manifest link present', await page.locator('link[rel=manifest]').count() === 1); ok('apple-touch-icon present', await page.locator('link[rel=apple-touch-icon]').count() === 1);
   }
+  // Search perf: both viewports. Index is built before the keystrokes that are timed.
+  await go('#/search');
+  await page.evaluate(() => CAApp.ensureSearchIndex());
+  const lessonDuring = [];
+  const onLesson = req => { if (/\/content\/lessons\/.+\.json(\?|$)/.test(req.url())) lessonDuring.push(req.url()); };
+  page.on('request', onLesson);
+  await page.evaluate(() => {
+    CAApp.perf.inputMs.length = 0; CAApp.perf.paintMs.length = 0;
+    window.__lt = []; window.__ltErr = '';
+    window.__sq = document.getElementById('sq');
+    try {
+      const po = new PerformanceObserver(list => { for (const e of list.getEntries()) if (e.duration > 50) window.__lt.push(Math.round(e.duration)); });
+      po.observe({ type: 'longtask', buffered: false });
+    } catch (e) { window.__ltErr = String(e); }
+  });
+  const sq = page.locator('#sq');
+  await sq.click();
+  let typed = '', typingOk = true, stable = true; const typingDetail = [];
+  for (const ch of 'splunk') {
+    await sq.press(ch); typed += ch;
+    const st = await page.evaluate(() => { const i = document.getElementById('sq'); return { v: i.value, s: i.selectionStart, e: i.selectionEnd, focused: document.activeElement === i, same: i === window.__sq }; });
+    if (!(st.focused && st.v === typed && st.s === typed.length && st.e === typed.length)) { typingOk = false; typingDetail.push(typed + ':' + JSON.stringify(st)); }
+    if (!st.same) stable = false;
+  }
+  ok(`${vp.name}: typing keeps focus, value, and caret`, typingOk, typingDetail.join(' | '));
+  ok(`${vp.name}: search input node stays the same`, stable);
+  await page.evaluate(() => { const i = document.getElementById('sq'); i.focus(); i.setSelectionRange(3, 3); });
+  await sq.press('X');
+  const mid = await page.evaluate(() => { const i = document.getElementById('sq'); return { v: i.value, s: i.selectionStart, e: i.selectionEnd, focused: document.activeElement === i, same: i === window.__sq }; });
+  ok(`${vp.name}: caret stays where the character was inserted`, mid.focused && mid.same && mid.v === 'splXunk' && mid.s === 4 && mid.e === 4, JSON.stringify(mid));
+  const ime = await page.evaluate(() => {
+    const i = document.getElementById('sq'); i.focus(); i.value = ''; i.setSelectionRange(0, 0);
+    i.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+    i.value = 'に';
+    i.dispatchEvent(new InputEvent('input', { bubbles: true, data: 'に', inputType: 'insertCompositionText', isComposing: true }));
+    const during = { v: i.value, same: document.getElementById('sq') === window.__sq, focused: document.activeElement === i };
+    i.value = '日';
+    i.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '日' }));
+    i.dispatchEvent(new InputEvent('input', { bubbles: true, data: '日', inputType: 'insertCompositionText' }));
+    const after = { v: i.value, same: document.getElementById('sq') === window.__sq, focused: document.activeElement === i };
+    return { during, after };
+  });
+  ok(`${vp.name}: IME composition keeps the same input`, ime.during.focused && ime.during.same && ime.during.v === 'に' && ime.after.focused && ime.after.same && ime.after.v === '日', JSON.stringify(ime));
+  await page.waitForTimeout(280);
+  const perf = await page.evaluate(() => {
+    const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
+    return { n: CAApp.perf.inputMs.length, inMed: med(CAApp.perf.inputMs), inMax: Math.max(0, ...CAApp.perf.inputMs), paintN: CAApp.perf.paintMs.length, paintMed: med(CAApp.perf.paintMs), paintMax: Math.max(0, ...CAApp.perf.paintMs), lt: window.__lt, ltErr: window.__ltErr };
+  });
+  ok(`${vp.name}: keystroke handler median under 16ms`, perf.n >= 6 && perf.inMed < 16, JSON.stringify(perf));
+  ok(`${vp.name}: no long task over 50ms while typing`, (perf.ltErr ? perf.inMax < 16 && perf.paintMax < 50 : perf.lt.length === 0 && perf.paintMax < 50), JSON.stringify(perf));
+  ok(`${vp.name}: no lesson JSON fetch while typing`, lessonDuring.length === 0, lessonDuring.slice(0, 2).join(' '));
+  page.off('request', onLesson);
+  const bench = await page.evaluate(() => CAApp.benchSearch(5));
+  ok(`${vp.name}: 5x search index stays under 16ms median`, bench.base >= 78 && bench.items >= bench.base * 5 && bench.median < 16, JSON.stringify({ base: bench.base, items: bench.items, median: Math.round(bench.median * 100) / 100, max: Math.round(bench.max * 100) / 100 }));
+  const inv = await page.evaluate(() => {
+    const before = CAApp.contentVersion();
+    CAApp.D.all.push({ id: 'w99-d9', week: 1, day: 1, title: 'ZZQX Synthetic Index Lesson', status: 'outline', outline: { concept: 'zzqx token', lab: '', question: 'zzqx?', answer: 'zzqx', resources: [], searchFallbacks: [] } });
+    CAApp.invalidateSearch();
+    const after = CAApp.contentVersion();
+    const hit = CAApp.query('zzqx').some(r => r.title.indexOf('ZZQX') >= 0);
+    CAApp.D.all.pop(); CAApp.invalidateSearch();
+    return { changed: before !== after, hit };
+  });
+  ok(`${vp.name}: search index invalidates when content changes`, inv.changed && inv.hit, JSON.stringify(inv));
+  const nav = await page.evaluate(async hashes => {
+    const out = [];
+    for (const h of hashes) {
+      const t0 = performance.now();
+      location.hash = h;
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const h1 = document.querySelector('main h1');
+      out.push({ h, ms: performance.now() - t0, title: h1 ? h1.textContent : '' });
+    }
+    return out;
+  }, ['#/today', '#/curriculum', '#/practice', '#/videos', '#/search', '#/lesson/w03-d1/learn']);
+  const navMax = Math.max(...nav.map(t => t.ms));
+  const navMed = nav.map(t => t.ms).sort((a, b) => a - b)[Math.floor((nav.length - 1) / 2)];
+  ok(`${vp.name}: route navigation stays responsive`, nav.every(t => t.title) && navMax < 1200 && navMed < 600, nav.map(t => t.h + ':' + Math.round(t.ms) + (t.title ? '' : ':empty')).join(' '));
   ok(`${vp.name}: no JS errors`, errs.length === 0, errs.slice(0, 3).join(' | '));
   await ctx.close();
 }

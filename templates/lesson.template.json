@@ -1,0 +1,244 @@
+{
+ "schemaVersion": 1,
+ "id": "wNN-dD",
+ "legacyId": 0,
+ "week": 0,
+ "day": 0,
+ "title": "Lesson title from content/curriculum.json",
+ "status": "draft",
+ "difficulty": "Foundations | Intermediate | Advanced (or 'Foundations / refresher')",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "2-4 sentence refresher shown in Quick mode. Must stand alone and be accurate.",
+ "prerequisites": [
+  "..."
+ ],
+ "objectives": [
+  "Measurable objective 1",
+  "Objective 2",
+  "Objective 3"
+ ],
+ "sections": [
+  {
+   "heading": "Explanation",
+   "markdown": "## Why it matters\nParagraphs, lists, `code`, **bold**, [links](https://example.org) and ```code blocks``` are supported. 200+ characters."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Term",
+   "definition": "Definition"
+  }
+ ],
+ "useCases": [
+  "Real-world enterprise use case 1",
+  "Use case 2"
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Diagram title",
+   "teaches": "What this visual teaches",
+   "caption": "Optional caption",
+   "config": {
+    "width": 640,
+    "height": 260,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Source",
+      "sub": "optional",
+      "x": 80,
+      "y": 130,
+      "detail": "Shown on tap"
+     },
+     {
+      "id": "b",
+      "label": "Target",
+      "x": 400,
+      "y": 130
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b",
+      "label": "optional",
+      "animate": true
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "<id from content/videos.json>",
+   "role": "intro"
+  },
+  {
+   "ref": "...",
+   "role": "deep"
+  },
+  {
+   "ref": "...",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "<id from content/resources.json>",
+  "..."
+ ],
+ "exercises": [
+  {
+   "id": "lab-wNN-dD",
+   "title": "...",
+   "environment": "Where it runs",
+   "cost": "Free | WARNING: may incur cloud charges - set a budget alert",
+   "steps": [
+    "Step 1",
+    "Step 2",
+    "Step 3",
+    "Step 4"
+   ],
+   "expected": "What success looks like",
+   "datasets": []
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "...",
+   "cause": "...",
+   "fix": "..."
+  },
+  {
+   "problem": "...",
+   "cause": "...",
+   "fix": "..."
+  }
+ ],
+ "interview": [
+  {
+   "q": "...",
+   "a": "Model answer, 80+ characters...",
+   "followups": [
+    "..."
+   ],
+   "difficulty": "fundamental"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "...",
+   "back": "..."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "topic": "Topic",
+   "q": "Question?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 1,
+   "explain": "Why B is right."
+  },
+  {
+   "type": "mcq",
+   "topic": "Topic",
+   "q": "Chart interpretation: ...",
+   "visualRef": 0,
+   "options": [
+    "A",
+    "B"
+   ],
+   "answer": 0,
+   "explain": "..."
+  },
+  {
+   "type": "order",
+   "topic": "Topic",
+   "q": "Put in order",
+   "items": [
+    "first",
+    "second",
+    "third"
+   ],
+   "explain": "..."
+  },
+  {
+   "type": "label",
+   "topic": "Topic",
+   "q": "Label the diagram",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Known",
+      "x": 60,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 300,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Correct label"
+   },
+   "choices": [
+    "Correct label",
+    "Distractor"
+   ],
+   "explain": "..."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Topic",
+   "q": "Tap the step where ...",
+   "steps": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "..."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "..."
+  }
+ ],
+ "completion": [
+  "Criterion 1",
+  "Criterion 2"
+ ],
+ "certObjectives": [
+  "Security+ x.y"
+ ],
+ "authors": [
+  "chatgpt"
+ ]
+}

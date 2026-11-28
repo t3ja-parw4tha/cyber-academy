@@ -1,0 +1,479 @@
+{
+ "schemaVersion": 1,
+ "id": "w01-d3",
+ "legacyId": 3,
+ "week": 1,
+ "day": 3,
+ "title": "SPL correlation",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 50,
+  "deep": 115
+ },
+ "summary": "Correlation links events that are individually harmless - failures followed by a success, the same IP across many users, rare process plus network activity. Core tools: stats by multiple keys, streamstats for sequences, timechart for bursts, lookups for enrichment, and dashboards to present it.",
+ "prerequisites": [
+  "w1d2 completed",
+  "Comfort with stats ... by"
+ ],
+ "objectives": [
+  "Correlate failures and a later success from the same source with stats and streamstats",
+  "Distinguish brute force (one account, many attempts) from password spraying (many accounts, few attempts each)",
+  "Visualize bursts with timechart",
+  "Enrich results with a lookup table",
+  "Build a simple dashboard with two panels"
+ ],
+ "sections": [
+  {
+   "heading": "Explanation",
+   "html": "<p><b>What correlation means in practice.</b> A single failed logon is noise. Ten failures for one account in ten minutes is interesting. Ten failures and then a <i>success from the same source</i> is a lead worth investigating. Correlation rules express those relationships across events, users, hosts and time.</p>\n<p><b>Brute force vs password spraying (ATT&amp;CK T1110 / T1110.003).</b> Brute force hammers one account with many passwords; account lockout often stops it. Password spraying tries one or two common passwords against many accounts to stay under lockout thresholds. The SPL signature differs: brute force = high <code>count</code> by user; spraying = high <code>dc(user)</code> by src_ip with low count per user.</p>\n<pre>index=auth action=failure\n| bin _time span=15m\n| stats count dc(user) as users values(user) as targets by _time, src_ip\n| where users&gt;=5 AND count/users&lt;=3</pre>\n<p><b>Sequences with streamstats.</b> To ask \"was this success preceded by N failures from the same IP?\":</p>\n<pre>index=cyberlab src_ip=*\n| sort 0 _time\n| streamstats count(eval(action=\"failure\")) as prior_failures by src_ip\n| where action=\"success\" AND prior_failures&gt;=5</pre>\n<p>This flags the success at 09:18 in the starter data. Note the success is for a <i>different</i> account (sam) than the failures (alex) - in real life that could be a shared jump host, a NAT gateway, a password spray, or a user who mistyped another username. The detection surfaces it; the analyst explains it.</p>\n<p><b>Enrichment with lookups.</b> Analysts move faster when results already show asset owner, criticality, or whether an IP is a known corporate egress. Upload a CSV lookup (Settings &gt; Lookups) and use <code>| lookup known_ips.csv ip as src_ip OUTPUT label</code>. In production this is how you suppress known scanners without hard-coding IPs into rules.</p>\n<p><b>Dashboards.</b> A dashboard is a set of saved searches with visualizations. Good SOC dashboards answer one question per panel (\"which sources are failing most right now?\") and include drilldowns to raw events. Dashboard Studio is Splunk's current builder; Classic (Simple XML) dashboards still exist widely.</p>\n<p><b>Correlation pitfalls.</b> Time zones (always confirm _time vs the log's own timezone), NAT and proxies collapsing many users behind one IP, log delay causing out-of-order events, and thresholds tuned on too little data.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Correlation",
+   "definition": "Linking related events across sources, entities or time to reveal a pattern."
+  },
+  {
+   "term": "Brute force",
+   "definition": "Many password attempts against one account (T1110.001)."
+  },
+  {
+   "term": "Password spraying",
+   "definition": "Few common passwords tried against many accounts (T1110.003)."
+  },
+  {
+   "term": "streamstats",
+   "definition": "Running statistics computed in event order."
+  },
+  {
+   "term": "Lookup",
+   "definition": "Table used to enrich events with extra fields (owner, label, criticality)."
+  },
+  {
+   "term": "Drilldown",
+   "definition": "Clicking a dashboard value to open the underlying events."
+  }
+ ],
+ "useCases": [
+  "Detecting password spraying against Microsoft 365 / Okta from residential proxy IPs.",
+  "Flagging successful VPN logons that follow repeated failures for the same account from a new country.",
+  "Building a tier-1 dashboard showing top failing sources with drilldown to raw events."
+ ],
+ "visuals": [
+  {
+   "component": "chart",
+   "title": "Starter dataset: failures per minute and the success that followed",
+   "teaches": "Spot a burst and the event right after it.",
+   "caption": "Real values from soc-sample.csv (192.0.2.42). The 09:18 success is for a different user (sam).",
+   "config": {
+    "type": "line",
+    "xLabels": [
+     "09:06",
+     "09:07",
+     "09:08",
+     "09:09",
+     "09:10",
+     "09:11",
+     "09:12",
+     "09:13",
+     "09:14",
+     "09:15",
+     "09:16",
+     "09:17",
+     "09:18",
+     "09:19"
+    ],
+    "series": [
+     {
+      "name": "failures from 192.0.2.42",
+      "values": [
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "successes from 192.0.2.42",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "yLabel": "events/min",
+    "annotations": [
+     {
+      "x": 12,
+      "label": "success as sam"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Brute force vs password spraying",
+   "teaches": "Different shapes need different stats.",
+   "config": {
+    "columns": [
+     {
+      "title": "Brute force (T1110.001)",
+      "points": [
+       "One account",
+       "Many passwords",
+       "Trips lockout"
+      ],
+      "example": "stats count by user | where count>=10",
+      "mitigation": "Lockout, MFA, rate limiting"
+     },
+     {
+      "title": "Password spraying (T1110.003)",
+      "points": [
+       "Many accounts",
+       "1-2 passwords each",
+       "Stays under lockout"
+      ],
+      "example": "stats dc(user) by src_ip | where dc>=5",
+      "mitigation": "MFA, banned-password lists, smart lockout"
+     },
+     {
+      "title": "Credential stuffing (T1110.004)",
+      "points": [
+       "Leaked user:pass pairs",
+       "Many accounts, 1 try each",
+       "Often distributed IPs"
+      ],
+      "example": "stats dc(user) count by src_ip, user_agent",
+      "mitigation": "MFA, breached-password detection, bot management"
+     }
+    ]
+   }
+  },
+  {
+   "component": "attackpath",
+   "title": "From noise to lead: correlation chain",
+   "teaches": "Each correlation step adds confidence.",
+   "config": {
+    "steps": [
+     {
+      "id": "f",
+      "label": "Failures from one IP",
+      "tactic": "Credential Access"
+     },
+     {
+      "id": "m",
+      "label": "Many accounts targeted",
+      "tactic": "Credential Access",
+      "technique": "T1110.003"
+     },
+     {
+      "id": "s",
+      "label": "Success from same IP",
+      "tactic": "Initial Access",
+      "technique": "T1078"
+     },
+     {
+      "id": "p",
+      "label": "Suspicious process after logon",
+      "tactic": "Execution",
+      "technique": "T1059.001"
+     }
+    ],
+    "controls": [
+     {
+      "id": "mfa",
+      "label": "MFA enforced",
+      "breaks": [
+       "s"
+      ],
+      "note": "A sprayed password alone no longer grants a session."
+     },
+     {
+      "id": "lock",
+      "label": "Smart lockout",
+      "breaks": [
+       "f"
+      ],
+      "note": "Slows guessing; spraying may still stay under it."
+     },
+     {
+      "id": "edr",
+      "label": "EDR blocks encoded PowerShell",
+      "breaks": [
+       "p"
+      ],
+      "note": "Stops the post-logon step."
+     }
+    ]
+   }
+  },
+  {
+   "component": "text",
+   "title": "Text diagram",
+   "teaches": "Quick-reference sketch you can copy into notes.",
+   "config": {
+    "text": "time ->  09:08 F(alex) 09:09 F ... 09:17 F(alex) | 09:18 S(sam)   [all from 192.0.2.42]\n          \\___________ 10 failures ____________/      \\__ success after failures\n streamstats prior_failures by src_ip:  1 2 3 ... 10      -> 10 at the success  => flag"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "8SPvU4-lDH8",
+   "role": "intro"
+  },
+  {
+   "ref": "uQUAvY5M3RU",
+   "role": "demo"
+  },
+  {
+   "ref": "RXDbir6B5mE",
+   "role": "demo"
+  },
+  {
+   "ref": "li-siem-event-management-with-splunk-security",
+   "role": "course"
+  },
+  {
+   "ref": "li-automated-threat-detection-building-soc-solution",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "spl-timechart",
+  "spl-stats",
+  "t1110",
+  "t1110-003",
+  "botsv3"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w1-3",
+   "title": "Correlate, enrich and visualize",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Burst view: <code>index=cyberlab | timechart span=5m count by action</code>. Switch the visualization to a column chart.",
+    "Sequence detection: run the streamstats search from the explanation. Confirm one row (09:18, sam, prior_failures=10).",
+    "Create a lookup file <code>known_ips.csv</code> with two columns <code>ip,label</code> and rows <code>198.51.100.10,corp-vpn</code> and <code>192.0.2.42,unknown-external</code>. Upload via Settings > Lookups > Lookup table files, then share it with the app.",
+    "Enrich: <code>index=cyberlab | lookup known_ips.csv ip as src_ip OUTPUT label | stats count by src_ip label action</code>.",
+    "Spray check: run the spraying SPL from the explanation against cyberlab. It should return nothing - explain why (only one account targeted).",
+    "Load the extended synthetic dataset (<code>soc-week1-extended.csv</code>) into the same index with sourcetype csv. Re-run the spray search and identify the spraying IP and the number of distinct users targeted.",
+    "Dashboard: create a Dashboard Studio dashboard 'W1 SOC overview' with panels (a) failures over time, (b) top source IPs by failures with label.",
+    "Screenshot the dashboard for your project folder (synthetic data only - no real hostnames)."
+   ],
+   "expected": "Starter data: one correlated success. Extended data: one external IP failing against 12 distinct users within ~7 minutes, followed by one success.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv",
+    "labs/datasets/soc-week1-extended.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "lookup command says the table is not found.",
+   "cause": "Lookup file uploaded but permissions are private to another app.",
+   "fix": "Settings > Lookups > Lookup table files > Permissions: share with the Search app or globally."
+  },
+  {
+   "problem": "streamstats results look wrong.",
+   "cause": "Events are in reverse time order by default.",
+   "fix": "Add | sort 0 _time before streamstats."
+  },
+  {
+   "problem": "Dashboard panel is empty but the search works.",
+   "cause": "Panel time range differs from the search's.",
+   "fix": "Set the panel to use the dashboard's global time input and pick All time."
+  }
+ ],
+ "interview": [
+  {
+   "q": "How would you detect password spraying in Splunk?",
+   "a": "Group failed authentications by source over a short window and look for many distinct target accounts with few attempts each: stats count dc(user) by src_ip over 15-30 minute bins, threshold on distinct users, low attempts per user. Then correlate any success from the same source, enrich with geo/ASN and known-egress lookups, and suppress known scanners or SSO health checks. For cloud IdPs, also look at the same pattern from many IPs against one tenant (distributed spraying).",
+   "followups": [
+    "How does distributed spraying from rotating IPs change your logic?",
+    "What response actions would you recommend?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "A success follows 10 failures from one IP, but for a different user. What do you do?",
+   "a": "Treat it as a lead, not a verdict. Check whether the IP is NAT/VPN/jump host shared by many users; look at the successful session's activity (new process, mailbox rules, MFA prompts, privilege use); check the user's normal sign-in pattern; contact the user if needed. Escalate if the session shows post-compromise behavior. Document benign explanations considered.",
+   "followups": [
+    "What evidence would raise your confidence?"
+   ],
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What makes a good SOC dashboard?",
+   "a": "Each panel answers a specific operational question, uses sensible time ranges, loads fast (base searches / accelerated data), supports drilldown to raw events, and avoids vanity metrics. It should help triage decisions, not just look busy.",
+   "followups": [],
+   "difficulty": "intermediate"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Brute force signature in stats?",
+   "back": "High count of failures BY user."
+  },
+  {
+   "front": "Password spraying signature in stats?",
+   "back": "High dc(user) BY src_ip with low attempts per user."
+  },
+  {
+   "front": "Why sort before streamstats?",
+   "back": "streamstats processes events in order; Splunk returns newest first by default."
+  },
+  {
+   "front": "Purpose of a lookup in detections?",
+   "back": "Enrich and suppress (owners, labels, known scanners) without hard-coding values."
+  },
+  {
+   "front": "ATT&CK ID for password spraying?",
+   "back": "T1110.003"
+  },
+  {
+   "front": "Common causes of false correlation?",
+   "back": "NAT/proxies, shared jump hosts, clock/time zone issues, delayed logs."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which pattern indicates password spraying?",
+   "options": [
+    "1 user, 200 failures",
+    "40 users, 1-2 failures each, same source",
+    "1 success, no failures",
+    "Failures only at night"
+   ],
+   "answer": 1,
+   "explain": "Spraying = many accounts, few attempts each.",
+   "topic": "Correlation"
+  },
+  {
+   "type": "mcq",
+   "q": "Why add 'sort 0 _time' before streamstats?",
+   "options": [
+    "To remove duplicates",
+    "So running counts follow chronological order",
+    "To speed up indexing",
+    "It is required syntax"
+   ],
+   "answer": 1,
+   "explain": "streamstats computes in result order; default order is newest first.",
+   "topic": "SPL commands"
+  },
+  {
+   "type": "mcq",
+   "q": "Best way to suppress a known vulnerability scanner IP in a rule?",
+   "options": [
+    "Hard-code NOT src_ip=... in every rule",
+    "Maintain a lookup and filter on it",
+    "Delete the scanner's logs",
+    "Raise the threshold to 10,000"
+   ],
+   "answer": 1,
+   "explain": "Lookups are maintainable and auditable.",
+   "topic": "Detection tuning"
+  },
+  {
+   "type": "mcq",
+   "q": "In the starter data, the success after the failures belongs to which account?",
+   "options": [
+    "alex",
+    "sam",
+    "admin",
+    "No success occurred"
+   ],
+   "answer": 1,
+   "explain": "sam succeeds from 192.0.2.42 at 09:18 after alex's failures.",
+   "topic": "Starter dataset"
+  },
+  {
+   "type": "mcq",
+   "q": "Which is NOT a common correlation pitfall?",
+   "options": [
+    "NAT collapsing users",
+    "Time zone mismatch",
+    "Delayed log arrival",
+    "Using index= in the base search"
+   ],
+   "answer": 3,
+   "explain": "Specifying index is good practice.",
+   "topic": "Correlation"
+  },
+  {
+   "type": "mcq",
+   "topic": "Correlation",
+   "q": "Chart interpretation: which statement does the failures-per-minute chart support?",
+   "visualRef": 0,
+   "options": [
+    "192.0.2.42 compromised alex",
+    "One failure per minute for 10 minutes, then a success as a different user from the same IP",
+    "Traffic was a DDoS",
+    "There were no failures"
+   ],
+   "answer": 1,
+   "explain": "The chart shows facts; compromise is an inference that needs more evidence."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Correlation",
+   "q": "Spot the attack path: tap the step where the attacker first gains a valid session.",
+   "steps": [
+    "Failed logons against 12 accounts",
+    "Success as erin from the same IP",
+    "Encoded PowerShell on lab-win-03",
+    "Scheduled task created"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "The successful logon (T1078 Valid Accounts) is where access begins."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Milestone 3: correlation search + lookup + two-panel dashboard screenshot committed."
+  }
+ ],
+ "completion": [
+  "streamstats detection returns the expected row",
+  "You identified the spraying IP in the extended dataset",
+  "Dashboard with two panels saved",
+  "You can explain brute force vs spraying without notes"
+ ],
+ "certObjectives": [
+  "Splunk Core Certified Power User concepts",
+  "SC-200 (correlation and hunting)",
+  "CEH (password attacks - defensive view)"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

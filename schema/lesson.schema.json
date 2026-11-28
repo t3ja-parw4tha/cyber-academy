@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://t3ja-parw4tha.github.io/cyber-academy/schema/lesson.schema.json",
+  "title": "Cyber Academy lesson",
+  "description": "One lesson file = content/lessons/wNN/<id>.json. See schema/README.md for field guidance and schema/visual-components.md for visual configs.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "week", "title", "status", "difficulty", "estimatedMinutes", "summary", "prerequisites", "objectives", "sections", "terms", "useCases", "visuals", "videos", "docs", "exercises", "troubleshooting", "interview", "flashcards", "assessments", "projectRefs", "completion", "authors"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^w(0[1-9]|1[0-3])-(d[1-6]|b[1-9])$", "description": "Stable ID from content/curriculum.json. Never rename." },
+    "legacyId": { "type": ["integer", "null"], "minimum": 1, "maximum": 78, "description": "Numeric id from the original data.js (for progress migration)." },
+    "week": { "type": "integer", "minimum": 1, "maximum": 13 },
+    "day": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 },
+    "bonus": { "type": "boolean" },
+    "title": { "type": "string", "minLength": 3, "maxLength": 90 },
+    "status": { "enum": ["draft", "complete"] },
+    "difficulty": { "type": "string", "minLength": 3 },
+    "estimatedMinutes": { "type": "object", "required": ["quick", "standard", "deep"], "additionalProperties": false, "properties": { "quick": { "type": "integer", "minimum": 5, "maximum": 30 }, "standard": { "type": "integer", "minimum": 20, "maximum": 75 }, "deep": { "type": "integer", "minimum": 60, "maximum": 150 } } },
+    "summary": { "type": "string", "minLength": 80, "description": "Quick-mode refresher (2-4 sentences)." },
+    "prerequisites": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "objectives": { "type": "array", "items": { "type": "string" }, "minItems": 3 },
+    "sections": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["heading"], "additionalProperties": false, "properties": { "heading": { "type": "string" }, "markdown": { "type": "string", "minLength": 200 }, "html": { "type": "string", "minLength": 200 } }, "oneOf": [{ "required": ["markdown"] }, { "required": ["html"] }] } },
+    "terms": { "type": "array", "minItems": 4, "items": { "type": "object", "required": ["term", "definition"], "additionalProperties": false, "properties": { "term": { "type": "string" }, "definition": { "type": "string" } } } },
+    "useCases": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+    "visuals": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/visual" } },
+    "videos": { "type": "array", "minItems": 3, "items": { "type": "object", "required": ["ref", "role"], "additionalProperties": false, "properties": { "ref": { "type": "string", "description": "id in content/videos.json (videos[] or courses[])" }, "role": { "enum": ["intro", "deep", "demo", "course"] } } } },
+    "docs": { "type": "array", "minItems": 2, "items": { "type": "string", "description": "id in content/resources.json" } },
+    "exercises": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "title", "environment", "cost", "steps", "expected"], "additionalProperties": false, "properties": { "id": { "type": "string", "pattern": "^lab-" }, "title": { "type": "string" }, "environment": { "type": "string" }, "cost": { "type": "string", "description": "Say 'Free' or warn explicitly about possible charges." }, "steps": { "type": "array", "minItems": 4, "items": { "type": "string" } }, "expected": { "type": "string" }, "datasets": { "type": "array", "items": { "type": "string" } } } } },
+    "troubleshooting": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["problem", "cause", "fix"], "additionalProperties": false, "properties": { "problem": { "type": "string" }, "cause": { "type": "string" }, "fix": { "type": "string" } } } },
+    "interview": { "type": "array", "minItems": 3, "items": { "type": "object", "required": ["q", "a", "difficulty"], "additionalProperties": false, "properties": { "q": { "type": "string" }, "a": { "type": "string", "minLength": 80 }, "followups": { "type": "array", "items": { "type": "string" } }, "difficulty": { "enum": ["fundamental", "intermediate", "advanced"] } } } },
+    "flashcards": { "type": "array", "minItems": 5, "items": { "type": "object", "required": ["front", "back"], "additionalProperties": false, "properties": { "front": { "type": "string" }, "back": { "type": "string" } } } },
+    "assessments": { "type": "array", "minItems": 5, "items": { "$ref": "#/$defs/assessment" } },
+    "projectRefs": { "type": "array", "items": { "type": "object", "required": ["project", "milestone"], "additionalProperties": false, "properties": { "project": { "pattern": "^p[1-5]$", "type": "string" }, "milestone": { "type": "string" } } } },
+    "completion": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+    "certObjectives": { "type": "array", "items": { "type": "string" } },
+    "authors": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "e.g. lead-dev, chatgpt, gemini-1, gemini-2, copilot" }
+  },
+  "$defs": {
+    "visual": { "type": "object", "required": ["component", "title", "teaches", "config"], "additionalProperties": false, "properties": { "component": { "enum": ["flow", "sequence", "traffic", "timeline", "chart", "heatmap", "attackpath", "pipeline", "layers", "compare", "text"] }, "title": { "type": "string" }, "teaches": { "type": "string", "minLength": 10, "description": "Every visual must teach something - state what." }, "caption": { "type": "string" }, "config": { "type": "object" } } },
+    "assessment": { "type": "object", "required": ["type", "q", "explain"], "properties": {
+      "type": { "enum": ["mcq", "order", "label", "spotpath"] }, "q": { "type": "string" }, "explain": { "type": "string" }, "topic": { "type": "string" },
+      "options": { "type": "array", "items": { "type": "string" }, "minItems": 2 }, "answer": { "type": ["integer", "array"] }, "visualRef": { "type": "integer", "minimum": 0 },
+      "items": { "type": "array", "items": { "type": "string" }, "minItems": 3 }, "steps": { "type": "array", "items": { "type": "string" } },
+      "config": { "type": "object" }, "answers": { "type": "object" }, "choices": { "type": "array", "items": { "type": "string" } } } }
+  }
+}

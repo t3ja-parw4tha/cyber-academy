@@ -1,0 +1,435 @@
+{
+ "schemaVersion": 1,
+ "id": "w01-d2",
+ "legacyId": 2,
+ "week": 1,
+ "day": 2,
+ "title": "SPL searching",
+ "status": "complete",
+ "difficulty": "Foundations / refresher",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "SPL is a pipeline: the search before the first pipe retrieves events (filter as early and as specifically as possible), and each command after a pipe transforms the results - stats, eval, where, table, sort, rex, timechart.",
+ "prerequisites": [
+  "Lesson w1d1 completed (cyberlab index populated)"
+ ],
+ "objectives": [
+  "Write efficient base searches using index, sourcetype, field=value and time bounds",
+  "Use stats, count, dc(), values() and by-clauses to aggregate",
+  "Create calculated fields with eval and filter aggregated rows with where",
+  "Extract a field with rex",
+  "Explain why filtering early matters for performance"
+ ],
+ "sections": [
+  {
+   "heading": "Explanation",
+   "html": "<p><b>The pipeline mental model.</b> Every SPL search starts with an implicit <code>search</code> command that retrieves events from indexes. Everything after <code>|</code> operates on the results of the previous stage, like a Unix pipe. <code>index=cyberlab action=failure | stats count by user, src_ip | sort -count</code> reads as: fetch failed events &rarr; group and count &rarr; order descending.</p>\n<p><b>Filter early.</b> The base search runs on indexers, close to the data, and can use the index's term lookups. Putting <code>index=</code>, <code>sourcetype=</code>, specific field values and a tight time range up front reduces the events every later command must process. A filter placed after <code>stats</code> (with <code>where</code>) cannot reduce the cost of the stats.</p>\n<p><b>Core commands you should be fluent in.</b></p>\n<ul>\n<li><code>stats</code> - aggregate: <code>count</code>, <code>dc(field)</code> (distinct count), <code>values(field)</code>, <code>min/max(_time)</code>, <code>earliest/latest</code>, grouped with <code>by</code>.</li>\n<li><code>eval</code> - compute fields: <code>eval hour=strftime(_time,\"%H\")</code>, <code>eval is_ext=if(cidrmatch(\"10.0.0.0/8\",src_ip),0,1)</code>.</li>\n<li><code>where</code> - filter using expressions (works on calculated fields): <code>where count&gt;=5</code>.</li>\n<li><code>table</code>, <code>fields</code>, <code>rename</code>, <code>sort</code>, <code>dedup</code>, <code>head</code> - shape results.</li>\n<li><code>rex</code> - regex extraction at search time: <code>rex field=_raw \"user=(?&lt;user&gt;\\w+)\"</code>.</li>\n<li><code>timechart span=5m count by action</code> - time-bucketed stats for charts.</li>\n<li><code>lookup</code> - enrich with a CSV (asset owner, known-good IP list).</li>\n</ul>\n<p><b>stats vs transaction.</b> <code>transaction</code> groups events into sessions but is memory-hungry and does not distribute well. Most investigations can use <code>stats min(_time) max(_time) values(action) by user src_ip</code> instead - faster and scalable. Know both; default to stats.</p>\n<p><b>tstats and accelerated data models.</b> In production Splunk (especially with Enterprise Security), <code>| tstats count from datamodel=Authentication where Authentication.action=failure by Authentication.src</code> searches pre-summarized data and is dramatically faster. You will not need it for the CSV lab, but expect it in interviews.</p>\n<p><b>Reading the starter dataset.</b> The synthetic CSV contains 30 sign-in events. One source IP produces a burst of failures against one account, then the same IP records a success for a different account. Your job today is to quantify that with SPL - not to declare a compromise.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Base search",
+   "definition": "The part before the first pipe; retrieves events from indexes."
+  },
+  {
+   "term": "Transforming command",
+   "definition": "Command that turns events into a table of statistics (stats, chart, timechart, top)."
+  },
+  {
+   "term": "eval",
+   "definition": "Creates or modifies fields using expressions and functions."
+  },
+  {
+   "term": "where",
+   "definition": "Filters results using an eval-style boolean expression."
+  },
+  {
+   "term": "dc()",
+   "definition": "Distinct count of a field's values."
+  },
+  {
+   "term": "rex",
+   "definition": "Extracts fields with a regular expression at search time."
+  },
+  {
+   "term": "tstats",
+   "definition": "Fast statistics over indexed fields or accelerated data models."
+  }
+ ],
+ "useCases": [
+  "Tier-1 analyst counts failed logons per account to decide whether an alert is a single typo or a brute-force attempt.",
+  "Detection engineer prototypes a threshold rule (>=10 failures in 10 minutes) and measures how many times it would have fired in the last 30 days.",
+  "Incident responder lists every distinct host a compromised account touched with values(host)."
+ ],
+ "visuals": [
+  {
+   "component": "chart",
+   "title": "Filter early: events processed at each pipeline stage",
+   "teaches": "Most cost is in the first stage; filtering there shrinks every later stage.",
+   "caption": "Illustrative counts for a 24h search over a busy auth index.",
+   "config": {
+    "type": "bar",
+    "xLabels": [
+     "index=auth",
+     "+ action=failure",
+     "| stats by user",
+     "| where count>=10"
+    ],
+    "series": [
+     {
+      "name": "Filter in base search",
+      "values": [
+       2000000,
+       40000,
+       900,
+       6
+      ]
+     },
+     {
+      "name": "Filter late with where",
+      "values": [
+       2000000,
+       2000000,
+       15000,
+       6
+      ]
+     }
+    ],
+    "yLabel": "rows",
+    "log": true
+   }
+  },
+  {
+   "component": "flow",
+   "title": "An SPL pipeline",
+   "teaches": "Each pipe passes results to the next command.",
+   "config": {
+    "width": 640,
+    "height": 170,
+    "nodes": [
+     {
+      "id": "s",
+      "label": "index=cyberlab action=failure",
+      "sub": "retrieve + filter (indexers)",
+      "x": 110,
+      "y": 85,
+      "detail": "Base search: runs on indexers, uses index and term lookups."
+     },
+     {
+      "id": "st",
+      "label": "stats count by user src_ip",
+      "sub": "aggregate",
+      "x": 330,
+      "y": 85,
+      "detail": "Transforming command: events become a table."
+     },
+     {
+      "id": "w",
+      "label": "where count>=5",
+      "sub": "filter rows",
+      "x": 490,
+      "y": 85,
+      "detail": "Expression filter over the small table."
+     },
+     {
+      "id": "so",
+      "label": "sort -count",
+      "sub": "order",
+      "x": 600,
+      "y": 85,
+      "detail": "Order for the analyst."
+     }
+    ],
+    "edges": [
+     {
+      "source": "s",
+      "target": "st",
+      "animate": true
+     },
+     {
+      "source": "st",
+      "target": "w",
+      "animate": true
+     },
+     {
+      "source": "w",
+      "target": "so",
+      "animate": true
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Starter dataset: events by user and outcome (real counts)",
+   "teaches": "Read a stats result as a chart.",
+   "caption": "Counts from soc-sample.csv.",
+   "config": {
+    "type": "bar",
+    "xLabels": [
+     "sam",
+     "alex"
+    ],
+    "series": [
+     {
+      "name": "success",
+      "values": [
+       20,
+       0
+      ]
+     },
+     {
+      "name": "failure",
+      "values": [
+       0,
+       10
+      ]
+     }
+    ],
+    "yLabel": "events"
+   }
+  },
+  {
+   "component": "text",
+   "title": "Text diagram",
+   "teaches": "Quick-reference sketch you can copy into notes.",
+   "config": {
+    "text": "index=cyberlab action=failure   -->  | stats count by user src_ip  -->  | where count>=5  -->  | sort -count\n [indexers: retrieve + filter]       [aggregate]                        [filter rows]         [order]\n  cheapest place to reduce data      cost depends on events in          runs on small table"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "GWl-TuAAF-k",
+   "role": "intro"
+  },
+  {
+   "ref": "mmbUxclpgAU",
+   "role": "demo"
+  },
+  {
+   "ref": "8SPvU4-lDH8",
+   "role": "deep"
+  },
+  {
+   "ref": "li-practical-splunk-build-data-intelligence-through",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "spl-commands",
+  "spl-stats",
+  "spl-tutorial"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w1-2",
+   "title": "Quantify the failure burst with SPL",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Count events by outcome: <code>index=cyberlab | stats count by action</code> (expect success 20, failure 10).",
+    "Who failed, from where: <code>index=cyberlab action=failure | stats count by user, src_ip</code> (expect alex / 192.0.2.42 = 10).",
+    "First and last failure: <code>index=cyberlab action=failure | stats min(_time) as first max(_time) as last count by src_ip | eval first=strftime(first,\"%F %T\"), last=strftime(last,\"%F %T\")</code>.",
+    "Which accounts did that IP touch, with which outcomes: <code>index=cyberlab src_ip=192.0.2.42 | stats values(user) as users values(action) as outcomes count by src_ip</code>.",
+    "Add a threshold: append <code>| where count&gt;=5</code> to step 2 and confirm only the burst remains.",
+    "Practice eval: <code>index=cyberlab | eval minute=strftime(_time,\"%H:%M\") | table minute user action src_ip</code>.",
+    "Practice rex on _raw: <code>index=cyberlab | rex field=_raw \"lab-(?&lt;os&gt;\\w+)-\" | stats count by os</code> (expect win).",
+    "Save the search from step 4 as a Report named <code>W1 - IP account pivot</code>.",
+    "Write a short note: what does the data show, what does it NOT prove, what would you check next?"
+   ],
+   "expected": "10 failures for alex from 192.0.2.42 between 09:08 and 09:17, followed by a success for sam from the same IP at 09:18.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "stats count by user returns a blank user row.",
+   "cause": "Some events do not have the field (or the field name differs in case).",
+   "fix": "Field names are case-sensitive. Check with <code>| fieldsummary</code> and use fillnull value=unknown user if needed."
+  },
+  {
+   "problem": "where count>=5 returns an error.",
+   "cause": "where was placed before stats, so count does not exist yet.",
+   "fix": "Put where after the stats that creates count."
+  },
+  {
+   "problem": "strftime shows a 1970 date.",
+   "cause": "Applied to a field that is not epoch time.",
+   "fix": "Only use strftime on epoch fields such as _time or min(_time); use strptime to convert strings first."
+  }
+ ],
+ "interview": [
+  {
+   "q": "How do you make a slow Splunk search faster?",
+   "a": "Narrow the time range; specify index and sourcetype; filter on specific field values in the base search; avoid leading wildcards; remove unneeded fields early with fields; prefer stats over transaction and join; use tstats against accelerated data models or summary indexes for recurring searches; check the Job Inspector to see where time is spent.",
+   "followups": [
+    "What does the Job Inspector tell you?",
+    "When would you use a summary index?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "stats vs eventstats vs streamstats?",
+   "a": "stats collapses events into aggregate rows. eventstats computes the same aggregates but writes them back onto every event, so you keep the raw events (useful for comparing each event to an average). streamstats computes running aggregates in event order (useful for sequences, e.g. count of failures before each success).",
+   "followups": [
+    "Give a detection that needs streamstats."
+   ],
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Write SPL to find accounts with 10+ failed logons in 10 minutes.",
+   "a": "index=wineventlog EventCode=4625 earliest=-24h | bin _time span=10m | stats count dc(src_ip) as srcs values(src_ip) as src_ips by _time, user | where count>=10 - then tune using a lookup of service accounts and known scanner IPs.",
+   "followups": [
+    "How would you change it to catch password spraying?"
+   ],
+   "difficulty": "intermediate"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Why filter in the base search?",
+   "back": "Base search runs on indexers and reduces the data every later command processes."
+  },
+  {
+   "front": "SPL for distinct count?",
+   "back": "dc(field) inside stats, e.g. stats dc(user) by src_ip."
+  },
+  {
+   "front": "stats vs transaction?",
+   "back": "stats is distributed and fast; transaction groups sessions but is memory heavy. Default to stats."
+  },
+  {
+   "front": "What does eventstats do?",
+   "back": "Adds aggregate values to each event without collapsing them."
+  },
+  {
+   "front": "What does rex do?",
+   "back": "Extracts fields from text using a named-capture regular expression at search time."
+  },
+  {
+   "front": "Command for time-bucketed charts?",
+   "back": "timechart span=<interval> <agg> by <field>."
+  },
+  {
+   "front": "What is tstats used for?",
+   "back": "Fast statistics on indexed fields / accelerated data models."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which search is most efficient?",
+   "options": [
+    "* | search index=cyberlab action=failure",
+    "index=cyberlab | where action=\"failure\"",
+    "index=cyberlab action=failure",
+    "| stats count | search action=failure"
+   ],
+   "answer": 2,
+   "explain": "Filtering in the base search on index and field value is cheapest.",
+   "topic": "SPL performance"
+  },
+  {
+   "type": "mcq",
+   "q": "Which command keeps raw events but adds an average per user to each?",
+   "options": [
+    "stats",
+    "eventstats",
+    "timechart",
+    "dedup"
+   ],
+   "answer": 1,
+   "explain": "eventstats writes aggregates back onto each event.",
+   "topic": "SPL commands"
+  },
+  {
+   "type": "mcq",
+   "q": "In the starter dataset, how many failures came from 192.0.2.42?",
+   "options": [
+    "1",
+    "5",
+    "10",
+    "30"
+   ],
+   "answer": 2,
+   "explain": "stats count by src_ip for action=failure returns 10.",
+   "topic": "Starter dataset"
+  },
+  {
+   "type": "mcq",
+   "q": "Where must 'where count>=5' be placed?",
+   "options": [
+    "Before the base search",
+    "After the stats that creates count",
+    "Inside the index name",
+    "It cannot filter numbers"
+   ],
+   "answer": 1,
+   "explain": "The field count only exists after stats creates it.",
+   "topic": "SPL commands"
+  },
+  {
+   "type": "mcq",
+   "q": "Which is generally preferred over transaction for grouping sessions at scale?",
+   "options": [
+    "join",
+    "stats with min/max(_time) and values()",
+    "append",
+    "rex"
+   ],
+   "answer": 1,
+   "explain": "stats distributes across indexers and uses far less memory.",
+   "topic": "SPL performance"
+  },
+  {
+   "type": "mcq",
+   "topic": "SPL performance",
+   "q": "Using the 'Filter early' chart: why does the late-filter search cost more?",
+   "visualRef": 0,
+   "options": [
+    "It returns more final rows",
+    "stats has to process 2,000,000 events instead of 40,000",
+    "where is not a valid command",
+    "The index is larger"
+   ],
+   "answer": 1,
+   "explain": "Both return 6 rows, but the late filter makes stats process every event."
+  },
+  {
+   "type": "order",
+   "topic": "SPL commands",
+   "q": "Order this pipeline so it works and is efficient.",
+   "items": [
+    "index=cyberlab action=failure",
+    "| stats count by user, src_ip",
+    "| where count>=5",
+    "| sort -count"
+   ],
+   "explain": "Filter in the base search, aggregate, filter the aggregate, then order."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Milestone 2: three saved searches (outcome counts, failures by user/IP, IP pivot) documented in queries.md."
+  }
+ ],
+ "completion": [
+  "All exercise searches run and match the expected results",
+  "You can explain filter-early in one sentence",
+  "queries.md contains at least three SPL searches with comments"
+ ],
+ "certObjectives": [
+  "Splunk Core Certified User objectives",
+  "Security+ 4.9 (data sources for investigations)"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

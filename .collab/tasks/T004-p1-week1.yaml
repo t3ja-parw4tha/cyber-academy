@@ -1,0 +1,15 @@
+id: "T004-p1-week1"
+title: "Project 1 (SOC lab) full guide + Week 1 milestones"
+owner: "lead-dev"
+depends_on:
+  - "T001-week1-lessons"
+status: "accepted"
+inputs:
+  - "projects/projects.json"
+outputs:
+  - "projects/projects.json#p1"
+  - "labs/datasets/soc-week1-extended.csv"
+acceptance:
+  - "all project sections present (objective..checklist)"
+  - "dataset synthetic only (RFC 5737 IPs)"
+notes: ""

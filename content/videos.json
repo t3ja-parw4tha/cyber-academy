@@ -1,0 +1,4248 @@
+{
+ "schemaVersion": 1,
+ "note": "Every entry was verified: YouTube via oEmbed + yt-dlp metadata; LinkedIn Learning via course page title (HTTP 200). Durations and chapters come from the platforms. Link out only - never embed or download.",
+ "videos": [
+  {
+   "id": "OHkWXFheSKM",
+   "week": 1,
+   "kind": "intro",
+   "topic": "SOC",
+   "reason": "Clear 6-minute overview of SOC people, process and technology from IBM.",
+   "title": "Security Operations Center (SOC) Explained",
+   "creator": "IBM Technology",
+   "duration": "5:46",
+   "published": "20230502",
+   "url": "https://www.youtube.com/watch?v=OHkWXFheSKM",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "wQWG9eUgPx0",
+   "week": 1,
+   "kind": "intro",
+   "topic": "SOC",
+   "reason": "90-second refresher for Quick mode.",
+   "title": "What is a SOC? Security operations center explained in 90 seconds",
+   "creator": "Expel",
+   "duration": "1:28",
+   "published": "20260122",
+   "url": "https://www.youtube.com/watch?v=wQWG9eUgPx0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "What is a SOC?"
+    },
+    {
+     "t": 30,
+     "title": "What a SOC analyst does every day"
+    },
+    {
+     "t": 60,
+     "title": "SOC vs. MDR: What's the difference?"
+    }
+   ]
+  },
+  {
+   "id": "OfTDtT11g2M",
+   "week": 1,
+   "kind": "intro",
+   "topic": "Windows logs",
+   "reason": "Practical starting point for which Windows logs an analyst reads first.",
+   "title": "Where SOC Analysts Should Start With Windows Event Logs",
+   "creator": "MyDFIR",
+   "duration": "6:48",
+   "published": "20260428",
+   "url": "https://www.youtube.com/watch?v=OfTDtT11g2M",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to SOC analysis"
+    },
+    {
+     "t": 41,
+     "title": "Accessing Windows event logs"
+    },
+    {
+     "t": 80,
+     "title": "Main log categories"
+    },
+    {
+     "t": 121,
+     "title": "Deep dive into security logs"
+    },
+    {
+     "t": 160,
+     "title": "Beyond the basic logs"
+    },
+    {
+     "t": 216,
+     "title": "Real-world investigation tips"
+    },
+    {
+     "t": 284,
+     "title": "How to start learning"
+    },
+    {
+     "t": 360,
+     "title": "Practice and conclusion"
+    }
+   ]
+  },
+  {
+   "id": "5FVjQhjj80s",
+   "week": 1,
+   "kind": "deep",
+   "topic": "Windows logs",
+   "reason": "Walks through the fields analysts actually read in Windows events, with chapters.",
+   "title": "Windows Event Logs: The 7 Things a SOC Analyst Reads",
+   "creator": "Infosec Wizard",
+   "duration": "11:55",
+   "published": "20260708",
+   "url": "https://www.youtube.com/watch?v=5FVjQhjj80s",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Why Windows Event Logs overwhelm beginners"
+    },
+    {
+     "t": 33,
+     "title": "The handful of logs that actually matter"
+    },
+    {
+     "t": 72,
+     "title": "Week 2 of the free Zero to SOC Analyst course"
+    },
+    {
+     "t": 95,
+     "title": "Why SOC analysts should learn Windows first"
+    },
+    {
+     "t": 186,
+     "title": "Windows log channels: Security, System, Application, PowerShell"
+    },
+    {
+     "t": 238,
+     "title": "From channels to categories of activity"
+    },
+    {
+     "t": 271,
+     "title": "Authentication: who logged in, and from where"
+    },
+    {
+     "t": 303,
+     "title": "Process execution: what ran and what launched it"
+    },
+    {
+     "t": 337,
+     "title": "PowerShell activity"
+    },
+    {
+     "t": 379,
+     "title": "Network connections, DNS, and file shares"
+    },
+    {
+     "t": 416,
+     "title": "Account and group changes"
+    },
+    {
+     "t": 448,
+     "title": "Persistence: services and scheduled tasks"
+    },
+    {
+     "t": 484,
+     "title": "File and registry changes (and USB)"
+    },
+    {
+     "t": 515,
+     "title": "Learn normal before you hunt threats"
+    }
+   ]
+  },
+  {
+   "id": "6GQv_ZPvb-I",
+   "week": 1,
+   "kind": "intro",
+   "topic": "Windows logs",
+   "reason": "Quick tour of high-value Event IDs (4624/4625/4688 etc.).",
+   "title": "10 Windows Event IDs Every SOC Analyst Must Know | SOC Essentials",
+   "creator": "Cyber Shield",
+   "duration": "6:19",
+   "published": "20260824",
+   "url": "https://www.youtube.com/watch?v=6GQv_ZPvb-I",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "3CiRs6WaWaU",
+   "week": 1,
+   "kind": "intro",
+   "topic": "Splunk",
+   "reason": "Beginner Splunk install + first searches in a security context.",
+   "title": "Splunk Tutorial for Beginners (Cyber Security Tools)",
+   "creator": "Jon Good",
+   "duration": "12:22",
+   "published": "20221010",
+   "url": "https://www.youtube.com/watch?v=3CiRs6WaWaU",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Splunk Basics Introduction"
+    },
+    {
+     "t": 37,
+     "title": "Why learn Splunk?"
+    },
+    {
+     "t": 123,
+     "title": "Splunk Installation"
+    },
+    {
+     "t": 230,
+     "title": "Configure Logs for Ingestion"
+    },
+    {
+     "t": 265,
+     "title": "Basic Splunk Search"
+    },
+    {
+     "t": 402,
+     "title": "Create Table in Splunk"
+    },
+    {
+     "t": 445,
+     "title": "Create Dashboard in Splunk"
+    },
+    {
+     "t": 595,
+     "title": "Why Dashboards Are Useful"
+    },
+    {
+     "t": 668,
+     "title": "Helpful Resource for Windows"
+    },
+    {
+     "t": 694,
+     "title": "Question of the Day"
+    },
+    {
+     "t": 702,
+     "title": "Final Thoughts"
+    }
+   ]
+  },
+  {
+   "id": "5U8FSgc47Js",
+   "week": 1,
+   "kind": "intro",
+   "topic": "Splunk",
+   "reason": "Alternative beginner walkthrough of the Splunk UI and searching.",
+   "title": "Splunk Basics Tutorial for Beginners | Cyber Security",
+   "creator": "Tech with Jono",
+   "duration": "13:46",
+   "published": "20231029",
+   "url": "https://www.youtube.com/watch?v=5U8FSgc47Js",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "-SXddlIZkUs",
+   "week": 1,
+   "kind": "deep",
+   "topic": "Splunk",
+   "reason": "Longer hands-on session; good motivation and lab setup ideas.",
+   "title": "You need to learn Splunk in 2026",
+   "creator": "David Bombal",
+   "duration": "35:08",
+   "published": "20260301",
+   "url": "https://www.youtube.com/watch?v=-SXddlIZkUs",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Coming up"
+    },
+    {
+     "t": 47,
+     "title": "James' background"
+    },
+    {
+     "t": 96,
+     "title": "Splunk basics // What is Splunk?"
+    },
+    {
+     "t": 257,
+     "title": "Splunk demo"
+    },
+    {
+     "t": 455,
+     "title": "How Splunk analyses the data"
+    },
+    {
+     "t": 613,
+     "title": "Bringing in raw data"
+    },
+    {
+     "t": 742,
+     "title": "Splunk demo continued"
+    },
+    {
+     "t": 1298,
+     "title": "Dark Mode funny story"
+    },
+    {
+     "t": 1345,
+     "title": "Splunk demo continued"
+    },
+    {
+     "t": 1452,
+     "title": "The toilet story"
+    },
+    {
+     "t": 1676,
+     "title": "Modern Splunk dashboard demo"
+    },
+    {
+     "t": 1845,
+     "title": "AI Canvas demo"
+    },
+    {
+     "t": 2093,
+     "title": "Conclusion"
+    }
+   ]
+  },
+  {
+   "id": "GWl-TuAAF-k",
+   "week": 1,
+   "kind": "intro",
+   "topic": "SPL",
+   "reason": "Official Splunk How-To on basic searching syntax.",
+   "title": "Basic Searching in Splunk Enterprise",
+   "creator": "Splunk How-To",
+   "duration": "8:05",
+   "published": "20220822",
+   "url": "https://www.youtube.com/watch?v=GWl-TuAAF-k",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "<Untitled Chapter 1>"
+    },
+    {
+     "t": 89,
+     "title": "Limiting Search by Time"
+    },
+    {
+     "t": 102,
+     "title": "Send the Search to Splunk"
+    },
+    {
+     "t": 139,
+     "title": "Search for a Field Value Pair"
+    },
+    {
+     "t": 224,
+     "title": "Syntax Highlighting"
+    }
+   ]
+  },
+  {
+   "id": "mmbUxclpgAU",
+   "week": 1,
+   "kind": "demo",
+   "topic": "SPL",
+   "reason": "Hands-on SPL investigation (TryHackMe room walkthrough) with 27 chapters.",
+   "title": "Splunk Processing Language For Cybersecurity Investigations - TryHackMe Exploring SPL",
+   "creator": "CYBERWOX",
+   "duration": "43:14",
+   "published": "20240304",
+   "url": "https://www.youtube.com/watch?v=mmbUxclpgAU",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 42,
+     "title": "Splunk"
+    },
+    {
+     "t": 89,
+     "title": "The Search & Reporting App"
+    },
+    {
+     "t": 180,
+     "title": "Search History"
+    },
+    {
+     "t": 264,
+     "title": "Data Summary"
+    },
+    {
+     "t": 321,
+     "title": "Field Sidebar"
+    },
+    {
+     "t": 620,
+     "title": "Splunk Processing Language"
+    },
+    {
+     "t": 914,
+     "title": "Wild Card"
+    },
+    {
+     "t": 1134,
+     "title": "Filtering Results in SPL"
+    },
+    {
+     "t": 1171,
+     "title": "Fields Command"
+    },
+    {
+     "t": 1273,
+     "title": "Search Command"
+    },
+    {
+     "t": 1327,
+     "title": "Dedup Command"
+    },
+    {
+     "t": 1415,
+     "title": "Rename Command"
+    },
+    {
+     "t": 1573,
+     "title": "Structuring Search Results"
+    }
+   ]
+  },
+  {
+   "id": "8SPvU4-lDH8",
+   "week": 1,
+   "kind": "deep",
+   "topic": "SPL",
+   "reason": "Focused on stats vs timechart, the two most-used reporting commands.",
+   "title": "Stats and timechart commands in Splunk",
+   "creator": "Chanel7",
+   "duration": "11:09",
+   "published": "20230729",
+   "url": "https://www.youtube.com/watch?v=8SPvU4-lDH8",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to Splunk"
+    },
+    {
+     "t": 66,
+     "title": "The stats command"
+    },
+    {
+     "t": 456,
+     "title": "The time chart command"
+    }
+   ]
+  },
+  {
+   "id": "uQUAvY5M3RU",
+   "week": 1,
+   "kind": "demo",
+   "topic": "Splunk dashboards",
+   "reason": "Official Splunk How-To on building dashboards.",
+   "title": "Creating Dashboards in Splunk Enterprise",
+   "creator": "Splunk How-To",
+   "duration": "12:43",
+   "published": "20220826",
+   "url": "https://www.youtube.com/watch?v=uQUAvY5M3RU",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 38,
+     "title": "Creating a Visualization"
+    },
+    {
+     "t": 81,
+     "title": "Creating Multiple Visualizations"
+    },
+    {
+     "t": 305,
+     "title": "Creating a New Dashboard"
+    },
+    {
+     "t": 471,
+     "title": "Customizing the Dashboard"
+    },
+    {
+     "t": 563,
+     "title": "Configuring Data Sources"
+    }
+   ]
+  },
+  {
+   "id": "2cX-Nv0geEY",
+   "week": 1,
+   "kind": "demo",
+   "topic": "Splunk lab",
+   "reason": "Builds a free home lab with BOTSv3: dashboards, alerts, queries.",
+   "title": "Splunk for Beginners: FREE Security Lab with Botsv3 Dataset (Dashboards, Alerts & Queries!)",
+   "creator": "Hoplite Security",
+   "duration": "14:13",
+   "published": "20250419",
+   "url": "https://www.youtube.com/watch?v=2cX-Nv0geEY",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Splunk installation"
+    },
+    {
+     "t": 42,
+     "title": "Setting up the data set"
+    },
+    {
+     "t": 112,
+     "title": "Searching security logs"
+    },
+    {
+     "t": 222,
+     "title": "Analyzing data with commands"
+    },
+    {
+     "t": 342,
+     "title": "Building interactive visuals"
+    },
+    {
+     "t": 591,
+     "title": "Setting up alerts"
+    }
+   ]
+  },
+  {
+   "id": "RXDbir6B5mE",
+   "week": 1,
+   "kind": "demo",
+   "topic": "Splunk lab",
+   "reason": "Full BOTSv3 walkthrough; use chapters to check your own answers.",
+   "title": "Splunk BOTS - Boss Of The SOC (v3) Walkthrough & Analysis",
+   "creator": "cwo1010",
+   "duration": "1:31:56",
+   "published": "20200802",
+   "url": "https://www.youtube.com/watch?v=RXDbir6B5mE",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 285,
+     "title": "AWS IAM Analysis"
+    },
+    {
+     "t": 663,
+     "title": "AWS MFA Alerts"
+    },
+    {
+     "t": 1203,
+     "title": "Web Server Hardware"
+    },
+    {
+     "t": 1335,
+     "title": "S3 Bucket Access"
+    },
+    {
+     "t": 1607,
+     "title": "S3 Data Exfiltration"
+    },
+    {
+     "t": 2076,
+     "title": "Coin Mining Analysis"
+    },
+    {
+     "t": 2495,
+     "title": "Auto Scaling Investigation"
+    },
+    {
+     "t": 3168,
+     "title": "Endpoint Threat Analysis"
+    },
+    {
+     "t": 3930,
+     "title": "Threat Severity and Defeat"
+    },
+    {
+     "t": 4261,
+     "title": "OS and Host Identification"
+    },
+    {
+     "t": 4561,
+     "title": "Leaked Credential Analysis"
+    }
+   ]
+  },
+  {
+   "id": "xaqiPXL6tz0",
+   "week": 1,
+   "kind": "intro",
+   "topic": "Sentinel",
+   "reason": "John Savill's concise overview of what Sentinel does.",
+   "title": "Functionality and Usage of Microsoft Sentinel - AZ-900 Certification Course",
+   "creator": "John Savill's Technical Training",
+   "duration": "9:36",
+   "published": "20220102",
+   "url": "https://www.youtube.com/watch?v=xaqiPXL6tz0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 12,
+     "title": "Microsoft Sentinel"
+    },
+    {
+     "t": 219,
+     "title": "Connectors"
+    },
+    {
+     "t": 321,
+     "title": "Intelligence"
+    }
+   ]
+  },
+  {
+   "id": "Hc9Pyh3JT3U",
+   "week": 1,
+   "kind": "demo",
+   "topic": "Sentinel",
+   "reason": "Builds a Sentinel lab in Azure. Watch the cost warning before following along.",
+   "title": "Build a SIEM in Azure (Microsoft Sentinel Lab Tutorial for Beginners)",
+   "creator": "CyberMax",
+   "duration": "9:52",
+   "published": "20260324",
+   "url": "https://www.youtube.com/watch?v=Hc9Pyh3JT3U",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Setting up the workspace"
+    },
+    {
+     "t": 77,
+     "title": "Enabling Microsoft Sentinel"
+    },
+    {
+     "t": 144,
+     "title": "Configuring Entra ID logs"
+    },
+    {
+     "t": 244,
+     "title": "Testing log collection"
+    },
+    {
+     "t": 337,
+     "title": "Verifying data in logs"
+    },
+    {
+     "t": 434,
+     "title": "Creating detection rules"
+    }
+   ]
+  },
+  {
+   "id": "L1Av7vlrhkU",
+   "week": 1,
+   "kind": "deep",
+   "topic": "KQL",
+   "reason": "Comprehensive KQL course for security (32 chapters) - use chapters, not all at once.",
+   "title": "KQL For Beginners | Kusto Query Language (Cybersecurity 2026)",
+   "creator": "Josh Madakor",
+   "duration": "1:57:28",
+   "published": "20260212",
+   "url": "https://www.youtube.com/watch?v=L1Av7vlrhkU",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 29,
+     "title": "Why Learn KQL"
+    },
+    {
+     "t": 118,
+     "title": "Course Overview"
+    },
+    {
+     "t": 230,
+     "title": "Accessing the Environment"
+    },
+    {
+     "t": 363,
+     "title": "What Are Logs"
+    },
+    {
+     "t": 617,
+     "title": "How Logs Are Stored"
+    },
+    {
+     "t": 783,
+     "title": "Tables Explained"
+    },
+    {
+     "t": 911,
+     "title": "Querying Logs and KQL Practice"
+    },
+    {
+     "t": 1182,
+     "title": "Filtering with KQL"
+    },
+    {
+     "t": 2283,
+     "title": "Counting and Summarizing Logs"
+    },
+    {
+     "t": 2964,
+     "title": "Threat Hunt Intro"
+    },
+    {
+     "t": 3127,
+     "title": "Flag 1 Initial Access - Remote Source"
+    },
+    {
+     "t": 3387,
+     "title": "Flag 2 Initial Access - Compromised Account"
+    },
+    {
+     "t": 3433,
+     "title": "Flag 3 Discovery - Network Recon"
+    }
+   ]
+  },
+  {
+   "id": "Wjd9o97BIXo",
+   "week": 1,
+   "kind": "intro",
+   "topic": "KQL",
+   "reason": "Official Microsoft Security short on KQL for advanced hunting.",
+   "title": "KQL Basics for Advanced Hunting in Microsoft Defender",
+   "creator": "Microsoft Security",
+   "duration": "5:56",
+   "published": "20260924",
+   "url": "https://www.youtube.com/watch?v=Wjd9o97BIXo",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to KQL"
+    },
+    {
+     "t": 33,
+     "title": "Accessing the query editor"
+    },
+    {
+     "t": 67,
+     "title": "Understanding KQL syntax"
+    },
+    {
+     "t": 91,
+     "title": "Exploring data schemas"
+    },
+    {
+     "t": 157,
+     "title": "Defining variables with let"
+    },
+    {
+     "t": 191,
+     "title": "Counting events"
+    },
+    {
+     "t": 205,
+     "title": "Sorting and filtering data"
+    },
+    {
+     "t": 230,
+     "title": "Advanced sorting techniques"
+    },
+    {
+     "t": 258,
+     "title": "Projecting query columns"
+    },
+    {
+     "t": 291,
+     "title": "Filtering with where"
+    },
+    {
+     "t": 317,
+     "title": "Continuing your KQL learning"
+    }
+   ]
+  },
+  {
+   "id": "3DHcnk9obfk",
+   "week": 1,
+   "kind": "deep",
+   "topic": "KQL",
+   "reason": "Official Microsoft Learn SC-200 episode on KQL in Sentinel.",
+   "title": "Create queries in Microsoft Sentinel using Kusto Query Language (KQL) | SC-200 | Episode 6",
+   "creator": "Microsoft Learn",
+   "duration": "47:03",
+   "published": "20260504",
+   "url": "https://www.youtube.com/watch?v=3DHcnk9obfk",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "4VezNFqMnpg",
+   "week": 1,
+   "kind": "intro",
+   "topic": "KQL",
+   "reason": "First episode of a structured beginner KQL series.",
+   "title": "1. Kusto Query Language | KQL | Beginner Series Overview",
+   "creator": "Ten Minute KQL",
+   "duration": "9:18",
+   "published": "20230608",
+   "url": "https://www.youtube.com/watch?v=4VezNFqMnpg",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 71,
+     "title": "KQL Overview"
+    },
+    {
+     "t": 220,
+     "title": "WORM Language Explanation"
+    },
+    {
+     "t": 253,
+     "title": "KQL Beginner Series Description"
+    },
+    {
+     "t": 266,
+     "title": "KQL Intermediate / Advanced / Beyond KQL / Query Analysis Series Description"
+    },
+    {
+     "t": 466,
+     "title": "OPSEC Disclaimer"
+    }
+   ]
+  },
+  {
+   "id": "Yxv1suJYMI8",
+   "week": 1,
+   "kind": "intro",
+   "topic": "MITRE ATT&CK",
+   "reason": "Official MITRE explainer of the framework.",
+   "title": "MITRE ATT&CK® Framework",
+   "creator": "mitrecorp (The MITRE Corporation)",
+   "duration": "3:42",
+   "published": "20210125",
+   "url": "https://www.youtube.com/watch?v=Yxv1suJYMI8",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 48,
+     "title": "ATTCK Framework"
+    },
+    {
+     "t": 100,
+     "title": "Understanding Attack"
+    },
+    {
+     "t": 118,
+     "title": "Detecting Attack"
+    },
+    {
+     "t": 132,
+     "title": "Attack Library"
+    },
+    {
+     "t": 169,
+     "title": "How the Framework Can Help"
+    },
+    {
+     "t": 183,
+     "title": "The MITRE Community"
+    }
+   ]
+  },
+  {
+   "id": "8Q6fts0KJ4o",
+   "week": 1,
+   "kind": "intro",
+   "topic": "MITRE ATT&CK",
+   "reason": "How to apply ATT&CK practically instead of memorizing it.",
+   "title": "How to Actually Use MITRE ATT&CK as a Beginner (Not Just Memorize It)",
+   "creator": "MyDFIR",
+   "duration": "6:41",
+   "published": "20260407",
+   "url": "https://www.youtube.com/watch?v=8Q6fts0KJ4o",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 51,
+     "title": "What is MITREATTCK"
+    },
+    {
+     "t": 112,
+     "title": "Why should you care"
+    },
+    {
+     "t": 266,
+     "title": "Practice"
+    }
+   ]
+  },
+  {
+   "id": "LCec9K0aAkM",
+   "week": 1,
+   "kind": "deep",
+   "topic": "MITRE ATT&CK",
+   "reason": "HackerSploit deep dive into matrices, techniques and Navigator.",
+   "title": "Introduction To The MITRE ATT&CK Framework",
+   "creator": "HackerSploit",
+   "duration": "35:47",
+   "published": "20240718",
+   "url": "https://www.youtube.com/watch?v=LCec9K0aAkM",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to MITRE ATT&CK"
+    },
+    {
+     "t": 92,
+     "title": "Understanding the framework"
+    },
+    {
+     "t": 307,
+     "title": "Applying TTPs in red teaming"
+    },
+    {
+     "t": 487,
+     "title": "TTP breakdown and navigation"
+    },
+    {
+     "t": 787,
+     "title": "Benefits for red and blue teams"
+    },
+    {
+     "t": 967,
+     "title": "Website walkthrough and demo"
+    },
+    {
+     "t": 1701,
+     "title": "Matrix and environment types"
+    },
+    {
+     "t": 1896,
+     "title": "Technique analysis and summary"
+    }
+   ]
+  },
+  {
+   "id": "V1QjKMAFKj8",
+   "week": 1,
+   "kind": "intro",
+   "topic": "Detection engineering",
+   "reason": "Short, current explainer of the detection engineering discipline.",
+   "title": "Detection Engineering Explained in Under 10 Minutes",
+   "creator": "CurlyExplains",
+   "duration": "9:08",
+   "published": "20261121",
+   "url": "https://www.youtube.com/watch?v=V1QjKMAFKj8",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Is no alert good news? Logs, rules and alerts"
+    },
+    {
+     "t": 124,
+     "title": "The behaviour: Word starts a command shell"
+    },
+    {
+     "t": 204,
+     "title": "Is the data even there?"
+    },
+    {
+     "t": 252,
+     "title": "Write the rule in Sigma"
+    },
+    {
+     "t": 304,
+     "title": "Test it: replay an attack and a normal day"
+    },
+    {
+     "t": 395,
+     "title": "Tune it: false positives and alert fatigue"
+    },
+    {
+     "t": 488,
+     "title": "Limits and recap"
+    }
+   ]
+  },
+  {
+   "id": "KfNggeXWDeY",
+   "week": 1,
+   "kind": "deep",
+   "topic": "Detection engineering",
+   "reason": "RSAC talk on tools, process and metrics - strong interview material.",
+   "title": "A Blueprint for Detection Engineering: Tools, Processes, and Metrics",
+   "creator": "RSAC Cybersecurity",
+   "duration": "34:19",
+   "published": "20240610",
+   "url": "https://www.youtube.com/watch?v=KfNggeXWDeY",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to detection"
+    },
+    {
+     "t": 60,
+     "title": "The problem and origins"
+    },
+    {
+     "t": 194,
+     "title": "Defining detection engineering"
+    },
+    {
+     "t": 337,
+     "title": "Core components"
+    },
+    {
+     "t": 443,
+     "title": "The engineering process"
+    },
+    {
+     "t": 644,
+     "title": "Tooling and automation"
+    },
+    {
+     "t": 865,
+     "title": "Implementing the process"
+    },
+    {
+     "t": 1003,
+     "title": "Simulation methodologies"
+    },
+    {
+     "t": 1260,
+     "title": "Data curation and testing"
+    },
+    {
+     "t": 1463,
+     "title": "Metrics and reporting"
+    },
+    {
+     "t": 1600,
+     "title": "Lifecycle and maintenance"
+    },
+    {
+     "t": 1782,
+     "title": "Lessons and maturity"
+    },
+    {
+     "t": 1998,
+     "title": "Resources and conclusion"
+    }
+   ]
+  },
+  {
+   "id": "nQrLMMDLExw",
+   "week": 1,
+   "kind": "deep",
+   "topic": "Detection engineering",
+   "reason": "Crash course covering the detection lifecycle end to end.",
+   "title": "Detection Engineering Crash Course",
+   "creator": "Rajneesh Gupta",
+   "duration": "30:12",
+   "published": "20260804",
+   "url": "https://www.youtube.com/watch?v=nQrLMMDLExw",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to detection"
+    },
+    {
+     "t": 84,
+     "title": "What is detection engineering"
+    },
+    {
+     "t": 266,
+     "title": "Why detection matters"
+    },
+    {
+     "t": 324,
+     "title": "Detection engineering workflow"
+    },
+    {
+     "t": 550,
+     "title": "Understanding sigma rules"
+    },
+    {
+     "t": 709,
+     "title": "Lab 1: Hands-on with Sigma"
+    },
+    {
+     "t": 1303,
+     "title": "Lab 2: Detection with Splunk"
+    },
+    {
+     "t": 1544,
+     "title": "Lab 3: Detection with Wazuh"
+    }
+   ]
+  },
+  {
+   "id": "WI3C3stHtcI",
+   "week": 1,
+   "kind": "demo",
+   "topic": "Sigma",
+   "reason": "John Hammond hunts with Sigma rules hands-on.",
+   "title": "Hunting for Hackers with Sigma Rules",
+   "creator": "John Hammond",
+   "duration": "26:47",
+   "published": "20231013",
+   "url": "https://www.youtube.com/watch?v=WI3C3stHtcI",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to sigma"
+    },
+    {
+     "t": 65,
+     "title": "Sigma architecture"
+    },
+    {
+     "t": 178,
+     "title": "Industry use cases"
+    },
+    {
+     "t": 301,
+     "title": "Syntax and rule creation"
+    },
+    {
+     "t": 692,
+     "title": "Advanced rule development"
+    },
+    {
+     "t": 1040,
+     "title": "Converting rules"
+    },
+    {
+     "t": 1184,
+     "title": "Testing with aurora"
+    },
+    {
+     "t": 1347,
+     "title": "Detection engineering tips"
+    },
+    {
+     "t": 1503,
+     "title": "Resources and wrap up"
+    }
+   ]
+  },
+  {
+   "id": "h8-Mnjq6EsU",
+   "week": 1,
+   "kind": "intro",
+   "topic": "Sigma",
+   "reason": "Two-minute Sigma rule structure refresher.",
+   "title": "Write a Sigma rule in 120 seconds",
+   "creator": "SOC Prime",
+   "duration": "2:00",
+   "published": "20230818",
+   "url": "https://www.youtube.com/watch?v=h8-Mnjq6EsU",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "YM3UWuvIJyc",
+   "week": 1,
+   "kind": "intro",
+   "topic": "Splunk",
+   "reason": "Official Splunk 'Getting Started' video (kept from the original Cyber Academy build).",
+   "title": "Grey's Academy 101: Getting Started with Splunk",
+   "creator": "Splunk",
+   "duration": "1:09:13",
+   "published": "20211008",
+   "url": "https://www.youtube.com/watch?v=YM3UWuvIJyc",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 658,
+     "title": "Getting Started"
+    },
+    {
+     "t": 812,
+     "title": "Uploading Data"
+    },
+    {
+     "t": 1248,
+     "title": "New Search"
+    },
+    {
+     "t": 1618,
+     "title": "Search with Fields"
+    },
+    {
+     "t": 1963,
+     "title": "Start a New Search"
+    },
+    {
+     "t": 2213,
+     "title": "Machine Learning Toolkit"
+    },
+    {
+     "t": 2426,
+     "title": "Running a Search"
+    },
+    {
+     "t": 2638,
+     "title": "Search Syntax"
+    },
+    {
+     "t": 2883,
+     "title": "eval"
+    },
+    {
+     "t": 3078,
+     "title": "visualizations"
+    },
+    {
+     "t": 3328,
+     "title": "dashboards"
+    }
+   ]
+  },
+  {
+   "id": "j8kvBQrjOjs",
+   "week": 4,
+   "kind": "intro",
+   "topic": "GCP IAM",
+   "reason": "Google Cloud Tech interactive IAM explainer (kept from the original build).",
+   "title": "What is IAM? #IAM #InteractiveTutorial",
+   "creator": "Google Cloud Tech",
+   "duration": "0:50",
+   "published": "20230406",
+   "url": "https://www.youtube.com/watch?v=j8kvBQrjOjs",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "kTp5xUtcalw",
+   "week": 11,
+   "kind": "deep",
+   "topic": "Docker/Kubernetes",
+   "reason": "freeCodeCamp full hands-on Docker and Kubernetes course (kept from the original build).",
+   "title": "Docker Containers and Kubernetes Fundamentals – Full Hands-On Course",
+   "creator": "freeCodeCamp.org",
+   "duration": "5:56:36",
+   "published": "20221012",
+   "url": "https://www.youtube.com/watch?v=kTp5xUtcalw",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 302,
+     "title": "Introduction to MicroServices"
+    },
+    {
+     "t": 836,
+     "title": "Welcome to Cloud Native!"
+    },
+    {
+     "t": 1381,
+     "title": "Introduction to Containers"
+    },
+    {
+     "t": 3281,
+     "title": "Visual Studio Code"
+    },
+    {
+     "t": 4023,
+     "title": "Persisting Data"
+    },
+    {
+     "t": 4623,
+     "title": "Docker Compose"
+    },
+    {
+     "t": 6438,
+     "title": "Container Registries"
+    },
+    {
+     "t": 7018,
+     "title": "Kubernetes Concepts"
+    },
+    {
+     "t": 8438,
+     "title": "Namespaces"
+    },
+    {
+     "t": 8927,
+     "title": "Nodes"
+    },
+    {
+     "t": 9516,
+     "title": "Pods"
+    },
+    {
+     "t": 10860,
+     "title": "Selectors"
+    },
+    {
+     "t": 11271,
+     "title": "Multi Container Pods"
+    }
+   ]
+  },
+  {
+   "id": "z503nLsfe5s",
+   "week": 7,
+   "kind": "intro",
+   "topic": "DDoS",
+   "reason": "IBM Technology 4-minute DDoS explainer.",
+   "title": "What is a DDoS Attack?",
+   "creator": "IBM Technology",
+   "duration": "3:52",
+   "published": "20190502",
+   "url": "https://www.youtube.com/watch?v=z503nLsfe5s",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 23,
+     "title": "What can a DDoS attack do"
+    },
+    {
+     "t": 53,
+     "title": "Normal traffic flow"
+    },
+    {
+     "t": 92,
+     "title": "How does it happen"
+    },
+    {
+     "t": 129,
+     "title": "Botnets"
+    }
+   ]
+  },
+  {
+   "id": "ilhGh9CEIwM",
+   "week": 7,
+   "kind": "intro",
+   "topic": "DDoS",
+   "reason": "Animated explanation of how DDoS works and botnets.",
+   "title": "DDoS Attack Explained",
+   "creator": "PowerCert Animated Videos",
+   "duration": "5:42",
+   "published": "20171126",
+   "url": "https://www.youtube.com/watch?v=ilhGh9CEIwM",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 42,
+     "title": "Example"
+    },
+    {
+     "t": 91,
+     "title": "DOS Attack"
+    },
+    {
+     "t": 145,
+     "title": "Multiple Sources"
+    },
+    {
+     "t": 194,
+     "title": "How it Works"
+    },
+    {
+     "t": 288,
+     "title": "Why People Do DDoS Attacks"
+    }
+   ]
+  },
+  {
+   "id": "gktp5tGP_6U",
+   "week": 7,
+   "kind": "deep",
+   "topic": "DDoS",
+   "reason": "LearnCantrill: DDoS types including amplification, with chapters.",
+   "title": "What is a DDoS attack?",
+   "creator": "LearnCantrill",
+   "duration": "14:38",
+   "published": "20220528",
+   "url": "https://www.youtube.com/watch?v=gktp5tGP_6U",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "DDoS attacks overview"
+    },
+    {
+     "t": 92,
+     "title": "Types of DDoS attacks"
+    },
+    {
+     "t": 231,
+     "title": "Normal application workflow"
+    },
+    {
+     "t": 327,
+     "title": "Application layer attacks"
+    },
+    {
+     "t": 457,
+     "title": "Protocol-based attacks"
+    },
+    {
+     "t": 631,
+     "title": "Volumetric amplification"
+    },
+    {
+     "t": 771,
+     "title": "Mitigation and conclusion"
+    }
+   ]
+  },
+  {
+   "id": "-9YzrRCzaKM",
+   "week": 7,
+   "kind": "deep",
+   "topic": "DDoS",
+   "reason": "Official AWS session on Shield and WAF DDoS protection.",
+   "title": "DDoS Protection on AWS with AWS Shield and AWS WAF | Amazon Web Services",
+   "creator": "Amazon Web Services",
+   "duration": "14:34",
+   "published": "20240524",
+   "url": "https://www.youtube.com/watch?v=-9YzrRCzaKM",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to DDoS"
+    },
+    {
+     "t": 36,
+     "title": "What is a DDoS attack"
+    },
+    {
+     "t": 103,
+     "title": "Network layer attacks"
+    },
+    {
+     "t": 198,
+     "title": "Application layer attacks"
+    },
+    {
+     "t": 348,
+     "title": "AWS Shield features"
+    },
+    {
+     "t": 562,
+     "title": "AWS WAF functionality"
+    },
+    {
+     "t": 794,
+     "title": "Integrating Shield and WAF"
+    }
+   ]
+  },
+  {
+   "id": "kjs3KZtFeTM",
+   "week": 7,
+   "kind": "deep",
+   "topic": "DDoS",
+   "reason": "Cloudflare talk on defending from DDoS (2016 - fundamentals still apply).",
+   "title": "Defending from DDoS Attacks - Cloudflare",
+   "creator": "Cloudflare",
+   "duration": "25:50",
+   "published": "20160323",
+   "url": "https://www.youtube.com/watch?v=kjs3KZtFeTM",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Denial of service (DoS)"
+    },
+    {
+     "t": 13,
+     "title": "Unique view"
+    },
+    {
+     "t": 56,
+     "title": "DoS attempts daily"
+    },
+    {
+     "t": 79,
+     "title": "Defending from DoS is hard"
+    },
+    {
+     "t": 128,
+     "title": "Attack surface"
+    },
+    {
+     "t": 244,
+     "title": "BGP null routing"
+    },
+    {
+     "t": 277,
+     "title": "Application integration"
+    },
+    {
+     "t": 343,
+     "title": "High volume packet flood"
+    },
+    {
+     "t": 362,
+     "title": "UDP DNS flood"
+    },
+    {
+     "t": 373,
+     "title": "Sad DNS server"
+    },
+    {
+     "t": 436,
+     "title": "1 in 10K packets"
+    },
+    {
+     "t": 447,
+     "title": "Packet characteristics"
+    },
+    {
+     "t": 491,
+     "title": "Payload matching with BPF"
+    },
+    {
+     "t": 521,
+     "title": "BPF bytecode"
+    }
+   ]
+  },
+  {
+   "id": "5sFu3JUMwvA",
+   "week": 7,
+   "kind": "demo",
+   "topic": "DDoS",
+   "reason": "Official Cloudflare demo of web DDoS protection.",
+   "title": "Cloudflare DDoS Web Protection Demo",
+   "creator": "Cloudflare",
+   "duration": "1:44",
+   "published": "20250328",
+   "url": "https://www.youtube.com/watch?v=5sFu3JUMwvA",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "GjR4p7ajR74",
+   "week": 2,
+   "kind": "demo",
+   "topic": "CrowdStrike",
+   "reason": "Official CrowdStrike demo of the Falcon console.",
+   "title": "See Falcon Endpoint Security in Action",
+   "creator": "CrowdStrike",
+   "duration": "4:14",
+   "published": "20250208",
+   "url": "https://www.youtube.com/watch?v=GjR4p7ajR74",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Platform introduction"
+    },
+    {
+     "t": 37,
+     "title": "Adversary profile"
+    },
+    {
+     "t": 64,
+     "title": "Attack simulation"
+    },
+    {
+     "t": 91,
+     "title": "Detection and investigation"
+    },
+    {
+     "t": 130,
+     "title": "Using Charlotte AI"
+    },
+    {
+     "t": 175,
+     "title": "Response and remediation"
+    },
+    {
+     "t": 235,
+     "title": "Conclusion"
+    }
+   ]
+  },
+  {
+   "id": "pSHAANTfIm0",
+   "week": 2,
+   "kind": "demo",
+   "topic": "Defender XDR",
+   "reason": "Official walkthrough of incident handling in Defender XDR.",
+   "title": "How to manage incidents - Microsoft Defender XDR",
+   "creator": "Microsoft Security",
+   "duration": "5:26",
+   "published": "20241112",
+   "url": "https://www.youtube.com/watch?v=pSHAANTfIm0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Incident dashboard overview"
+    },
+    {
+     "t": 51,
+     "title": "Analyzing the attack story"
+    },
+    {
+     "t": 113,
+     "title": "Reviewing alerts and assets"
+    },
+    {
+     "t": 163,
+     "title": "Investigation and evidence"
+    },
+    {
+     "t": 216,
+     "title": "Incident summary and mapping"
+    },
+    {
+     "t": 273,
+     "title": "Resolving the incident"
+    }
+   ]
+  },
+  {
+   "id": "8gCUtYEpTe8",
+   "week": 2,
+   "kind": "deep",
+   "topic": "Defender XDR",
+   "reason": "Microsoft Learn SC-200 episode on Defender XDR.",
+   "title": "Mitigate threats using Microsoft Defender XDR | SC-200 | Episode 1",
+   "creator": "Microsoft Learn",
+   "duration": "52:51",
+   "published": "20260504",
+   "url": "https://www.youtube.com/watch?v=8gCUtYEpTe8",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "55GaIolVVqI",
+   "week": 2,
+   "kind": "intro",
+   "topic": "EDR",
+   "reason": "IBM explainer of what EDR does.",
+   "title": "What is Endpoint Detection and Response (EDR)?",
+   "creator": "IBM Technology",
+   "duration": "5:33",
+   "published": "20230426",
+   "url": "https://www.youtube.com/watch?v=55GaIolVVqI",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 42,
+     "title": "Collect Security Data"
+    },
+    {
+     "t": 80,
+     "title": "Detect and Respond"
+    },
+    {
+     "t": 167,
+     "title": "Forensic Investigation"
+    },
+    {
+     "t": 205,
+     "title": "Reporting"
+    }
+   ]
+  },
+  {
+   "id": "9Pk2J_5qnlk",
+   "week": 3,
+   "kind": "intro",
+   "topic": "AWS IAM",
+   "reason": "Official AWS Developers IAM primer.",
+   "title": "Learn AWS IAM in less than 10 minutes",
+   "creator": "AWS Developers",
+   "duration": "9:03",
+   "published": "20260520",
+   "url": "https://www.youtube.com/watch?v=9Pk2J_5qnlk",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "The error every beginner hits"
+    },
+    {
+     "t": 88,
+     "title": "What is IAM? (The Bouncer analogy)"
+    },
+    {
+     "t": 131,
+     "title": "Users, Roles & Policies"
+    },
+    {
+     "t": 164,
+     "title": "Roles = Temporary credentials (Visitor Pass)"
+    },
+    {
+     "t": 223,
+     "title": "Policies = Permission slips (JSON)"
+    },
+    {
+     "t": 274,
+     "title": "Least Privilege explained"
+    },
+    {
+     "t": 360,
+     "title": "IAM Access Analyzer"
+    },
+    {
+     "t": 383,
+     "title": "New account setup checklist"
+    },
+    {
+     "t": 484,
+     "title": "Never put access keys in code"
+    },
+    {
+     "t": 517,
+     "title": "One takeaway"
+    }
+   ]
+  },
+  {
+   "id": "_ZCTvmaPgao",
+   "week": 3,
+   "kind": "deep",
+   "topic": "AWS IAM",
+   "reason": "Core IAM concepts: users, roles, policies, evaluation.",
+   "title": "AWS IAM Core Concepts You NEED to Know",
+   "creator": "Be A Better Dev",
+   "duration": "21:40",
+   "published": "20210909",
+   "url": "https://www.youtube.com/watch?v=_ZCTvmaPgao",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 25,
+     "title": "What is IAM"
+    },
+    {
+     "t": 125,
+     "title": "Example"
+    },
+    {
+     "t": 479,
+     "title": "Access Keys Secret Access Keys"
+    },
+    {
+     "t": 611,
+     "title": "ReadOnly Access"
+    },
+    {
+     "t": 823,
+     "title": "Optional Concepts"
+    },
+    {
+     "t": 1066,
+     "title": "Pro Tips"
+    },
+    {
+     "t": 1241,
+     "title": "Recap"
+    }
+   ]
+  },
+  {
+   "id": "CXbdsp9ThvM",
+   "week": 3,
+   "kind": "demo",
+   "topic": "CloudTrail",
+   "reason": "Step-by-step CloudTrail setup and event review.",
+   "title": "AWS CloudTrail Basics | Step-by-Step Tutorial for Beginners",
+   "creator": "Tiny Technical Tutorials",
+   "duration": "9:50",
+   "published": "20250324",
+   "url": "https://www.youtube.com/watch?v=CXbdsp9ThvM",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "What is CloudTrail and why would you use it?"
+    },
+    {
+     "t": 99,
+     "title": "Viewing event history in CloudTrail in the AWS Management Console"
+    },
+    {
+     "t": 163,
+     "title": "Creating a new CloudTrail trail in the AWS Management Console"
+    },
+    {
+     "t": 259,
+     "title": "What type of events can CloudTrail track?"
+    },
+    {
+     "t": 317,
+     "title": "Taking actions that CloudTrail can log"
+    },
+    {
+     "t": 385,
+     "title": "Viewing the output of CloudTrail logs in S3"
+    },
+    {
+     "t": 470,
+     "title": "Viewing the output of CloudTrail logs in CloudWatch"
+    },
+    {
+     "t": 564,
+     "title": "IMPORTANT!! Delete your resources"
+    }
+   ]
+  },
+  {
+   "id": "eq3_H-aiHhk",
+   "week": 3,
+   "kind": "demo",
+   "topic": "GuardDuty",
+   "reason": "Official AWS hands-on GuardDuty workshop.",
+   "title": "Getting Hands on with Amazon GuardDuty - AWS Virtual Workshop",
+   "creator": "AWS Developers",
+   "duration": "16:01",
+   "published": "20220621",
+   "url": "https://www.youtube.com/watch?v=eq3_H-aiHhk",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 116,
+     "title": "What is GuardDuty"
+    },
+    {
+     "t": 139,
+     "title": "Log Sources"
+    },
+    {
+     "t": 505,
+     "title": "Flow of Findings"
+    },
+    {
+     "t": 662,
+     "title": "User Guide"
+    },
+    {
+     "t": 729,
+     "title": "Workshop Overview"
+    }
+   ]
+  },
+  {
+   "id": "w0qveWm3VnE",
+   "week": 4,
+   "kind": "intro",
+   "topic": "GCP SCC",
+   "reason": "Google Cloud quickstart for Security Command Center.",
+   "title": "Getting started with Security Command Center: Your quickstart guide to risk management",
+   "creator": "Google Cloud Events",
+   "duration": "9:52",
+   "published": "20221025",
+   "url": "https://www.youtube.com/watch?v=w0qveWm3VnE",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "<Untitled Chapter 1>"
+    },
+    {
+     "t": 83,
+     "title": "Where to find self-service support resources: documentation, events, and community"
+    },
+    {
+     "t": 155,
+     "title": "How to get help with your technical questions or issues: reaching Google Cloud support"
+    },
+    {
+     "t": 228,
+     "title": "What's included and how to access Security Command Center documentation: how-to guides, product updates"
+    },
+    {
+     "t": 298,
+     "title": "The features and benefits of the Security Community: how to create a free account, ask questions, find answers, engage with peers and Googlers, and subscribe and stay up-to-date"
+    },
+    {
+     "t": 550,
+     "title": "3 simple next steps to get ahead on your cloud security and hit the ground running with Security Command Center"
+    }
+   ]
+  },
+  {
+   "id": "8vh-27XDvFg",
+   "week": 4,
+   "kind": "demo",
+   "topic": "Google SecOps",
+   "reason": "Google Cloud Tech tour of Chronicle Security Operations.",
+   "title": "Tour of Chronicle Security Operations",
+   "creator": "Google Cloud Tech",
+   "duration": "16:57",
+   "published": "20231027",
+   "url": "https://www.youtube.com/watch?v=8vh-27XDvFg",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 25,
+     "title": "Platform Overview"
+    },
+    {
+     "t": 205,
+     "title": "CU"
+    },
+    {
+     "t": 273,
+     "title": "Crypto Mining Case"
+    },
+    {
+     "t": 322,
+     "title": "Alerts Tab"
+    },
+    {
+     "t": 368,
+     "title": "Case Tab"
+    },
+    {
+     "t": 412,
+     "title": "Playbook Tab"
+    },
+    {
+     "t": 491,
+     "title": "Overview Tab"
+    },
+    {
+     "t": 698,
+     "title": "Historical EDR Data"
+    },
+    {
+     "t": 823,
+     "title": "UDM Search"
+    }
+   ]
+  },
+  {
+   "id": "wiQ8U5mFncw",
+   "week": 4,
+   "kind": "demo",
+   "topic": "Elastic",
+   "reason": "John Hammond sets up ELK with Elastic Agent and Sysmon.",
+   "title": "How To Setup ELK | Elastic Agents & Sysmon for Cybersecurity",
+   "creator": "John Hammond",
+   "duration": "14:34",
+   "published": "20230510",
+   "url": "https://www.youtube.com/watch?v=wiQ8U5mFncw",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to ELK"
+    },
+    {
+     "t": 136,
+     "title": "Configuring Elastic Cloud"
+    },
+    {
+     "t": 233,
+     "title": "Deploying the Elastic Agent"
+    },
+    {
+     "t": 411,
+     "title": "Installing Sysmon"
+    },
+    {
+     "t": 537,
+     "title": "Integrating Windows Logs"
+    },
+    {
+     "t": 636,
+     "title": "Analyzing Data in Kibana"
+    }
+   ]
+  },
+  {
+   "id": "C5bYHCjF4qI",
+   "week": 4,
+   "kind": "deep",
+   "topic": "Elastic",
+   "reason": "Official Elastic end-to-end incident response demo.",
+   "title": "Elastic Security: End to End Incident Response",
+   "creator": "Elastic",
+   "duration": "1:02:41",
+   "published": "20220707",
+   "url": "https://www.youtube.com/watch?v=C5bYHCjF4qI",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "<Untitled Chapter 1>"
+    },
+    {
+     "t": 182,
+     "title": "Integrations"
+    },
+    {
+     "t": 262,
+     "title": "The Endpoint Security Integration"
+    },
+    {
+     "t": 416,
+     "title": "Alerts Table"
+    },
+    {
+     "t": 506,
+     "title": "Add the Original Event Time"
+    },
+    {
+     "t": 559,
+     "title": "Create Field"
+    },
+    {
+     "t": 681,
+     "title": "Java Child Process Alert"
+    },
+    {
+     "t": 803,
+     "title": "Investigation Guides"
+    },
+    {
+     "t": 835,
+     "title": "Session View"
+    },
+    {
+     "t": 1065,
+     "title": "Ecs Mapping"
+    },
+    {
+     "t": 1239,
+     "title": "Observability Data"
+    },
+    {
+     "t": 1389,
+     "title": "Http Headers"
+    },
+    {
+     "t": 1459,
+     "title": "Stack Trace"
+    },
+    {
+     "t": 1505,
+     "title": "Service Map"
+    }
+   ]
+  },
+  {
+   "id": "zWWkRGtgEbs",
+   "week": 4,
+   "kind": "demo",
+   "topic": "QRadar",
+   "reason": "Long QRadar demo session (training-vendor recording).",
+   "title": "IBM QRadar Demo Session | IBM QRadar Tutorial for Beginners | IBM QRadar Training | IBM QRadar Demo",
+   "creator": "myTectra",
+   "duration": "56:16",
+   "published": "20260604",
+   "url": "https://www.youtube.com/watch?v=zWWkRGtgEbs",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "OfXJlmuoc20",
+   "week": 5,
+   "kind": "intro",
+   "topic": "Active Directory",
+   "reason": "5-minute AD refresher.",
+   "title": "Active Directory Explained in 5 minutes",
+   "creator": "Connected Cookie",
+   "duration": "5:43",
+   "published": "20231001",
+   "url": "https://www.youtube.com/watch?v=OfXJlmuoc20",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "What is Active Directory?"
+    },
+    {
+     "t": 77,
+     "title": "AD organization"
+    },
+    {
+     "t": 150,
+     "title": "AD hierarchy"
+    },
+    {
+     "t": 275,
+     "title": "AD architecture"
+    }
+   ]
+  },
+  {
+   "id": "UP2kzp14WA0",
+   "week": 5,
+   "kind": "intro",
+   "topic": "Entra ID",
+   "reason": "John Savill's beginner's guide to Entra ID.",
+   "title": "Beginners Guide to Entra ID",
+   "creator": "John Savill's Technical Training",
+   "duration": "10:03",
+   "published": "20250901",
+   "url": "https://www.youtube.com/watch?v=UP2kzp14WA0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 18,
+     "title": "Entra ID intro"
+    },
+    {
+     "t": 48,
+     "title": "Users and devices"
+    },
+    {
+     "t": 115,
+     "title": "On-premises integration"
+    },
+    {
+     "t": 170,
+     "title": "HR systems"
+    },
+    {
+     "t": 208,
+     "title": "Application and service integration"
+    },
+    {
+     "t": 287,
+     "title": "Using single sign-on"
+    },
+    {
+     "t": 382,
+     "title": "Identity as the security perimeter"
+    },
+    {
+     "t": 409,
+     "title": "MFA and passkeys"
+    },
+    {
+     "t": 460,
+     "title": "Conditional access"
+    },
+    {
+     "t": 537,
+     "title": "On-premises resource and Internet site integration"
+    },
+    {
+     "t": 554,
+     "title": "Summary"
+    },
+    {
+     "t": 580,
+     "title": "Close"
+    }
+   ]
+  },
+  {
+   "id": "0qZzcK1mHwA",
+   "week": 5,
+   "kind": "deep",
+   "topic": "Entra ID",
+   "reason": "Official Microsoft Mechanics Entra ID tutorial.",
+   "title": "Microsoft Entra ID Beginner's Tutorial (Azure Active Directory)",
+   "creator": "Microsoft Mechanics",
+   "duration": "12:54",
+   "published": "20231016",
+   "url": "https://www.youtube.com/watch?v=0qZzcK1mHwA",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "What Microsoft Entra ID (formerly Azure AD) solves"
+    },
+    {
+     "t": 65,
+     "title": "Why consolidate identity into one provider"
+    },
+    {
+     "t": 172,
+     "title": "Entra Admin Center: connected apps & hybrid AD sync"
+    },
+    {
+     "t": 309,
+     "title": "Conditional Access scores sign-in risk in real time"
+    },
+    {
+     "t": 339,
+     "title": "Add users: UPN, display name & properties"
+    },
+    {
+     "t": 429,
+     "title": "Edit users: reset password, revoke sessions, assign licenses"
+    },
+    {
+     "t": 496,
+     "title": "Security, Microsoft 365 & Dynamic Groups explained"
+    },
+    {
+     "t": 622,
+     "title": "Right-size permissions with admin roles & admin units"
+    },
+    {
+     "t": 705,
+     "title": "Extend Single Sign-On with Microsoft Entra join"
+    },
+    {
+     "t": 754,
+     "title": "Where to go deeper on Entra ID"
+    }
+   ]
+  },
+  {
+   "id": "t18YB3xDfXI",
+   "week": 5,
+   "kind": "deep",
+   "topic": "OAuth/OIDC",
+   "reason": "OktaDev illustrated guide to OAuth and OIDC.",
+   "title": "An Illustrated Guide to OAuth and OpenID Connect",
+   "creator": "OktaDev",
+   "duration": "16:35",
+   "published": "20191105",
+   "url": "https://www.youtube.com/watch?v=t18YB3xDfXI",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 82,
+     "title": "OAuth"
+    },
+    {
+     "t": 139,
+     "title": "Example"
+    },
+    {
+     "t": 252,
+     "title": "OAuth Flow"
+    },
+    {
+     "t": 482,
+     "title": "OAuth Example"
+    },
+    {
+     "t": 657,
+     "title": "OpenID Connect"
+    },
+    {
+     "t": 967,
+     "title": "Outro"
+    }
+   ]
+  },
+  {
+   "id": "5KChrGWFcpk",
+   "week": 5,
+   "kind": "intro",
+   "topic": "SSO",
+   "reason": "SAML vs OIDC vs SCIM in under 10 minutes.",
+   "title": "Single Sign-On (SSO) Explained in 10 Minutes | SAML, OIDC & SCIM",
+   "creator": "ByteMonk",
+   "duration": "7:33",
+   "published": "20250821",
+   "url": "https://www.youtube.com/watch?v=5KChrGWFcpk",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Why SSO matters"
+    },
+    {
+     "t": 46,
+     "title": "The problem SSO solves"
+    },
+    {
+     "t": 87,
+     "title": "SAML explained (enterprise workhorse)"
+    },
+    {
+     "t": 166,
+     "title": "OpenID Connect (modern API/mobile option)"
+    },
+    {
+     "t": 239,
+     "title": "SCIM (account lifecycle automation)"
+    },
+    {
+     "t": 300,
+     "title": "How SSO, SAML, OIDC & SCIM work together"
+    },
+    {
+     "t": 393,
+     "title": "IAM"
+    }
+   ]
+  },
+  {
+   "id": "c0r1Rlv3E2Q",
+   "week": 5,
+   "kind": "intro",
+   "topic": "Okta",
+   "reason": "Official short: what Okta is.",
+   "title": "What Is Okta?",
+   "creator": "Okta",
+   "duration": "2:24",
+   "published": "20200131",
+   "url": "https://www.youtube.com/watch?v=c0r1Rlv3E2Q",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Custom Apps"
+    },
+    {
+     "t": 42,
+     "title": "API Management"
+    },
+    {
+     "t": 62,
+     "title": "Server Access"
+    },
+    {
+     "t": 77,
+     "title": "Universal Directory"
+    },
+    {
+     "t": 120,
+     "title": "Conclusion"
+    }
+   ]
+  },
+  {
+   "id": "c0751ITCi5g",
+   "week": 6,
+   "kind": "intro",
+   "topic": "PAM",
+   "reason": "Official CyberArk PAM 101.",
+   "title": "Privileged Access Management (PAM) 101",
+   "creator": "CyberArk",
+   "duration": "2:20",
+   "published": "20200731",
+   "url": "https://www.youtube.com/watch?v=c0751ITCi5g",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Risks of privileged access"
+    },
+    {
+     "t": 21,
+     "title": "Introduction to PAM"
+    },
+    {
+     "t": 38,
+     "title": "CyberArk security solutions"
+    },
+    {
+     "t": 71,
+     "title": "Automation and usability"
+    },
+    {
+     "t": 110,
+     "title": "Achieving PAM success"
+    }
+   ]
+  },
+  {
+   "id": "7jU9XXX71p0",
+   "week": 6,
+   "kind": "intro",
+   "topic": "PAM",
+   "reason": "CyberArk whiteboard on PAM architecture.",
+   "title": "The Drawing Board | Privileged Access Management",
+   "creator": "CyberArk",
+   "duration": "5:26",
+   "published": "20231113",
+   "url": "https://www.youtube.com/watch?v=7jU9XXX71p0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "BECv3C6Hacc",
+   "week": 6,
+   "kind": "deep",
+   "topic": "PAM",
+   "reason": "Beginner-friendly PAM explanation with chapters.",
+   "title": "What is Privileged Access Management (PAM)? | PAM Explained for Beginners",
+   "creator": "Misk Samater",
+   "duration": "8:40",
+   "published": "20240110",
+   "url": "https://www.youtube.com/watch?v=BECv3C6Hacc",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 29,
+     "title": "What is Privileged Access?"
+    },
+    {
+     "t": 85,
+     "title": "Why Privileged Accounts Are High-Risk"
+    },
+    {
+     "t": 134,
+     "title": "Identity as the New Security Perimeter"
+    },
+    {
+     "t": 193,
+     "title": "Authentication vs Authorization"
+    },
+    {
+     "t": 234,
+     "title": "Understanding Least Privilege"
+    },
+    {
+     "t": 288,
+     "title": "Traditional Administrator Access Challenges"
+    },
+    {
+     "t": 376,
+     "title": "How PAM Works"
+    },
+    {
+     "t": 426,
+     "title": "PAM Security Controls and Features"
+    },
+    {
+     "t": 504,
+     "title": "Popular PAM Vendors"
+    },
+    {
+     "t": 515,
+     "title": "Summary and Conclusion"
+    }
+   ]
+  },
+  {
+   "id": "_I6FmOh7AFE",
+   "week": 6,
+   "kind": "deep",
+   "topic": "SailPoint",
+   "reason": "IdentityIQ basics: identity cube, aggregation, connectors.",
+   "title": "SailPoint IdentityIQ Basics: Understanding the Identity Cube, Aggregations & Connectors",
+   "creator": "All Things IAM",
+   "duration": "18:55",
+   "published": "20241030",
+   "url": "https://www.youtube.com/watch?v=_I6FmOh7AFE",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 167,
+     "title": "Connectors"
+    },
+    {
+     "t": 233,
+     "title": "HR Feed Connector"
+    },
+    {
+     "t": 470,
+     "title": "Rules"
+    },
+    {
+     "t": 651,
+     "title": "Aggregations"
+    },
+    {
+     "t": 952,
+     "title": "Application Accounts"
+    }
+   ]
+  },
+  {
+   "id": "322cYiTf9-4",
+   "week": 7,
+   "kind": "intro",
+   "topic": "Palo Alto",
+   "reason": "Beginner Palo Alto firewall concepts.",
+   "title": "Palo Alto Firewall Basics — Network Security Explained (Beginner Tutorial)",
+   "creator": "Fresh Developer (Sapium Security)",
+   "duration": "20:36",
+   "published": "20251118",
+   "url": "https://www.youtube.com/watch?v=322cYiTf9-4",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro & what you’ll learn"
+    },
+    {
+     "t": 35,
+     "title": "What is a firewall? (concept & purpose)"
+    },
+    {
+     "t": 130,
+     "title": "Types of firewalls (packet filter, stateful, NGFW)"
+    },
+    {
+     "t": 240,
+     "title": "How firewalls make decisions (rules, ports, protocols)"
+    },
+    {
+     "t": 360,
+     "title": "Stateful vs. stateless filtering explained"
+    },
+    {
+     "t": 450,
+     "title": "Common firewall rules and examples"
+    },
+    {
+     "t": 570,
+     "title": "Best practices for firewall management"
+    },
+    {
+     "t": 660,
+     "title": "Quick demo / configuration overview (if present)"
+    },
+    {
+     "t": 810,
+     "title": "Summary & next steps"
+    }
+   ]
+  },
+  {
+   "id": "bKU4VShdPuY",
+   "week": 7,
+   "kind": "deep",
+   "topic": "Palo Alto",
+   "reason": "INE free course on Palo Alto basics.",
+   "title": "INE Free Course: Palo Alto Firewall Basics",
+   "creator": "INEtraining",
+   "duration": "1:07:08",
+   "published": "20200828",
+   "url": "https://www.youtube.com/watch?v=bKU4VShdPuY",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 129,
+     "title": "Next-gen firewall concepts"
+    },
+    {
+     "t": 251,
+     "title": "Management options"
+    },
+    {
+     "t": 462,
+     "title": "Documentation resources"
+    },
+    {
+     "t": 559,
+     "title": "Interface types"
+    },
+    {
+     "t": 710,
+     "title": "Zones and routing"
+    },
+    {
+     "t": 846,
+     "title": "Firewall initialization"
+    },
+    {
+     "t": 1531,
+     "title": "Connectivity verification"
+    },
+    {
+     "t": 1817,
+     "title": "Management profiles"
+    },
+    {
+     "t": 2106,
+     "title": "Security policies"
+    },
+    {
+     "t": 3103,
+     "title": "Application detection"
+    },
+    {
+     "t": 3667,
+     "title": "NAT configuration"
+    }
+   ]
+  },
+  {
+   "id": "wd2foo3_EBM",
+   "week": 7,
+   "kind": "demo",
+   "topic": "Fortinet",
+   "reason": "Getting started with a FortiGate.",
+   "title": "Fortinet: Getting Started with a FortiGate Firewall",
+   "creator": "Firewalls.com",
+   "duration": "9:46",
+   "published": "20210301",
+   "url": "https://www.youtube.com/watch?v=wd2foo3_EBM",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "<Untitled Chapter 1>"
+    },
+    {
+     "t": 33,
+     "title": "Operation Modes"
+    },
+    {
+     "t": 222,
+     "title": "Configure Our Wan Interface"
+    },
+    {
+     "t": 277,
+     "title": "Alias"
+    },
+    {
+     "t": 349,
+     "title": "Default Gateway"
+    },
+    {
+     "t": 443,
+     "title": "Configure Our Static Route"
+    }
+   ]
+  },
+  {
+   "id": "jVGRHuxHZx0",
+   "week": 7,
+   "kind": "intro",
+   "topic": "Zscaler",
+   "reason": "Official Zscaler Zero Trust Exchange overview.",
+   "title": "How the Zscaler Zero Trust Exchange Secures Access: Overview",
+   "creator": "Zscaler Inc.",
+   "duration": "11:33",
+   "published": "20240617",
+   "url": "https://www.youtube.com/watch?v=jVGRHuxHZx0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to zero trust"
+    },
+    {
+     "t": 60,
+     "title": "Traditional network pitfalls"
+    },
+    {
+     "t": 124,
+     "title": "Risks of VPN connectivity"
+    },
+    {
+     "t": 242,
+     "title": "Zero trust architecture"
+    },
+    {
+     "t": 355,
+     "title": "Secure application access"
+    },
+    {
+     "t": 463,
+     "title": "Third party and integration"
+    },
+    {
+     "t": 577,
+     "title": "Agility and summary"
+    }
+   ]
+  },
+  {
+   "id": "Z5T7M22Zgco",
+   "week": 7,
+   "kind": "deep",
+   "topic": "Zscaler",
+   "reason": "Whiteboard of ZIA, ZPA, ZDX and DLP.",
+   "title": "How Zscaler Works: The Zero Trust Exchange Explained (ZIA, ZPA, ZDX & DLP) - Simple Whiteboard 101",
+   "creator": "Tom Talk Tech",
+   "duration": "19:33",
+   "published": "20251008",
+   "url": "https://www.youtube.com/watch?v=Z5T7M22Zgco",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Zscaler overview"
+    },
+    {
+     "t": 51,
+     "title": "User and resource types"
+    },
+    {
+     "t": 263,
+     "title": "Zero trust exchange"
+    },
+    {
+     "t": 401,
+     "title": "ZIA and browser isolation"
+    },
+    {
+     "t": 513,
+     "title": "ZPA and private apps"
+    },
+    {
+     "t": 657,
+     "title": "Access for unmanaged devices"
+    },
+    {
+     "t": 867,
+     "title": "Firewall and DLP layers"
+    },
+    {
+     "t": 972,
+     "title": "ZDX digital experience"
+    },
+    {
+     "t": 1104,
+     "title": "Summary of benefits"
+    }
+   ]
+  },
+  {
+   "id": "Opy9D-8eyVg",
+   "week": 7,
+   "kind": "intro",
+   "topic": "SASE",
+   "reason": "What SASE is and why it exists.",
+   "title": "What is Secure Access Service Edge (SASE) ?",
+   "creator": "The CISO Perspective",
+   "duration": "7:49",
+   "published": "20200814",
+   "url": "https://www.youtube.com/watch?v=Opy9D-8eyVg",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 47,
+     "title": "SASE Core, Recommended and Optional"
+    },
+    {
+     "t": 92,
+     "title": "Why SASE?"
+    },
+    {
+     "t": 153,
+     "title": "Zero Trust Network Access"
+    },
+    {
+     "t": 200,
+     "title": "SASE Endpoint (Off-net vs on-net)"
+    },
+    {
+     "t": 265,
+     "title": "SD-WAN with SASE"
+    },
+    {
+     "t": 353,
+     "title": "SASE Policies"
+    },
+    {
+     "t": 382,
+     "title": "Cloud Access Security Broker (CASB)"
+    },
+    {
+     "t": 430,
+     "title": "Putting it all together"
+    }
+   ]
+  },
+  {
+   "id": "x87gbgQD4eg",
+   "week": 8,
+   "kind": "demo",
+   "topic": "Nessus",
+   "reason": "Nessus install and first scan.",
+   "title": "Nessus Vulnerability Scanner Tutorial (Cyber Security Tools)",
+   "creator": "Jon Good",
+   "duration": "13:05",
+   "published": "20200725",
+   "url": "https://www.youtube.com/watch?v=x87gbgQD4eg",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 85,
+     "title": "CIS Top 20 Controls"
+    },
+    {
+     "t": 148,
+     "title": "Nessus Introduction"
+    },
+    {
+     "t": 231,
+     "title": "Nessus Installation"
+    },
+    {
+     "t": 483,
+     "title": "Discovery Scan"
+    },
+    {
+     "t": 511,
+     "title": "Basic Nessus Scan"
+    },
+    {
+     "t": 538,
+     "title": "Review Findings"
+    },
+    {
+     "t": 649,
+     "title": "CVE Findings"
+    },
+    {
+     "t": 709,
+     "title": "Question of the Day"
+    },
+    {
+     "t": 723,
+     "title": "Final Comments"
+    }
+   ]
+  },
+  {
+   "id": "lT6Px9zJM3s",
+   "week": 8,
+   "kind": "deep",
+   "topic": "Nessus",
+   "reason": "Vulnerability management workflow with Nessus.",
+   "title": "Nessus Tutorial for Beginners: Vulnerability Management (PUT THIS ON YOUR RESUME!)",
+   "creator": "Josh Madakor",
+   "duration": "28:21",
+   "published": "20211028",
+   "url": "https://www.youtube.com/watch?v=lT6Px9zJM3s",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 55,
+     "title": "What is vulnerability management?"
+    },
+    {
+     "t": 75,
+     "title": "Put this on your resume (example)"
+    },
+    {
+     "t": 90,
+     "title": "Install VMWare Player"
+    },
+    {
+     "t": 120,
+     "title": "Download Windows 10 ISO"
+    },
+    {
+     "t": 170,
+     "title": "Download and Install Nessus Essentials"
+    },
+    {
+     "t": 330,
+     "title": "Setup Virtual Machine"
+    },
+    {
+     "t": 510,
+     "title": "Ensure connectivity with VM"
+    },
+    {
+     "t": 605,
+     "title": "Create a new scan in Nessus"
+    },
+    {
+     "t": 720,
+     "title": "Inspecting the first scan (no credentials)"
+    },
+    {
+     "t": 818,
+     "title": "Configuring VM for credentialed scans"
+    },
+    {
+     "t": 980,
+     "title": "First scan with credentials"
+    },
+    {
+     "t": 1035,
+     "title": "Inspecting First scan with credentials results"
+    },
+    {
+     "t": 1200,
+     "title": "Installing a deprecated Firefox on our VM"
+    }
+   ]
+  },
+  {
+   "id": "FYCNfXgRa1c",
+   "week": 8,
+   "kind": "intro",
+   "topic": "CVSS/EPSS",
+   "reason": "CVE, CVSS, EPSS and KEV in 3 minutes.",
+   "title": "CVE, CVSS, EPSS & KEV Explained: How Vulnerabilities Are Scored",
+   "creator": "Vulnora Labs",
+   "duration": "2:54",
+   "published": "20261107",
+   "url": "https://www.youtube.com/watch?v=FYCNfXgRa1c",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 24,
+     "title": "CVE: the name"
+    },
+    {
+     "t": 68,
+     "title": "CVSS: the severity"
+    },
+    {
+     "t": 126,
+     "title": "EPSS: the likelihood"
+    },
+    {
+     "t": 166,
+     "title": "KEV: exploited now"
+    }
+   ]
+  },
+  {
+   "id": "2zIQSzf7hQk",
+   "week": 8,
+   "kind": "intro",
+   "topic": "CVSS",
+   "reason": "CertMike explains CVSS.",
+   "title": "CertMike Explains CVSS",
+   "creator": "Mike Chapple",
+   "duration": "4:49",
+   "published": "20240301",
+   "url": "https://www.youtube.com/watch?v=2zIQSzf7hQk",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 24,
+     "title": "What is CVSS"
+    },
+    {
+     "t": 58,
+     "title": "Attach Vector"
+    },
+    {
+     "t": 91,
+     "title": "Attack Complexity"
+    },
+    {
+     "t": 106,
+     "title": "Privileges Required"
+    },
+    {
+     "t": 130,
+     "title": "User Interaction"
+    },
+    {
+     "t": 145,
+     "title": "Impact"
+    },
+    {
+     "t": 202,
+     "title": "Confidentiality"
+    },
+    {
+     "t": 218,
+     "title": "Integrity"
+    }
+   ]
+  },
+  {
+   "id": "d8Z1RyhmRXg",
+   "week": 9,
+   "kind": "intro",
+   "topic": "NIST RMF",
+   "reason": "CertMike explains the NIST RMF.",
+   "title": "CertMike Explains NIST Risk Management Framework",
+   "creator": "Mike Chapple",
+   "duration": "4:59",
+   "published": "20220115",
+   "url": "https://www.youtube.com/watch?v=d8Z1RyhmRXg",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 60,
+     "title": "NIST Special Publication 80037"
+    },
+    {
+     "t": 80,
+     "title": "Gather Information"
+    },
+    {
+     "t": 131,
+     "title": "Free Study Plans"
+    },
+    {
+     "t": 164,
+     "title": "Risk Management Process"
+    }
+   ]
+  },
+  {
+   "id": "jPA6gbsT2IQ",
+   "week": 9,
+   "kind": "intro",
+   "topic": "ISO 27001",
+   "reason": "Official ISO explainer of ISO/IEC 27001.",
+   "title": "What is ISO/IEC 27001? Guide to Information Security Management Systems",
+   "creator": "ISO",
+   "duration": "8:17",
+   "published": "20231018",
+   "url": "https://www.youtube.com/watch?v=jPA6gbsT2IQ",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to ISO/IEC 27001 - Information Security Management Systems"
+    },
+    {
+     "t": 14,
+     "title": "What is ISO/IEC 27001?"
+    },
+    {
+     "t": 145,
+     "title": "Who needs ISO/IEC 27001 standard?"
+    },
+    {
+     "t": 168,
+     "title": "Why is ISO/IEC 27001 so important?"
+    },
+    {
+     "t": 190,
+     "title": "What are the three principles of ISO 27001?"
+    },
+    {
+     "t": 217,
+     "title": "What are the five basic security principles of ISO/IEC 27001 standard?"
+    },
+    {
+     "t": 239,
+     "title": "How will ISO/IEC 27001 benefit my organization?"
+    },
+    {
+     "t": 260,
+     "title": "Is ISO/IEC 27001 a standard or a framework?"
+    },
+    {
+     "t": 279,
+     "title": "Do I need ISO/IEC 27001?"
+    },
+    {
+     "t": 301,
+     "title": "Does ISO/IEC 27001 cover GDPR?"
+    },
+    {
+     "t": 319,
+     "title": "What is the difference between ISO 27001 and ISO 9001?"
+    },
+    {
+     "t": 445,
+     "title": "What is ISO/IEC 27001 certification?"
+    },
+    {
+     "t": 464,
+     "title": "How to get ISO/IEC 27001 certification?"
+    }
+   ]
+  },
+  {
+   "id": "75cTxApfihA",
+   "week": 9,
+   "kind": "intro",
+   "topic": "FedRAMP",
+   "reason": "FedRAMP overview.",
+   "title": "FedRAMP Overview",
+   "creator": "Optic Cyber",
+   "duration": "7:36",
+   "published": "20250206",
+   "url": "https://www.youtube.com/watch?v=75cTxApfihA",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to FedRAMP"
+    },
+    {
+     "t": 25,
+     "title": "Purpose and history"
+    },
+    {
+     "t": 95,
+     "title": "Importance and benefits"
+    },
+    {
+     "t": 161,
+     "title": "FedRAMP impact levels"
+    },
+    {
+     "t": 282,
+     "title": "Authorization process"
+    },
+    {
+     "t": 375,
+     "title": "Resources and conclusion"
+    }
+   ]
+  },
+  {
+   "id": "_vhE9RB74Ow",
+   "week": 9,
+   "kind": "intro",
+   "topic": "FedRAMP",
+   "reason": "FedRAMP in 8 minutes (alternative).",
+   "title": "FedRAMP Explained In 8 Minutes",
+   "creator": "Alex Truong",
+   "duration": "7:34",
+   "published": "20260606",
+   "url": "https://www.youtube.com/watch?v=_vhE9RB74Ow",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "6jnJ92Mu3qQ",
+   "week": 9,
+   "kind": "intro",
+   "topic": "CMMC",
+   "reason": "CMMC basics. Check dodcio.defense.gov for current status (Phase II was suspended in Jul 2026).",
+   "title": "CMMC Explained: What You Should Know Before Getting Started",
+   "creator": "Heartland Business Systems",
+   "duration": "7:50",
+   "published": "20250613",
+   "url": "https://www.youtube.com/watch?v=6jnJ92Mu3qQ",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "What is CMMC?"
+    },
+    {
+     "t": 40,
+     "title": "Who needs CMMC?"
+    },
+    {
+     "t": 75,
+     "title": "What are the CMMC certification levels?"
+    },
+    {
+     "t": 133,
+     "title": "How long does it take to be ready for CMMC?"
+    },
+    {
+     "t": 173,
+     "title": "How much does CMMC cost?"
+    },
+    {
+     "t": 216,
+     "title": "How should I begin my journey?"
+    },
+    {
+     "t": 269,
+     "title": "What is a CMMC readiness assessment?"
+    },
+    {
+     "t": 283,
+     "title": "Common reasons for CMMC failure?"
+    },
+    {
+     "t": 367,
+     "title": "Why is CMMC important?"
+    },
+    {
+     "t": 398,
+     "title": "What makes HBS unique?"
+    }
+   ]
+  },
+  {
+   "id": "ZbJQBD3cwwk",
+   "week": 10,
+   "kind": "demo",
+   "topic": "Purview DLP",
+   "reason": "Step-by-step DLP policy setup.",
+   "title": "How to Set Up Data Loss Prevention in Microsoft Purview | Step-by-Step Tutorial",
+   "creator": "Davyn Limited",
+   "duration": "7:15",
+   "published": "20250528",
+   "url": "https://www.youtube.com/watch?v=ZbJQBD3cwwk",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to DLP"
+    },
+    {
+     "t": 81,
+     "title": "Creating custom policies"
+    },
+    {
+     "t": 182,
+     "title": "Exchange and notification"
+    },
+    {
+     "t": 381,
+     "title": "Testing policy tips"
+    }
+   ]
+  },
+  {
+   "id": "aOpGbr11Uz0",
+   "week": 10,
+   "kind": "demo",
+   "topic": "Sensitivity labels",
+   "reason": "Creating sensitivity labels in Purview.",
+   "title": "Create Sensitivity Labels in Microsoft Purview | Full Tutorial",
+   "creator": "Davyn Limited",
+   "duration": "10:53",
+   "published": "20250528",
+   "url": "https://www.youtube.com/watch?v=aOpGbr11Uz0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to labeling"
+    },
+    {
+     "t": 63,
+     "title": "Configuring label settings"
+    },
+    {
+     "t": 265,
+     "title": "Automatic labeling policies"
+    },
+    {
+     "t": 427,
+     "title": "Publishing label policies"
+    },
+    {
+     "t": 527,
+     "title": "Validating label effects"
+    }
+   ]
+  },
+  {
+   "id": "TlHvYWVUZyc",
+   "week": 11,
+   "kind": "intro",
+   "topic": "Kubernetes",
+   "reason": "ByteByteGo k8s architecture in 6 minutes.",
+   "title": "Kubernetes Explained in 6 Minutes | k8s Architecture",
+   "creator": "ByteByteGo",
+   "duration": "6:28",
+   "published": "20230111",
+   "url": "https://www.youtube.com/watch?v=TlHvYWVUZyc",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 39,
+     "title": "What is Kubernetes"
+    },
+    {
+     "t": 61,
+     "title": "Kubernetes Architecture"
+    }
+   ]
+  },
+  {
+   "id": "Xv9dnKHO8tg",
+   "week": 11,
+   "kind": "intro",
+   "topic": "Kubernetes",
+   "reason": "TechWorld with Nana: Kubernetes simply explained.",
+   "title": "Kubernetes Simply Explained",
+   "creator": "TechWorld with Nana",
+   "duration": "4:13",
+   "published": "20260923",
+   "url": "https://www.youtube.com/watch?v=Xv9dnKHO8tg",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": []
+  },
+  {
+   "id": "l5k1ai_GBDE",
+   "week": 11,
+   "kind": "intro",
+   "topic": "Terraform",
+   "reason": "Terraform explained in 15 minutes.",
+   "title": "Terraform explained in 15 mins | Terraform Tutorial for Beginners",
+   "creator": "TechWorld with Nana",
+   "duration": "18:15",
+   "published": "20200704",
+   "url": "https://www.youtube.com/watch?v=l5k1ai_GBDE",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 30,
+     "title": "What is Terraform? What is infrastructure provisioning?"
+    },
+    {
+     "t": 202,
+     "title": "Terraform vs Ansible"
+    },
+    {
+     "t": 367,
+     "title": "What is Terraform used for? Terraform Use Cases"
+    },
+    {
+     "t": 498,
+     "title": "How does Terraform work? Terraform Architecture"
+    },
+    {
+     "t": 721,
+     "title": "Terraform Example Configuration File"
+    },
+    {
+     "t": 767,
+     "title": "Declarative vs Imperative"
+    },
+    {
+     "t": 923,
+     "title": "Terraform Basic Commands"
+    }
+   ]
+  },
+  {
+   "id": "b_euX_M82uI",
+   "week": 11,
+   "kind": "intro",
+   "topic": "Container security",
+   "reason": "IBM container security explainer.",
+   "title": "Container Security Explained",
+   "creator": "IBM Technology",
+   "duration": "6:51",
+   "published": "20201030",
+   "url": "https://www.youtube.com/watch?v=b_euX_M82uI",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 17,
+     "title": "What are containers"
+    },
+    {
+     "t": 184,
+     "title": "Container runtime security"
+    }
+   ]
+  },
+  {
+   "id": "JE2PJbbpjsM",
+   "week": 11,
+   "kind": "demo",
+   "topic": "Docker security",
+   "reason": "Five practical Dockerfile hardening tips.",
+   "title": "How to secure your Docker containers! (5 practical tips with example Dockerfiles! 🐳)",
+   "creator": "DevOps Directive",
+   "duration": "5:51",
+   "published": "20200817",
+   "url": "https://www.youtube.com/watch?v=JE2PJbbpjsM",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Intro"
+    },
+    {
+     "t": 34,
+     "title": "Example webserver code"
+    },
+    {
+     "t": 48,
+     "title": "Naive Dockerfile"
+    },
+    {
+     "t": 60,
+     "title": "Tip #1: Don't run the container as the root user"
+    },
+    {
+     "t": 97,
+     "title": "Tip #2: Use a multi-stage build + distroless base image"
+    },
+    {
+     "t": 174,
+     "title": "Tip #3: Harden the security of the host system"
+    },
+    {
+     "t": 223,
+     "title": "Tip #4: Use a container image scanner to detect vulnerabilities"
+    },
+    {
+     "t": 287,
+     "title": "Tip #5: Don't install/configure things within the Dockerfile without understanding the potential risks"
+    },
+    {
+     "t": 315,
+     "title": "Closing thoughts"
+    }
+   ]
+  },
+  {
+   "id": "1N6VBHMoPsw",
+   "week": 11,
+   "kind": "demo",
+   "topic": "Snyk",
+   "reason": "Scanning code for vulnerabilities with Snyk.",
+   "title": "Find Vulnerabilities In Your Code With Snyk",
+   "creator": "Tech With Tim",
+   "duration": "19:43",
+   "published": "20210807",
+   "url": "https://www.youtube.com/watch?v=1N6VBHMoPsw",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Overview"
+    },
+    {
+     "t": 60,
+     "title": "What is Snyk"
+    },
+    {
+     "t": 159,
+     "title": "Getting Started With Snyk"
+    },
+    {
+     "t": 197,
+     "title": "Installing The Snyk CLI"
+    },
+    {
+     "t": 258,
+     "title": "Authenticating Snyk"
+    },
+    {
+     "t": 300,
+     "title": "Finding Vulnerabilities in PyGoat Demo App"
+    },
+    {
+     "t": 355,
+     "title": "Snyk PyCharm Plugin"
+    },
+    {
+     "t": 562,
+     "title": "Snyk CLI Commands"
+    },
+    {
+     "t": 735,
+     "title": "Scanning Infrastructure Code"
+    },
+    {
+     "t": 876,
+     "title": "Scanning Docker Images"
+    },
+    {
+     "t": 1013,
+     "title": "Snyk and Github"
+    }
+   ]
+  },
+  {
+   "id": "Jzr0Jdnq_EI",
+   "week": 12,
+   "kind": "deep",
+   "topic": "OWASP",
+   "reason": "OWASP Top 10 2025 guide.",
+   "title": "OWASP Top 10 2025: Your complete guide to securing your applications",
+   "creator": "Aikido Security",
+   "duration": "24:35",
+   "published": "20251215",
+   "url": "https://www.youtube.com/watch?v=Jzr0Jdnq_EI",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "<Untitled Chapter 1>"
+    },
+    {
+     "t": 7,
+     "title": "Why the OWASP Top 10 (2025) matters"
+    },
+    {
+     "t": 80,
+     "title": "1 Broken Access Control"
+    },
+    {
+     "t": 222,
+     "title": "2 Security Misconfiguration"
+    },
+    {
+     "t": 351,
+     "title": "3 Software Supply Chain Failures"
+    },
+    {
+     "t": 480,
+     "title": "4 Cryptographic Failures"
+    },
+    {
+     "t": 579,
+     "title": "5 Injection"
+    },
+    {
+     "t": 724,
+     "title": "6 Insecure Design"
+    },
+    {
+     "t": 840,
+     "title": "7 Authentication Failures"
+    },
+    {
+     "t": 1122,
+     "title": "8 Software & Data Integrity Failures"
+    },
+    {
+     "t": 1260,
+     "title": "9 Logging & Alerting Failures"
+    },
+    {
+     "t": 1349,
+     "title": "10 Mishandling Exceptional Conditions"
+    },
+    {
+     "t": 1452,
+     "title": "Wrap-up: Key takeaways + next steps"
+    }
+   ]
+  },
+  {
+   "id": "4pe1fn3Gus0",
+   "week": 12,
+   "kind": "deep",
+   "topic": "Python",
+   "reason": "Grow with Google: Python for cybersecurity.",
+   "title": "Fundamentals of Python for Cybersecurity | Google Cybersecurity Certificate",
+   "creator": "Grow with Google",
+   "duration": "2:28:01",
+   "published": "20230518",
+   "url": "https://www.youtube.com/watch?v=4pe1fn3Gus0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Get started with the course"
+    },
+    {
+     "t": 207,
+     "title": "Introduction to Python programming in cybersecurity"
+    },
+    {
+     "t": 734,
+     "title": "Core Python components"
+    },
+    {
+     "t": 1545,
+     "title": "Conditional and iterative statements"
+    },
+    {
+     "t": 2729,
+     "title": "Review: Introduction to Python"
+    },
+    {
+     "t": 2796,
+     "title": "Introduction to functions"
+    },
+    {
+     "t": 3217,
+     "title": "Work with functions"
+    },
+    {
+     "t": 4102,
+     "title": "Learn from the Python community"
+    },
+    {
+     "t": 4557,
+     "title": "Review: Write effective Python code"
+    },
+    {
+     "t": 4624,
+     "title": "Work with strings"
+    },
+    {
+     "t": 5431,
+     "title": "Work with lists and develop algorithms"
+    },
+    {
+     "t": 6269,
+     "title": "Regular expressions"
+    },
+    {
+     "t": 6769,
+     "title": "Review: Work with strings and lists"
+    },
+    {
+     "t": 6839,
+     "title": "Python for automation"
+    }
+   ]
+  },
+  {
+   "id": "cjdIIwUZsAg",
+   "week": 12,
+   "kind": "intro",
+   "topic": "Python",
+   "reason": "Python security automation starter.",
+   "title": "Python Automation For Cyber Security (Step-by-Step Guide for Beginners)",
+   "creator": "Vinsloev Academy",
+   "duration": "5:08",
+   "published": "20241216",
+   "url": "https://www.youtube.com/watch?v=cjdIIwUZsAg",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction to Python"
+    },
+    {
+     "t": 51,
+     "title": "Automated file scanning"
+    },
+    {
+     "t": 104,
+     "title": "Network host automation"
+    },
+    {
+     "t": 158,
+     "title": "Web scraping for OSINT"
+    }
+   ]
+  },
+  {
+   "id": "EDVCe-kdpZA",
+   "week": 13,
+   "kind": "demo",
+   "topic": "Interview",
+   "reason": "SOC analyst interview Q&A.",
+   "title": "SOC Analyst: Top Interview Questions & Answers",
+   "creator": "ForeverAnonymous",
+   "duration": "15:00",
+   "published": "20240524",
+   "url": "https://www.youtube.com/watch?v=EDVCe-kdpZA",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Top SOC interview questions"
+    },
+    {
+     "t": 93,
+     "title": "Port scanning explained"
+    },
+    {
+     "t": 161,
+     "title": "Malicious PowerShell signs"
+    },
+    {
+     "t": 229,
+     "title": "Programming and scripting"
+    },
+    {
+     "t": 328,
+     "title": "Security tools experience"
+    },
+    {
+     "t": 412,
+     "title": "Blue team vs red team"
+    },
+    {
+     "t": 499,
+     "title": "Alert investigation steps"
+    },
+    {
+     "t": 589,
+     "title": "Remediation and escalation"
+    },
+    {
+     "t": 695,
+     "title": "Handling unknown questions"
+    },
+    {
+     "t": 884,
+     "title": "Conclusion"
+    }
+   ]
+  },
+  {
+   "id": "OLCNFBwY-o4",
+   "week": 13,
+   "kind": "demo",
+   "topic": "Interview",
+   "reason": "Mock answer: incident response lifecycle.",
+   "title": "Security Engineer Interview | Describe the Incident Response Lifecycle",
+   "creator": "Aced (formerly Exponent)",
+   "duration": "5:00",
+   "published": "20250516",
+   "url": "https://www.youtube.com/watch?v=OLCNFBwY-o4",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction"
+    },
+    {
+     "t": 19,
+     "title": "What Is the Incident Response Lifecycle?"
+    },
+    {
+     "t": 43,
+     "title": "Step-by-Step Breakdown (Steps 1–6)"
+    },
+    {
+     "t": 182,
+     "title": "Interview Feedback & Tips"
+    }
+   ]
+  },
+  {
+   "id": "DheC3-J4iH0",
+   "week": 13,
+   "kind": "demo",
+   "topic": "Interview",
+   "reason": "Full security engineer technical mock interview.",
+   "title": "FULL Security Engineer Technical Interview",
+   "creator": "Aced (formerly Exponent)",
+   "duration": "18:09",
+   "published": "20260115",
+   "url": "https://www.youtube.com/watch?v=DheC3-J4iH0",
+   "platform": "YouTube",
+   "access": "free",
+   "chapters": [
+    {
+     "t": 0,
+     "title": "Introduction and background"
+    },
+    {
+     "t": 60,
+     "title": "Securing files and metadata"
+    },
+    {
+     "t": 265,
+     "title": "Implementing SSO strategy"
+    },
+    {
+     "t": 471,
+     "title": "Identifying vulnerabilities"
+    },
+    {
+     "t": 631,
+     "title": "Application security tools"
+    },
+    {
+     "t": 775,
+     "title": "Hardening containers"
+    },
+    {
+     "t": 904,
+     "title": "CI/CD pipeline overview"
+    }
+   ]
+  }
+ ],
+ "courses": [
+  {
+   "id": "li-splunk-for-security-analytics-and-monitoring",
+   "title": "Splunk for Security Analytics and Monitoring",
+   "url": "https://www.linkedin.com/learning/splunk-for-security-analytics-and-monitoring",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "3h 18m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-practical-splunk-build-data-intelligence-through",
+   "title": "Practical Splunk: Build Data Intelligence through SPL, Reports, and Dashboards",
+   "url": "https://www.linkedin.com/learning/practical-splunk-build-data-intelligence-through-spl-reports-and-dashboards",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "5h 28m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-siem-event-management-with-splunk-security",
+   "title": "SIEM: Event Management with Splunk Security",
+   "url": "https://www.linkedin.com/learning/siem-event-management-with-splunk-security",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "52m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-learning-splunk",
+   "title": "Learning Splunk",
+   "url": "https://www.linkedin.com/learning/learning-splunk",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 54m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-microsoft-security-operations-analyst-associate-",
+   "title": "Microsoft Security Operations Analyst Associate (SC-200) Cert Prep by Microsoft Press (2024)",
+   "url": "https://www.linkedin.com/learning/microsoft-security-operations-analyst-associate-sc-200-cert-prep-by-microsoft-press",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "9h 8m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-implementing-and-administering-microsoft-sentine",
+   "title": "Implementing and Administering Microsoft Sentinel",
+   "url": "https://www.linkedin.com/learning/implementing-and-administering-microsoft-sentinel",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 44m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-introduction-to-the-mitre-att-ck-framework",
+   "title": "Introduction to the MITRE ATT&CK Framework",
+   "url": "https://www.linkedin.com/learning/introduction-to-the-mitre-att-ck-framework",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "51m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-foundations-of-detection-engineering",
+   "title": "Foundations of Detection Engineering",
+   "url": "https://www.linkedin.com/learning/foundations-of-detection-engineering",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "47m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-threat-hunting-essential-training",
+   "title": "Threat Hunting Essential Training",
+   "url": "https://www.linkedin.com/learning/threat-hunting-essential-training",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "39m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-automated-threat-detection-building-soc-solution",
+   "title": "Automated Threat Detection: Building SOC Solutions with Splunk, TheHive, and Snort",
+   "url": "https://www.linkedin.com/learning/automated-threat-detection-building-soc-solutions-with-splunk-thehive-and-snort",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "2h 21m",
+   "week": 1,
+   "kind": "course"
+  },
+  {
+   "id": "li-cybersecurity-foundations-incident-response",
+   "title": "Cybersecurity Foundations: Incident Response",
+   "url": "https://www.linkedin.com/learning/cybersecurity-foundations-incident-response",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 50m",
+   "week": 2,
+   "kind": "course"
+  },
+  {
+   "id": "li-aws-administration-security-fundamentals-2296186",
+   "title": "AWS Administration: Security Fundamentals",
+   "url": "https://www.linkedin.com/learning/aws-administration-security-fundamentals-22961861",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "3h 44m",
+   "week": 3,
+   "kind": "course"
+  },
+  {
+   "id": "li-aws-security-and-compliance",
+   "title": "Complete Guide to AWS Security and Compliance Management",
+   "url": "https://www.linkedin.com/learning/aws-security-and-compliance",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "11h 51m",
+   "week": 3,
+   "kind": "course"
+  },
+  {
+   "id": "li-introduction-to-aws-threat-detection",
+   "title": "Introduction to AWS Threat Detection",
+   "url": "https://www.linkedin.com/learning/introduction-to-aws-threat-detection",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 4m",
+   "week": 3,
+   "kind": "course"
+  },
+  {
+   "id": "li-google-cloud-security-for-beginners-tools-and-se",
+   "title": "Google Cloud Security for Beginners: Tools and Services",
+   "url": "https://www.linkedin.com/learning/google-cloud-security-for-beginners-tools-and-services-24377592",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 4m",
+   "week": 4,
+   "kind": "course"
+  },
+  {
+   "id": "li-iam-fundamentals-with-okta",
+   "title": "IAM Fundamentals with Okta",
+   "url": "https://www.linkedin.com/learning/iam-fundamentals-with-okta",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 50m",
+   "week": 5,
+   "kind": "course"
+  },
+  {
+   "id": "li-introduction-to-identity-and-access-management",
+   "title": "Introduction to Identity and Access Management",
+   "url": "https://www.linkedin.com/learning/introduction-to-identity-and-access-management",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "57m",
+   "week": 5,
+   "kind": "course"
+  },
+  {
+   "id": "li-learning-identity-governance",
+   "title": "Learning Identity Governance",
+   "url": "https://www.linkedin.com/learning/learning-identity-governance",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "43m",
+   "week": 6,
+   "kind": "course"
+  },
+  {
+   "id": "li-firewall-administration-essential-training-24372",
+   "title": "Firewall Administration Essential Training",
+   "url": "https://www.linkedin.com/learning/firewall-administration-essential-training-24372798",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 3m",
+   "week": 7,
+   "kind": "course"
+  },
+  {
+   "id": "li-vulnerability-management-in-cybersecurity-the-ba",
+   "title": "Vulnerability Management in Cybersecurity: The Basics",
+   "url": "https://www.linkedin.com/learning/vulnerability-management-in-cybersecurity-the-basics",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "55m",
+   "week": 8,
+   "kind": "course"
+  },
+  {
+   "id": "li-vulnerability-management-with-nessus",
+   "title": "Vulnerability Management with Nessus",
+   "url": "https://www.linkedin.com/learning/vulnerability-management-with-nessus",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 42m",
+   "week": 8,
+   "kind": "course"
+  },
+  {
+   "id": "li-iso-27001-2022-compliant-cybersecurity-getting-s",
+   "title": "ISO 27001:2022-Compliant Cybersecurity: Getting Started",
+   "url": "https://www.linkedin.com/learning/iso-27001-2022-compliant-cybersecurity-getting-started",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 22m",
+   "week": 9,
+   "kind": "course"
+  },
+  {
+   "id": "li-cybersecurity-foundations-governance-risk-and-co",
+   "title": "Cybersecurity Foundations: Governance, Risk, and Compliance (GRC)",
+   "url": "https://www.linkedin.com/learning/cybersecurity-foundations-governance-risk-and-compliance-grc-25657666",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 56m",
+   "week": 9,
+   "kind": "course"
+  },
+  {
+   "id": "li-complete-guide-to-microsoft-purview",
+   "title": "Complete Guide to Microsoft Purview",
+   "url": "https://www.linkedin.com/learning/complete-guide-to-microsoft-purview",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "5h 1m",
+   "week": 10,
+   "kind": "course"
+  },
+  {
+   "id": "li-kubernetes-and-cloud-native-security-associate-k",
+   "title": "Kubernetes and Cloud Native Security Associate (KCSA) Cert Prep",
+   "url": "https://www.linkedin.com/learning/kubernetes-and-cloud-native-security-associate-kcsa-cert-prep",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 57m",
+   "week": 11,
+   "kind": "course"
+  },
+  {
+   "id": "li-learning-terraform-15575129",
+   "title": "Learning Terraform",
+   "url": "https://www.linkedin.com/learning/learning-terraform-15575129",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "2h 28m",
+   "week": 11,
+   "kind": "course"
+  },
+  {
+   "id": "li-master-the-owasp-top-10",
+   "title": "Master the OWASP Top 10 (learning path)",
+   "url": "https://www.linkedin.com/learning/paths/master-the-owasp-top-10",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "Learning path",
+   "week": 12,
+   "kind": "course"
+  },
+  {
+   "id": "li-automation-with-python-and-powershell-for-it-and",
+   "title": "Automation with Python and PowerShell for IT and Cybersecurity",
+   "url": "https://www.linkedin.com/learning/automation-with-python-and-powershell-for-it-and-cybersecurity",
+   "creator": "LinkedIn Learning",
+   "platform": "LinkedIn Learning",
+   "access": "subscription",
+   "duration": "1h 18m",
+   "week": 12,
+   "kind": "course"
+  }
+ ]
+}

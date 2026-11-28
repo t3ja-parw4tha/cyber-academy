@@ -1,0 +1,25 @@
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * 1'   # weekly link check
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Schema + integrity
+        run: node tools/validate.mjs
+      - name: JS syntax
+        run: for f in app/js/*.js sw.js; do node --check "$f"; done
+      - name: Link check (warnings only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node tools/check_links.mjs || true

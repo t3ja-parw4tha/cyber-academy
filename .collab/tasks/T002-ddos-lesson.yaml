@@ -1,0 +1,17 @@
+id: "T002-ddos-lesson"
+title: "Bonus lesson w07-b1 DDoS attacks and mitigation (traffic simulator, spike chart, mitigation flow)"
+owner: "lead-dev"
+depends_on:
+  - "T000-architecture"
+status: "accepted"
+inputs:
+  - "schema/lesson.schema.json"
+  - "schema/visual-components.md"
+  - "templates/lesson.template.json"
+  - "content/lessons/w01/w01-d1.json (reference)"
+outputs:
+  - "content/lessons/w07/w07-b1.json"
+acceptance:
+  - "validate passes"
+  - "simulator: volumetric degrades service, scrubbing restores (smoke test)"
+notes: ""

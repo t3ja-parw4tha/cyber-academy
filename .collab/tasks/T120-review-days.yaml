@@ -1,0 +1,15 @@
+id: "T120-review-days"
+title: "Weekly review days w02-r..w13-r (checklist + mock questions) and cumulative mock exam"
+owner: "chatgpt"
+depends_on:
+  - "T102-lessons-w02"
+status: "pending"
+inputs:
+  - "content/curriculum.json reviews.w01-r (example)"
+outputs:
+  - "content/curriculum.json (reviews)"
+acceptance:
+  - "validate passes"
+  - "each review: >=6 checklist items, >=5 mock questions"
+prompt: "contrib/prompts/chatgpt.md"
+notes: ""

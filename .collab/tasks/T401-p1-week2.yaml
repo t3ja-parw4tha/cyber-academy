@@ -1,0 +1,19 @@
+id: "T401-p1-week2"
+title: "Project 1 Week 2 milestones (endpoint telemetry, triage playbook) + Week 2 labs"
+owner: "copilot"
+depends_on:
+  - "T102-lessons-w02"
+status: "pending"
+inputs:
+  - "projects/projects.json#p1"
+  - "labs/labs.json"
+outputs:
+  - "projects/projects.json#p1"
+  - "labs/labs.json (lab-w02-*)"
+  - "labs/datasets/ (synthetic only)"
+acceptance:
+  - "validate passes"
+  - "labs free or cost-warned"
+  - "datasets synthetic, RFC 5737/3849 addresses, fake users"
+prompt: "contrib/prompts/copilot.md"
+notes: ""

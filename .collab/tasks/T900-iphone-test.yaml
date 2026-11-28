@@ -1,0 +1,15 @@
+id: "T900-iphone-test"
+title: "Device test on iPhone: Add to Home Screen, standalone, offline, safe areas"
+owner: "teja"
+depends_on:
+  - "T000-architecture"
+status: "pending"
+inputs:
+  - "README.md#install-on-iphone"
+outputs:
+  - "issue with findings"
+acceptance:
+  - "icon + standalone launch OK"
+  - "Week 1 lesson opens offline"
+  - "progress survives app restart"
+notes: "Headless tests cannot cover iOS Safari specifics."

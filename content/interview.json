@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 1,
+ "note": "General bank. Lesson-specific questions live inside each lesson file and outline entries in curriculum.json; the app merges all of them.",
+ "questions": [
+  {
+   "id": "beh-1",
+   "category": "Behavioral",
+   "technology": "General",
+   "difficulty": "fundamental",
+   "role": "All",
+   "q": "Tell me about a time you handled a high-pressure security issue.",
+   "a": "Use STAR: Situation (context, stakes), Task (your responsibility), Action (specific steps you took - triage, communication, escalation), Result (measurable outcome and what you changed afterwards). Only use real experiences; keep it to about two minutes.",
+   "followups": [
+    "What would you do differently?"
+   ]
+  },
+  {
+   "id": "beh-2",
+   "category": "Behavioral",
+   "technology": "General",
+   "difficulty": "fundamental",
+   "role": "All",
+   "q": "How do you explain a technical risk to a non-technical stakeholder?",
+   "a": "Lead with business impact and likelihood, avoid jargon, give options with cost and residual risk, recommend one, and confirm understanding. Use an analogy only if it is accurate.",
+   "followups": []
+  },
+  {
+   "id": "beh-3",
+   "category": "Behavioral",
+   "technology": "General",
+   "difficulty": "fundamental",
+   "role": "All",
+   "q": "Describe a time you disagreed with a teammate on a technical decision.",
+   "a": "Show you sought data, listened, proposed a test or small experiment, escalated respectfully if needed, and committed once decided. Focus on the outcome and the relationship.",
+   "followups": []
+  },
+  {
+   "id": "beh-4",
+   "category": "Behavioral",
+   "technology": "General",
+   "difficulty": "fundamental",
+   "role": "All",
+   "q": "How do you keep your skills current?",
+   "a": "Name concrete habits: a structured study plan, hands-on labs, reading vendor docs and threat research, building portfolio projects, and practicing interview scenarios. Mention one recent thing you learned and applied.",
+   "followups": []
+  },
+  {
+   "id": "beh-5",
+   "category": "Behavioral",
+   "technology": "General",
+   "difficulty": "intermediate",
+   "role": "All",
+   "q": "Tell me about a mistake you made and what you learned.",
+   "a": "Pick a real, moderate mistake, own it without blaming, explain how you fixed it and the process change that prevents it recurring.",
+   "followups": []
+  },
+  {
+   "id": "con-1",
+   "category": "Contract interview preparation",
+   "technology": "General",
+   "difficulty": "intermediate",
+   "role": "Contractor",
+   "q": "You're joining as a contractor for 6 months. How do you deliver value in the first two weeks?",
+   "a": "Clarify scope, success criteria and stakeholders in writing; get access and documentation early; review existing detections/runbooks/architecture; deliver a quick, visible win aligned to the SOW; keep a running decisions log; communicate status weekly.",
+   "followups": [
+    "What do you do if the scope is unclear?"
+   ]
+  },
+  {
+   "id": "con-2",
+   "category": "Contract interview preparation",
+   "technology": "General",
+   "difficulty": "intermediate",
+   "role": "Contractor",
+   "q": "How do you hand over work at the end of a contract?",
+   "a": "Document everything (runbooks, configs, decisions, open issues), walk the owners through it, transfer credentials and ownership through proper channels, and leave a prioritized backlog.",
+   "followups": []
+  },
+  {
+   "id": "con-3",
+   "category": "Contract interview preparation",
+   "technology": "General",
+   "difficulty": "fundamental",
+   "role": "Contractor",
+   "q": "The client asks for something outside the agreed scope. What do you do?",
+   "a": "Acknowledge the need, explain it is outside the current scope, estimate the effort and impact on existing deliverables, and route it through the agreed change process with the engagement manager.",
+   "followups": []
+  },
+  {
+   "id": "con-4",
+   "category": "Contract interview preparation",
+   "technology": "General",
+   "difficulty": "intermediate",
+   "role": "Contractor",
+   "q": "How do you ramp up on an unfamiliar tool the client uses?",
+   "a": "Vendor docs and free training first, map it to tools you know (e.g. SPL to KQL), build a small test in a sandbox, ask the client's power users for their workflows, and be honest about what you are still learning.",
+   "followups": []
+  },
+  {
+   "id": "con-5",
+   "category": "Contract interview preparation",
+   "technology": "General",
+   "difficulty": "fundamental",
+   "role": "Contractor",
+   "q": "Which questions should you ask a client in a contract interview?",
+   "a": "What does success look like at 30/60/90 days? What are the biggest current pain points? Who are the stakeholders and decision makers? What access and environments will I have? How is work tracked and reported? Is there documentation of the current architecture?",
+   "followups": []
+  },
+  {
+   "id": "arch-1",
+   "category": "Architecture",
+   "technology": "SIEM",
+   "difficulty": "advanced",
+   "role": "SOC / Detection engineer",
+   "q": "Design log onboarding for a new SIEM in a 5,000-employee company.",
+   "a": "Prioritize by detection value and risk: identity provider and AD, EDR, email security, firewall/VPN/proxy, cloud control plane (CloudTrail, Azure Activity, GCP audit), critical servers and SaaS admin logs. Define parsing/normalization (CIM/ASIM), retention per source (hot vs archive), volume and cost estimates, health monitoring for missing sources, and a detection backlog mapped to ATT&CK.",
+   "followups": [
+    "How do you keep costs under control?"
+   ]
+  },
+  {
+   "id": "arch-2",
+   "category": "Architecture",
+   "technology": "Network",
+   "difficulty": "advanced",
+   "role": "Security engineer",
+   "q": "How would you protect a public web application end to end?",
+   "a": "CDN/anycast and DDoS protection at the edge, WAF with managed and custom rules, TLS everywhere, origin restricted to edge IPs, strong authentication with MFA for admin paths, secure SDLC with SAST/DAST/dependency scanning, secrets management, least-privilege IAM, logging to SIEM with detections, backups and an incident runbook.",
+   "followups": [
+    "Where do you start if budget is limited?"
+   ]
+  },
+  {
+   "id": "ts-1",
+   "category": "Troubleshooting scenarios",
+   "technology": "SIEM",
+   "difficulty": "intermediate",
+   "role": "SOC",
+   "q": "A critical detection stopped firing last week. How do you troubleshoot?",
+   "a": "Check whether the source is still sending (data volume over time per sourcetype/table), parsing or field-name changes after an upgrade, time-zone or timestamp issues, rule schedule/permission errors, and lookup changes. Re-run the rule over the gap period, fix, backfill, and add health monitoring for that source.",
+   "followups": []
+  }
+ ]
+}

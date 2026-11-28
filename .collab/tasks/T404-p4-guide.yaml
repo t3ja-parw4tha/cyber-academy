@@ -1,0 +1,16 @@
+id: "T404-p4-guide"
+title: "Full guide for P4 Enterprise security assessment (all sections like P1)"
+owner: "copilot"
+depends_on:
+  - "T000-architecture"
+status: "pending"
+inputs:
+  - "projects/projects.json#p1 (reference)"
+outputs:
+  - "projects/projects.json#p4"
+acceptance:
+  - "same sections as P1 incl. cost warnings + cleanup"
+  - "no paid services without explicit warning"
+  - "simulated work labeled as home lab"
+prompt: "contrib/prompts/copilot.md"
+notes: ""

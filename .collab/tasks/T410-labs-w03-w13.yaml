@@ -1,0 +1,15 @@
+id: "T410-labs-w03-w13"
+title: "Upgrade outline labs lab-w03-* .. lab-w13-* to full step-by-step labs"
+owner: "copilot"
+depends_on:
+  - "T000-architecture"
+status: "pending"
+inputs:
+  - "labs/labs.json"
+outputs:
+  - "labs/labs.json"
+acceptance:
+  - "each lab: environment, cost, >=6 steps, expected result, cleanup"
+  - "validate passes"
+prompt: "contrib/prompts/copilot.md"
+notes: "One PR per week to avoid conflicts in labs.json."

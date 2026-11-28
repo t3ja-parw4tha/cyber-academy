@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Academy</title>
+<meta name="description" content="Personal 13-week cybersecurity learning studio: SOC, cloud, identity, network, GRC, DevSecOps.">
+<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cyber Academy">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="app/css/app.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#/today">Cyber Academy</a><div class="top-actions"><a class="icon" href="#/search" aria-label="Search">⌕</a><button class="icon" id="themebtn" aria-label="Toggle dark or light mode">◐</button></div></header>
+<div class="layout"><nav class="side" id="side" aria-label="Modules"></nav><main id="app" tabindex="-1"><p class="muted">Loading...</p></main></div>
+<nav class="nav" id="nav" aria-label="Main navigation"></nav>
+<div id="toast" role="status" hidden></div>
+<noscript>Cyber Academy needs JavaScript.</noscript>
+<script src="app/js/store.js"></script>
+<script src="app/js/visuals.js"></script>
+<script src="app/js/assess.js"></script>
+<script src="app/js/app.js"></script>
+</body>
+</html>

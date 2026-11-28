@@ -1,0 +1,14 @@
+id: "T501-skill-demand"
+title: "Skill-demand summary (which tools/skills appear most in security job postings) to prioritise weeks"
+owner: "grok-2"
+depends_on: []
+status: "assigned"
+inputs:
+  - "content/curriculum.json (topic list)"
+outputs:
+  - "contrib/research/skill-demand.md"
+acceptance:
+  - "summary only, sources named, no scraped personal data"
+  - "no edits to app or lessons"
+prompt: "contrib/prompts/grok-2.md"
+notes: "Lead dev turns it into priorities."

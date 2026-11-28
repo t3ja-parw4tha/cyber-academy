@@ -1,0 +1,22 @@
+id: "T000-architecture"
+title: "Collaboration architecture: content/code split, schema, template, stable IDs, visual library, validation, CI"
+owner: "lead-dev"
+depends_on: []
+status: "accepted"
+inputs:
+  - "SPEC.txt"
+  - "SPEC_visual_and_collab"
+outputs:
+  - "app/"
+  - "schema/"
+  - "templates/"
+  - "tools/validate.mjs"
+  - ".github/workflows/validate.yml"
+  - ".collab/"
+  - "contrib/prompts/"
+  - "CONTRIBUTING.md"
+acceptance:
+  - "node tools/validate.mjs passes"
+  - "78 stable IDs + legacyId in content/curriculum.json"
+  - "headless smoke test passes"
+notes: "Done 2026-11-28."

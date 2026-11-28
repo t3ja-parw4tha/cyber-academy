@@ -1,0 +1,685 @@
+{
+ "schemaVersion": 1,
+ "id": "w07-b1",
+ "legacyId": null,
+ "week": 7,
+ "day": null,
+ "bonus": true,
+ "title": "DDoS attacks and mitigation",
+ "status": "complete",
+ "difficulty": "Foundations / intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "A distributed denial-of-service attack uses many sources to exhaust bandwidth (volumetric), connection state (protocol) or application resources (layer 7). Defense is layered: absorb at the edge (anycast CDN, scrubbing), filter protocol abuse (SYN cookies, ACLs), and control application load (WAF, rate limiting, caching, autoscaling) - with monitoring and a runbook agreed in advance.",
+ "prerequisites": [
+  "TCP three-way handshake",
+  "HTTP request/response basics",
+  "What a CDN and a load balancer do"
+ ],
+ "objectives": [
+  "Distinguish volumetric, protocol and application-layer (L7) DDoS by what they exhaust and how they are measured (bps, pps, rps)",
+  "Explain reflection/amplification and why spoofed UDP services are abused",
+  "Describe mitigation layers: anycast/CDN, scrubbing centers, SYN cookies, WAF, rate limiting, caching, autoscaling",
+  "Read a traffic graph and identify attack onset, type and mitigation effect",
+  "Map DDoS to ATT&CK T1498/T1499 and outline a DDoS response runbook"
+ ],
+ "sections": [
+  {
+   "heading": "Explanation",
+   "html": "<p><b>Availability is a security property.</b> A DoS attack tries to make a service unavailable; a <i>distributed</i> DoS uses many sources - usually a botnet of compromised devices or abused open services - so blocking one IP does not help. Motives range from extortion (\"ransom DDoS\") and hacktivism to cover for another intrusion.</p>\n<p><b>Three families.</b></p>\n<ul>\n<li><b>Volumetric</b> - saturate bandwidth. UDP floods and <i>reflection/amplification</i>: the attacker spoofs the victim's IP and sends small requests to open DNS, NTP, memcached or CLDAP servers, which send much larger responses to the victim. Measured in <b>bits per second</b>.</li>\n<li><b>Protocol / state exhaustion</b> - exhaust connection tables in servers, firewalls and load balancers. Classic example: <b>SYN flood</b>, which sends SYNs and never completes the handshake, filling the half-open connection backlog. Measured in <b>packets per second</b>.</li>\n<li><b>Application layer (L7)</b> - look like legitimate requests but target expensive operations: HTTP GET/POST floods on search or login pages, Slowloris holding connections open with slow headers. Measured in <b>requests per second</b>; hardest to tell from real users.</li>\n</ul>\n<p><b>Mitigation layers.</b></p>\n<ul>\n<li><b>Anycast CDN / edge network</b> - the same IP is announced from many locations, so attack traffic is spread across a large global capacity; cached content is served without touching the origin.</li>\n<li><b>Scrubbing centers</b> - traffic is diverted (via BGP or DNS) to a provider that drops attack packets and forwards clean traffic. Used for non-HTTP services and very large floods.</li>\n<li><b>Protocol defenses</b> - SYN cookies, connection limits, dropping unneeded UDP ports at upstream ACLs, provider-level filtering. Network operators implementing ingress filtering (BCP 38) reduces spoofing overall.</li>\n<li><b>WAF + rate limiting</b> - per-IP / per-session request limits, bot challenges, rules for abusive patterns on expensive endpoints.</li>\n<li><b>Architecture</b> - caching, autoscaling with cost limits, hiding the origin IP behind the CDN, separate capacity for critical paths.</li>\n</ul>\n<p><b>Cloud services you will meet.</b> AWS Shield Standard is included for all AWS customers, while Shield Advanced is a paid service with extra protection and response support; AWS WAF provides rate-based rules. Azure offers DDoS Protection tiers, and Google Cloud has Cloud Armor. Commercial providers include Cloudflare, Akamai and others. Check current pricing before enabling paid tiers.</p>\n<p><b>Detection and response.</b> Monitor bandwidth, pps, rps, error rates (HTTP 5xx), latency and connection-table usage against baselines. A DDoS runbook defines: who declares the incident, provider contact and escalation numbers, how to switch on \"under attack\" modes or divert to scrubbing, communication templates, and how to check that the DDoS is not a distraction from another intrusion (review authentication and EDR alerts during the event).</p>\n<p><b>ATT&amp;CK mapping.</b> T1498 Network Denial of Service (.001 Direct Network Flood, .002 Reflection Amplification) and T1499 Endpoint Denial of Service (including service and application exhaustion floods). Impact tactic (TA0040).</p>\n<p class=\"note\"><b>Safety:</b> the simulation on the Visualize tab is illustrative only - it generates no network traffic. Never run stress or \"booter\" tools against systems you do not own and have written authorization to test.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "DDoS",
+   "definition": "Denial of service from many distributed sources."
+  },
+  {
+   "term": "Reflection / amplification",
+   "definition": "Spoofed requests to open services whose larger replies hit the victim."
+  },
+  {
+   "term": "SYN flood",
+   "definition": "Protocol attack that fills the half-open TCP connection backlog."
+  },
+  {
+   "term": "SYN cookies",
+   "definition": "Server technique that avoids storing state until the handshake completes."
+  },
+  {
+   "term": "Anycast",
+   "definition": "One IP announced from many locations; traffic goes to the nearest."
+  },
+  {
+   "term": "Scrubbing center",
+   "definition": "Provider facility that filters attack traffic and forwards clean traffic."
+  },
+  {
+   "term": "Rate limiting",
+   "definition": "Capping requests per client/time window."
+  },
+  {
+   "term": "bps / pps / rps",
+   "definition": "Bits, packets, requests per second - the units for volumetric, protocol and L7 attacks."
+  }
+ ],
+ "useCases": [
+  "An e-commerce site behind a CDN sees an HTTP flood on its search endpoint during a sale; rate-based WAF rules and caching keep checkout available.",
+  "A gaming company's UDP game servers are hit by a reflection attack; traffic is diverted to a scrubbing provider via BGP.",
+  "A bank receives a ransom-DDoS extortion email; the SOC activates the runbook, pre-stages provider protection, and monitors for parallel intrusion attempts."
+ ],
+ "visuals": [
+  {
+   "component": "traffic",
+   "title": "DDoS simulator: many sources, one target",
+   "teaches": "How each attack type stresses the target, and which mitigation stops it.",
+   "caption": "Illustrative only - no real traffic is generated. Pick an attack, then toggle mitigations and watch the load meter and graph.",
+   "config": {
+    "target": "Origin web server",
+    "capacity": 100,
+    "modes": [
+     {
+      "id": "normal",
+      "label": "Normal day",
+      "kind": "normal",
+      "sources": 12,
+      "rate": 30
+     },
+     {
+      "id": "vol",
+      "label": "Volumetric (UDP amplification)",
+      "kind": "volumetric",
+      "sources": 60,
+      "rate": 260
+     },
+     {
+      "id": "proto",
+      "label": "Protocol (SYN flood)",
+      "kind": "protocol",
+      "sources": 40,
+      "rate": 190
+     },
+     {
+      "id": "l7",
+      "label": "Layer 7 (HTTP flood)",
+      "kind": "l7",
+      "sources": 35,
+      "rate": 150
+     }
+    ],
+    "mitigations": [
+     {
+      "id": "cdn",
+      "label": "Anycast CDN",
+      "blocks": {
+       "volumetric": 0.7,
+       "protocol": 0.5,
+       "l7": 0.3
+      }
+     },
+     {
+      "id": "scrub",
+      "label": "Scrubbing center",
+      "blocks": {
+       "volumetric": 0.9,
+       "protocol": 0.8,
+       "l7": 0.2
+      }
+     },
+     {
+      "id": "syn",
+      "label": "SYN cookies / ACLs",
+      "blocks": {
+       "protocol": 0.85,
+       "volumetric": 0.2
+      }
+     },
+     {
+      "id": "waf",
+      "label": "WAF + rate limiting",
+      "blocks": {
+       "l7": 0.85
+      }
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Traffic spike during an HTTP flood (illustrative)",
+   "teaches": "Read onset, peak and mitigation effect from a graph.",
+   "caption": "Requests per second at the origin; mitigation enabled at minute 6.",
+   "config": {
+    "type": "line",
+    "xLabels": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "series": [
+     {
+      "name": "origin rps",
+      "values": [
+       120,
+       130,
+       125,
+       2400,
+       5200,
+       6100,
+       900,
+       300,
+       180,
+       140,
+       130
+      ]
+     },
+     {
+      "name": "HTTP 5xx errors/s",
+      "values": [
+       0,
+       0,
+       1,
+       350,
+       1900,
+       2600,
+       120,
+       10,
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "yLabel": "per second",
+    "annotations": [
+     {
+      "x": 3,
+      "label": "attack starts"
+     },
+     {
+      "x": 6,
+      "label": "WAF rate limit on"
+     }
+    ],
+    "threshold": {
+     "value": 3000,
+     "label": "origin capacity"
+    }
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Volumetric vs protocol vs layer 7",
+   "teaches": "Classify an attack by what it exhausts.",
+   "config": {
+    "columns": [
+     {
+      "title": "Volumetric",
+      "points": [
+       "Exhausts bandwidth",
+       "Measured in bps",
+       "UDP floods, DNS/NTP/memcached amplification"
+      ],
+      "example": "Link saturated at upstream router",
+      "mitigation": "Anycast CDN, scrubbing, upstream filtering"
+     },
+     {
+      "title": "Protocol",
+      "points": [
+       "Exhausts connection state",
+       "Measured in pps",
+       "SYN flood, fragmentation abuse"
+      ],
+      "example": "Firewall state table full",
+      "mitigation": "SYN cookies, ACLs, scrubbing, stateless edge"
+     },
+     {
+      "title": "Application (L7)",
+      "points": [
+       "Exhausts app resources",
+       "Measured in rps",
+       "HTTP floods, Slowloris"
+      ],
+      "example": "Search endpoint CPU at 100%",
+      "mitigation": "WAF, rate limits, bot challenges, caching"
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Layered DDoS mitigation architecture",
+   "teaches": "Where each control sits between attacker and origin.",
+   "config": {
+    "width": 660,
+    "height": 260,
+    "nodes": [
+     {
+      "id": "u",
+      "label": "Users + botnet",
+      "sub": "mixed traffic",
+      "x": 60,
+      "y": 130,
+      "detail": "Legitimate and attack traffic arrive together."
+     },
+     {
+      "id": "dns",
+      "label": "DNS / Anycast",
+      "sub": "spread load",
+      "x": 180,
+      "y": 130,
+      "detail": "Anycast spreads traffic across many edge locations."
+     },
+     {
+      "id": "cdn",
+      "label": "CDN edge",
+      "sub": "cache + absorb",
+      "x": 300,
+      "y": 60,
+      "detail": "Serves cached content and absorbs volumetric floods."
+     },
+     {
+      "id": "scrub",
+      "label": "Scrubbing center",
+      "sub": "BGP / DNS divert",
+      "x": 300,
+      "y": 200,
+      "detail": "Filters non-HTTP or very large floods; forwards clean traffic."
+     },
+     {
+      "id": "waf",
+      "label": "WAF + rate limits",
+      "sub": "L7 rules",
+      "x": 440,
+      "y": 130,
+      "detail": "Per-client limits, bot challenges, rules for expensive endpoints."
+     },
+     {
+      "id": "lb",
+      "label": "Load balancer",
+      "sub": "SYN cookies, autoscale",
+      "x": 550,
+      "y": 130,
+      "detail": "Connection limits; scales app tier within cost limits."
+     },
+     {
+      "id": "o",
+      "label": "Origin",
+      "sub": "hidden IP",
+      "x": 630,
+      "y": 60,
+      "detail": "Origin IP not publicly exposed; only accepts traffic from the edge."
+     }
+    ],
+    "edges": [
+     {
+      "source": "u",
+      "target": "dns",
+      "animate": true
+     },
+     {
+      "source": "dns",
+      "target": "cdn",
+      "animate": true
+     },
+     {
+      "source": "dns",
+      "target": "scrub",
+      "animate": true
+     },
+     {
+      "source": "cdn",
+      "target": "waf",
+      "animate": true
+     },
+     {
+      "source": "scrub",
+      "target": "waf",
+      "animate": true
+     },
+     {
+      "source": "waf",
+      "target": "lb",
+      "animate": true
+     },
+     {
+      "source": "lb",
+      "target": "o",
+      "animate": true
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "Scenario: ransom DDoS against an online retailer",
+   "teaches": "How a real response unfolds.",
+   "config": {
+    "events": [
+     {
+      "t": "Day 0 09:00",
+      "label": "Extortion email threatens an attack unless paid",
+      "detail": "Do not pay; notify leadership, legal and the DDoS provider; pre-stage protections.",
+      "severity": "medium"
+     },
+     {
+      "t": "Day 1 12:03",
+      "label": "Origin rps jumps 40x, 5xx errors spike",
+      "detail": "Monitoring alert; incident declared per runbook.",
+      "tag": "T1499.003",
+      "severity": "high"
+     },
+     {
+      "t": "12:10",
+      "label": "Traffic analysis: HTTP GET flood on /search from many IPs",
+      "detail": "Classified as L7; CDN logs show rotating user agents.",
+      "severity": "high"
+     },
+     {
+      "t": "12:15",
+      "label": "WAF rate-based rule + bot challenge on /search; cache search results",
+      "detail": "Errors fall within minutes.",
+      "severity": "medium"
+     },
+     {
+      "t": "12:20",
+      "label": "SOC reviews auth and EDR alerts for parallel intrusion",
+      "detail": "DDoS can be a smokescreen.",
+      "severity": "medium"
+     },
+     {
+      "t": "Day 2",
+      "label": "Post-incident review: tune limits, hide origin IP, update runbook",
+      "severity": "low"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "z503nLsfe5s",
+   "role": "intro"
+  },
+  {
+   "ref": "ilhGh9CEIwM",
+   "role": "intro"
+  },
+  {
+   "ref": "gktp5tGP_6U",
+   "role": "deep"
+  },
+  {
+   "ref": "-9YzrRCzaKM",
+   "role": "deep"
+  },
+  {
+   "ref": "kjs3KZtFeTM",
+   "role": "deep"
+  },
+  {
+   "ref": "5sFu3JUMwvA",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "cisa-dos",
+  "t1498",
+  "t1499",
+  "aws-shield",
+  "azure-ddos",
+  "cloud-armor",
+  "owasp-dos"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w07-b1",
+   "title": "Read real-shaped traffic and design defenses (no traffic generation)",
+   "environment": "Browser + notes; optional local Python",
+   "cost": "Free",
+   "steps": [
+    "Use the simulator: for each attack type, find the smallest set of mitigations that keeps the load meter under capacity. Record your answers.",
+    "Open the traffic-spike chart. Write down onset minute, peak rps, and how long until errors returned to baseline.",
+    "Classify each scenario as volumetric, protocol or L7: (a) 400 Gbps of UDP from port 123; (b) firewall connection table at 100%, bandwidth normal; (c) login page CPU at 100% with normal bandwidth.",
+    "Draw (or copy the flow diagram into) a mitigation architecture for a small site hosted on one VM. Mark which parts are free (e.g. CDN free tiers, AWS Shield Standard) and which are paid.",
+    "Write a one-page DDoS runbook: roles, provider contacts (placeholders), decision points (when to divert to scrubbing), communication template, and the 'check for parallel intrusion' step.",
+    "Optional (local only): with Python, generate a synthetic per-minute rps series with a spike and write a 10-line detector that alerts when rps exceeds 5x the rolling median. Never send traffic to any host."
+   ],
+   "expected": "Correct classification (a volumetric/NTP amplification, b protocol, c L7), a mitigation diagram with free vs paid labels, and a runbook draft."
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Blocking attacking IPs at the server firewall does not help.",
+   "cause": "The link upstream is already saturated, or IPs rotate constantly.",
+   "fix": "Mitigate upstream (CDN/scrubbing/provider); server-level blocks only help for small attacks."
+  },
+  {
+   "problem": "Rate limiting blocks real customers behind a corporate NAT.",
+   "cause": "Per-IP limits treat many users as one client.",
+   "fix": "Use per-session or per-token limits, higher thresholds for known ranges, and challenges instead of hard blocks."
+  },
+  {
+   "problem": "CDN in place but origin still overwhelmed.",
+   "cause": "Origin IP is exposed and attacked directly, or responses are not cacheable.",
+   "fix": "Restrict origin to accept only CDN IP ranges; rotate the origin IP; cache what you can."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Explain the difference between volumetric, protocol and application-layer DDoS.",
+   "a": "Volumetric attacks saturate bandwidth, often with UDP reflection/amplification, and are measured in bps. Protocol attacks exhaust connection state in servers, firewalls or load balancers - SYN floods - measured in pps. Application-layer attacks send legitimate-looking requests to expensive endpoints, measured in rps, and are the hardest to separate from real users. Mitigation differs: upstream absorption/scrubbing for volumetric, SYN cookies and stateless filtering for protocol, WAF, rate limiting, bot management and caching for L7.",
+   "difficulty": "fundamental",
+   "followups": [
+    "How does amplification work and which services are abused?"
+   ]
+  },
+  {
+   "q": "Our site is down and traffic is 50x normal. What do you do in the first 30 minutes?",
+   "a": "Declare the incident per runbook and bring in network/app owners and the DDoS provider. Characterize the traffic (bps vs pps vs rps, ports, paths, sources, user agents) from CDN/LB/flow logs. Apply the matching mitigation - provider 'under attack' modes or scrubbing diversion for floods, WAF rate limits and challenges for L7, cache expensive pages. Protect critical paths (checkout, login). Communicate status. In parallel, have the SOC watch for intrusion attempts the DDoS might be masking. Afterwards, review and tune.",
+   "difficulty": "intermediate",
+   "followups": [
+    "How would you confirm it is not a legitimate traffic surge (e.g. a marketing campaign)?"
+   ]
+  },
+  {
+   "q": "Why can't you just block the attacking IPs?",
+   "a": "Sources are many and rotate; reflection attacks come from legitimate open servers; spoofed sources may not be the real attacker; and if your link is saturated, filtering at your own firewall is too late. Mitigation has to happen upstream with enough capacity.",
+   "difficulty": "fundamental",
+   "followups": []
+  },
+  {
+   "q": "Design DDoS protection for an API on AWS.",
+   "a": "Front it with CloudFront or a global accelerator so traffic hits AWS edge locations (Shield Standard applies automatically); add AWS WAF with rate-based rules per API key/IP and managed bot rules; keep origins private (ALB security groups allowing only CloudFront ranges); autoscale with limits and alarms; consider Shield Advanced for critical apps (paid, includes response team support); monitor with CloudWatch metrics and have a runbook.",
+   "difficulty": "advanced",
+   "followups": [
+    "What metrics would you alarm on?"
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Unit for volumetric DDoS?",
+   "back": "Bits per second (bps)."
+  },
+  {
+   "front": "Unit for protocol DDoS?",
+   "back": "Packets per second (pps)."
+  },
+  {
+   "front": "Unit for L7 DDoS?",
+   "back": "Requests per second (rps)."
+  },
+  {
+   "front": "What is reflection/amplification?",
+   "back": "Spoofed small requests to open services that send larger replies to the victim."
+  },
+  {
+   "front": "Defense against SYN floods?",
+   "back": "SYN cookies, connection limits, stateless edge filtering, scrubbing."
+  },
+  {
+   "front": "Defense for HTTP floods?",
+   "back": "WAF rules, rate limiting, bot challenges, caching."
+  },
+  {
+   "front": "ATT&CK IDs for DDoS?",
+   "back": "T1498 Network DoS, T1499 Endpoint DoS (Impact tactic)."
+  },
+  {
+   "front": "Why hide the origin IP?",
+   "back": "So attackers can't bypass the CDN/WAF and hit the server directly."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "topic": "DDoS",
+   "q": "Chart interpretation: in the traffic-spike chart, when did mitigation take effect?",
+   "visualRef": 1,
+   "options": [
+    "Minute 1",
+    "Minute 3",
+    "Minute 6",
+    "It never did"
+   ],
+   "answer": 2,
+   "explain": "rps and 5xx drop sharply at minute 6 when rate limiting is enabled."
+  },
+  {
+   "type": "mcq",
+   "topic": "DDoS",
+   "q": "Bandwidth is normal but the firewall's connection table is full. Which type?",
+   "options": [
+    "Volumetric",
+    "Protocol",
+    "Application layer",
+    "Not an attack"
+   ],
+   "answer": 1,
+   "explain": "State exhaustion with normal bandwidth points to a protocol attack such as a SYN flood."
+  },
+  {
+   "type": "order",
+   "topic": "DDoS",
+   "q": "Order the path of a request through layered mitigation.",
+   "items": [
+    "Anycast DNS / edge",
+    "CDN or scrubbing",
+    "WAF + rate limiting",
+    "Load balancer",
+    "Origin server"
+   ],
+   "explain": "Absorb first, filter application abuse next, then balance to a hidden origin."
+  },
+  {
+   "type": "label",
+   "topic": "DDoS",
+   "q": "Label the mitigation diagram.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Botnet",
+      "x": 50,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 190,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 330,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "d",
+      "label": "Origin",
+      "x": 480,
+      "y": 90
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     },
+     {
+      "source": "c",
+      "target": "d"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Anycast CDN / scrubbing",
+    "c": "WAF + rate limiting"
+   },
+   "choices": [
+    "WAF + rate limiting",
+    "Anycast CDN / scrubbing",
+    "Database",
+    "SIEM"
+   ],
+   "explain": "Absorb volume at the edge; filter L7 abuse before the origin."
+  },
+  {
+   "type": "spotpath",
+   "topic": "DDoS",
+   "q": "Spot the weak point: which step lets attackers bypass all edge protection?",
+   "steps": [
+    "DNS points to the CDN",
+    "Origin accepts traffic from any IP",
+    "WAF rate limit on /login",
+    "Autoscaling with a budget cap"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "An exposed origin can be attacked directly, skipping CDN and WAF."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p4",
+   "milestone": "Add a DDoS section to the enterprise network security design (Project 4)."
+  }
+ ],
+ "completion": [
+  "You can classify an attack from a symptom description",
+  "Simulator challenges solved for all three attack types",
+  "Runbook draft saved in notes or project folder",
+  "Assessment score 80%+"
+ ],
+ "certObjectives": [
+  "Security+ 2.4 (indicators of malicious activity - network attacks)",
+  "Network+ (DoS)",
+  "CISSP Domain 4",
+  "AWS Security Specialty (Shield/WAF)"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

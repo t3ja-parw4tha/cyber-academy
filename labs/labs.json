@@ -1,0 +1,821 @@
+{
+ "schemaVersion": 1,
+ "labs": [
+  {
+   "id": "lab-w1-1",
+   "lesson": "w01-d1",
+   "week": 1,
+   "title": "Ingest the starter dataset into a lab index",
+   "status": "complete",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Install Splunk Enterprise (trial) on your computer, or skip to step 8 for the CSV-only path. Do not install it on an employer device.",
+    "Log in to Splunk Web (default http://localhost:8000).",
+    "Settings > Indexes > New Index. Name it <code>cyberlab</code>. Leave defaults.",
+    "Download <code>soc-sample.csv</code> from the Labs page of this app (synthetic data: documentation IP ranges, fictional users).",
+    "Settings > Add Data > Upload > select the CSV. On Set Source Type choose <code>csv</code>; confirm the preview shows <code>timestamp</code> as the event time (2026-11-30 09:00 onward).",
+    "Input Settings: set Index = <code>cyberlab</code>, Host = <code>lab-upload</code>. Review > Submit.",
+    "Search <code>index=cyberlab | table _time user src_ip action host</code> with time range All time. Expect 30 events.",
+    "CSV-only path: open the file in Python: <code>import pandas as pd; df=pd.read_csv('soc-sample.csv'); print(df.shape); print(df.action.value_counts())</code>. Label results as a simulation.",
+    "Run <code>| metadata type=sourcetypes index=cyberlab</code> and write down what the sourcetype, host and source fields contain.",
+    "In your notes, explain in two sentences why you created a dedicated index instead of using <code>main</code>."
+   ],
+   "expected": "30 events in index cyberlab, _time spanning 09:00-09:29 on 2026-11-30, 10 events with action=failure.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv"
+   ]
+  },
+  {
+   "id": "lab-w1-2",
+   "lesson": "w01-d2",
+   "week": 1,
+   "title": "Quantify the failure burst with SPL",
+   "status": "complete",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Count events by outcome: <code>index=cyberlab | stats count by action</code> (expect success 20, failure 10).",
+    "Who failed, from where: <code>index=cyberlab action=failure | stats count by user, src_ip</code> (expect alex / 192.0.2.42 = 10).",
+    "First and last failure: <code>index=cyberlab action=failure | stats min(_time) as first max(_time) as last count by src_ip | eval first=strftime(first,\"%F %T\"), last=strftime(last,\"%F %T\")</code>.",
+    "Which accounts did that IP touch, with which outcomes: <code>index=cyberlab src_ip=192.0.2.42 | stats values(user) as users values(action) as outcomes count by src_ip</code>.",
+    "Add a threshold: append <code>| where count&gt;=5</code> to step 2 and confirm only the burst remains.",
+    "Practice eval: <code>index=cyberlab | eval minute=strftime(_time,\"%H:%M\") | table minute user action src_ip</code>.",
+    "Practice rex on _raw: <code>index=cyberlab | rex field=_raw \"lab-(?&lt;os&gt;\\w+)-\" | stats count by os</code> (expect win).",
+    "Save the search from step 4 as a Report named <code>W1 - IP account pivot</code>.",
+    "Write a short note: what does the data show, what does it NOT prove, what would you check next?"
+   ],
+   "expected": "10 failures for alex from 192.0.2.42 between 09:08 and 09:17, followed by a success for sam from the same IP at 09:18.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv"
+   ]
+  },
+  {
+   "id": "lab-w1-3",
+   "lesson": "w01-d3",
+   "week": 1,
+   "title": "Correlate, enrich and visualize",
+   "status": "complete",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Burst view: <code>index=cyberlab | timechart span=5m count by action</code>. Switch the visualization to a column chart.",
+    "Sequence detection: run the streamstats search from the explanation. Confirm one row (09:18, sam, prior_failures=10).",
+    "Create a lookup file <code>known_ips.csv</code> with two columns <code>ip,label</code> and rows <code>198.51.100.10,corp-vpn</code> and <code>192.0.2.42,unknown-external</code>. Upload via Settings > Lookups > Lookup table files, then share it with the app.",
+    "Enrich: <code>index=cyberlab | lookup known_ips.csv ip as src_ip OUTPUT label | stats count by src_ip label action</code>.",
+    "Spray check: run the spraying SPL from the explanation against cyberlab. It should return nothing - explain why (only one account targeted).",
+    "Load the extended synthetic dataset (<code>soc-week1-extended.csv</code>) into the same index with sourcetype csv. Re-run the spray search and identify the spraying IP and the number of distinct users targeted.",
+    "Dashboard: create a Dashboard Studio dashboard 'W1 SOC overview' with panels (a) failures over time, (b) top source IPs by failures with label.",
+    "Screenshot the dashboard for your project folder (synthetic data only - no real hostnames)."
+   ],
+   "expected": "Starter data: one correlated success. Extended data: one external IP failing against 12 distinct users within ~7 minutes, followed by one success.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv",
+    "labs/datasets/soc-week1-extended.csv"
+   ]
+  },
+  {
+   "id": "lab-w1-4",
+   "lesson": "w01-d4",
+   "week": 1,
+   "title": "Map, write and convert a detection",
+   "status": "complete",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Open ATT&CK Navigator, create a new Enterprise layer named 'Cyber Academy W1'.",
+    "Score (color) T1110.003 Password Spraying, T1059.001 PowerShell and T1053.005 Scheduled Task as 'planned'. Export the layer JSON to your project folder.",
+    "Read the T1059.001 page. Note two detection ideas and one mitigation in your notes.",
+    "Install sigma-cli locally: <code>python -m pip install sigma-cli</code> then <code>sigma plugin install splunk</code>.",
+    "Save the encoded-PowerShell Sigma rule above as <code>rules/encoded_powershell.yml</code> (generate a new UUID with <code>python -c \"import uuid;print(uuid.uuid4())\"</code>).",
+    "Convert it: <code>sigma convert -t splunk --without-pipeline rules/encoded_powershell.yml</code>. Read the generated SPL.",
+    "Adapt the output to the extended synthetic dataset's field names (process, command_line) and run it against index=cyberlab. Expect at least one hit on lab-win-03.",
+    "Write a Sigma rule for password spraying is not practical (it is an aggregation) - instead write an ADS document for your spraying search from w1d3 using the Palantir template headings.",
+    "Commit rules/, the Navigator layer and ADS markdown to your project repository (synthetic data only)."
+   ],
+   "expected": "A converted SPL query that matches the encoded PowerShell event in the extended dataset, a Navigator layer JSON, and one ADS document.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv",
+    "labs/datasets/soc-week1-extended.csv"
+   ]
+  },
+  {
+   "id": "lab-w1-5",
+   "lesson": "w01-d5",
+   "week": 1,
+   "title": "KQL fluency on free sample data, then translate your SPL",
+   "status": "complete",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Open the Azure Data Explorer help cluster (dataexplorer.azure.com/clusters/help) and sign in with a free Microsoft account. Select database Samples. No Azure subscription is needed.",
+    "Explore: <code>StormEvents | take 10</code> then <code>StormEvents | getschema</code>.",
+    "Filter + project: <code>StormEvents | where State == \"TEXAS\" and EventType has \"Flood\" | project StartTime, EventType, DamageProperty</code>.",
+    "Aggregate: <code>StormEvents | summarize events=count(), types=dcount(EventType) by State | top 5 by events</code>.",
+    "Time series: <code>StormEvents | summarize count() by bin(StartTime, 7d) | render timechart</code>.",
+    "Let + join: <code>let top=StormEvents | summarize c=count() by State | top 3 by c; StormEvents | join kind=inner top on State | summarize count() by State, EventType</code>.",
+    "Upload practice (optional): in the help cluster you cannot create tables; instead paste the starter CSV rows into a <code>datatable</code> - the Labs page provides a ready-made datatable snippet for soc-sample.csv.",
+    "Run the KQL equivalents of your w1d2 searches against that datatable: counts by action, failures by user/src_ip, and the threshold filter.",
+    "Write the KQL version of your w1d3 spraying detection against <code>SigninLogs</code> (you cannot run it without a tenant - write it, then check syntax against the SPL-to-KQL cheat sheet).",
+    "Record three differences you noticed between SPL and KQL in your notes."
+   ],
+   "expected": "Working KQL for filter/aggregate/timechart/join on StormEvents, and datatable-based KQL that reproduces the 10-failure result from the starter dataset.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv",
+    "labs/datasets/soc-week1-extended.csv"
+   ]
+  },
+  {
+   "id": "lab-w1-6",
+   "lesson": "w01-d6",
+   "week": 1,
+   "title": "Investigate the extended synthetic incident end to end",
+   "status": "complete",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Start from the spraying alert you built in w1d3 (index=cyberlab, extended dataset).",
+    "Enrich: list all users the source targeted and which (if any) succeeded: <code>index=cyberlab src_ip=203.0.113.50 | stats count values(action) as outcomes by user</code>.",
+    "Scope the successful account: <code>index=cyberlab user=erin | sort 0 _time | table _time host event_id action logon_type process command_line parent_process</code>.",
+    "Identify post-logon process activity on the host and map each command to an ATT&CK technique (use the technique pages).",
+    "Check for anything else from the same IP or host after 10:07 (other users? other hosts?).",
+    "Build the timeline table in your incident report template (time, host, user, event, interpretation, ATT&CK, confidence).",
+    "List at least three alternative/benign explanations and what evidence would rule each in or out.",
+    "Write recommended containment and follow-up hunting queries (in SPL and KQL).",
+    "Fill in the one-page incident report template on the Projects page. Label it 'synthetic training scenario'."
+   ],
+   "expected": "Timeline with spray (12 users) -> success as erin -> encoded PowerShell -> discovery commands -> scheduled task persistence on lab-win-03; report with confidence levels and containment recommendations.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv",
+    "labs/datasets/soc-week1-extended.csv"
+   ]
+  },
+  {
+   "id": "lab-w07-b1",
+   "lesson": "w07-b1",
+   "week": 7,
+   "title": "Read real-shaped traffic and design defenses (no traffic generation)",
+   "status": "complete",
+   "environment": "Browser + notes; optional local Python",
+   "cost": "Free",
+   "steps": [
+    "Use the simulator: for each attack type, find the smallest set of mitigations that keeps the load meter under capacity. Record your answers.",
+    "Open the traffic-spike chart. Write down onset minute, peak rps, and how long until errors returned to baseline.",
+    "Classify each scenario as volumetric, protocol or L7: (a) 400 Gbps of UDP from port 123; (b) firewall connection table at 100%, bandwidth normal; (c) login page CPU at 100% with normal bandwidth.",
+    "Draw (or copy the flow diagram into) a mitigation architecture for a small site hosted on one VM. Mark which parts are free (e.g. CDN free tiers, AWS Shield Standard) and which are paid.",
+    "Write a one-page DDoS runbook: roles, provider contacts (placeholders), decision points (when to divert to scrubbing), communication template, and the 'check for parallel intrusion' step.",
+    "Optional (local only): with Python, generate a synthetic per-minute rps series with a spike and write a 10-line detector that alerts when rps exceeds 5x the rolling median. Never send traffic to any host."
+   ],
+   "expected": "Correct classification (a volumetric/NTP amplification, b protocol, c L7), a mitigation diagram with free vs paid labels, and a runbook draft.",
+   "datasets": []
+  },
+  {
+   "id": "lab-w02-d1",
+   "lesson": "w02-d1",
+   "week": 2,
+   "title": "Draw a process tree from a hypothetical alert; identify evidence needed before containment.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w02-d2",
+   "lesson": "w02-d2",
+   "week": 2,
+   "title": "Write a hunting query outline using DeviceProcessEvents and explain its fields.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w02-d3",
+   "lesson": "w02-d3",
+   "week": 2,
+   "title": "Design a macOS baseline covering encryption, updates and inventory.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w02-d4",
+   "lesson": "w02-d4",
+   "week": 2,
+   "title": "Build an evidence checklist for suspicious PowerShell activity.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w02-d5",
+   "lesson": "w02-d5",
+   "week": 2,
+   "title": "Compare isolation, account disablement and monitoring in a fictional incident.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w02-d6",
+   "lesson": "w02-d6",
+   "week": 2,
+   "title": "Publish a sanitized README, two queries, a dashboard screenshot or mockup, and incident report.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w03-d1",
+   "lesson": "w03-d1",
+   "week": 3,
+   "title": "Evaluate three sample IAM policies on paper; identify excessive permissions.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w03-d2",
+   "lesson": "w03-d2",
+   "week": 3,
+   "title": "Inspect a sample CloudTrail JSON event; extract actor, action and source IP.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w03-d3",
+   "lesson": "w03-d3",
+   "week": 3,
+   "title": "Review a sample finding and create a severity and triage checklist.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w03-d4",
+   "lesson": "w03-d4",
+   "week": 3,
+   "title": "Create a mock finding normalization table with severity, asset and owner.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w03-d5",
+   "lesson": "w03-d5",
+   "week": 3,
+   "title": "Draw an exposure path from public workload to privileged identity using fictional assets.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w03-d6",
+   "lesson": "w03-d6",
+   "week": 3,
+   "title": "Document a simulated compromised credential investigation and remediation plan.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w04-d1",
+   "lesson": "w04-d1",
+   "week": 4,
+   "title": "Draw organization, folder and project inheritance with two example roles.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w04-d2",
+   "lesson": "w04-d2",
+   "week": 4,
+   "title": "Read a sample audit event and identify principal, method and resource.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w04-d3",
+   "lesson": "w04-d3",
+   "week": 4,
+   "title": "Map five fields from a fictional log into a UDM-style table.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w04-d4",
+   "lesson": "w04-d4",
+   "week": 4,
+   "title": "Design a mapping for authentication JSON and a query for failures.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w04-d5",
+   "lesson": "w04-d5",
+   "week": 4,
+   "title": "Sketch a rule for repeated failures followed by success.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w04-d6",
+   "lesson": "w04-d6",
+   "week": 4,
+   "title": "Create AWS/GCP event mapping and two sample detections.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w05-d1",
+   "lesson": "w05-d1",
+   "week": 5,
+   "title": "Draw a domain with users, groups and a file share; assign access.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w05-d2",
+   "lesson": "w05-d2",
+   "week": 5,
+   "title": "Design a conditional access policy requiring MFA for risky sign-ins.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w05-d3",
+   "lesson": "w05-d3",
+   "week": 5,
+   "title": "Use a local Keycloak demo or diagram an SSO exchange; label it a simulation.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w05-d4",
+   "lesson": "w05-d4",
+   "week": 5,
+   "title": "Draw authorization-code flow with PKCE and label token roles.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w05-d5",
+   "lesson": "w05-d5",
+   "week": 5,
+   "title": "Create onboarding and termination access checklists.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w05-d6",
+   "lesson": "w05-d6",
+   "week": 5,
+   "title": "Document an SSO design, role matrix and three access tests.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w06-d1",
+   "lesson": "w06-d1",
+   "week": 6,
+   "title": "Design a privileged-access workflow with approvals and time limits.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w06-d2",
+   "lesson": "w06-d2",
+   "week": 6,
+   "title": "Map a fictional admin workflow to vault, rotation and session monitoring; no product access assumed.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w06-d3",
+   "lesson": "w06-d3",
+   "week": 6,
+   "title": "Build a sample access review with approve, revoke and exception decisions.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w06-d4",
+   "lesson": "w06-d4",
+   "week": 6,
+   "title": "Create a sample entitlement catalog and segregation-of-duties rule.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w06-d5",
+   "lesson": "w06-d5",
+   "week": 6,
+   "title": "Write a response plan for suspicious admin access.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w06-d6",
+   "lesson": "w06-d6",
+   "week": 6,
+   "title": "Publish an identity architecture, role matrix and access review evidence.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w07-d1",
+   "lesson": "w07-d1",
+   "week": 7,
+   "title": "Design a least-privilege rule table for a fictional network.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w07-d2",
+   "lesson": "w07-d2",
+   "week": 7,
+   "title": "Compare stateful firewall rules and inspect sample allow/deny logs.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w07-d3",
+   "lesson": "w07-d3",
+   "week": 7,
+   "title": "Diagram user-to-private-app access without a broad network tunnel.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w07-d4",
+   "lesson": "w07-d4",
+   "week": 7,
+   "title": "Design a policy for sensitive uploads to unmanaged cloud storage.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w07-d5",
+   "lesson": "w07-d5",
+   "week": 7,
+   "title": "Create a diagnostic decision tree for a blocked application.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w07-d6",
+   "lesson": "w07-d6",
+   "week": 7,
+   "title": "Produce network diagram, policy matrix and test cases.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w08-d1",
+   "lesson": "w08-d1",
+   "week": 8,
+   "title": "Use a sample vulnerability list and rank findings by context.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w08-d2",
+   "lesson": "w08-d2",
+   "week": 8,
+   "title": "Design a remediation ticket and verification workflow using fictional findings.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w08-d3",
+   "lesson": "w08-d3",
+   "week": 8,
+   "title": "Create an inventory with owner, criticality and patch status.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w08-d4",
+   "lesson": "w08-d4",
+   "week": 8,
+   "title": "Compare three public CVEs using EPSS and CISA KEV; record dates.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w08-d5",
+   "lesson": "w08-d5",
+   "week": 8,
+   "title": "Build a risk acceptance form with owner and expiry.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w08-d6",
+   "lesson": "w08-d6",
+   "week": 8,
+   "title": "Publish a remediation report and risk-based ranking worksheet.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w09-d1",
+   "lesson": "w09-d1",
+   "week": 9,
+   "title": "Create a risk register and sample statement of applicability.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w09-d2",
+   "lesson": "w09-d2",
+   "week": 9,
+   "title": "Map a fictional cloud service to access-control evidence and a POA&M entry.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w09-d3",
+   "lesson": "w09-d3",
+   "week": 9,
+   "title": "Create a practice evidence checklist for a fictional contractor; verify current official requirements.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w09-d4",
+   "lesson": "w09-d4",
+   "week": 9,
+   "title": "Map AC-2 and AU-2 to sample policies and evidence.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w09-d5",
+   "lesson": "w09-d5",
+   "week": 9,
+   "title": "Create a simulated risk-to-control-to-issue workflow in a spreadsheet.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w09-d6",
+   "lesson": "w09-d6",
+   "week": 9,
+   "title": "Publish a fictional audit package, risk register and POA&M.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w10-d1",
+   "lesson": "w10-d1",
+   "week": 10,
+   "title": "Design a classification taxonomy with public, internal and confidential examples.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w10-d2",
+   "lesson": "w10-d2",
+   "week": 10,
+   "title": "Write a policy for test credit-card-like data; avoid real personal data.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w10-d3",
+   "lesson": "w10-d3",
+   "week": 10,
+   "title": "Build a fictional retention schedule and exception workflow.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w10-d4",
+   "lesson": "w10-d4",
+   "week": 10,
+   "title": "Write a triage policy for unusual downloads without assuming malicious intent.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w10-d5",
+   "lesson": "w10-d5",
+   "week": 10,
+   "title": "Create six synthetic documents and predicted outcomes.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w10-d6",
+   "lesson": "w10-d6",
+   "week": 10,
+   "title": "Add DLP policy and tests to the enterprise assessment repository.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w11-d1",
+   "lesson": "w11-d1",
+   "week": 11,
+   "title": "Build a local hello-world container using a non-root user.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w11-d2",
+   "lesson": "w11-d2",
+   "week": 11,
+   "title": "Use a local cluster if compatible; deploy and inspect a simple pod.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w11-d3",
+   "lesson": "w11-d3",
+   "week": 11,
+   "title": "Review a local YAML manifest for privilege and resource settings.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w11-d4",
+   "lesson": "w11-d4",
+   "week": 11,
+   "title": "Use a local provider or validate sample HCL without cloud deployment.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w11-d5",
+   "lesson": "w11-d5",
+   "week": 11,
+   "title": "Scan a sample local project using a free scanner such as Trivy if available.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w11-d6",
+   "lesson": "w11-d6",
+   "week": 11,
+   "title": "Create a local or GitHub Actions workflow with lint and scan steps.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w12-d1",
+   "lesson": "w12-d1",
+   "week": 12,
+   "title": "Write a small parser for synthetic login events; add tests.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w12-d2",
+   "lesson": "w12-d2",
+   "week": 12,
+   "title": "Write a JSON log reader that counts failed logins and handles malformed input.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w12-d3",
+   "lesson": "w12-d3",
+   "week": 12,
+   "title": "Write a CSV report generator with validation and no real credentials.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w12-d4",
+   "lesson": "w12-d4",
+   "week": 12,
+   "title": "Complete an authorized beginner lab in PortSwigger Academy.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w12-d5",
+   "lesson": "w12-d5",
+   "week": 12,
+   "title": "Design tests for object-level authorization in a fictional API.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w12-d6",
+   "lesson": "w12-d6",
+   "week": 12,
+   "title": "Publish log parser, tests, sample inputs and scan workflow.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w13-d1",
+   "lesson": "w13-d1",
+   "week": 13,
+   "title": "Record a five-minute answer about your SOC lab.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w13-d2",
+   "lesson": "w13-d2",
+   "week": 13,
+   "title": "Present the multi-cloud project in five minutes.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w13-d3",
+   "lesson": "w13-d3",
+   "week": 13,
+   "title": "Present your role matrix and a joiner/mover/leaver scenario.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w13-d4",
+   "lesson": "w13-d4",
+   "week": 13,
+   "title": "Defend a sample risk rating and remediation recommendation.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w13-d5",
+   "lesson": "w13-d5",
+   "week": 13,
+   "title": "Demonstrate one failed security check and its correction.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  },
+  {
+   "id": "lab-w13-d6",
+   "lesson": "w13-d6",
+   "week": 13,
+   "title": "Review all repositories; remove secrets and mark simulations; practice five STAR answers.",
+   "status": "outline",
+   "steps": [],
+   "expected": ""
+  }
+ ]
+}

@@ -1,0 +1,544 @@
+{
+ "schemaVersion": 1,
+ "id": "w01-d1",
+ "legacyId": 1,
+ "week": 1,
+ "day": 1,
+ "title": "SIEM and Splunk",
+ "status": "complete",
+ "difficulty": "Foundations / refresher",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "A SIEM collects security telemetry from many sources, normalizes it, and lets analysts search, correlate and alert. In Splunk, events land in indexes, each event carries host/source/sourcetype metadata, and fields are extracted at search time.",
+ "prerequisites": [
+  "Basic networking (IP, ports, DNS)",
+  "Comfort with a terminal or file manager",
+  "A computer that can run Splunk Enterprise (Windows, Linux or macOS) - or use the CSV-only path"
+ ],
+ "objectives": [
+  "Explain what a SIEM does and where it sits in a SOC's people / process / technology model",
+  "Describe Splunk's core components: forwarders, indexers, search heads and the deployment server",
+  "Distinguish index, sourcetype, source and host, and explain why each matters for search",
+  "Ingest the synthetic starter CSV into a dedicated index and confirm timestamps parsed correctly",
+  "Explain the difference between index-time and search-time field extraction"
+ ],
+ "sections": [
+  {
+   "heading": "Explanation",
+   "html": "<p><b>Why a SIEM exists.</b> A single attack touches many systems: a phishing email (mail gateway logs), a credential being used (identity provider sign-in logs), a process launching (endpoint telemetry), and data leaving (proxy / firewall logs). No single console shows the whole story. A <b>Security Information and Event Management</b> platform centralizes these logs, keeps them for a retention period, normalizes field names, and gives analysts one query language for investigation, correlation and alerting.</p>\n<p><b>The SOC model.</b> A Security Operations Center combines <i>people</i> (tier 1 triage, tier 2/3 investigation, detection engineers, threat hunters), <i>process</i> (alert triage, escalation, incident response playbooks, metrics like MTTD/MTTR) and <i>technology</i> (SIEM, EDR, SOAR, ticketing, threat intel). The SIEM is the shared evidence store that ties them together.</p>\n<p><b>Splunk architecture.</b></p>\n<ul>\n<li><b>Universal Forwarder (UF)</b> - a lightweight agent on endpoints/servers that ships raw data. A <b>Heavy Forwarder</b> can parse, filter and route before sending.</li>\n<li><b>Indexer</b> - receives data, breaks it into events, assigns timestamps, writes it to <b>indexes</b> stored as time-based buckets (hot &rarr; warm &rarr; cold &rarr; frozen).</li>\n<li><b>Search head</b> - the web UI and search engine that sends queries to indexers and merges results (map-reduce style).</li>\n<li><b>Deployment server / cluster manager / license manager</b> - management roles for configuration, replication and license usage.</li>\n</ul>\n<p><b>Default metadata on every event.</b> <code>_time</code> (parsed timestamp), <code>_raw</code> (original text), <code>host</code> (where it came from), <code>source</code> (file path / input), <code>sourcetype</code> (format, e.g. <code>WinEventLog:Security</code>, <code>csv</code>, <code>aws:cloudtrail</code>) and <code>index</code> (logical storage + access control boundary). Indexes control retention and who can see what; sourcetypes control how data is parsed.</p>\n<p><b>Schema-on-read.</b> Splunk stores raw events and extracts most fields at <i>search time</i>. That means you can add new extractions later without re-ingesting data, but it also means a sloppy sourcetype gives you sloppy fields. Index-time work (timestamp, line breaking, a few indexed fields) is expensive to change after the fact - get it right on day one.</p>\n<p><b>Licensing reality for a home lab.</b> Splunk Enterprise downloads as a 60-day trial; afterwards it can convert to the Free license (500 MB/day ingestion). Splunk Free removes some features (for example authentication and scheduled alerting), so build alert logic during the trial window or document it as a saved search. If Splunk will not run on your machine, the same exercises can be done in Python/pandas or a spreadsheet and must be labeled as a simulation.</p>\n<p><b>The Common Information Model (CIM).</b> Different products call the same thing different names (<code>src_ip</code>, <code>SourceAddress</code>, <code>client.ip</code>). CIM defines standard field names and data models (Authentication, Endpoint, Network_Traffic) so one detection works across vendors. You will meet this again with Sentinel's ASIM and Elastic's ECS - the same idea in each platform.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "SIEM",
+   "definition": "Platform that collects, stores, normalizes, searches and alerts on security logs."
+  },
+  {
+   "term": "Index",
+   "definition": "Splunk storage container; defines retention and access control."
+  },
+  {
+   "term": "Sourcetype",
+   "definition": "Label for a data format; drives parsing and field extraction."
+  },
+  {
+   "term": "Forwarder",
+   "definition": "Agent that ships data to indexers (Universal = light, Heavy = can parse)."
+  },
+  {
+   "term": "Search head",
+   "definition": "Splunk component that runs searches and hosts the UI."
+  },
+  {
+   "term": "Bucket",
+   "definition": "Time-bounded directory of indexed data (hot/warm/cold/frozen)."
+  },
+  {
+   "term": "CIM",
+   "definition": "Splunk Common Information Model: standard field names and data models."
+  },
+  {
+   "term": "Schema-on-read",
+   "definition": "Fields are extracted when you search, not when data is stored."
+  }
+ ],
+ "useCases": [
+  "A retailer forwards Windows Security, firewall and VPN logs to Splunk so tier-1 analysts can pivot from one alert to all activity for a user.",
+  "A cloud-first company ingests AWS CloudTrail and Okta System Log through API inputs to monitor console sign-ins and privilege changes.",
+  "An MSSP uses separate indexes per customer so analysts only see data for clients they are assigned to."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "How an event reaches an analyst in Splunk",
+   "teaches": "Data path and the role of each Splunk component.",
+   "caption": "Tap a box for details. Dots show data moving from sources to the analyst.",
+   "config": {
+    "width": 640,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "src",
+      "label": "Sources",
+      "sub": "Windows, firewall, cloud",
+      "x": 60,
+      "y": 150,
+      "detail": "Endpoints, servers, network devices and cloud APIs generate logs."
+     },
+     {
+      "id": "uf",
+      "label": "Universal Forwarder",
+      "sub": "ships raw data",
+      "x": 200,
+      "y": 80,
+      "detail": "Lightweight agent that tails files/event logs and sends them securely to indexers."
+     },
+     {
+      "id": "hec",
+      "label": "HEC / API input",
+      "sub": "push or pull",
+      "x": 200,
+      "y": 220,
+      "detail": "HTTP Event Collector and modular inputs bring in cloud and app data."
+     },
+     {
+      "id": "idx",
+      "label": "Indexers",
+      "sub": "parse, timestamp, store",
+      "x": 360,
+      "y": 150,
+      "detail": "Break data into events, assign _time, write to index buckets (hot>warm>cold>frozen)."
+     },
+     {
+      "id": "sh",
+      "label": "Search head",
+      "sub": "SPL, dashboards, alerts",
+      "x": 500,
+      "y": 150,
+      "detail": "Sends searches to indexers, merges results, hosts apps like Enterprise Security."
+     },
+     {
+      "id": "an",
+      "label": "Analyst",
+      "sub": "triage",
+      "x": 600,
+      "y": 60,
+      "detail": "Investigates alerts and dashboards; writes searches."
+     }
+    ],
+    "edges": [
+     {
+      "source": "src",
+      "target": "uf",
+      "animate": true
+     },
+     {
+      "source": "src",
+      "target": "hec",
+      "animate": true
+     },
+     {
+      "source": "uf",
+      "target": "idx",
+      "label": "9997",
+      "animate": true
+     },
+     {
+      "source": "hec",
+      "target": "idx",
+      "label": "HTTPS",
+      "animate": true
+     },
+     {
+      "source": "idx",
+      "target": "sh",
+      "label": "results",
+      "animate": true
+     },
+     {
+      "source": "sh",
+      "target": "an"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Example: daily ingest by sourcetype (illustrative)",
+   "teaches": "Why license and retention planning starts with knowing your biggest sources.",
+   "caption": "Illustrative numbers, not real data. Firewall and endpoint logs usually dominate volume.",
+   "config": {
+    "type": "bar",
+    "xLabels": [
+     "firewall",
+     "WinEventLog",
+     "proxy",
+     "aws:cloudtrail",
+     "okta"
+    ],
+    "series": [
+     {
+      "name": "GB/day",
+      "values": [
+       42,
+       25,
+       18,
+       6,
+       2
+      ]
+     }
+    ],
+    "yLabel": "GB/day",
+    "threshold": {
+     "value": 40,
+     "label": "example license limit share"
+    }
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Index vs sourcetype vs host vs source",
+   "teaches": "The four metadata fields you filter on in every search.",
+   "config": {
+    "columns": [
+     {
+      "title": "index",
+      "points": [
+       "Where data is stored",
+       "Sets retention and access control"
+      ],
+      "example": "index=cyberlab"
+     },
+     {
+      "title": "sourcetype",
+      "points": [
+       "Data format",
+       "Drives parsing and field extraction"
+      ],
+      "example": "sourcetype=csv"
+     },
+     {
+      "title": "host",
+      "points": [
+       "Device the event came from"
+      ],
+      "example": "host=lab-win-01"
+     },
+     {
+      "title": "source",
+      "points": [
+       "File path or input that produced it"
+      ],
+      "example": "source=soc-sample.csv"
+     }
+    ]
+   }
+  },
+  {
+   "component": "text",
+   "title": "Text diagram",
+   "teaches": "Quick-reference sketch you can copy into notes.",
+   "config": {
+    "text": "  Endpoints / Servers / Cloud APIs\n        |  (Universal Forwarder, HEC, API inputs)\n        v\n  +-------------+     parse, timestamp,     +-------------+\n  | Heavy Fwd   | ---- route (optional) ---> |  Indexers   |  -> buckets: hot > warm > cold > frozen\n  +-------------+                            +-------------+\n                                                   ^\n                                   distributed     |   results\n                                   search requests |\n                                             +-------------+\n                       Analyst  <----------> | Search Head |  dashboards, alerts, SPL\n                                             +-------------+"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "OHkWXFheSKM",
+   "role": "intro"
+  },
+  {
+   "ref": "3CiRs6WaWaU",
+   "role": "intro"
+  },
+  {
+   "ref": "YM3UWuvIJyc",
+   "role": "intro"
+  },
+  {
+   "ref": "2cX-Nv0geEY",
+   "role": "demo"
+  },
+  {
+   "ref": "li-splunk-for-security-analytics-and-monitoring",
+   "role": "course"
+  },
+  {
+   "ref": "li-learning-splunk",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "spl-tutorial",
+  "spl-upload",
+  "splunk-download",
+  "splunk-free-courses",
+  "nist-92"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w1-1",
+   "title": "Ingest the starter dataset into a lab index",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Install Splunk Enterprise (trial) on your computer, or skip to step 8 for the CSV-only path. Do not install it on an employer device.",
+    "Log in to Splunk Web (default http://localhost:8000).",
+    "Settings > Indexes > New Index. Name it <code>cyberlab</code>. Leave defaults.",
+    "Download <code>soc-sample.csv</code> from the Labs page of this app (synthetic data: documentation IP ranges, fictional users).",
+    "Settings > Add Data > Upload > select the CSV. On Set Source Type choose <code>csv</code>; confirm the preview shows <code>timestamp</code> as the event time (2026-11-30 09:00 onward).",
+    "Input Settings: set Index = <code>cyberlab</code>, Host = <code>lab-upload</code>. Review > Submit.",
+    "Search <code>index=cyberlab | table _time user src_ip action host</code> with time range All time. Expect 30 events.",
+    "CSV-only path: open the file in Python: <code>import pandas as pd; df=pd.read_csv('soc-sample.csv'); print(df.shape); print(df.action.value_counts())</code>. Label results as a simulation.",
+    "Run <code>| metadata type=sourcetypes index=cyberlab</code> and write down what the sourcetype, host and source fields contain.",
+    "In your notes, explain in two sentences why you created a dedicated index instead of using <code>main</code>."
+   ],
+   "expected": "30 events in index cyberlab, _time spanning 09:00-09:29 on 2026-11-30, 10 events with action=failure.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Search returns 0 results right after upload.",
+   "cause": "Time picker defaults to the last 24 hours, but the synthetic data is dated 2026-11-30.",
+   "fix": "Set the time range to All time, or to a window covering 2026-11-30."
+  },
+  {
+   "problem": "All events show the upload time instead of the CSV timestamp.",
+   "cause": "Timestamp extraction did not use the timestamp column.",
+   "fix": "Re-upload; in Set Source Type > Timestamp, choose 'Advanced' and set the timestamp field to timestamp (or delete and re-ingest into a fresh index)."
+  },
+  {
+   "problem": "Splunk Web will not start on port 8000.",
+   "cause": "Port in use or service not started.",
+   "fix": "Run <code>$SPLUNK_HOME/bin/splunk status</code>; start it, or change the web port in Settings > Server settings > General."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Walk me through Splunk's architecture.",
+   "a": "Data is collected by Universal Forwarders (or HEC / API inputs), optionally parsed and routed by Heavy Forwarders, then indexed on indexers into time-based buckets. Search heads distribute SPL queries to indexers and merge results. Management roles - deployment server, cluster manager, license manager - handle config distribution, replication and licensing. In larger deployments indexers are clustered for replication and search heads are clustered for availability.",
+   "followups": [
+    "What changes when you move to Splunk Cloud?",
+    "How would you size retention for 90 days of hot/warm data?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What's the difference between an index and a sourcetype?",
+   "a": "An index is where data is stored - it sets retention and access control. A sourcetype describes the format of the data, so it drives line breaking, timestamp parsing and field extraction. You pick indexes for security/retention reasons and sourcetypes for parsing reasons.",
+   "followups": [
+    "When would you create a new index?"
+   ],
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why does a SOC need a SIEM if it already has EDR?",
+   "a": "EDR sees endpoints deeply but not identity provider sign-ins, firewall/proxy traffic, cloud control-plane activity or SaaS logs. The SIEM correlates across those sources, keeps longer retention for investigations and compliance, and hosts cross-source detections. EDR is often one of the SIEM's best data sources.",
+   "followups": [
+    "What logs would you onboard first for a new SIEM, and why?"
+   ],
+   "difficulty": "intermediate"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "What does a SIEM do?",
+   "back": "Collects, stores, normalizes, searches, correlates and alerts on security logs from many sources."
+  },
+  {
+   "front": "Splunk index vs sourcetype?",
+   "back": "Index = storage, retention, access control. Sourcetype = data format, drives parsing and extraction."
+  },
+  {
+   "front": "Name the 5 default Splunk metadata fields.",
+   "back": "_time, host, source, sourcetype, index (plus _raw)."
+  },
+  {
+   "front": "Universal vs Heavy Forwarder?",
+   "back": "UF ships data with minimal processing; HF can parse, filter, mask and route before indexing."
+  },
+  {
+   "front": "What is CIM?",
+   "back": "Splunk's Common Information Model: shared field names and data models so detections work across vendors."
+  },
+  {
+   "front": "Order of Splunk bucket stages?",
+   "back": "Hot > warm > cold > frozen (thawed when restored)."
+  },
+  {
+   "front": "What does Splunk Free lose vs Enterprise trial?",
+   "back": "Features such as authentication and scheduled alerting; ingestion capped at 500 MB/day."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which Splunk component stores events and responds to search requests?",
+   "options": [
+    "Search head",
+    "Indexer",
+    "Universal Forwarder",
+    "Deployment server"
+   ],
+   "answer": 1,
+   "explain": "Indexers write events to buckets and execute the search across their data; search heads coordinate and merge.",
+   "topic": "Splunk architecture"
+  },
+  {
+   "type": "mcq",
+   "q": "You need different retention for firewall logs (30 days) and authentication logs (1 year). What do you configure?",
+   "options": [
+    "Two sourcetypes",
+    "Two indexes",
+    "Two search heads",
+    "Two dashboards"
+   ],
+   "answer": 1,
+   "explain": "Retention is set per index.",
+   "topic": "Splunk architecture"
+  },
+  {
+   "type": "mcq",
+   "q": "A search returns nothing right after ingesting historical data. Most likely cause?",
+   "options": [
+    "License expired",
+    "Time picker range excludes the event timestamps",
+    "Sourcetype is csv",
+    "The index is named cyberlab"
+   ],
+   "answer": 1,
+   "explain": "Historical data needs a time range that covers its parsed _time.",
+   "topic": "Splunk troubleshooting"
+  },
+  {
+   "type": "mcq",
+   "q": "Which statement about schema-on-read is true?",
+   "options": [
+    "All fields are fixed at ingest",
+    "New search-time extractions can be added without re-indexing",
+    "It makes timestamps optional",
+    "It only applies to JSON"
+   ],
+   "answer": 1,
+   "explain": "Splunk extracts most fields at search time, so extractions can evolve.",
+   "topic": "Splunk fundamentals"
+  },
+  {
+   "type": "mcq",
+   "q": "What is the main purpose of CIM?",
+   "options": [
+    "Compress data",
+    "Normalize field names so detections work across vendors",
+    "Encrypt indexes",
+    "License management"
+   ],
+   "answer": 1,
+   "explain": "CIM maps vendor fields to common names and data models.",
+   "topic": "Splunk fundamentals"
+  },
+  {
+   "type": "label",
+   "topic": "Splunk architecture",
+   "q": "Label the Splunk architecture: pick the component for each numbered box.",
+   "config": {
+    "width": 560,
+    "height": 200,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Sources",
+      "x": 60,
+      "y": 100
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 200,
+      "y": 100,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 340,
+      "y": 100,
+      "blank": true
+     },
+     {
+      "id": "d",
+      "label": "?",
+      "x": 480,
+      "y": 100,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     },
+     {
+      "source": "c",
+      "target": "d"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Universal Forwarder",
+    "c": "Indexer",
+    "d": "Search head"
+   },
+   "choices": [
+    "Search head",
+    "Indexer",
+    "Universal Forwarder",
+    "License manager"
+   ],
+   "explain": "Forwarders ship, indexers store and search, search heads coordinate and present."
+  },
+  {
+   "type": "order",
+   "topic": "Splunk architecture",
+   "q": "Put the ingestion steps in order.",
+   "items": [
+    "Forwarder reads the Windows event log",
+    "Data is sent to the indexer over TCP 9997",
+    "Indexer breaks lines and assigns _time",
+    "Event is written to a hot bucket",
+    "Analyst's search on the search head returns it"
+   ],
+   "explain": "Collect, transport, parse, store, search."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Milestone 1: lab index created and starter dataset ingested with correct timestamps."
+  }
+ ],
+ "completion": [
+  "You can draw Splunk's architecture from memory",
+  "Dataset ingested: 30 events visible in index=cyberlab",
+  "You can explain index vs sourcetype in one sentence each",
+  "Quiz score of 80% or higher"
+ ],
+ "certObjectives": [
+  "Security+ 4.4 (log data / SIEM)",
+  "SC-200 (SIEM concepts)",
+  "GIAC GCIA/GMON concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

@@ -1,0 +1,15 @@
+id: "T003-video-catalog-seed"
+title: "Verified video/course/resource catalog seed (all weeks, Week 1 deep)"
+owner: "lead-dev"
+depends_on: []
+status: "accepted"
+inputs:
+  - "original data.js links"
+outputs:
+  - "content/videos.json"
+  - "content/resources.json"
+acceptance:
+  - "every YouTube id passes oEmbed"
+  - "LinkedIn Learning entries are real course pages (title matched)"
+  - "node tools/check_links.mjs has 0 dead"
+notes: "89 YouTube + 30 LinkedIn Learning + 119 resources at seed."

@@ -1,0 +1,512 @@
+{
+ "schemaVersion": 1,
+ "id": "w01-d5",
+ "legacyId": 5,
+ "week": 1,
+ "day": 5,
+ "title": "Microsoft Sentinel and KQL",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 50,
+  "deep": 120
+ },
+ "summary": "Microsoft Sentinel is a cloud-native SIEM/SOAR built on a Log Analytics workspace. KQL is its query language: tabular, pipe-based, read top to bottom - where, project, extend, summarize, bin, join, render. Most SPL skills translate directly.",
+ "prerequisites": [
+  "w1d2 and w1d3 (SPL concepts)",
+  "A free Microsoft account for the Azure Data Explorer help cluster"
+ ],
+ "objectives": [
+  "Describe Sentinel's building blocks: workspace, data connectors, analytics rules, incidents, workbooks, hunting, automation rules and playbooks",
+  "Write KQL with where, project, extend, summarize, bin, top, join and render",
+  "Translate SPL searches to KQL",
+  "Know the key security tables (SigninLogs, SecurityEvent, AuditLogs, DeviceProcessEvents)",
+  "Recognize which Sentinel exercises can create Azure charges"
+ ],
+ "sections": [
+  {
+   "heading": "Explanation",
+   "html": "<p><b>Sentinel building blocks.</b> Data lands in a <b>Log Analytics workspace</b> (tables such as <code>SigninLogs</code>, <code>AuditLogs</code>, <code>SecurityEvent</code>, <code>Syslog</code>, <code>CommonSecurityLog</code>, and Defender XDR tables like <code>DeviceProcessEvents</code>). <b>Data connectors</b> and the <b>Content hub</b> onboard sources and packaged content. <b>Analytics rules</b> (scheduled KQL, near-real-time, Microsoft security, anomaly, Fusion, threat-intelligence) create alerts that group into <b>incidents</b>. <b>Workbooks</b> visualize, <b>hunting</b> queries and notebooks support proactive search, and <b>automation rules</b> plus <b>playbooks</b> (Azure Logic Apps) provide SOAR. Microsoft is unifying Sentinel into the Defender portal - check current docs for where features live.</p>\n<p><b>KQL in one paragraph.</b> A query starts with a table and pipes rows through operators: <code>SigninLogs | where TimeGenerated &gt; ago(1d) | where ResultType != \"0\" | summarize failures=count(), users=dcount(UserPrincipalName) by IPAddress | where users &gt;= 5 | order by users desc</code>. Operators run in order, so put time and selective <code>where</code> clauses first.</p>\n<p><b>Operators to know.</b></p>\n<ul>\n<li><code>where</code> (filter), <code>project</code> / <code>project-away</code> (choose columns), <code>extend</code> (computed columns, like eval)</li>\n<li><code>summarize ... by</code> with <code>count()</code>, <code>dcount()</code>, <code>make_set()</code>, <code>min()/max()</code>, <code>arg_max()</code></li>\n<li><code>bin(TimeGenerated, 10m)</code> for time buckets; <code>render timechart</code> for charts</li>\n<li><code>join kind=inner</code> / <code>leftanti</code> to combine or exclude; <code>let</code> to define variables and sub-queries</li>\n<li>String matching: <code>has</code> (whole-term, uses the index - fast) vs <code>contains</code> (substring - slower); <code>startswith</code>, <code>matches regex</code></li>\n<li><code>parse</code> / <code>extract()</code> for field extraction; <code>mv-expand</code> for arrays</li>\n</ul>\n<p><b>SPL &rarr; KQL quick map.</b> <code>search index=x</code> &rarr; table name; <code>eval</code> &rarr; <code>extend</code>; <code>table</code> &rarr; <code>project</code>; <code>stats count by</code> &rarr; <code>summarize count() by</code>; <code>dc()</code> &rarr; <code>dcount()</code>; <code>timechart span=1h</code> &rarr; <code>summarize count() by bin(TimeGenerated,1h) | render timechart</code>; <code>sort -count</code> &rarr; <code>order by count_ desc</code>; <code>rex</code> &rarr; <code>parse</code>/<code>extract</code>.</p>\n<p><b>Useful details.</b> In <code>SigninLogs</code>, <code>ResultType</code> is a string: <code>\"0\"</code> means success; error codes such as 50126 (invalid username or password) and 50053 (account locked) indicate failures. In <code>SecurityEvent</code>, <code>EventID</code> 4625 is a failed logon and 4688 a process creation.</p>\n<p><b>Cost warning.</b> Creating your own Sentinel workspace bills for data ingestion and retention after any free-trial allowance. For learning KQL, use the free Azure Data Explorer <i>help</i> cluster (sample databases such as Samples/StormEvents) and the Microsoft Learn sandbox modules. If you deploy Sentinel, set a daily cap, use a test subscription with a budget alert, and delete the resource group afterwards.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Log Analytics workspace",
+   "definition": "Storage and query layer that Sentinel is enabled on."
+  },
+  {
+   "term": "Analytics rule",
+   "definition": "Sentinel rule (often scheduled KQL) that generates alerts/incidents."
+  },
+  {
+   "term": "Workbook",
+   "definition": "Sentinel/Azure Monitor dashboard."
+  },
+  {
+   "term": "Playbook",
+   "definition": "Logic App workflow used for automated response."
+  },
+  {
+   "term": "summarize",
+   "definition": "KQL aggregation operator (like stats)."
+  },
+  {
+   "term": "extend",
+   "definition": "Adds computed columns (like eval)."
+  },
+  {
+   "term": "has vs contains",
+   "definition": "has matches whole terms using the index (fast); contains matches substrings (slower)."
+  },
+  {
+   "term": "ASIM",
+   "definition": "Advanced Security Information Model: Sentinel's normalization schema (like CIM)."
+  }
+ ],
+ "useCases": [
+  "A Microsoft 365 shop uses Sentinel analytics on SigninLogs to detect password spraying and impossible travel.",
+  "SOC migrates top Splunk detections to Sentinel by translating SPL to KQL and validating alert parity.",
+  "Automation rule assigns high-severity identity incidents to the IAM on-call and a playbook disables the account after analyst approval."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Microsoft Sentinel architecture",
+   "teaches": "Where data lives and how alerts become incidents and responses.",
+   "config": {
+    "width": 640,
+    "height": 280,
+    "nodes": [
+     {
+      "id": "ds",
+      "label": "Data sources",
+      "sub": "Entra ID, M365, Defender, Syslog",
+      "x": 80,
+      "y": 140,
+      "detail": "Connected through data connectors / Content hub solutions."
+     },
+     {
+      "id": "law",
+      "label": "Log Analytics workspace",
+      "sub": "tables: SigninLogs, SecurityEvent",
+      "x": 260,
+      "y": 140,
+      "detail": "Storage and KQL engine; billing is mostly ingestion + retention."
+     },
+     {
+      "id": "ar",
+      "label": "Analytics rules",
+      "sub": "scheduled KQL, NRT",
+      "x": 440,
+      "y": 60,
+      "detail": "Create alerts that group into incidents."
+     },
+     {
+      "id": "hunt",
+      "label": "Hunting / workbooks",
+      "sub": "KQL",
+      "x": 440,
+      "y": 220,
+      "detail": "Proactive queries and dashboards."
+     },
+     {
+      "id": "inc",
+      "label": "Incidents",
+      "sub": "triage",
+      "x": 580,
+      "y": 60,
+      "detail": "Analyst queue with entities and evidence."
+     },
+     {
+      "id": "pb",
+      "label": "Automation + playbooks",
+      "sub": "Logic Apps",
+      "x": 580,
+      "y": 200,
+      "detail": "Assign, enrich, notify, disable user after approval."
+     }
+    ],
+    "edges": [
+     {
+      "source": "ds",
+      "target": "law",
+      "animate": true
+     },
+     {
+      "source": "law",
+      "target": "ar",
+      "animate": true
+     },
+     {
+      "source": "law",
+      "target": "hunt"
+     },
+     {
+      "source": "ar",
+      "target": "inc",
+      "animate": true
+     },
+     {
+      "source": "inc",
+      "target": "pb",
+      "label": "trigger"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "SPL to KQL Rosetta stone",
+   "teaches": "Translate skills between SIEMs.",
+   "config": {
+    "columns": [
+     {
+      "title": "Filter",
+      "points": [
+       "SPL: index=x field=v",
+       "KQL: Table | where field == 'v'"
+      ]
+     },
+     {
+      "title": "Compute",
+      "points": [
+       "SPL: eval",
+       "KQL: extend"
+      ]
+     },
+     {
+      "title": "Aggregate",
+      "points": [
+       "SPL: stats count dc(u) by ip",
+       "KQL: summarize count(), dcount(u) by ip"
+      ]
+     },
+     {
+      "title": "Time chart",
+      "points": [
+       "SPL: timechart span=1h count",
+       "KQL: summarize count() by bin(TimeGenerated,1h) | render timechart"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "text",
+   "title": "Text diagram",
+   "teaches": "Quick-reference sketch you can copy into notes.",
+   "config": {
+    "text": "Data sources --(connectors / Content hub)--> Log Analytics workspace (tables)\n                                                   |\n             +-------------------+-----------------+-----------------+\n             v                   v                 v                 v\n     Analytics rules         Hunting          Workbooks        UEBA / TI\n             | alerts\n             v\n         Incidents  --> Automation rules --> Playbooks (Logic Apps) --> ticket / isolate / notify"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "xaqiPXL6tz0",
+   "role": "intro"
+  },
+  {
+   "ref": "Wjd9o97BIXo",
+   "role": "intro"
+  },
+  {
+   "ref": "4VezNFqMnpg",
+   "role": "intro"
+  },
+  {
+   "ref": "3DHcnk9obfk",
+   "role": "deep"
+  },
+  {
+   "ref": "L1Av7vlrhkU",
+   "role": "deep"
+  },
+  {
+   "ref": "Hc9Pyh3JT3U",
+   "role": "demo"
+  },
+  {
+   "ref": "li-microsoft-security-operations-analyst-associate-",
+   "role": "course"
+  },
+  {
+   "ref": "li-implementing-and-administering-microsoft-sentine",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "sentinel-overview",
+  "kql-overview",
+  "kql-common-ops",
+  "kql-splunk",
+  "kql-first-query",
+  "sc200-kql",
+  "adx-help",
+  "sentinel-billing",
+  "sentinel-rules"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w1-5",
+   "title": "KQL fluency on free sample data, then translate your SPL",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Open the Azure Data Explorer help cluster (dataexplorer.azure.com/clusters/help) and sign in with a free Microsoft account. Select database Samples. No Azure subscription is needed.",
+    "Explore: <code>StormEvents | take 10</code> then <code>StormEvents | getschema</code>.",
+    "Filter + project: <code>StormEvents | where State == \"TEXAS\" and EventType has \"Flood\" | project StartTime, EventType, DamageProperty</code>.",
+    "Aggregate: <code>StormEvents | summarize events=count(), types=dcount(EventType) by State | top 5 by events</code>.",
+    "Time series: <code>StormEvents | summarize count() by bin(StartTime, 7d) | render timechart</code>.",
+    "Let + join: <code>let top=StormEvents | summarize c=count() by State | top 3 by c; StormEvents | join kind=inner top on State | summarize count() by State, EventType</code>.",
+    "Upload practice (optional): in the help cluster you cannot create tables; instead paste the starter CSV rows into a <code>datatable</code> - the Labs page provides a ready-made datatable snippet for soc-sample.csv.",
+    "Run the KQL equivalents of your w1d2 searches against that datatable: counts by action, failures by user/src_ip, and the threshold filter.",
+    "Write the KQL version of your w1d3 spraying detection against <code>SigninLogs</code> (you cannot run it without a tenant - write it, then check syntax against the SPL-to-KQL cheat sheet).",
+    "Record three differences you noticed between SPL and KQL in your notes."
+   ],
+   "expected": "Working KQL for filter/aggregate/timechart/join on StormEvents, and datatable-based KQL that reproduces the 10-failure result from the starter dataset.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv",
+    "labs/datasets/soc-week1-extended.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "'Failed to resolve table' error.",
+   "cause": "Wrong database selected or table name case.",
+   "fix": "Table names are case-sensitive; select the Samples database in the left pane."
+  },
+  {
+   "problem": "summarize result column is named count_.",
+   "cause": "Unnamed aggregates get default names.",
+   "fix": "Name them: summarize failures=count()."
+  },
+  {
+   "problem": "Query is slow on large tables.",
+   "cause": "Missing time filter or using contains.",
+   "fix": "Filter TimeGenerated first; prefer has / == over contains."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Translate: index=auth action=failure | stats count dc(user) as users by src_ip | where users>=5",
+   "a": "SigninLogs | where ResultType != \"0\" | summarize count(), users=dcount(UserPrincipalName) by IPAddress | where users >= 5 (with a TimeGenerated filter first, e.g. where TimeGenerated > ago(1h)).",
+   "followups": [
+    "How would you exclude known corporate egress IPs?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Describe Sentinel's main components.",
+   "a": "A Log Analytics workspace stores data; data connectors and Content hub onboard sources; analytics rules (scheduled, NRT, Microsoft security, anomaly, Fusion, TI) create alerts and incidents; workbooks visualize; hunting queries/notebooks support proactive search; UEBA and threat intelligence enrich; automation rules and Logic App playbooks automate response. It is increasingly managed from the unified Defender portal.",
+   "followups": [
+    "What's the difference between an automation rule and a playbook?"
+   ],
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "has vs contains in KQL?",
+   "a": "has matches whole terms and can use the term index, so it's much faster; contains matches arbitrary substrings and scans. Use has (or ==) when you can, contains only when you truly need substrings.",
+   "followups": [],
+   "difficulty": "intermediate"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "KQL equivalent of SPL eval?",
+   "back": "extend"
+  },
+  {
+   "front": "KQL equivalent of stats count by?",
+   "back": "summarize count() by"
+  },
+  {
+   "front": "KQL time bucketing?",
+   "back": "bin(TimeGenerated, 1h)"
+  },
+  {
+   "front": "SigninLogs success value?",
+   "back": "ResultType == \"0\" (string)."
+  },
+  {
+   "front": "Sentinel playbooks are built on?",
+   "back": "Azure Logic Apps."
+  },
+  {
+   "front": "Free place to practice KQL?",
+   "back": "Azure Data Explorer help cluster (Samples database)."
+  },
+  {
+   "front": "has vs contains?",
+   "back": "has = whole-term, indexed, fast; contains = substring, slower."
+  },
+  {
+   "front": "Sentinel normalization schema?",
+   "back": "ASIM."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which KQL operator adds a computed column?",
+   "options": [
+    "project",
+    "extend",
+    "summarize",
+    "render"
+   ],
+   "answer": 1,
+   "explain": "extend creates new columns, like eval.",
+   "topic": "KQL"
+  },
+  {
+   "type": "mcq",
+   "q": "In SigninLogs, which ResultType means success?",
+   "options": [
+    "\"50126\"",
+    "\"0\"",
+    "\"1\"",
+    "\"200\""
+   ],
+   "answer": 1,
+   "explain": "\"0\" is success; 50126 is invalid username/password.",
+   "topic": "KQL"
+  },
+  {
+   "type": "mcq",
+   "q": "Sentinel playbooks are implemented with...",
+   "options": [
+    "Azure Functions only",
+    "Azure Logic Apps",
+    "PowerShell DSC",
+    "Splunk SOAR"
+   ],
+   "answer": 1,
+   "explain": "Playbooks are Logic Apps workflows.",
+   "topic": "Sentinel"
+  },
+  {
+   "type": "mcq",
+   "q": "Which practice environment avoids Azure charges for KQL learning?",
+   "options": [
+    "New Sentinel workspace with no cap",
+    "ADX help cluster Samples database",
+    "Production tenant",
+    "Paid Splunk Cloud"
+   ],
+   "answer": 1,
+   "explain": "The help cluster is free with a Microsoft account.",
+   "topic": "Cost awareness"
+  },
+  {
+   "type": "mcq",
+   "q": "Faster string match on whole words?",
+   "options": [
+    "contains",
+    "has",
+    "matches regex",
+    "startswith on every row"
+   ],
+   "answer": 1,
+   "explain": "has uses the term index.",
+   "topic": "KQL"
+  },
+  {
+   "type": "label",
+   "topic": "Sentinel",
+   "q": "Label the Sentinel flow.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Connectors",
+      "x": 60,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 200,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 340,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "d",
+      "label": "?",
+      "x": 480,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     },
+     {
+      "source": "c",
+      "target": "d"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Log Analytics workspace",
+    "c": "Analytics rule",
+    "d": "Incident"
+   },
+   "choices": [
+    "Incident",
+    "Analytics rule",
+    "Log Analytics workspace",
+    "Workbook"
+   ],
+   "explain": "Data lands in the workspace, rules create alerts, alerts group into incidents."
+  },
+  {
+   "type": "mcq",
+   "topic": "KQL",
+   "q": "Which KQL produces the same result as SPL 'stats count by src_ip'?",
+   "options": [
+    "project count by IPAddress",
+    "summarize count() by IPAddress",
+    "extend count by IPAddress",
+    "render count"
+   ],
+   "answer": 1,
+   "explain": "summarize is KQL's aggregation operator."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Milestone 5: queries.md has side-by-side SPL and KQL for every Week 1 detection."
+  }
+ ],
+ "completion": [
+  "All StormEvents queries run",
+  "Starter dataset reproduced in KQL via datatable",
+  "Spraying detection written in KQL",
+  "Cost warning understood (no unmanaged Azure resources left running)"
+ ],
+ "certObjectives": [
+  "SC-200 (KQL, Sentinel)",
+  "SC-900 basics"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

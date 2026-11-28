@@ -1,0 +1,536 @@
+{
+ "schemaVersion": 1,
+ "id": "w01-d4",
+ "legacyId": 4,
+ "week": 1,
+ "day": 4,
+ "title": "Detection engineering and MITRE ATT&CK",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 50,
+  "deep": 120
+ },
+ "summary": "Detection engineering treats detections like software: start from a threat (an ATT&CK technique), confirm you have the data, write the logic, test it against known-bad and known-good activity, deploy, tune, and maintain it. ATT&CK gives the shared vocabulary for coverage and gaps.",
+ "prerequisites": [
+  "w1d3 completed",
+  "Familiarity with stats-based detections"
+ ],
+ "objectives": [
+  "Describe ATT&CK's structure: 14 Enterprise tactics, techniques, sub-techniques, procedures, groups, mitigations",
+  "Map a detection to a technique and justify the mapping",
+  "Explain the detection lifecycle and the Pyramid of Pain",
+  "Write a Sigma rule and convert it to SPL with sigma-cli",
+  "Document a detection using the Alerting & Detection Strategy (ADS) framework"
+ ],
+ "sections": [
+  {
+   "heading": "Explanation",
+   "html": "<p><b>ATT&amp;CK structure.</b> <i>Tactics</i> are the adversary's goal (the \"why\"): the Enterprise matrix has 14, from Reconnaissance (TA0043) through Impact (TA0040). <i>Techniques</i> are how the goal is achieved (T1110 Brute Force), <i>sub-techniques</i> refine them (T1110.003 Password Spraying), and <i>procedures</i> are specific real-world implementations by named groups or malware. Each technique page lists data sources/detection guidance and mitigations.</p>\n<p><b>Using ATT&amp;CK well.</b> Use it to (1) label detections consistently, (2) visualize coverage in ATT&amp;CK Navigator, (3) prioritize gaps based on threats relevant to your industry, and (4) communicate with red teams. Avoid treating \"we cover 80% of techniques\" as a security score - coverage of a technique is rarely complete, because each technique has many procedures.</p>\n<p><b>The detection lifecycle.</b></p>\n<ol>\n<li><b>Requirement / hypothesis</b> - from threat intel, an incident, a red-team finding, or a coverage gap.</li>\n<li><b>Data validation</b> - do we collect the needed logs (e.g. 4688 with command line, Sysmon 1)? Are fields parsed?</li>\n<li><b>Development</b> - write the query; prefer behaviors over brittle indicators.</li>\n<li><b>Testing</b> - true-positive test (e.g. Atomic Red Team), false-positive review over historical data.</li>\n<li><b>Deployment</b> - schedule, severity, routing, response guidance.</li>\n<li><b>Tuning and maintenance</b> - track false-positive rate, suppression lists, log-source changes; retire stale rules.</li>\n</ol>\n<p><b>Pyramid of Pain (David Bianco).</b> From easiest for attackers to change to hardest: hash values &rarr; IP addresses &rarr; domain names &rarr; network/host artifacts &rarr; tools &rarr; TTPs. Detections on behaviors (TTPs) are costlier for adversaries to evade than detections on hashes or IPs.</p>\n<p><b>Sigma.</b> Sigma is a vendor-neutral YAML format for detection logic. A rule has <code>title</code>, <code>id</code>, <code>status</code>, <code>logsource</code> (category/product/service), <code>detection</code> (named selections plus a <code>condition</code>), <code>falsepositives</code>, <code>level</code> and ATT&amp;CK <code>tags</code>. Backends in pySigma / sigma-cli convert it to SPL, KQL, Elastic and others, so one rule can follow you across SIEMs.</p>\n<pre>title: Encoded PowerShell Command Line\nid: 6f8f1c2e-0000-4000-8000-000000000001   # generate your own UUID\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: '\\powershell.exe'\n    CommandLine|contains: ' -enc'\n  condition: selection\nfalsepositives:\n  - Admin or software deployment scripts that use encoded commands\nlevel: medium\ntags:\n  - attack.execution\n  - attack.t1059.001</pre>\n<p><b>ADS framework.</b> Palantir's Alerting &amp; Detection Strategy template forces you to write down goal, ATT&amp;CK categorization, strategy abstract, technical context, blind spots and assumptions, false positives, validation, priority and response. A detection with an ADS is something another analyst can understand and maintain - and an excellent interview artifact.</p>\n<p><b>Metrics.</b> True-positive rate, false-positive rate / alert volume per rule, time to triage, mean time to detect, and coverage of prioritized techniques. Measure rules, not just the SOC.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Tactic",
+   "definition": "The adversary's objective in ATT&CK (14 in Enterprise)."
+  },
+  {
+   "term": "Technique / sub-technique",
+   "definition": "How an objective is achieved, e.g. T1059 / T1059.001 PowerShell."
+  },
+  {
+   "term": "Procedure",
+   "definition": "A specific real-world implementation of a technique."
+  },
+  {
+   "term": "Pyramid of Pain",
+   "definition": "Model ranking indicators by how costly they are for attackers to change; TTPs at the top."
+  },
+  {
+   "term": "Sigma",
+   "definition": "Vendor-neutral YAML detection rule format convertible to SIEM queries."
+  },
+  {
+   "term": "ADS",
+   "definition": "Alerting & Detection Strategy: documentation template for detections."
+  },
+  {
+   "term": "Atomic Red Team",
+   "definition": "Library of small, safe tests that emulate ATT&CK techniques for validation."
+  }
+ ],
+ "useCases": [
+  "Mapping all production rules to ATT&CK and using Navigator to show leadership the gap in Credential Access coverage.",
+  "Writing one Sigma rule for encoded PowerShell and deploying it to both Splunk and Sentinel during a SIEM migration.",
+  "Using Atomic Red Team T1059.001 tests monthly to confirm detections still fire after logging changes."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Detection engineering lifecycle",
+   "teaches": "Detections are built, tested and maintained like software.",
+   "config": {
+    "width": 640,
+    "height": 260,
+    "nodes": [
+     {
+      "id": "h",
+      "label": "1 Hypothesis",
+      "sub": "threat / gap",
+      "x": 90,
+      "y": 60,
+      "detail": "From threat intel, incidents, red-team findings or ATT&CK gaps."
+     },
+     {
+      "id": "d",
+      "label": "2 Data check",
+      "sub": "logs + fields",
+      "x": 320,
+      "y": 60,
+      "detail": "Is 4688 command line or Sysmon 1 collected and parsed?"
+     },
+     {
+      "id": "v",
+      "label": "3 Develop",
+      "sub": "behavior logic",
+      "x": 550,
+      "y": 60,
+      "detail": "Prefer TTP behaviors over IOCs."
+     },
+     {
+      "id": "t",
+      "label": "4 Test",
+      "sub": "TP + FP",
+      "x": 550,
+      "y": 200,
+      "detail": "Atomic Red Team for true positives; 30+ days of history for false positives."
+     },
+     {
+      "id": "p",
+      "label": "5 Deploy",
+      "sub": "severity, routing",
+      "x": 320,
+      "y": 200,
+      "detail": "Schedule, severity, response guidance (ADS)."
+     },
+     {
+      "id": "m",
+      "label": "6 Tune / retire",
+      "sub": "metrics",
+      "x": 90,
+      "y": 200,
+      "detail": "Track FP rate, suppressions, log changes; retire stale rules."
+     }
+    ],
+    "edges": [
+     {
+      "source": "h",
+      "target": "d",
+      "animate": true
+     },
+     {
+      "source": "d",
+      "target": "v",
+      "animate": true
+     },
+     {
+      "source": "v",
+      "target": "t",
+      "animate": true
+     },
+     {
+      "source": "t",
+      "target": "p",
+      "animate": true
+     },
+     {
+      "source": "p",
+      "target": "m",
+      "animate": true
+     },
+     {
+      "source": "m",
+      "target": "h",
+      "label": "feedback",
+      "animate": true
+     }
+    ]
+   }
+  },
+  {
+   "component": "layers",
+   "title": "Pyramid of Pain",
+   "teaches": "Higher layers cost attackers more to change.",
+   "config": {
+    "topLabel": "Tough for attackers",
+    "bottomLabel": "Trivial for attackers",
+    "layers": [
+     {
+      "label": "TTPs",
+      "note": "Behaviors - e.g. encoded PowerShell spawning discovery commands"
+     },
+     {
+      "label": "Tools",
+      "note": "Mimikatz, Cobalt Strike"
+     },
+     {
+      "label": "Network / host artifacts",
+      "note": "User-agent strings, registry keys, named pipes"
+     },
+     {
+      "label": "Domain names",
+      "note": "Re-registered cheaply"
+     },
+     {
+      "label": "IP addresses",
+      "note": "Rotated in minutes"
+     },
+     {
+      "label": "Hash values",
+      "note": "Change one byte"
+     }
+    ]
+   }
+  },
+  {
+   "component": "attackpath",
+   "title": "Synthetic incident mapped to ATT&CK - toggle detections",
+   "teaches": "Coverage is per step; one detection can break the chain.",
+   "config": {
+    "steps": [
+     {
+      "id": "a",
+      "label": "Password spray",
+      "tactic": "Credential Access",
+      "technique": "T1110.003"
+     },
+     {
+      "id": "b",
+      "label": "Valid account logon",
+      "tactic": "Initial Access",
+      "technique": "T1078"
+     },
+     {
+      "id": "c",
+      "label": "Encoded PowerShell",
+      "tactic": "Execution",
+      "technique": "T1059.001"
+     },
+     {
+      "id": "d",
+      "label": "whoami / net group",
+      "tactic": "Discovery",
+      "technique": "T1087.002"
+     },
+     {
+      "id": "e",
+      "label": "Scheduled task",
+      "tactic": "Persistence",
+      "technique": "T1053.005"
+     }
+    ],
+    "controls": [
+     {
+      "id": "r1",
+      "label": "Spray detection (w1d3)",
+      "breaks": [
+       "a"
+      ],
+      "detectOnly": true,
+      "note": "Alerts on many accounts from one IP."
+     },
+     {
+      "id": "r2",
+      "label": "Encoded PowerShell Sigma rule (w1d4)",
+      "breaks": [
+       "c"
+      ],
+      "detectOnly": true,
+      "note": "Alerts on -enc command lines."
+     },
+     {
+      "id": "r3",
+      "label": "New scheduled task rule",
+      "breaks": [
+       "e"
+      ],
+      "detectOnly": true,
+      "note": "Alerts on schtasks /create by non-admin users."
+     }
+    ]
+   }
+  },
+  {
+   "component": "text",
+   "title": "Text diagram",
+   "teaches": "Quick-reference sketch you can copy into notes.",
+   "config": {
+    "text": "  Threat intel / incident / gap\n            |\n   [1 Hypothesis] -> [2 Data check] -> [3 Develop] -> [4 Test TP+FP] -> [5 Deploy] -> [6 Tune/Maintain]\n            ^                                                                              |\n            +-------------------------- feedback (FP rate, misses, log changes) -----------+\n  Pyramid of Pain:  TTPs (hard) > Tools > Artifacts > Domains > IPs > Hashes (trivial)"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "Yxv1suJYMI8",
+   "role": "intro"
+  },
+  {
+   "ref": "8Q6fts0KJ4o",
+   "role": "intro"
+  },
+  {
+   "ref": "V1QjKMAFKj8",
+   "role": "intro"
+  },
+  {
+   "ref": "KfNggeXWDeY",
+   "role": "deep"
+  },
+  {
+   "ref": "WI3C3stHtcI",
+   "role": "demo"
+  },
+  {
+   "ref": "h8-Mnjq6EsU",
+   "role": "intro"
+  },
+  {
+   "ref": "li-introduction-to-the-mitre-att-ck-framework",
+   "role": "course"
+  },
+  {
+   "ref": "li-foundations-of-detection-engineering",
+   "role": "course"
+  },
+  {
+   "ref": "li-threat-hunting-essential-training",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "mitre-tactics",
+  "t1059-001",
+  "navigator",
+  "sigma-rules",
+  "sigma-cli",
+  "ads",
+  "atomic",
+  "security-content"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w1-4",
+   "title": "Map, write and convert a detection",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Open ATT&CK Navigator, create a new Enterprise layer named 'Cyber Academy W1'.",
+    "Score (color) T1110.003 Password Spraying, T1059.001 PowerShell and T1053.005 Scheduled Task as 'planned'. Export the layer JSON to your project folder.",
+    "Read the T1059.001 page. Note two detection ideas and one mitigation in your notes.",
+    "Install sigma-cli locally: <code>python -m pip install sigma-cli</code> then <code>sigma plugin install splunk</code>.",
+    "Save the encoded-PowerShell Sigma rule above as <code>rules/encoded_powershell.yml</code> (generate a new UUID with <code>python -c \"import uuid;print(uuid.uuid4())\"</code>).",
+    "Convert it: <code>sigma convert -t splunk --without-pipeline rules/encoded_powershell.yml</code>. Read the generated SPL.",
+    "Adapt the output to the extended synthetic dataset's field names (process, command_line) and run it against index=cyberlab. Expect at least one hit on lab-win-03.",
+    "Write a Sigma rule for password spraying is not practical (it is an aggregation) - instead write an ADS document for your spraying search from w1d3 using the Palantir template headings.",
+    "Commit rules/, the Navigator layer and ADS markdown to your project repository (synthetic data only)."
+   ],
+   "expected": "A converted SPL query that matches the encoded PowerShell event in the extended dataset, a Navigator layer JSON, and one ADS document.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv",
+    "labs/datasets/soc-week1-extended.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "sigma convert errors about a missing pipeline.",
+   "cause": "Splunk backend expects a processing pipeline for field mapping.",
+   "fix": "Use --without-pipeline for learning, or -p sysmon / -p splunk_windows to map fields to a known data model."
+  },
+  {
+   "problem": "Converted query returns nothing.",
+   "cause": "Field names in the rule (Image, CommandLine) differ from your data's field names.",
+   "fix": "Rename fields in SPL or write a custom pipeline; this mismatch is the main real-world Sigma challenge."
+  },
+  {
+   "problem": "Navigator layer will not reopen.",
+   "cause": "Exported from a different ATT&CK version.",
+   "fix": "Navigator offers to upgrade layers; accept and review technique changes."
+  }
+ ],
+ "interview": [
+  {
+   "q": "How do you build a new detection end to end?",
+   "a": "Start from a requirement - a threat relevant to us, mapped to ATT&CK. Confirm the data exists and is parsed. Develop behavior-based logic, test it with an emulation (Atomic Red Team) for true positives and against 30+ days of history for false positives. Document it (ADS: blind spots, FPs, response). Deploy with severity and routing, then monitor alert volume and FP rate and tune with lookups. Review periodically and retire rules that no longer add value.",
+   "followups": [
+    "How do you decide severity?",
+    "How do you handle a rule that fires 500 times a day?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Explain the Pyramid of Pain and why it matters.",
+   "a": "It ranks indicator types by how much pain it causes an adversary when you detect them. Hashes and IPs are trivial to change; domains slightly harder; host/network artifacts and tools harder; TTPs hardest. It argues for investing in behavior-based detections that survive infrastructure changes, while still using cheap IOCs for quick wins.",
+   "followups": [],
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What is Sigma and what are its limits?",
+   "a": "Sigma is a generic YAML detection format that converts to many SIEM languages, enabling sharing and migration. Limits: field-name mapping between rule and actual data, limited support for complex correlation/aggregation (Sigma correlation rules exist but backend support varies), and converted queries still need tuning for each environment.",
+   "followups": [
+    "How would you manage Sigma rules in CI?"
+   ],
+   "difficulty": "intermediate"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "How many tactics in ATT&CK Enterprise?",
+   "back": "14 (TA0043 Reconnaissance ... TA0040 Impact)."
+  },
+  {
+   "front": "Technique vs procedure?",
+   "back": "Technique = how a goal is achieved; procedure = a specific real-world implementation."
+  },
+  {
+   "front": "Top of the Pyramid of Pain?",
+   "back": "TTPs - hardest for adversaries to change."
+  },
+  {
+   "front": "Main sections of a Sigma rule?",
+   "back": "title, id, status, logsource, detection (selections + condition), falsepositives, level, tags."
+  },
+  {
+   "front": "What is ADS?",
+   "back": "Palantir's Alerting & Detection Strategy template for documenting detections."
+  },
+  {
+   "front": "ATT&CK ID for PowerShell?",
+   "back": "T1059.001"
+  },
+  {
+   "front": "Tool for safe technique emulation?",
+   "back": "Atomic Red Team."
+  },
+  {
+   "front": "Detection lifecycle steps?",
+   "back": "Hypothesis, data validation, development, testing, deployment, tuning/maintenance."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "In ATT&CK, 'Credential Access' is a...",
+   "options": [
+    "Technique",
+    "Tactic",
+    "Procedure",
+    "Data source"
+   ],
+   "answer": 1,
+   "explain": "Tactics describe the adversary's goal.",
+   "topic": "MITRE ATT&CK"
+  },
+  {
+   "type": "mcq",
+   "q": "Which indicator is hardest for an adversary to change?",
+   "options": [
+    "File hash",
+    "IP address",
+    "Domain",
+    "Behavior (TTP)"
+   ],
+   "answer": 3,
+   "explain": "TTPs sit at the top of the Pyramid of Pain.",
+   "topic": "Detection engineering"
+  },
+  {
+   "type": "mcq",
+   "q": "Which Sigma field describes what log type a rule applies to?",
+   "options": [
+    "detection",
+    "logsource",
+    "level",
+    "tags"
+   ],
+   "answer": 1,
+   "explain": "logsource defines category/product/service.",
+   "topic": "Sigma"
+  },
+  {
+   "type": "mcq",
+   "q": "Best way to validate a new PowerShell detection fires?",
+   "options": [
+    "Wait for a real attack",
+    "Run an Atomic Red Team T1059.001 test in a lab",
+    "Lower the severity",
+    "Disable logging"
+   ],
+   "answer": 1,
+   "explain": "Controlled emulation proves the true-positive path.",
+   "topic": "Detection engineering"
+  },
+  {
+   "type": "mcq",
+   "q": "Why is '80% ATT&CK coverage' a weak metric alone?",
+   "options": [
+    "ATT&CK has no techniques",
+    "Each technique has many procedures; one rule rarely covers them all",
+    "Navigator cannot count",
+    "Coverage is always 100%"
+   ],
+   "answer": 1,
+   "explain": "Coverage is partial per technique and says nothing about quality.",
+   "topic": "MITRE ATT&CK"
+  },
+  {
+   "type": "order",
+   "topic": "Detection engineering",
+   "q": "Order the detection lifecycle.",
+   "items": [
+    "Hypothesis from threat or gap",
+    "Validate data sources",
+    "Develop the logic",
+    "Test true and false positives",
+    "Deploy with severity and response",
+    "Tune and maintain"
+   ],
+   "explain": "Requirement, data, develop, test, deploy, maintain."
+  },
+  {
+   "type": "mcq",
+   "topic": "MITRE ATT&CK",
+   "q": "Identify the diagram: in the Pyramid of Pain visual, which layer should a durable detection target?",
+   "visualRef": 1,
+   "options": [
+    "Hash values",
+    "IP addresses",
+    "TTPs",
+    "Domain names"
+   ],
+   "answer": 2,
+   "explain": "Behaviors are hardest to change."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Milestone 4: Navigator layer, one Sigma rule (+converted SPL) and one ADS document committed."
+  }
+ ],
+ "completion": [
+  "Navigator layer exported",
+  "Sigma rule converts and matches the synthetic event",
+  "ADS document written",
+  "You can name the 14 tactics in order (use flashcards)"
+ ],
+ "certObjectives": [
+  "SC-200 (hunting and analytics)",
+  "GIAC GCDA/GCTI concepts",
+  "CISSP Domain 7 (detective controls)"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

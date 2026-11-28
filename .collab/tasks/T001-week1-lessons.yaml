@@ -1,0 +1,23 @@
+id: "T001-week1-lessons"
+title: "Week 1 lessons w01-d1..w01-d6 complete (all 5 tabs, visuals, assessments)"
+owner: "lead-dev"
+depends_on:
+  - "T000-architecture"
+status: "accepted"
+inputs:
+  - "schema/lesson.schema.json"
+  - "schema/visual-components.md"
+  - "templates/lesson.template.json"
+  - "content/lessons/w01/w01-d1.json (reference)"
+outputs:
+  - "content/lessons/w01/w01-d1.json"
+  - "content/lessons/w01/w01-d2.json"
+  - "content/lessons/w01/w01-d3.json"
+  - "content/lessons/w01/w01-d4.json"
+  - "content/lessons/w01/w01-d5.json"
+  - "content/lessons/w01/w01-d6.json"
+  - "content/curriculum.json"
+acceptance:
+  - "validate passes"
+  - "each lesson has >=1 visual, >=3 videos, >=5 assessments, lab, interview Qs"
+notes: "w01-d1 SIEM is the reference lesson."

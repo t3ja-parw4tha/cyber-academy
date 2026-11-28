@@ -1,0 +1,501 @@
+{
+ "schemaVersion": 1,
+ "id": "w01-d6",
+ "legacyId": 6,
+ "week": 1,
+ "day": 6,
+ "title": "SOC investigation",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 50,
+  "deep": 120
+ },
+ "summary": "An investigation turns an alert into a defensible conclusion: triage, scope, timeline, evidence, confidence, and recommended response - following the NIST incident response lifecycle and documented so someone else can verify it.",
+ "prerequisites": [
+  "w1d1-w1d5",
+  "Extended synthetic dataset loaded"
+ ],
+ "objectives": [
+  "Apply a repeatable triage workflow to an alert",
+  "Read Windows security events that matter most (4624/4625/4688/4720/4732/4769/1102) and logon types",
+  "Build an incident timeline and identify the ATT&CK techniques observed",
+  "Separate facts, inferences and unknowns; state confidence",
+  "Write a concise incident report with recommended containment"
+ ],
+ "sections": [
+  {
+   "heading": "Explanation",
+   "html": "<p><b>Triage workflow.</b> (1) Read the alert and the rule's documentation (ADS). (2) Validate: is the data real and is the logic matching what it claims? (3) Enrich: user role, asset criticality, IP reputation/geo, recent changes. (4) Scope: what else did this user/host/IP do before and after? (5) Decide: false positive, benign true positive, or true positive needing escalation. (6) Document everything as you go.</p>\n<p><b>NIST incident response lifecycle.</b> NIST SP 800-61 has long described Preparation; Detection &amp; Analysis; Containment, Eradication &amp; Recovery; and Post-Incident Activity. Revision 3 (2025) re-frames incident response around the NIST Cybersecurity Framework 2.0 functions (Govern, Identify, Protect, Detect, Respond, Recover). Interviewers still commonly ask for the four classic phases - know both framings.</p>\n<p><b>Windows events every analyst should recognize.</b></p>\n<ul>\n<li><b>4624</b> successful logon (check <i>Logon Type</i>: 2 interactive, 3 network, 4 batch, 5 service, 7 unlock, 10 RemoteInteractive/RDP, 11 cached) &middot; <b>4625</b> failed logon (Status/SubStatus: 0xC000006A bad password, 0xC0000064 unknown user, 0xC0000234 locked out)</li>\n<li><b>4672</b> special privileges assigned &middot; <b>4688</b> process created (enable command-line auditing) &middot; <b>4720</b> user created &middot; <b>4728/4732/4756</b> member added to security-enabled global/local/universal group</li>\n<li><b>4740</b> account locked out &middot; <b>4768/4769</b> Kerberos TGT/service ticket (4769 with RC4 for many SPNs can indicate Kerberoasting) &middot; <b>4776</b> NTLM credential validation &middot; <b>1102</b> security log cleared &middot; <b>7045</b> service installed (System log)</li>\n<li>Sysmon: <b>1</b> process create (with hashes and parent), <b>3</b> network connection, <b>10</b> process access (e.g. LSASS), <b>11</b> file create, <b>22</b> DNS query</li>\n</ul>\n<p><b>Timeline building.</b> Put every relevant event in one table sorted by time with columns time, host, user, source, event, interpretation, ATT&amp;CK ID. Gaps in the timeline are findings too (\"no EDR telemetry for lab-win-03 between 10:20 and 10:40\").</p>\n<p><b>Facts vs inferences.</b> \"203.0.113.50 failed against 12 accounts, then authenticated as erin at 10:07\" is a fact from logs. \"erin's password was sprayed\" is an inference - likely, but confirm (was erin's password weak/reused? did MFA apply?). Reports should label confidence (low/medium/high) and list alternative explanations.</p>\n<p><b>Containment options (recommend, do not overreach).</b> Reset credentials and revoke sessions/tokens, disable the account pending review, block the source IP at the edge, isolate the host with EDR, remove the persistence (scheduled task), and hunt for the same indicators elsewhere. In real organizations, containment follows the IR plan and the incident commander's decisions.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Triage",
+   "definition": "Rapid assessment to classify and prioritize an alert."
+  },
+  {
+   "term": "Scoping",
+   "definition": "Determining all affected users, hosts and time range."
+  },
+  {
+   "term": "Logon Type 10",
+   "definition": "RemoteInteractive (RDP) logon in 4624/4625."
+  },
+  {
+   "term": "Kerberoasting",
+   "definition": "Requesting service tickets to crack service-account passwords offline (T1558.003)."
+  },
+  {
+   "term": "IOC vs IOA",
+   "definition": "Indicator of compromise (artifact) vs indicator of attack (behavior)."
+  },
+  {
+   "term": "Benign true positive",
+   "definition": "Detection worked as designed, but activity is authorized."
+  }
+ ],
+ "useCases": [
+  "Tier-2 analyst receives a spraying alert, scopes the one successful account, finds post-logon discovery commands, and escalates with a timeline.",
+  "After a Kerberoasting alert (many 4769 with RC4), the team identifies the service accounts targeted and rotates their passwords.",
+  "A benign true positive: a red-team exercise triggers the encoded PowerShell rule; analyst verifies the engagement window and documents it."
+ ],
+ "visuals": [
+  {
+   "component": "timeline",
+   "title": "Synthetic incident timeline (extended dataset)",
+   "teaches": "Order evidence, map techniques, mark confidence.",
+   "caption": "All events are synthetic. Tap an event for interpretation.",
+   "config": {
+    "events": [
+     {
+      "t": "10:00-10:06",
+      "label": "12 failed logons from 203.0.113.50",
+      "detail": "One failure per account across 12 accounts - spraying shape.",
+      "tag": "T1110.003",
+      "severity": "medium"
+     },
+     {
+      "t": "10:07",
+      "label": "Logon success: erin (type 3) from 203.0.113.50",
+      "detail": "Fact: success from spraying IP. Inference (medium confidence): password guessed.",
+      "tag": "T1078",
+      "severity": "high"
+     },
+     {
+      "t": "10:12",
+      "label": "powershell.exe -nop -w hidden -enc ... on lab-win-03",
+      "detail": "Hidden window + encoded command. Decode offline; never execute.",
+      "tag": "T1059.001",
+      "severity": "high"
+     },
+     {
+      "t": "10:13",
+      "label": "whoami /all",
+      "detail": "User/privilege discovery.",
+      "tag": "T1033",
+      "severity": "medium"
+     },
+     {
+      "t": "10:14",
+      "label": "net group \"domain admins\" /domain",
+      "detail": "Domain group enumeration.",
+      "tag": "T1087.002",
+      "severity": "medium"
+     },
+     {
+      "t": "10:20",
+      "label": "schtasks /create /tn UpdaterTask ... /sc onlogon",
+      "detail": "Persistence at next logon.",
+      "tag": "T1053.005",
+      "severity": "high"
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Triage workflow",
+   "teaches": "A repeatable path from alert to decision.",
+   "config": {
+    "width": 640,
+    "height": 170,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Alert",
+      "x": 50,
+      "y": 85
+     },
+     {
+      "id": "v",
+      "label": "Validate",
+      "x": 150,
+      "y": 85,
+      "detail": "Is the data real? Does the logic match?"
+     },
+     {
+      "id": "e",
+      "label": "Enrich",
+      "x": 250,
+      "y": 85,
+      "detail": "User role, asset, IP reputation, recent changes."
+     },
+     {
+      "id": "s",
+      "label": "Scope",
+      "x": 350,
+      "y": 85,
+      "detail": "Before/after for user, host, IP."
+     },
+     {
+      "id": "d",
+      "label": "Decide",
+      "x": 450,
+      "y": 85,
+      "detail": "FP, benign TP, or TP."
+     },
+     {
+      "id": "r",
+      "label": "Report / escalate",
+      "x": 570,
+      "y": 85,
+      "detail": "Timeline, confidence, containment."
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "v",
+      "animate": true
+     },
+     {
+      "source": "v",
+      "target": "e",
+      "animate": true
+     },
+     {
+      "source": "e",
+      "target": "s",
+      "animate": true
+     },
+     {
+      "source": "s",
+      "target": "d",
+      "animate": true
+     },
+     {
+      "source": "d",
+      "target": "r",
+      "animate": true
+     }
+    ]
+   }
+  },
+  {
+   "component": "heatmap",
+   "title": "Where to spend triage time (risk heat map)",
+   "teaches": "Prioritize by likelihood and impact.",
+   "caption": "Illustrative placement of this week's alert types.",
+   "config": {
+    "xLabel": "Likelihood",
+    "yLabel": "Impact",
+    "items": [
+     {
+      "label": "Spray + success",
+      "x": 4,
+      "y": 5
+     },
+     {
+      "label": "Encoded PowerShell",
+      "x": 3,
+      "y": 4
+     },
+     {
+      "label": "Single typo failure",
+      "x": 5,
+      "y": 1
+     },
+     {
+      "label": "svc_backup failures",
+      "x": 4,
+      "y": 2
+     },
+     {
+      "label": "Log cleared (1102)",
+      "x": 2,
+      "y": 5
+     }
+    ]
+   }
+  },
+  {
+   "component": "text",
+   "title": "Text diagram",
+   "teaches": "Quick-reference sketch you can copy into notes.",
+   "config": {
+    "text": "Alert -> Validate -> Enrich -> Scope (before/after, same user/host/IP) -> Decide -> Report\n                                                                              |\n                                      FP: tune rule | BTP: document | TP: escalate + contain\nTimeline (extended dataset):\n 10:00-10:06  203.0.113.50  4625 x12 distinct users      T1110.003\n 10:07        erin  4624 type 3 from 203.0.113.50         T1078\n 10:12        lab-win-03  powershell.exe -enc ...         T1059.001\n 10:13-10:14  whoami / net group \"domain admins\" /domain  T1033 / T1087.002\n 10:20        schtasks /create ...                        T1053.005"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "OfTDtT11g2M",
+   "role": "intro"
+  },
+  {
+   "ref": "5FVjQhjj80s",
+   "role": "deep"
+  },
+  {
+   "ref": "6GQv_ZPvb-I",
+   "role": "intro"
+  },
+  {
+   "ref": "2cX-Nv0geEY",
+   "role": "demo"
+  },
+  {
+   "ref": "OLCNFBwY-o4",
+   "role": "demo"
+  },
+  {
+   "ref": "li-cybersecurity-foundations-incident-response",
+   "role": "course"
+  },
+  {
+   "ref": "li-threat-hunting-essential-training",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "ev-4624",
+  "ev-4625",
+  "ev-4688",
+  "sysmon",
+  "nist-61",
+  "t1078",
+  "t1053-005",
+  "security-datasets",
+  "cyberdefenders"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w1-6",
+   "title": "Investigate the extended synthetic incident end to end",
+   "environment": "Local Splunk Enterprise trial (or CSV-only path), browser",
+   "cost": "Free (Splunk 60-day trial / Free license; ADX help cluster free)",
+   "steps": [
+    "Start from the spraying alert you built in w1d3 (index=cyberlab, extended dataset).",
+    "Enrich: list all users the source targeted and which (if any) succeeded: <code>index=cyberlab src_ip=203.0.113.50 | stats count values(action) as outcomes by user</code>.",
+    "Scope the successful account: <code>index=cyberlab user=erin | sort 0 _time | table _time host event_id action logon_type process command_line parent_process</code>.",
+    "Identify post-logon process activity on the host and map each command to an ATT&CK technique (use the technique pages).",
+    "Check for anything else from the same IP or host after 10:07 (other users? other hosts?).",
+    "Build the timeline table in your incident report template (time, host, user, event, interpretation, ATT&CK, confidence).",
+    "List at least three alternative/benign explanations and what evidence would rule each in or out.",
+    "Write recommended containment and follow-up hunting queries (in SPL and KQL).",
+    "Fill in the one-page incident report template on the Projects page. Label it 'synthetic training scenario'."
+   ],
+   "expected": "Timeline with spray (12 users) -> success as erin -> encoded PowerShell -> discovery commands -> scheduled task persistence on lab-win-03; report with confidence levels and containment recommendations.",
+   "datasets": [
+    "labs/datasets/soc-sample.csv",
+    "labs/datasets/soc-week1-extended.csv"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The timeline has events out of order.",
+   "cause": "Mixed time zones or default reverse ordering.",
+   "fix": "sort 0 _time and confirm all sources use the same zone (the synthetic data is UTC-naive local time)."
+  },
+  {
+   "problem": "You cannot tell what an encoded PowerShell command does.",
+   "cause": "Base64 UTF-16LE encoding.",
+   "fix": "Decode offline in a safe tool (e.g. Python: base64.b64decode(s).decode('utf-16le')). Never run it."
+  },
+  {
+   "problem": "Report reads like a log dump.",
+   "cause": "No narrative or conclusion.",
+   "fix": "Lead with a 3-sentence executive summary: what happened, impact, what to do now."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Walk me through how you investigate a suspicious logon alert.",
+   "a": "Validate the alert and data; enrich the user (role, normal locations, MFA), source (geo, ASN, reputation, VPN/NAT) and target host; look at activity before (failures, MFA prompts) and after (process creation, mailbox rules, privilege changes, lateral movement); decide FP/BTP/TP; if TP, escalate per IR plan with a timeline, scope and recommended containment such as session revocation and password reset; document and feed lessons back into detection tuning.",
+   "followups": [
+    "Which logs would you pull first in Microsoft 365?",
+    "How do you handle an executive's account?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Name the NIST incident response phases.",
+   "a": "Classic SP 800-61r2: Preparation; Detection and Analysis; Containment, Eradication and Recovery; Post-Incident Activity. Revision 3 maps IR to CSF 2.0 functions (Govern, Identify, Protect, Detect, Respond, Recover) to integrate IR into overall risk management.",
+   "followups": [
+    "What happens in a lessons-learned meeting?"
+   ],
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What do Event IDs 4624, 4625, 4688 and 1102 mean?",
+   "a": "4624 successful logon, 4625 failed logon, 4688 new process created (with command line if auditing is enabled), 1102 security audit log cleared - often a red flag for anti-forensics.",
+   "followups": [
+    "What does Logon Type 10 indicate?"
+   ],
+   "difficulty": "intermediate"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Event 4624 / 4625?",
+   "back": "Successful logon / failed logon."
+  },
+  {
+   "front": "Event 4688?",
+   "back": "Process creation (enable command-line auditing)."
+  },
+  {
+   "front": "Event 1102?",
+   "back": "Security log cleared."
+  },
+  {
+   "front": "Logon Type 3 vs 10?",
+   "back": "3 = network (e.g. SMB); 10 = RemoteInteractive (RDP)."
+  },
+  {
+   "front": "4625 status 0xC000006A?",
+   "back": "Bad password for an existing account."
+  },
+  {
+   "front": "Sysmon Event 10?",
+   "back": "Process access (e.g. to LSASS)."
+  },
+  {
+   "front": "Classic NIST IR phases?",
+   "back": "Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident Activity."
+  },
+  {
+   "front": "Fact vs inference in a report?",
+   "back": "Facts are directly observed in logs; inferences are conclusions you label with confidence."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which Event ID indicates the Security log was cleared?",
+   "options": [
+    "4624",
+    "4688",
+    "1102",
+    "4740"
+   ],
+   "answer": 2,
+   "explain": "1102 = audit log cleared.",
+   "topic": "Windows events"
+  },
+  {
+   "type": "mcq",
+   "q": "Logon Type 10 means...",
+   "options": [
+    "Service",
+    "Network",
+    "RemoteInteractive (RDP)",
+    "Batch"
+   ],
+   "answer": 2,
+   "explain": "Type 10 is RDP/Terminal Services.",
+   "topic": "Windows events"
+  },
+  {
+   "type": "mcq",
+   "q": "'net group \"domain admins\" /domain' maps best to...",
+   "options": [
+    "T1053.005",
+    "T1087.002 Domain Account discovery",
+    "T1110.003",
+    "T1486"
+   ],
+   "answer": 1,
+   "explain": "Enumerating domain groups/accounts is Account Discovery: Domain Account.",
+   "topic": "MITRE ATT&CK"
+  },
+  {
+   "type": "mcq",
+   "q": "First step after receiving an alert?",
+   "options": [
+    "Isolate every host",
+    "Validate the alert and its data",
+    "Email the CEO",
+    "Delete the logs"
+   ],
+   "answer": 1,
+   "explain": "Confirm the alert is real and the logic matches.",
+   "topic": "Triage"
+  },
+  {
+   "type": "mcq",
+   "q": "Which belongs in an incident report?",
+   "options": [
+    "Only raw logs",
+    "Facts, timeline, confidence, alternatives, recommendations",
+    "Guesses stated as facts",
+    "Passwords found"
+   ],
+   "answer": 1,
+   "explain": "A defensible report separates facts and inferences and gives next steps.",
+   "topic": "Reporting"
+  },
+  {
+   "type": "order",
+   "topic": "Triage",
+   "q": "Order the synthetic incident events.",
+   "items": [
+    "Failed logons across 12 accounts",
+    "Successful logon as erin",
+    "Encoded PowerShell",
+    "Domain group discovery",
+    "Scheduled task persistence"
+   ],
+   "explain": "Credential access, initial access, execution, discovery, persistence."
+  },
+  {
+   "type": "spotpath",
+   "topic": "MITRE ATT&CK",
+   "q": "Tap the step that establishes persistence.",
+   "steps": [
+    "whoami /all",
+    "net group \"domain admins\" /domain",
+    "schtasks /create ... /sc onlogon",
+    "powershell -enc"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A logon-triggered scheduled task survives reboots: T1053.005."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p1",
+   "milestone": "Milestone 6: complete incident report for the synthetic scenario committed (README, queries, dashboard screenshot, report)."
+  }
+ ],
+ "completion": [
+  "Timeline built with ATT&CK IDs",
+  "Incident report written with confidence levels and alternatives",
+  "You can recite 10 key Event IDs",
+  "Project 1 repository has README, queries, rules, dashboard screenshot, report"
+ ],
+ "certObjectives": [
+  "Security+ 4.8 (incident response)",
+  "SC-200 (investigate incidents)",
+  "GCIH concepts",
+  "CySA+ style triage"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

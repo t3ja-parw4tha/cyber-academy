@@ -1,0 +1,1076 @@
+{
+ "schemaVersion": 1,
+ "resources": [
+  {
+   "id": "mitre",
+   "title": "MITRE ATT&CK knowledge base",
+   "url": "https://attack.mitre.org/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "mitre-tactics",
+   "title": "ATT&CK Enterprise tactics (14)",
+   "url": "https://attack.mitre.org/tactics/enterprise/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "t1110",
+   "title": "T1110 Brute Force",
+   "url": "https://attack.mitre.org/techniques/T1110/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "t1110-003",
+   "title": "T1110.003 Password Spraying",
+   "url": "https://attack.mitre.org/techniques/T1110/003/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "t1059-001",
+   "title": "T1059.001 PowerShell",
+   "url": "https://attack.mitre.org/techniques/T1059/001/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "t1078",
+   "title": "T1078 Valid Accounts",
+   "url": "https://attack.mitre.org/techniques/T1078/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "t1003-001",
+   "title": "T1003.001 LSASS Memory",
+   "url": "https://attack.mitre.org/techniques/T1003/001/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "t1053-005",
+   "title": "T1053.005 Scheduled Task",
+   "url": "https://attack.mitre.org/techniques/T1053/005/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "navigator",
+   "title": "ATT&CK Navigator (browser tool)",
+   "url": "https://mitre-attack.github.io/attack-navigator/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "tool",
+   "note": ""
+  },
+  {
+   "id": "botsv3",
+   "title": "Boss of the SOC v3 dataset",
+   "url": "https://github.com/splunk/botsv3",
+   "provider": "Splunk (GitHub)",
+   "access": "free",
+   "kind": "dataset",
+   "note": ""
+  },
+  {
+   "id": "attack-data",
+   "title": "Splunk attack_data (curated attack logs)",
+   "url": "https://github.com/splunk/attack_data",
+   "provider": "Splunk (GitHub)",
+   "access": "free",
+   "kind": "dataset",
+   "note": ""
+  },
+  {
+   "id": "security-content",
+   "title": "Splunk security_content detections repo",
+   "url": "https://github.com/splunk/security_content",
+   "provider": "Splunk (GitHub)",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "splunk-research",
+   "title": "Splunk Security Research detections",
+   "url": "https://research.splunk.com/",
+   "provider": "Splunk",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "spl-tutorial",
+   "title": "Splunk Search Tutorial",
+   "url": "https://docs.splunk.com/Documentation/Splunk/latest/SearchTutorial/WelcometotheSearchTutorial",
+   "provider": "Splunk Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "spl-stats",
+   "title": "SPL reference: stats",
+   "url": "https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/Stats",
+   "provider": "Splunk Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "spl-timechart",
+   "title": "SPL reference: timechart",
+   "url": "https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/Timechart",
+   "provider": "Splunk Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "spl-commands",
+   "title": "SPL command quick reference",
+   "url": "https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/ListOfSearchCommands",
+   "provider": "Splunk Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "spl-upload",
+   "title": "Upload data into Splunk",
+   "url": "https://docs.splunk.com/Documentation/Splunk/latest/Data/Uploaddata",
+   "provider": "Splunk Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "splunk-free-courses",
+   "title": "Splunk free training courses",
+   "url": "https://www.splunk.com/en_us/training/free-courses/overview.html",
+   "provider": "Splunk Education",
+   "access": "free",
+   "kind": "course",
+   "note": ""
+  },
+  {
+   "id": "splunk-download",
+   "title": "Splunk Enterprise download (60-day trial, then Free license 500 MB/day)",
+   "url": "https://www.splunk.com/en_us/download/splunk-enterprise.html",
+   "provider": "Splunk",
+   "access": "trial",
+   "kind": "tool",
+   "note": "Site blocks scripted checks; verified with a browser fetch."
+  },
+  {
+   "id": "kql-overview",
+   "title": "Kusto Query Language overview",
+   "url": "https://learn.microsoft.com/en-us/kusto/query/",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "kql-common-ops",
+   "title": "Tutorial: learn common KQL operators",
+   "url": "https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "kql-splunk",
+   "title": "SPL to KQL cheat sheet",
+   "url": "https://learn.microsoft.com/en-us/kusto/query/splunk-cheat-sheet",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "sentinel-overview",
+   "title": "What is Microsoft Sentinel?",
+   "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "sentinel-billing",
+   "title": "Microsoft Sentinel billing and costs",
+   "url": "https://learn.microsoft.com/en-us/azure/sentinel/billing",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "sentinel-rules",
+   "title": "Create scheduled analytics rules in Sentinel",
+   "url": "https://learn.microsoft.com/en-us/azure/sentinel/detect-threats-custom",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "sc200-kql",
+   "title": "SC-200 path: KQL for Microsoft Sentinel",
+   "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "course",
+   "note": ""
+  },
+  {
+   "id": "kql-first-query",
+   "title": "Module: write your first KQL query",
+   "url": "https://learn.microsoft.com/en-us/training/modules/write-first-query-kusto-query-language/",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "course",
+   "note": ""
+  },
+  {
+   "id": "sc200",
+   "title": "SC-200 Security Operations Analyst (exam objectives)",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "adx-help",
+   "title": "Azure Data Explorer free 'help' cluster (KQL playground, Microsoft sign-in)",
+   "url": "https://dataexplorer.azure.com/clusters/help",
+   "provider": "Microsoft",
+   "access": "free",
+   "kind": "lab",
+   "note": ""
+  },
+  {
+   "id": "la-demo",
+   "title": "Log Analytics demo workspace (Azure sign-in)",
+   "url": "https://aka.ms/lademo",
+   "provider": "Microsoft",
+   "access": "free",
+   "kind": "lab",
+   "note": ""
+  },
+  {
+   "id": "ev-4625",
+   "title": "Event 4625: an account failed to log on",
+   "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "ev-4624",
+   "title": "Event 4624: an account was successfully logged on",
+   "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "ev-4688",
+   "title": "Event 4688: a new process has been created",
+   "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "sysmon",
+   "title": "Sysmon (Sysinternals)",
+   "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "tool",
+   "note": ""
+  },
+  {
+   "id": "sigma",
+   "title": "SigmaHQ rule repository",
+   "url": "https://github.com/SigmaHQ/sigma",
+   "provider": "SigmaHQ (GitHub)",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "sigma-rules",
+   "title": "Sigma rule basics",
+   "url": "https://sigmahq.io/docs/basics/rules.html",
+   "provider": "SigmaHQ",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "sigma-cli",
+   "title": "sigma-cli (convert Sigma to SPL/KQL)",
+   "url": "https://github.com/SigmaHQ/sigma-cli",
+   "provider": "SigmaHQ (GitHub)",
+   "access": "free",
+   "kind": "tool",
+   "note": ""
+  },
+  {
+   "id": "security-datasets",
+   "title": "OTRF Security-Datasets",
+   "url": "https://github.com/OTRF/Security-Datasets",
+   "provider": "OTRF (GitHub)",
+   "access": "free",
+   "kind": "dataset",
+   "note": ""
+  },
+  {
+   "id": "atomic",
+   "title": "Atomic Red Team tests",
+   "url": "https://github.com/redcanaryco/atomic-red-team",
+   "provider": "Red Canary (GitHub)",
+   "access": "free",
+   "kind": "tool",
+   "note": ""
+  },
+  {
+   "id": "ads",
+   "title": "Palantir Alerting & Detection Strategy framework",
+   "url": "https://github.com/palantir/alerting-detection-strategy-framework",
+   "provider": "Palantir (GitHub)",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "azure-sentinel-repo",
+   "title": "Azure-Sentinel community detections repo",
+   "url": "https://github.com/Azure/Azure-Sentinel",
+   "provider": "Microsoft (GitHub)",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "nist-61",
+   "title": "NIST SP 800-61r3 Incident Response",
+   "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "nist-92",
+   "title": "NIST SP 800-92 Log Management",
+   "url": "https://csrc.nist.gov/pubs/sp/800/92/final",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "cyberdefenders",
+   "title": "CyberDefenders blue-team labs",
+   "url": "https://cyberdefenders.org/blueteam-ctf-challenges/",
+   "provider": "CyberDefenders",
+   "access": "free",
+   "kind": "lab",
+   "note": "Free tier plus paid labs."
+  },
+  {
+   "id": "li-splunk",
+   "title": "LinkedIn Learning search: Splunk",
+   "url": "https://www.linkedin.com/learning/search?keywords=Splunk",
+   "provider": "LinkedIn Learning",
+   "access": "subscription",
+   "kind": "search",
+   "note": ""
+  },
+  {
+   "id": "li-sentinel",
+   "title": "LinkedIn Learning search: Microsoft Sentinel",
+   "url": "https://www.linkedin.com/learning/search?keywords=Microsoft%20Sentinel",
+   "provider": "LinkedIn Learning",
+   "access": "subscription",
+   "kind": "search",
+   "note": ""
+  },
+  {
+   "id": "li-kql",
+   "title": "LinkedIn Learning search: KQL",
+   "url": "https://www.linkedin.com/learning/search?keywords=KQL",
+   "provider": "LinkedIn Learning",
+   "access": "subscription",
+   "kind": "search",
+   "note": ""
+  },
+  {
+   "id": "li-mitre",
+   "title": "LinkedIn Learning search: MITRE ATT&CK",
+   "url": "https://www.linkedin.com/learning/search?keywords=MITRE%20ATT%26CK",
+   "provider": "LinkedIn Learning",
+   "access": "subscription",
+   "kind": "search",
+   "note": ""
+  },
+  {
+   "id": "li-detect",
+   "title": "LinkedIn Learning search: detection engineering",
+   "url": "https://www.linkedin.com/learning/search?keywords=detection%20engineering",
+   "provider": "LinkedIn Learning",
+   "access": "subscription",
+   "kind": "search",
+   "note": ""
+  },
+  {
+   "id": "adv-hunting",
+   "title": "Advanced hunting in Microsoft Defender XDR",
+   "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "skillbuilder",
+   "title": "AWS Skill Builder",
+   "url": "https://skillbuilder.aws/",
+   "provider": "AWS",
+   "access": "free",
+   "kind": "course",
+   "note": "Free tier plus paid subscription."
+  },
+  {
+   "id": "gcsb",
+   "title": "Google Cloud Skills Boost",
+   "url": "https://www.cloudskillsboost.google/",
+   "provider": "Google Cloud",
+   "access": "free",
+   "kind": "course",
+   "note": "Some labs need credits."
+  },
+  {
+   "id": "portswigger",
+   "title": "PortSwigger Web Security Academy",
+   "url": "https://portswigger.net/web-security",
+   "provider": "PortSwigger",
+   "access": "free",
+   "kind": "lab",
+   "note": ""
+  },
+  {
+   "id": "fcc",
+   "title": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/",
+   "provider": "freeCodeCamp",
+   "access": "free",
+   "kind": "course",
+   "note": ""
+  },
+  {
+   "id": "secplus",
+   "title": "CompTIA Security+ exam objectives page",
+   "url": "https://www.comptia.org/certifications/security",
+   "provider": "CompTIA",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "nist-csf",
+   "title": "NIST Cybersecurity Framework",
+   "url": "https://www.nist.gov/cyberframework",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "defender-xdr",
+   "title": "Microsoft Defender XDR overview",
+   "url": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "cs-edr",
+   "title": "CrowdStrike: what is EDR?",
+   "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/endpoint-security/endpoint-detection-and-response-edr/",
+   "provider": "CrowdStrike",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "jamf-learn",
+   "title": "Jamf Learning Hub",
+   "url": "https://learn.jamf.com/",
+   "provider": "Jamf",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "aws-iam",
+   "title": "AWS IAM User Guide",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "aws-guardduty",
+   "title": "Amazon GuardDuty User Guide",
+   "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "aws-cloudtrail",
+   "title": "AWS CloudTrail User Guide",
+   "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "aws-securityhub",
+   "title": "AWS Security Hub User Guide",
+   "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "aws-free",
+   "title": "AWS Free Tier (read limits before any lab)",
+   "url": "https://aws.amazon.com/free/",
+   "provider": "AWS",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "cloudgoat",
+   "title": "CloudGoat vulnerable-by-design AWS lab",
+   "url": "https://github.com/RhinoSecurityLabs/cloudgoat",
+   "provider": "Rhino Security Labs (GitHub)",
+   "access": "free",
+   "kind": "lab",
+   "note": "Creates real AWS resources: can incur charges."
+  },
+  {
+   "id": "wiz-academy",
+   "title": "Wiz Academy (cloud security articles)",
+   "url": "https://www.wiz.io/academy",
+   "provider": "Wiz",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "gcp-scc",
+   "title": "Security Command Center overview",
+   "url": "https://cloud.google.com/security-command-center/docs/security-command-center-overview",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "gcp-iam",
+   "title": "Google Cloud IAM overview",
+   "url": "https://cloud.google.com/iam/docs/overview",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "gcp-secops",
+   "title": "Google Security Operations (Chronicle) overview",
+   "url": "https://cloud.google.com/chronicle/docs/overview",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "gcp-free",
+   "title": "Google Cloud Free Program",
+   "url": "https://cloud.google.com/free",
+   "provider": "Google Cloud",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "elastic-security",
+   "title": "Elastic Security docs",
+   "url": "https://www.elastic.co/guide/en/security/current/index.html",
+   "provider": "Elastic",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "qradar-docs",
+   "title": "IBM QRadar documentation",
+   "url": "https://www.ibm.com/docs/en/qsip",
+   "provider": "IBM",
+   "access": "free",
+   "kind": "docs",
+   "note": "Site blocks scripted checks."
+  },
+  {
+   "id": "entra",
+   "title": "What is Microsoft Entra ID?",
+   "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whatis",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "adds",
+   "title": "Active Directory Domain Services overview",
+   "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "okta-dev",
+   "title": "Okta Integrator free developer account",
+   "url": "https://developer.okta.com/signup/",
+   "provider": "Okta",
+   "access": "free",
+   "kind": "lab",
+   "note": ""
+  },
+  {
+   "id": "okta-oauth",
+   "title": "Okta: OAuth 2.0 and OIDC overview",
+   "url": "https://developer.okta.com/docs/concepts/oauth-openid/",
+   "provider": "Okta Developer",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "oauth",
+   "title": "OAuth 2.0 (oauth.net)",
+   "url": "https://oauth.net/2/",
+   "provider": "oauth.net",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "oidc",
+   "title": "How OpenID Connect works",
+   "url": "https://openid.net/developers/how-connect-works/",
+   "provider": "OpenID Foundation",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "cyberark-docs",
+   "title": "CyberArk documentation",
+   "url": "https://docs.cyberark.com/",
+   "provider": "CyberArk",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "sailpoint-docs",
+   "title": "SailPoint documentation",
+   "url": "https://documentation.sailpoint.com/",
+   "provider": "SailPoint",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "panw-docs",
+   "title": "Palo Alto Networks TechDocs",
+   "url": "https://docs.paloaltonetworks.com/",
+   "provider": "Palo Alto Networks",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "fortinet-docs",
+   "title": "Fortinet Document Library",
+   "url": "https://docs.fortinet.com/",
+   "provider": "Fortinet",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "zscaler-help",
+   "title": "Zscaler Help",
+   "url": "https://help.zscaler.com/",
+   "provider": "Zscaler",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "netskope-sase",
+   "title": "Netskope: what is SASE?",
+   "url": "https://www.netskope.com/security-defined/what-is-sase",
+   "provider": "Netskope",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "nessus-start",
+   "title": "Nessus getting started",
+   "url": "https://docs.tenable.com/nessus/Content/GettingStarted.htm",
+   "provider": "Tenable Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "nessus-essentials",
+   "title": "Nessus Essentials (free, up to 16 IPs)",
+   "url": "https://www.tenable.com/products/nessus/nessus-essentials",
+   "provider": "Tenable",
+   "access": "free",
+   "kind": "tool",
+   "note": ""
+  },
+  {
+   "id": "insightvm",
+   "title": "Rapid7 InsightVM docs",
+   "url": "https://docs.rapid7.com/insightvm/",
+   "provider": "Rapid7",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "cvss",
+   "title": "FIRST CVSS",
+   "url": "https://www.first.org/cvss/",
+   "provider": "FIRST",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "epss",
+   "title": "FIRST EPSS",
+   "url": "https://www.first.org/epss/",
+   "provider": "FIRST",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "kev",
+   "title": "CISA Known Exploited Vulnerabilities catalog",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "provider": "CISA",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "qualys-docs",
+   "title": "Qualys documentation",
+   "url": "https://www.qualys.com/docs/",
+   "provider": "Qualys",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "nist-53",
+   "title": "NIST SP 800-53 Rev. 5",
+   "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "nist-rmf",
+   "title": "NIST Risk Management Framework",
+   "url": "https://csrc.nist.gov/projects/risk-management/about-rmf",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "iso27001",
+   "title": "ISO/IEC 27001 (standard page)",
+   "url": "https://www.iso.org/standard/27001",
+   "provider": "ISO",
+   "access": "free",
+   "kind": "docs",
+   "note": "Site blocks scripted checks; verified with a browser fetch."
+  },
+  {
+   "id": "fedramp",
+   "title": "FedRAMP",
+   "url": "https://www.fedramp.gov/",
+   "provider": "GSA",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "cmmc",
+   "title": "DoD CIO: CMMC",
+   "url": "https://dodcio.defense.gov/cmmc/",
+   "provider": "DoD CIO",
+   "access": "free",
+   "kind": "docs",
+   "note": "Site blocks scripted checks; verified with a browser fetch."
+  },
+  {
+   "id": "purview",
+   "title": "Microsoft Purview overview",
+   "url": "https://learn.microsoft.com/en-us/purview/purview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "purview-dlp",
+   "title": "Learn about data loss prevention",
+   "url": "https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "purview-labels",
+   "title": "Learn about sensitivity labels",
+   "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "docker-sec",
+   "title": "Docker Engine security",
+   "url": "https://docs.docker.com/engine/security/",
+   "provider": "Docker Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "k8s-sec",
+   "title": "Kubernetes security concepts",
+   "url": "https://kubernetes.io/docs/concepts/security/",
+   "provider": "Kubernetes Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "tf-tutorials",
+   "title": "Terraform tutorials",
+   "url": "https://developer.hashicorp.com/terraform/tutorials",
+   "provider": "HashiCorp",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "snyk-docs",
+   "title": "Snyk docs",
+   "url": "https://docs.snyk.io/",
+   "provider": "Snyk",
+   "access": "free",
+   "kind": "docs",
+   "note": "Free plan has test limits."
+  },
+  {
+   "id": "gha-hardening",
+   "title": "Security hardening for GitHub Actions",
+   "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+   "provider": "GitHub Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "trivy",
+   "title": "Trivy scanner",
+   "url": "https://github.com/aquasecurity/trivy",
+   "provider": "Aqua (GitHub)",
+   "access": "free",
+   "kind": "tool",
+   "note": ""
+  },
+  {
+   "id": "checkov",
+   "title": "Checkov IaC scanner",
+   "url": "https://github.com/bridgecrewio/checkov",
+   "provider": "Bridgecrew (GitHub)",
+   "access": "free",
+   "kind": "tool",
+   "note": ""
+  },
+  {
+   "id": "owasp-top10",
+   "title": "OWASP Top 10",
+   "url": "https://owasp.org/www-project-top-ten/",
+   "provider": "OWASP",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "owasp-cheats",
+   "title": "OWASP Cheat Sheet Series",
+   "url": "https://cheatsheetseries.owasp.org/",
+   "provider": "OWASP",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "py-tutorial",
+   "title": "The Python Tutorial",
+   "url": "https://docs.python.org/3/tutorial/",
+   "provider": "Python Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "go-tour",
+   "title": "A Tour of Go",
+   "url": "https://go.dev/tour/",
+   "provider": "Go",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "dev-java",
+   "title": "dev.java Learn",
+   "url": "https://dev.java/learn/",
+   "provider": "Oracle",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "aws-shield",
+   "title": "AWS Shield developer guide",
+   "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "cisa-dos",
+   "title": "CISA: Understanding denial-of-service attacks",
+   "url": "https://www.cisa.gov/news-events/news/understanding-denial-service-attacks",
+   "provider": "CISA",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "t1498",
+   "title": "T1498 Network Denial of Service",
+   "url": "https://attack.mitre.org/techniques/T1498/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "t1499",
+   "title": "T1499 Endpoint Denial of Service",
+   "url": "https://attack.mitre.org/techniques/T1499/",
+   "provider": "MITRE",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "azure-ddos",
+   "title": "Azure DDoS Protection overview",
+   "url": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "cloud-armor",
+   "title": "Google Cloud Armor overview",
+   "url": "https://cloud.google.com/armor/docs/cloud-armor-overview",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  },
+  {
+   "id": "owasp-dos",
+   "title": "OWASP: Denial of Service",
+   "url": "https://owasp.org/www-community/attacks/Denial_of_Service",
+   "provider": "OWASP",
+   "access": "free",
+   "kind": "docs",
+   "note": ""
+  }
+ ]
+}

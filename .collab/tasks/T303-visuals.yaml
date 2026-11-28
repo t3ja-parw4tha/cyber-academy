@@ -1,0 +1,25 @@
+id: "T303-visuals"
+title: "Visual configs + visual assessments Weeks 10-13 (2-4 visuals per lesson using the component library)"
+owner: "gemini-2"
+depends_on:
+  - "T110-lessons-w10"
+  - "T111-lessons-w11"
+  - "T112-lessons-w12"
+  - "T113-lessons-w13"
+status: "pending"
+inputs:
+  - "schema/visual-components.md"
+  - "content/lessons/w01/*.json"
+  - "content/lessons/w07/w07-b1.json"
+outputs:
+  - "content/lessons/w10/*.json (visuals[], visual assessments only)"
+  - "content/lessons/w11/*.json (visuals[], visual assessments only)"
+  - "content/lessons/w12/*.json (visuals[], visual assessments only)"
+  - "content/lessons/w13/*.json (visuals[], visual assessments only)"
+acceptance:
+  - "validate passes"
+  - "every visual has 'teaches'"
+  - "renders on 390px phone without overlap (screenshot in PR)"
+  - "label/spotpath/visualRef assessments present"
+prompt: "contrib/prompts/gemini-2.md"
+notes: "Week 2 priority: EDR telemetry flow, XDR correlation, containment decision tree, IR timeline."

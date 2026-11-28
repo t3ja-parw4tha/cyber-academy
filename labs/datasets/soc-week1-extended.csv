@@ -1,0 +1,122 @@
+timestamp,host,user,src_ip,event_id,action,logon_type,process,parent_process,command_line
+2026-11-30T02:00:00,lab-srv-01,svc_backup,10.0.5.20,4625,failure,5,,,
+2026-11-30T02:00:20,lab-srv-01,svc_backup,10.0.5.20,4625,failure,5,,,
+2026-11-30T02:00:40,lab-srv-01,svc_backup,10.0.5.20,4625,failure,5,,,
+2026-11-30T07:30:00,lab-win-01,it_deploy,,4688,process,,powershell.exe,ccmexec.exe,powershell.exe -NoProfile -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAGkAbgB2AGUAbgB0AG8AcgB5ACcA
+2026-11-30T08:14:00,lab-win-01,alice,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T08:31:00,lab-win-04,dave,,4688,process,,excel.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE"" report.xlsx"
+2026-11-30T08:36:00,lab-win-02,frank,10.0.1.25,4624,success,3,,,
+2026-11-30T08:50:00,lab-win-03,grace,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T09:03:00,lab-win-03,carol,,4688,process,,excel.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE"" report.xlsx"
+2026-11-30T09:07:00,lab-win-02,frank,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T09:10:00,lab-win-04,dave,10.0.1.23,4624,success,11,,,
+2026-11-30T09:11:00,lab-win-04,dave,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T09:14:00,lab-win-04,heidi,10.0.1.27,4624,success,11,,,
+2026-11-30T09:15:00,lab-win-01,alice,10.0.1.20,4624,success,2,,,
+2026-11-30T09:17:00,lab-win-03,carol,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T09:27:00,lab-win-01,alice,10.0.1.20,4624,success,11,,,
+2026-11-30T09:30:00,lab-win-01,erin,10.0.1.24,4624,success,11,,,
+2026-11-30T09:37:00,lab-win-02,bob,10.0.1.21,4624,success,3,,,
+2026-11-30T09:46:00,lab-win-04,heidi,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T09:47:00,lab-win-02,frank,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T09:52:00,lab-win-01,alice,10.0.1.20,4624,success,2,,,
+2026-11-30T09:53:00,lab-win-04,heidi,10.0.1.27,4624,success,2,,,
+2026-11-30T10:00:00,lab-win-04,alice,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:00:30,lab-win-03,bob,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:01:00,lab-win-02,carol,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:01:30,lab-win-02,dave,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:02:00,lab-win-01,erin,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:02:30,lab-win-01,frank,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:03:00,lab-win-01,grace,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:03:30,lab-win-02,heidi,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:04:00,lab-win-04,ivan,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:04:30,lab-win-02,judy,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:05:00,lab-win-02,mallory,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:05:30,lab-win-01,oscar,203.0.113.50,4625,failure,3,,,
+2026-11-30T10:07:00,lab-win-03,erin,203.0.113.50,4624,success,3,,,
+2026-11-30T10:08:00,lab-win-04,heidi,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T10:12:00,lab-win-03,erin,,4688,process,,powershell.exe,cmd.exe,powershell.exe -nop -w hidden -enc SQBFAFgAIAAoACcAaABlAGwAbABvACcAKQA=
+2026-11-30T10:13:00,lab-win-03,erin,,4688,process,,whoami.exe,powershell.exe,whoami /all
+2026-11-30T10:14:00,lab-win-03,erin,,4688,process,,net.exe,powershell.exe,"net group ""domain admins"" /domain"
+2026-11-30T10:20:00,lab-win-03,erin,,4688,process,,schtasks.exe,powershell.exe,"schtasks /create /tn ""UpdaterTask"" /tr ""C:\Users\Public\upd.ps1"" /sc onlogon"
+2026-11-30T10:22:00,lab-win-03,grace,10.0.1.26,4624,success,3,,,
+2026-11-30T10:25:00,lab-win-01,alice,10.0.1.20,4624,success,2,,,
+2026-11-30T10:26:00,lab-win-01,erin,10.0.1.24,4624,success,3,,,
+2026-11-30T10:27:00,lab-win-04,heidi,,4688,process,,excel.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE"" report.xlsx"
+2026-11-30T10:33:00,lab-win-02,frank,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T10:37:00,lab-win-04,heidi,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T10:39:00,lab-win-02,grace,10.0.1.30,4625,failure,2,,,
+2026-11-30T10:40:00,lab-win-02,frank,10.0.1.25,4624,success,3,,,
+2026-11-30T10:40:00,lab-win-02,grace,10.0.1.30,4625,failure,2,,,
+2026-11-30T10:41:00,lab-win-02,grace,10.0.1.30,4624,success,2,,,
+2026-11-30T10:44:00,lab-win-01,erin,10.0.1.24,4624,success,2,,,
+2026-11-30T10:52:00,lab-win-04,dave,10.0.1.23,4624,success,11,,,
+2026-11-30T11:04:00,lab-win-01,erin,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T11:05:00,lab-win-02,bob,,4688,process,,excel.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE"" report.xlsx"
+2026-11-30T11:21:00,lab-win-04,heidi,10.0.1.27,4624,success,3,,,
+2026-11-30T11:33:00,lab-win-03,grace,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T11:39:00,lab-win-02,frank,10.0.1.25,4624,success,11,,,
+2026-11-30T11:39:00,lab-win-03,grace,10.0.1.26,4624,success,3,,,
+2026-11-30T11:42:00,lab-win-04,dave,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T12:05:00,lab-win-02,frank,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T12:08:00,lab-win-04,dave,10.0.1.23,4624,success,3,,,
+2026-11-30T12:12:00,lab-win-04,heidi,10.0.1.27,4624,success,3,,,
+2026-11-30T12:18:00,lab-win-01,erin,10.0.1.24,4624,success,2,,,
+2026-11-30T12:30:00,lab-win-02,frank,,4688,process,,excel.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE"" report.xlsx"
+2026-11-30T12:33:00,lab-win-02,bob,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T12:33:00,lab-win-03,grace,10.0.1.26,4624,success,3,,,
+2026-11-30T12:38:00,lab-win-02,bob,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T12:41:00,lab-win-03,carol,,4688,process,,excel.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE"" report.xlsx"
+2026-11-30T12:45:00,lab-win-04,dave,10.0.1.23,4624,success,11,,,
+2026-11-30T13:01:00,lab-win-04,dave,10.0.1.23,4624,success,11,,,
+2026-11-30T13:05:00,lab-win-04,heidi,10.0.1.27,4624,success,3,,,
+2026-11-30T13:05:00,lab-win-04,heidi,,4688,process,,excel.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE"" report.xlsx"
+2026-11-30T13:06:00,lab-win-02,bob,10.0.1.21,4624,success,2,,,
+2026-11-30T13:09:00,lab-win-03,carol,10.0.1.22,4624,success,11,,,
+2026-11-30T13:10:00,lab-win-04,dave,10.0.1.23,4624,success,2,,,
+2026-11-30T13:19:00,lab-win-02,bob,10.0.1.21,4624,success,3,,,
+2026-11-30T13:29:00,lab-win-02,bob,10.0.1.21,4624,success,11,,,
+2026-11-30T13:37:00,lab-win-01,alice,10.0.1.20,4624,success,2,,,
+2026-11-30T13:38:00,lab-win-01,erin,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T13:38:00,lab-win-02,frank,10.0.1.25,4624,success,3,,,
+2026-11-30T13:44:00,lab-win-03,carol,10.0.1.22,4624,success,3,,,
+2026-11-30T13:46:00,lab-win-02,bob,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T13:46:00,lab-win-03,grace,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T14:02:00,lab-win-03,carol,10.0.1.22,4624,success,2,,,
+2026-11-30T14:09:00,lab-win-02,bob,10.0.1.21,4624,success,2,,,
+2026-11-30T14:14:00,lab-win-04,dave,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T14:22:00,lab-win-04,dave,,4688,process,,excel.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE"" report.xlsx"
+2026-11-30T14:25:00,lab-win-04,dave,10.0.1.23,4624,success,11,,,
+2026-11-30T14:25:00,lab-win-01,erin,10.0.1.24,4624,success,11,,,
+2026-11-30T14:29:00,lab-win-04,heidi,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T14:35:00,lab-win-04,dave,10.0.1.23,4624,success,3,,,
+2026-11-30T14:47:00,lab-win-03,grace,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T14:50:00,lab-win-04,heidi,10.0.1.27,4624,success,3,,,
+2026-11-30T15:03:00,lab-win-04,dave,10.0.1.23,4624,success,3,,,
+2026-11-30T15:10:00,lab-win-01,erin,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T15:30:00,lab-win-02,frank,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""
+2026-11-30T15:39:00,lab-win-04,heidi,10.0.1.27,4624,success,2,,,
+2026-11-30T15:41:00,lab-win-02,bob,10.0.1.30,4625,failure,2,,,
+2026-11-30T15:42:00,lab-win-02,bob,10.0.1.30,4625,failure,2,,,
+2026-11-30T15:43:00,lab-win-02,bob,10.0.1.21,4624,success,11,,,
+2026-11-30T15:43:00,lab-win-02,bob,10.0.1.30,4624,success,2,,,
+2026-11-30T15:51:00,lab-win-04,heidi,10.0.1.27,4624,success,3,,,
+2026-11-30T15:57:00,lab-win-01,erin,10.0.1.24,4624,success,11,,,
+2026-11-30T15:58:00,lab-win-04,heidi,10.0.1.27,4624,success,3,,,
+2026-11-30T16:06:00,lab-win-02,frank,10.0.1.25,4624,success,3,,,
+2026-11-30T16:13:00,lab-win-01,alice,10.0.1.20,4624,success,2,,,
+2026-11-30T16:19:00,lab-win-03,grace,10.0.1.26,4624,success,2,,,
+2026-11-30T16:23:00,lab-win-03,grace,10.0.1.26,4624,success,3,,,
+2026-11-30T16:26:00,lab-win-03,carol,10.0.1.22,4624,success,3,,,
+2026-11-30T16:27:00,lab-win-01,alice,10.0.1.20,4624,success,2,,,
+2026-11-30T16:34:00,lab-win-03,grace,10.0.1.26,4624,success,3,,,
+2026-11-30T16:36:00,lab-win-03,carol,10.0.1.22,4624,success,3,,,
+2026-11-30T16:54:00,lab-win-01,alice,,4688,process,,chrome.exe,explorer.exe,"""C:\Program Files\Google\Chrome\Application\chrome.exe"""
+2026-11-30T16:58:00,lab-win-03,grace,10.0.1.26,4624,success,2,,,
+2026-11-30T17:01:00,lab-win-02,frank,10.0.1.25,4624,success,2,,,
+2026-11-30T17:03:00,lab-win-02,bob,10.0.1.21,4624,success,3,,,
+2026-11-30T17:07:00,lab-win-01,alice,10.0.1.20,4624,success,3,,,
+2026-11-30T17:19:00,lab-win-02,bob,10.0.1.21,4624,success,3,,,
+2026-11-30T17:31:00,lab-win-03,carol,10.0.1.22,4624,success,11,,,
+2026-11-30T17:36:00,lab-win-01,erin,10.0.1.24,4624,success,3,,,
+2026-11-30T17:37:00,lab-win-01,alice,,4688,process,,outlook.exe,explorer.exe,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"""

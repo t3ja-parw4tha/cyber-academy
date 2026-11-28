@@ -1,0 +1,2552 @@
+{
+ "schemaVersion": 1,
+ "title": "Cyber Academy - 13-week program",
+ "note": "78 stable lesson IDs (wNN-dD) derived from the original data.js; legacyId = original numeric id. Bonus lessons use wNN-bN. Review days use wNN-r.",
+ "weeks": [
+  {
+   "week": 1,
+   "title": "SOC & SIEM",
+   "focus": "Splunk, SPL, Microsoft Sentinel, KQL, security logs, detection engineering, MITRE ATT&CK",
+   "project": "p1",
+   "lessons": [
+    {
+     "id": "w01-d1",
+     "legacyId": 1,
+     "day": 1,
+     "title": "SIEM and Splunk",
+     "status": "complete",
+     "file": "content/lessons/w01/w01-d1.json",
+     "outline": {
+      "concept": "SIEM centralizes security telemetry; indexes organize events and sourcetypes describe their format.",
+      "lab": "Create a lab index and import the supplied CSV; inspect event fields.",
+      "question": "What distinguishes an index from a sourcetype?",
+      "answer": "An index stores events; a sourcetype describes their format.",
+      "resources": [
+       "https://www.splunk.com/en_us/blog/learn/splunk-tutorials.html?p=2",
+       "https://www.youtube.com/watch?v=YM3UWuvIJyc",
+       "https://www.youtube.com/watch?v=3DHcnk9obfk",
+       "https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/",
+       "https://www.linkedin.com/learning/practical-splunk-build-data-intelligence-through-spl-reports-and-dashboards/learning-objectives"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=SIEM+and+Splunk+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=SIEM%20and%20Splunk"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w01-d2",
+     "legacyId": 2,
+     "day": 2,
+     "title": "SPL searching",
+     "status": "complete",
+     "file": "content/lessons/w01/w01-d2.json",
+     "outline": {
+      "concept": "Search narrows events before the pipe; stats aggregates matching records.",
+      "lab": "Find failed logins, then count failures by user and IP.",
+      "question": "Why filter early?",
+      "answer": "Reduce data processed and improve query efficiency.",
+      "resources": [
+       "https://www.splunk.com/en_us/blog/learn/splunk-tutorials.html?p=2",
+       "https://www.youtube.com/watch?v=YM3UWuvIJyc",
+       "https://www.youtube.com/watch?v=3DHcnk9obfk",
+       "https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/",
+       "https://www.linkedin.com/learning/practical-splunk-build-data-intelligence-through-spl-reports-and-dashboards/learning-objectives"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=SPL+searching+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=SPL%20searching"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w01-d3",
+     "legacyId": 3,
+     "day": 3,
+     "title": "SPL correlation",
+     "status": "complete",
+     "file": "content/lessons/w01/w01-d3.json",
+     "outline": {
+      "concept": "timechart bins events over time; eval derives fields; lookups enrich records.",
+      "lab": "Graph failures by time and compare with successful logins.",
+      "question": "What is a lookup?",
+      "answer": "A mapping that enriches events with external reference data.",
+      "resources": [
+       "https://www.splunk.com/en_us/blog/learn/splunk-tutorials.html?p=2",
+       "https://www.youtube.com/watch?v=YM3UWuvIJyc",
+       "https://www.youtube.com/watch?v=3DHcnk9obfk",
+       "https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/",
+       "https://www.linkedin.com/learning/practical-splunk-build-data-intelligence-through-spl-reports-and-dashboards/learning-objectives"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=SPL+correlation+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=SPL%20correlation"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w01-d4",
+     "legacyId": 4,
+     "day": 4,
+     "title": "Detection engineering and MITRE ATT&CK",
+     "status": "complete",
+     "file": "content/lessons/w01/w01-d4.json",
+     "outline": {
+      "concept": "A detection needs a hypothesis, evidence, threshold and false-positive review.",
+      "lab": "Create a failed-login threshold and map it to ATT&CK T1110.",
+      "question": "Why test benign events?",
+      "answer": "To estimate false positives and tune thresholds.",
+      "resources": [
+       "https://www.splunk.com/en_us/blog/learn/splunk-tutorials.html?p=2",
+       "https://www.youtube.com/watch?v=YM3UWuvIJyc",
+       "https://www.youtube.com/watch?v=3DHcnk9obfk",
+       "https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/",
+       "https://www.linkedin.com/learning/practical-splunk-build-data-intelligence-through-spl-reports-and-dashboards/learning-objectives"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Detection+engineering+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Detection%20engineering"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w01-d5",
+     "legacyId": 5,
+     "day": 5,
+     "title": "Microsoft Sentinel and KQL",
+     "status": "complete",
+     "file": "content/lessons/w01/w01-d5.json",
+     "outline": {
+      "concept": "KQL pipes tabular data through operators such as where and summarize.",
+      "lab": "Translate your failure-count SPL into KQL using a sample datatable.",
+      "question": "What does summarize do?",
+      "answer": "Aggregates rows by one or more keys.",
+      "resources": [
+       "https://www.splunk.com/en_us/blog/learn/splunk-tutorials.html?p=2",
+       "https://www.youtube.com/watch?v=YM3UWuvIJyc",
+       "https://www.youtube.com/watch?v=3DHcnk9obfk",
+       "https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/",
+       "https://www.linkedin.com/learning/practical-splunk-build-data-intelligence-through-spl-reports-and-dashboards/learning-objectives"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Sentinel+and+KQL+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Sentinel%20and%20KQL"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w01-d6",
+     "legacyId": 6,
+     "day": 6,
+     "title": "SOC investigation",
+     "status": "complete",
+     "file": "content/lessons/w01/w01-d6.json",
+     "outline": {
+      "concept": "An incident connects alerts, evidence, scope, impact and response.",
+      "lab": "Write an incident report using your CSV and three queries.",
+      "question": "What is the difference between an alert and incident?",
+      "answer": "An alert is a signal; an incident is an investigated security event or group of signals.",
+      "resources": [
+       "https://www.splunk.com/en_us/blog/learn/splunk-tutorials.html?p=2",
+       "https://www.youtube.com/watch?v=YM3UWuvIJyc",
+       "https://www.youtube.com/watch?v=3DHcnk9obfk",
+       "https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/",
+       "https://www.linkedin.com/learning/practical-splunk-build-data-intelligence-through-spl-reports-and-dashboards/learning-objectives"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=SOC+investigation+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=SOC%20investigation"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w01-r",
+    "title": "Week 1 review and assessment",
+    "status": "complete"
+   }
+  },
+  {
+   "week": 2,
+   "title": "Endpoint security",
+   "focus": "CrowdStrike Falcon, Microsoft Defender XDR, EDR, incident investigation, Jamf",
+   "project": "p1",
+   "lessons": [
+    {
+     "id": "w02-d1",
+     "legacyId": 7,
+     "day": 1,
+     "title": "CrowdStrike Falcon",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "EDR connects process, file, identity and network telemetry to detections.",
+      "lab": "Draw a process tree from a hypothetical alert; identify evidence needed before containment.",
+      "question": "What is endpoint isolation?",
+      "answer": "Restricting network connectivity while preserving management access where supported.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-expert-training",
+       "https://www.crowdstrike.com/",
+       "https://www.jamf.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=CrowdStrike+Falcon+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=CrowdStrike%20Falcon"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w02-d2",
+     "legacyId": 8,
+     "day": 2,
+     "title": "Defender XDR",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Advanced hunting uses KQL across endpoint and identity telemetry.",
+      "lab": "Write a hunting query outline using DeviceProcessEvents and explain its fields.",
+      "question": "What is XDR?",
+      "answer": "Cross-domain detection and response that correlates multiple security signals.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-expert-training",
+       "https://www.crowdstrike.com/",
+       "https://www.jamf.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Defender+XDR+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Defender%20XDR"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w02-d3",
+     "legacyId": 9,
+     "day": 3,
+     "title": "Jamf",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "MDM manages device configuration, inventory and compliance; Jamf focuses on Apple devices.",
+      "lab": "Design a macOS baseline covering encryption, updates and inventory.",
+      "question": "How does MDM differ from EDR?",
+      "answer": "MDM manages configuration; EDR detects and responds to threats.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-expert-training",
+       "https://www.crowdstrike.com/",
+       "https://www.jamf.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Jamf+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Jamf"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w02-d4",
+     "legacyId": 10,
+     "day": 4,
+     "title": "Endpoint triage",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Parent-child processes and command lines provide context, not automatic proof of compromise.",
+      "lab": "Build an evidence checklist for suspicious PowerShell activity.",
+      "question": "Why inspect the parent process?",
+      "answer": "It helps establish how the child process was launched.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-expert-training",
+       "https://www.crowdstrike.com/",
+       "https://www.jamf.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Endpoint+triage+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Endpoint%20triage"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w02-d5",
+     "legacyId": 11,
+     "day": 5,
+     "title": "Containment",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Containment limits impact while preserving evidence and business continuity.",
+      "lab": "Compare isolation, account disablement and monitoring in a fictional incident.",
+      "question": "When should isolation be escalated?",
+      "answer": "When evidence and impact justify it under the response policy.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-expert-training",
+       "https://www.crowdstrike.com/",
+       "https://www.jamf.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Containment+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Containment"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w02-d6",
+     "legacyId": 12,
+     "day": 6,
+     "title": "SOC milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "A useful detection is reproducible and has known limitations.",
+      "lab": "Publish a sanitized README, two queries, a dashboard screenshot or mockup, and incident report.",
+      "question": "What makes a detection reproducible?",
+      "answer": "Documented data, query, expected result and test conditions.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-expert-training",
+       "https://www.crowdstrike.com/",
+       "https://www.jamf.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=SOC+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=SOC%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w02-r",
+    "title": "Week 2 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 3,
+   "title": "AWS security",
+   "focus": "IAM, GuardDuty, CloudTrail, Security Hub, VPC security, cloud investigations, Wiz",
+   "project": "p2",
+   "lessons": [
+    {
+     "id": "w03-d1",
+     "legacyId": 13,
+     "day": 1,
+     "title": "AWS IAM",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Policies define permitted actions, resources and conditions; explicit deny overrides allow.",
+      "lab": "Evaluate three sample IAM policies on paper; identify excessive permissions.",
+      "question": "What is least privilege?",
+      "answer": "Grant only permissions needed for a task.",
+      "resources": [
+       "https://aws.amazon.com/guardduty/resources/",
+       "https://aws.github.io/aws-security-services-best-practices/guides/guardduty/",
+       "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+       "https://www.wiz.io/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=AWS+IAM+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=AWS%20IAM"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w03-d2",
+     "legacyId": 14,
+     "day": 2,
+     "title": "CloudTrail",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "CloudTrail records AWS API activity for auditing and investigation.",
+      "lab": "Inspect a sample CloudTrail JSON event; extract actor, action and source IP.",
+      "question": "What is CloudTrail used for?",
+      "answer": "Auditing API and account activity.",
+      "resources": [
+       "https://aws.amazon.com/guardduty/resources/",
+       "https://aws.github.io/aws-security-services-best-practices/guides/guardduty/",
+       "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+       "https://www.wiz.io/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=CloudTrail+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=CloudTrail"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w03-d3",
+     "legacyId": 15,
+     "day": 3,
+     "title": "GuardDuty",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "GuardDuty analyzes supported telemetry to generate threat findings.",
+      "lab": "Review a sample finding and create a severity and triage checklist.",
+      "question": "Is GuardDuty a firewall?",
+      "answer": "No; it detects threats and produces findings.",
+      "resources": [
+       "https://aws.amazon.com/guardduty/resources/",
+       "https://aws.github.io/aws-security-services-best-practices/guides/guardduty/",
+       "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+       "https://www.wiz.io/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=GuardDuty+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=GuardDuty"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w03-d4",
+     "legacyId": 16,
+     "day": 4,
+     "title": "Security Hub",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Security Hub centralizes security findings and posture checks.",
+      "lab": "Create a mock finding normalization table with severity, asset and owner.",
+      "question": "Why normalize findings?",
+      "answer": "To correlate and prioritize across sources.",
+      "resources": [
+       "https://aws.amazon.com/guardduty/resources/",
+       "https://aws.github.io/aws-security-services-best-practices/guides/guardduty/",
+       "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+       "https://www.wiz.io/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Security+Hub+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Security%20Hub"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w03-d5",
+     "legacyId": 17,
+     "day": 5,
+     "title": "Wiz and CNAPP",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "CNAPP combines cloud posture, workload and related security signals; attack paths add context.",
+      "lab": "Draw an exposure path from public workload to privileged identity using fictional assets.",
+      "question": "What is an attack path?",
+      "answer": "A chain of relationships that could enable compromise.",
+      "resources": [
+       "https://aws.amazon.com/guardduty/resources/",
+       "https://aws.github.io/aws-security-services-best-practices/guides/guardduty/",
+       "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+       "https://www.wiz.io/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Wiz+and+CNAPP+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Wiz%20and%20CNAPP"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w03-d6",
+     "legacyId": 18,
+     "day": 6,
+     "title": "AWS milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "A cloud incident investigation needs identity, activity and configuration evidence.",
+      "lab": "Document a simulated compromised credential investigation and remediation plan.",
+      "question": "What evidence establishes API activity?",
+      "answer": "CloudTrail records, corroborated with identity and other logs.",
+      "resources": [
+       "https://aws.amazon.com/guardduty/resources/",
+       "https://aws.github.io/aws-security-services-best-practices/guides/guardduty/",
+       "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+       "https://www.wiz.io/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=AWS+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=AWS%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w03-r",
+    "title": "Week 3 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 4,
+   "title": "GCP & SIEM",
+   "focus": "Google Cloud security, IAM, Chronicle / Google SecOps, Elastic/ELK, IBM QRadar",
+   "project": "p2",
+   "lessons": [
+    {
+     "id": "w04-d1",
+     "legacyId": 19,
+     "day": 1,
+     "title": "GCP IAM",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "GCP binds principals to roles on resources; permissions are inherited through hierarchy.",
+      "lab": "Draw organization, folder and project inheritance with two example roles.",
+      "question": "What is a service account?",
+      "answer": "An identity used by workloads or applications.",
+      "resources": [
+       "https://www.youtube.com/watch?v=j8kvBQrjOjs",
+       "https://www.linkedin.com/learning/google-cloud-security-for-beginners-tools-and-services-24377592/google-cloud-security-and-iam-basics",
+       "https://cloud.google.com/security/products/security-operations",
+       "https://www.elastic.co/guide/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=GCP+IAM+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=GCP%20IAM"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w04-d2",
+     "legacyId": 20,
+     "day": 2,
+     "title": "GCP logging",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Audit logs record administrative and supported data access activity.",
+      "lab": "Read a sample audit event and identify principal, method and resource.",
+      "question": "Why distinguish admin and data access logs?",
+      "answer": "They answer different investigation questions and may have different enablement settings.",
+      "resources": [
+       "https://www.youtube.com/watch?v=j8kvBQrjOjs",
+       "https://www.linkedin.com/learning/google-cloud-security-for-beginners-tools-and-services-24377592/google-cloud-security-and-iam-basics",
+       "https://cloud.google.com/security/products/security-operations",
+       "https://www.elastic.co/guide/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=GCP+logging+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=GCP%20logging"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w04-d3",
+     "legacyId": 21,
+     "day": 3,
+     "title": "Google SecOps Chronicle",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Google SecOps uses normalized UDM events and YARA-L detections.",
+      "lab": "Map five fields from a fictional log into a UDM-style table.",
+      "question": "What is UDM?",
+      "answer": "A common event representation for security telemetry.",
+      "resources": [
+       "https://www.youtube.com/watch?v=j8kvBQrjOjs",
+       "https://www.linkedin.com/learning/google-cloud-security-for-beginners-tools-and-services-24377592/google-cloud-security-and-iam-basics",
+       "https://cloud.google.com/security/products/security-operations",
+       "https://www.elastic.co/guide/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Google+SecOps+Chronicle+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Google%20SecOps%20Chronicle"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w04-d4",
+     "legacyId": 22,
+     "day": 4,
+     "title": "Elastic ELK",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Elasticsearch indexes documents; Logstash processes data; Kibana explores and visualizes it.",
+      "lab": "Design a mapping for authentication JSON and a query for failures.",
+      "question": "What is an Elasticsearch index?",
+      "answer": "A logical collection of indexed documents.",
+      "resources": [
+       "https://www.youtube.com/watch?v=j8kvBQrjOjs",
+       "https://www.linkedin.com/learning/google-cloud-security-for-beginners-tools-and-services-24377592/google-cloud-security-and-iam-basics",
+       "https://cloud.google.com/security/products/security-operations",
+       "https://www.elastic.co/guide/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Elastic+ELK+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Elastic%20ELK"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w04-d5",
+     "legacyId": 23,
+     "day": 5,
+     "title": "QRadar",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "QRadar correlates events and flows into offenses using rules.",
+      "lab": "Sketch a rule for repeated failures followed by success.",
+      "question": "What is an offense?",
+      "answer": "A correlated security issue for investigation.",
+      "resources": [
+       "https://www.youtube.com/watch?v=j8kvBQrjOjs",
+       "https://www.linkedin.com/learning/google-cloud-security-for-beginners-tools-and-services-24377592/google-cloud-security-and-iam-basics",
+       "https://cloud.google.com/security/products/security-operations",
+       "https://www.elastic.co/guide/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=QRadar+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=QRadar"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w04-d6",
+     "legacyId": 24,
+     "day": 6,
+     "title": "Multi-cloud milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "A common schema enables cross-cloud investigation without erasing source context.",
+      "lab": "Create AWS/GCP event mapping and two sample detections.",
+      "question": "Why retain source fields?",
+      "answer": "To preserve evidence and provider-specific context.",
+      "resources": [
+       "https://www.youtube.com/watch?v=j8kvBQrjOjs",
+       "https://www.linkedin.com/learning/google-cloud-security-for-beginners-tools-and-services-24377592/google-cloud-security-and-iam-basics",
+       "https://cloud.google.com/security/products/security-operations",
+       "https://www.elastic.co/guide/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Multi-cloud+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Multi-cloud%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w04-r",
+    "title": "Week 4 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 5,
+   "title": "Identity & access",
+   "focus": "Active Directory, Entra ID, Okta, Ping Identity, SAML, OAuth, OIDC, MFA, RBAC",
+   "project": "p3",
+   "lessons": [
+    {
+     "id": "w05-d1",
+     "legacyId": 25,
+     "day": 1,
+     "title": "Active Directory",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "AD uses domains, groups, Kerberos and directory services to manage identities.",
+      "lab": "Draw a domain with users, groups and a file share; assign access.",
+      "question": "What is Kerberos?",
+      "answer": "A ticket-based authentication protocol.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/entra/",
+       "https://developer.okta.com/",
+       "https://www.pingidentity.com/",
+       "https://www.keycloak.org/guides"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Active+Directory+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Active%20Directory"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w05-d2",
+     "legacyId": 26,
+     "day": 2,
+     "title": "Entra ID",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Entra ID provides cloud identity, authentication and conditional access.",
+      "lab": "Design a conditional access policy requiring MFA for risky sign-ins.",
+      "question": "What is conditional access?",
+      "answer": "Policy-driven access decisions based on signals and conditions.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/entra/",
+       "https://developer.okta.com/",
+       "https://www.pingidentity.com/",
+       "https://www.keycloak.org/guides"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Entra+ID+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Entra%20ID"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w05-d3",
+     "legacyId": 27,
+     "day": 3,
+     "title": "Okta and Ping Identity",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Identity providers federate authentication via standards such as SAML and OIDC.",
+      "lab": "Use a local Keycloak demo or diagram an SSO exchange; label it a simulation.",
+      "question": "What is an IdP?",
+      "answer": "A service that authenticates identities and supplies assertions or tokens.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/entra/",
+       "https://developer.okta.com/",
+       "https://www.pingidentity.com/",
+       "https://www.keycloak.org/guides"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Okta+and+Ping+Identity+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Okta%20and%20Ping%20Identity"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w05-d4",
+     "legacyId": 28,
+     "day": 4,
+     "title": "OAuth and OIDC",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "OAuth delegates authorization; OIDC adds an identity layer.",
+      "lab": "Draw authorization-code flow with PKCE and label token roles.",
+      "question": "Is OAuth alone an authentication protocol?",
+      "answer": "No; OIDC adds authentication semantics.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/entra/",
+       "https://developer.okta.com/",
+       "https://www.pingidentity.com/",
+       "https://www.keycloak.org/guides"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=OAuth+and+OIDC+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=OAuth%20and%20OIDC"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w05-d5",
+     "legacyId": 29,
+     "day": 5,
+     "title": "Identity lifecycle",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Joiner, mover and leaver processes manage access over time.",
+      "lab": "Create onboarding and termination access checklists.",
+      "question": "Why review access after a role change?",
+      "answer": "To remove privileges no longer required.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/entra/",
+       "https://developer.okta.com/",
+       "https://www.pingidentity.com/",
+       "https://www.keycloak.org/guides"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Identity+lifecycle+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Identity%20lifecycle"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w05-d6",
+     "legacyId": 30,
+     "day": 6,
+     "title": "IAM milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Federation and lifecycle controls reduce access risk when properly validated.",
+      "lab": "Document an SSO design, role matrix and three access tests.",
+      "question": "What is RBAC?",
+      "answer": "Access granted according to assigned roles.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/entra/",
+       "https://developer.okta.com/",
+       "https://www.pingidentity.com/",
+       "https://www.keycloak.org/guides"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=IAM+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=IAM%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w05-r",
+    "title": "Week 5 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 6,
+   "title": "PAM & governance",
+   "focus": "PAM, CyberArk, SailPoint, Saviynt, privileged credentials, access reviews, identity lifecycle",
+   "project": "p3",
+   "lessons": [
+    {
+     "id": "w06-d1",
+     "legacyId": 31,
+     "day": 1,
+     "title": "PAM fundamentals",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "PAM controls privileged accounts through vaulting, rotation and audited access.",
+      "lab": "Design a privileged-access workflow with approvals and time limits.",
+      "question": "What is just-in-time access?",
+      "answer": "Temporary privileges granted when needed.",
+      "resources": [
+       "https://www.cyberark.com/",
+       "https://www.sailpoint.com/",
+       "https://saviynt.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=PAM+fundamentals+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=PAM%20fundamentals"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w06-d2",
+     "legacyId": 32,
+     "day": 2,
+     "title": "CyberArk",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "CyberArk provides privileged credential management and session controls.",
+      "lab": "Map a fictional admin workflow to vault, rotation and session monitoring; no product access assumed.",
+      "question": "Why rotate privileged credentials?",
+      "answer": "Limit exposure of reusable secrets.",
+      "resources": [
+       "https://www.cyberark.com/",
+       "https://www.sailpoint.com/",
+       "https://saviynt.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=CyberArk+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=CyberArk"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w06-d3",
+     "legacyId": 33,
+     "day": 3,
+     "title": "SailPoint",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Identity governance supports access certification, lifecycle and policy enforcement.",
+      "lab": "Build a sample access review with approve, revoke and exception decisions.",
+      "question": "What is access certification?",
+      "answer": "Periodic review of whether access remains appropriate.",
+      "resources": [
+       "https://www.cyberark.com/",
+       "https://www.sailpoint.com/",
+       "https://saviynt.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=SailPoint+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=SailPoint"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w06-d4",
+     "legacyId": 34,
+     "day": 4,
+     "title": "Saviynt",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "IGA connects entitlement governance and provisioning across applications.",
+      "lab": "Create a sample entitlement catalog and segregation-of-duties rule.",
+      "question": "What is segregation of duties?",
+      "answer": "Separating conflicting privileges to reduce misuse.",
+      "resources": [
+       "https://www.cyberark.com/",
+       "https://www.sailpoint.com/",
+       "https://saviynt.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Saviynt+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Saviynt"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w06-d5",
+     "legacyId": 35,
+     "day": 5,
+     "title": "PAM incident",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Privileged activity needs attribution, evidence and controlled response.",
+      "lab": "Write a response plan for suspicious admin access.",
+      "question": "Why preserve session records?",
+      "answer": "They support attribution and investigation.",
+      "resources": [
+       "https://www.cyberark.com/",
+       "https://www.sailpoint.com/",
+       "https://saviynt.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=PAM+incident+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=PAM%20incident"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w06-d6",
+     "legacyId": 36,
+     "day": 6,
+     "title": "Identity governance milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "IAM, IGA and PAM address different parts of access risk.",
+      "lab": "Publish an identity architecture, role matrix and access review evidence.",
+      "question": "How does IGA differ from PAM?",
+      "answer": "IGA governs broad access; PAM focuses on privileged access.",
+      "resources": [
+       "https://www.cyberark.com/",
+       "https://www.sailpoint.com/",
+       "https://saviynt.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Identity+governance+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Identity%20governance%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w06-r",
+    "title": "Week 6 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 7,
+   "title": "Network security",
+   "focus": "Palo Alto, Fortinet, Zscaler, Netskope, firewalls, IDS/IPS, VPN, SASE, SSE, ZTNA, DDoS",
+   "project": "p4",
+   "lessons": [
+    {
+     "id": "w07-d1",
+     "legacyId": 37,
+     "day": 1,
+     "title": "Palo Alto",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Next-generation firewalls use application, identity and network context in policy.",
+      "lab": "Design a least-privilege rule table for a fictional network.",
+      "question": "What is App-ID conceptually?",
+      "answer": "Application identification used in policy enforcement.",
+      "resources": [
+       "https://docs.paloaltonetworks.com/",
+       "https://training.fortinet.com/",
+       "https://help.zscaler.com/",
+       "https://www.netskope.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Palo+Alto+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Palo%20Alto"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w07-d2",
+     "legacyId": 38,
+     "day": 2,
+     "title": "Fortinet",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "FortiGate combines firewall policy with security inspection features.",
+      "lab": "Compare stateful firewall rules and inspect sample allow/deny logs.",
+      "question": "What is a stateful firewall?",
+      "answer": "A firewall that tracks connection state.",
+      "resources": [
+       "https://docs.paloaltonetworks.com/",
+       "https://training.fortinet.com/",
+       "https://help.zscaler.com/",
+       "https://www.netskope.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Fortinet+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Fortinet"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w07-d3",
+     "legacyId": 39,
+     "day": 3,
+     "title": "Zscaler",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "SSE can provide secure web access and private application access through policy.",
+      "lab": "Diagram user-to-private-app access without a broad network tunnel.",
+      "question": "What is ZTNA?",
+      "answer": "Access to specific resources based on verified identity and context.",
+      "resources": [
+       "https://docs.paloaltonetworks.com/",
+       "https://training.fortinet.com/",
+       "https://help.zscaler.com/",
+       "https://www.netskope.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Zscaler+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Zscaler"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w07-d4",
+     "legacyId": 40,
+     "day": 4,
+     "title": "Netskope",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "SSE and CASB capabilities help govern cloud and web access.",
+      "lab": "Design a policy for sensitive uploads to unmanaged cloud storage.",
+      "question": "What is CASB?",
+      "answer": "Cloud access security broker for cloud usage visibility and controls.",
+      "resources": [
+       "https://docs.paloaltonetworks.com/",
+       "https://training.fortinet.com/",
+       "https://help.zscaler.com/",
+       "https://www.netskope.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Netskope+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Netskope"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w07-d5",
+     "legacyId": 41,
+     "day": 5,
+     "title": "Network troubleshooting",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Routing, DNS, TLS and firewall logs help isolate connectivity issues.",
+      "lab": "Create a diagnostic decision tree for a blocked application.",
+      "question": "Why check DNS before firewall rules?",
+      "answer": "Name resolution failure can resemble network filtering.",
+      "resources": [
+       "https://docs.paloaltonetworks.com/",
+       "https://training.fortinet.com/",
+       "https://help.zscaler.com/",
+       "https://www.netskope.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Network+troubleshooting+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Network%20troubleshooting"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w07-d6",
+     "legacyId": 42,
+     "day": 6,
+     "title": "Network milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Security policy must balance least privilege and business access.",
+      "lab": "Produce network diagram, policy matrix and test cases.",
+      "question": "What is default deny?",
+      "answer": "Block traffic unless explicitly permitted.",
+      "resources": [
+       "https://docs.paloaltonetworks.com/",
+       "https://training.fortinet.com/",
+       "https://help.zscaler.com/",
+       "https://www.netskope.com/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Network+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Network%20milestone"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w07-b1",
+     "legacyId": null,
+     "day": null,
+     "bonus": true,
+     "title": "DDoS attacks and mitigation",
+     "status": "complete",
+     "file": "content/lessons/w07/w07-b1.json",
+     "outline": {
+      "concept": "Volumetric, protocol and L7 DDoS and layered mitigation.",
+      "lab": "Simulator + runbook.",
+      "question": "Volumetric vs protocol vs L7?",
+      "answer": "Bandwidth vs connection state vs application resources.",
+      "resources": [],
+      "searchFallbacks": []
+     }
+    }
+   ],
+   "review": {
+    "id": "w07-r",
+    "title": "Week 7 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 8,
+   "title": "Vulnerability management",
+   "focus": "Tenable, Nessus, Rapid7, Qualys, CVSS, EPSS, remediation, reporting",
+   "project": "p4",
+   "lessons": [
+    {
+     "id": "w08-d1",
+     "legacyId": 43,
+     "day": 1,
+     "title": "Tenable and CVSS",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Vulnerability scanners identify potential weaknesses; CVSS describes severity.",
+      "lab": "Use a sample vulnerability list and rank findings by context.",
+      "question": "Is CVSS a complete risk score?",
+      "answer": "No; exposure, exploitability and impact also matter.",
+      "resources": [
+       "https://docs.tenable.com/",
+       "https://docs.rapid7.com/",
+       "https://www.qualys.com/",
+       "https://www.first.org/epss/",
+       "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Tenable+and+CVSS+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Tenable%20and%20CVSS"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w08-d2",
+     "legacyId": 44,
+     "day": 2,
+     "title": "Rapid7",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Vulnerability platforms support asset discovery, assessment and remediation tracking.",
+      "lab": "Design a remediation ticket and verification workflow using fictional findings.",
+      "question": "What is a remediation SLA?",
+      "answer": "A target time to remediate a finding.",
+      "resources": [
+       "https://docs.tenable.com/",
+       "https://docs.rapid7.com/",
+       "https://www.qualys.com/",
+       "https://www.first.org/epss/",
+       "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Rapid7+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Rapid7"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w08-d3",
+     "legacyId": 45,
+     "day": 3,
+     "title": "Qualys",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Asset inventory and assessment support vulnerability and compliance programs.",
+      "lab": "Create an inventory with owner, criticality and patch status.",
+      "question": "Why reconcile inventory?",
+      "answer": "Unknown assets create coverage gaps.",
+      "resources": [
+       "https://docs.tenable.com/",
+       "https://docs.rapid7.com/",
+       "https://www.qualys.com/",
+       "https://www.first.org/epss/",
+       "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Qualys+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Qualys"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w08-d4",
+     "legacyId": 46,
+     "day": 4,
+     "title": "EPSS and KEV",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "EPSS estimates exploitation probability; KEV identifies known exploited vulnerabilities.",
+      "lab": "Compare three public CVEs using EPSS and CISA KEV; record dates.",
+      "question": "What does KEV indicate?",
+      "answer": "Evidence of known exploitation, not necessarily your own exposure.",
+      "resources": [
+       "https://docs.tenable.com/",
+       "https://docs.rapid7.com/",
+       "https://www.qualys.com/",
+       "https://www.first.org/epss/",
+       "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=EPSS+and+KEV+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=EPSS%20and%20KEV"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w08-d5",
+     "legacyId": 47,
+     "day": 5,
+     "title": "Remediation and validation",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Fixes require retesting and documented exceptions.",
+      "lab": "Build a risk acceptance form with owner and expiry.",
+      "question": "Why retest after patching?",
+      "answer": "Confirm remediation actually removed the finding.",
+      "resources": [
+       "https://docs.tenable.com/",
+       "https://docs.rapid7.com/",
+       "https://www.qualys.com/",
+       "https://www.first.org/epss/",
+       "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Remediation+and+validation+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Remediation%20and%20validation"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w08-d6",
+     "legacyId": 48,
+     "day": 6,
+     "title": "Vulnerability milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Prioritization should be transparent and reproducible.",
+      "lab": "Publish a remediation report and risk-based ranking worksheet.",
+      "question": "What is a false positive?",
+      "answer": "A finding that does not reflect the claimed weakness in context.",
+      "resources": [
+       "https://docs.tenable.com/",
+       "https://docs.rapid7.com/",
+       "https://www.qualys.com/",
+       "https://www.first.org/epss/",
+       "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Vulnerability+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Vulnerability%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w08-r",
+    "title": "Week 8 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 9,
+   "title": "GRC & compliance",
+   "focus": "ISO 27001, FedRAMP, CMMC, NIST 800-53, NIST RMF, ServiceNow GRC, risk, audit evidence",
+   "project": "p4",
+   "lessons": [
+    {
+     "id": "w09-d1",
+     "legacyId": 49,
+     "day": 1,
+     "title": "ISO 27001",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "ISO 27001 specifies ISMS requirements; risk treatment determines applicable controls.",
+      "lab": "Create a risk register and sample statement of applicability.",
+      "question": "What is an ISMS?",
+      "answer": "An information security management system.",
+      "resources": [
+       "https://www.iso.org/standard/27001",
+       "https://www.fedramp.gov/",
+       "https://dodcio.defense.gov/cmmc/",
+       "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=ISO+27001+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=ISO%2027001"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w09-d2",
+     "legacyId": 50,
+     "day": 2,
+     "title": "FedRAMP",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "FedRAMP provides a federal cloud security assessment and authorization framework.",
+      "lab": "Map a fictional cloud service to access-control evidence and a POA&M entry.",
+      "question": "What is a POA&M?",
+      "answer": "A plan of action and milestones for weaknesses.",
+      "resources": [
+       "https://www.iso.org/standard/27001",
+       "https://www.fedramp.gov/",
+       "https://dodcio.defense.gov/cmmc/",
+       "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=FedRAMP+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=FedRAMP"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w09-d3",
+     "legacyId": 51,
+     "day": 3,
+     "title": "CMMC",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "CMMC assesses specified cybersecurity requirements for relevant defense contracting contexts.",
+      "lab": "Create a practice evidence checklist for a fictional contractor; verify current official requirements.",
+      "question": "What is CUI?",
+      "answer": "Controlled Unclassified Information.",
+      "resources": [
+       "https://www.iso.org/standard/27001",
+       "https://www.fedramp.gov/",
+       "https://dodcio.defense.gov/cmmc/",
+       "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=CMMC+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=CMMC"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w09-d4",
+     "legacyId": 52,
+     "day": 4,
+     "title": "NIST 800-53",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "The catalog organizes security and privacy controls into families.",
+      "lab": "Map AC-2 and AU-2 to sample policies and evidence.",
+      "question": "What is a control assessment?",
+      "answer": "Evaluation of whether a control is implemented and effective as required.",
+      "resources": [
+       "https://www.iso.org/standard/27001",
+       "https://www.fedramp.gov/",
+       "https://dodcio.defense.gov/cmmc/",
+       "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=NIST+800-53+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=NIST%20800-53"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w09-d5",
+     "legacyId": 53,
+     "day": 5,
+     "title": "ServiceNow GRC",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "IRM/GRC workflows track risks, controls, issues and evidence.",
+      "lab": "Create a simulated risk-to-control-to-issue workflow in a spreadsheet.",
+      "question": "What is a control owner?",
+      "answer": "A person accountable for operation or oversight of a control.",
+      "resources": [
+       "https://www.iso.org/standard/27001",
+       "https://www.fedramp.gov/",
+       "https://dodcio.defense.gov/cmmc/",
+       "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=ServiceNow+GRC+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=ServiceNow%20GRC"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w09-d6",
+     "legacyId": 54,
+     "day": 6,
+     "title": "GRC milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Evidence must support specific control requirements and documented risk decisions.",
+      "lab": "Publish a fictional audit package, risk register and POA&M.",
+      "question": "What distinguishes evidence from a policy?",
+      "answer": "Evidence demonstrates implementation; policy states expectations.",
+      "resources": [
+       "https://www.iso.org/standard/27001",
+       "https://www.fedramp.gov/",
+       "https://dodcio.defense.gov/cmmc/",
+       "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=GRC+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=GRC%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w09-r",
+    "title": "Week 9 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 10,
+   "title": "Data protection",
+   "focus": "Microsoft Purview, classification, sensitivity labels, DLP, information protection",
+   "project": "p4",
+   "lessons": [
+    {
+     "id": "w10-d1",
+     "legacyId": 55,
+     "day": 1,
+     "title": "Purview classification",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Classification identifies sensitive information; labels can apply protection.",
+      "lab": "Design a classification taxonomy with public, internal and confidential examples.",
+      "question": "What is a sensitivity label?",
+      "answer": "Metadata that can classify and enforce configured protections.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/purview/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Purview+classification+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Purview%20classification"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w10-d2",
+     "legacyId": 56,
+     "day": 2,
+     "title": "DLP",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "DLP policies identify sensitive content and apply restrictions or alerts.",
+      "lab": "Write a policy for test credit-card-like data; avoid real personal data.",
+      "question": "Why use audit mode first?",
+      "answer": "Measure false positives and business impact before enforcement.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/purview/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=DLP+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=DLP"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w10-d3",
+     "legacyId": 57,
+     "day": 3,
+     "title": "Data lifecycle",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Retention and deletion requirements must be balanced with legal holds.",
+      "lab": "Build a fictional retention schedule and exception workflow.",
+      "question": "What is a legal hold?",
+      "answer": "Preservation of relevant data despite normal deletion rules.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/purview/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Data+lifecycle+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Data%20lifecycle"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w10-d4",
+     "legacyId": 58,
+     "day": 4,
+     "title": "Insider risk",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Behavioral signals need context, privacy safeguards and human review.",
+      "lab": "Write a triage policy for unusual downloads without assuming malicious intent.",
+      "question": "Why avoid single-signal conclusions?",
+      "answer": "Legitimate activity can trigger suspicious patterns.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/purview/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Insider+risk+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Insider%20risk"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w10-d5",
+     "legacyId": 59,
+     "day": 5,
+     "title": "DLP testing",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Policy testing requires benign and expected-match examples.",
+      "lab": "Create six synthetic documents and predicted outcomes.",
+      "question": "What is a policy false negative?",
+      "answer": "Sensitive activity that should match but is missed.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/purview/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=DLP+testing+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=DLP%20testing"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w10-d6",
+     "legacyId": 60,
+     "day": 6,
+     "title": "Data protection milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Data security design links classification, control, ownership and evidence.",
+      "lab": "Add DLP policy and tests to the enterprise assessment repository.",
+      "question": "Why document exceptions?",
+      "answer": "To track business justification, scope and expiration.",
+      "resources": [
+       "https://learn.microsoft.com/en-us/purview/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Data+protection+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Data%20protection%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w10-r",
+    "title": "Week 10 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 11,
+   "title": "DevSecOps",
+   "focus": "Docker, Kubernetes, Terraform, IaC, Snyk, GitHub Actions, container security",
+   "project": "p5",
+   "lessons": [
+    {
+     "id": "w11-d1",
+     "legacyId": 61,
+     "day": 1,
+     "title": "Docker",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Containers package applications and dependencies; images are immutable templates.",
+      "lab": "Build a local hello-world container using a non-root user.",
+      "question": "Why run as non-root?",
+      "answer": "Reduce privilege and potential impact of compromise.",
+      "resources": [
+       "https://www.youtube.com/watch?v=kTp5xUtcalw",
+       "https://kubernetes.io/docs/tutorials/",
+       "https://developer.hashicorp.com/terraform/tutorials",
+       "https://www.freecodecamp.org/news/learn-terraform-and-aws-by-building-a-dev-environment",
+       "https://docs.snyk.io/",
+       "https://trivy.dev/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Docker+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Docker"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w11-d2",
+     "legacyId": 62,
+     "day": 2,
+     "title": "Kubernetes",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Pods run workloads; deployments reconcile desired state; services expose workloads.",
+      "lab": "Use a local cluster if compatible; deploy and inspect a simple pod.",
+      "question": "What is a pod?",
+      "answer": "The smallest deployable Kubernetes workload unit.",
+      "resources": [
+       "https://www.youtube.com/watch?v=kTp5xUtcalw",
+       "https://kubernetes.io/docs/tutorials/",
+       "https://developer.hashicorp.com/terraform/tutorials",
+       "https://www.freecodecamp.org/news/learn-terraform-and-aws-by-building-a-dev-environment",
+       "https://docs.snyk.io/",
+       "https://trivy.dev/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Kubernetes+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Kubernetes"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w11-d3",
+     "legacyId": 63,
+     "day": 3,
+     "title": "Kubernetes security",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "RBAC, network policies and workload security settings reduce exposure.",
+      "lab": "Review a local YAML manifest for privilege and resource settings.",
+      "question": "What does RBAC control in Kubernetes?",
+      "answer": "Permissions to API resources and actions.",
+      "resources": [
+       "https://www.youtube.com/watch?v=kTp5xUtcalw",
+       "https://kubernetes.io/docs/tutorials/",
+       "https://developer.hashicorp.com/terraform/tutorials",
+       "https://www.freecodecamp.org/news/learn-terraform-and-aws-by-building-a-dev-environment",
+       "https://docs.snyk.io/",
+       "https://trivy.dev/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Kubernetes+security+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Kubernetes%20security"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w11-d4",
+     "legacyId": 64,
+     "day": 4,
+     "title": "Terraform",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Infrastructure as code describes desired state; plan previews proposed changes.",
+      "lab": "Use a local provider or validate sample HCL without cloud deployment.",
+      "question": "Why protect Terraform state?",
+      "answer": "It can contain sensitive resource details and secrets.",
+      "resources": [
+       "https://www.youtube.com/watch?v=kTp5xUtcalw",
+       "https://kubernetes.io/docs/tutorials/",
+       "https://developer.hashicorp.com/terraform/tutorials",
+       "https://www.freecodecamp.org/news/learn-terraform-and-aws-by-building-a-dev-environment",
+       "https://docs.snyk.io/",
+       "https://trivy.dev/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Terraform+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Terraform"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w11-d5",
+     "legacyId": 65,
+     "day": 5,
+     "title": "Snyk and scanning",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Dependency and image scanners identify known vulnerabilities and configuration issues.",
+      "lab": "Scan a sample local project using a free scanner such as Trivy if available.",
+      "question": "What is SCA?",
+      "answer": "Software composition analysis of dependencies.",
+      "resources": [
+       "https://www.youtube.com/watch?v=kTp5xUtcalw",
+       "https://kubernetes.io/docs/tutorials/",
+       "https://developer.hashicorp.com/terraform/tutorials",
+       "https://www.freecodecamp.org/news/learn-terraform-and-aws-by-building-a-dev-environment",
+       "https://docs.snyk.io/",
+       "https://trivy.dev/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Snyk+and+scanning+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Snyk%20and%20scanning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w11-d6",
+     "legacyId": 66,
+     "day": 6,
+     "title": "Pipeline milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "CI should run reproducible checks and retain evidence without exposing secrets.",
+      "lab": "Create a local or GitHub Actions workflow with lint and scan steps.",
+      "question": "Why pin dependencies?",
+      "answer": "Improve reproducibility and reduce unexpected supply-chain changes.",
+      "resources": [
+       "https://www.youtube.com/watch?v=kTp5xUtcalw",
+       "https://kubernetes.io/docs/tutorials/",
+       "https://developer.hashicorp.com/terraform/tutorials",
+       "https://www.freecodecamp.org/news/learn-terraform-and-aws-by-building-a-dev-environment",
+       "https://docs.snyk.io/",
+       "https://trivy.dev/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Pipeline+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Pipeline%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w11-r",
+    "title": "Week 11 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 12,
+   "title": "Programming & AppSec",
+   "focus": "Python, Java, Go, REST APIs, OWASP Top 10, secure coding, security automation",
+   "project": "p5",
+   "lessons": [
+    {
+     "id": "w12-d1",
+     "legacyId": 67,
+     "day": 1,
+     "title": "Java",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Java security includes input validation, dependency management and safe exception handling.",
+      "lab": "Write a small parser for synthetic login events; add tests.",
+      "question": "Why avoid logging secrets?",
+      "answer": "Logs may be widely accessible and persist.",
+      "resources": [
+       "https://dev.java/learn/",
+       "https://go.dev/tour/",
+       "https://docs.python.org/3/tutorial/",
+       "https://portswigger.net/web-security",
+       "https://owasp.org/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Java+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Java"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w12-d2",
+     "legacyId": 68,
+     "day": 2,
+     "title": "Go",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Go supports typed data structures, error handling and concurrent programs.",
+      "lab": "Write a JSON log reader that counts failed logins and handles malformed input.",
+      "question": "Why check errors explicitly?",
+      "answer": "Prevent silent failures and incorrect results.",
+      "resources": [
+       "https://dev.java/learn/",
+       "https://go.dev/tour/",
+       "https://docs.python.org/3/tutorial/",
+       "https://portswigger.net/web-security",
+       "https://owasp.org/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Go+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Go"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w12-d3",
+     "legacyId": 69,
+     "day": 3,
+     "title": "Python automation",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Python is useful for parsing, enrichment and reporting.",
+      "lab": "Write a CSV report generator with validation and no real credentials.",
+      "question": "Why validate input schemas?",
+      "answer": "Prevent incorrect processing and unexpected failures.",
+      "resources": [
+       "https://dev.java/learn/",
+       "https://go.dev/tour/",
+       "https://docs.python.org/3/tutorial/",
+       "https://portswigger.net/web-security",
+       "https://owasp.org/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Python+automation+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Python%20automation"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w12-d4",
+     "legacyId": 70,
+     "day": 4,
+     "title": "OWASP",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Application risks include access control failures, injection and unsafe configuration.",
+      "lab": "Complete an authorized beginner lab in PortSwigger Academy.",
+      "question": "What is broken access control?",
+      "answer": "Failure to enforce intended authorization rules.",
+      "resources": [
+       "https://dev.java/learn/",
+       "https://go.dev/tour/",
+       "https://docs.python.org/3/tutorial/",
+       "https://portswigger.net/web-security",
+       "https://owasp.org/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=OWASP+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=OWASP"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w12-d5",
+     "legacyId": 71,
+     "day": 5,
+     "title": "API security",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Authentication verifies identity; authorization checks permissions on each resource.",
+      "lab": "Design tests for object-level authorization in a fictional API.",
+      "question": "What is BOLA?",
+      "answer": "Broken object-level authorization.",
+      "resources": [
+       "https://dev.java/learn/",
+       "https://go.dev/tour/",
+       "https://docs.python.org/3/tutorial/",
+       "https://portswigger.net/web-security",
+       "https://owasp.org/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=API+security+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=API%20security"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w12-d6",
+     "legacyId": 72,
+     "day": 6,
+     "title": "Automation milestone",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Security automation should be tested and documented.",
+      "lab": "Publish log parser, tests, sample inputs and scan workflow.",
+      "question": "What is a regression test?",
+      "answer": "A test ensuring prior behavior remains correct after changes.",
+      "resources": [
+       "https://dev.java/learn/",
+       "https://go.dev/tour/",
+       "https://docs.python.org/3/tutorial/",
+       "https://portswigger.net/web-security",
+       "https://owasp.org/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Automation+milestone+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Automation%20milestone"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w12-r",
+    "title": "Week 12 review and assessment",
+    "status": "outline"
+   }
+  },
+  {
+   "week": 13,
+   "title": "Interview intensive",
+   "focus": "Technical revision, mock interviews, enterprise scenarios, troubleshooting, portfolio",
+   "project": null,
+   "lessons": [
+    {
+     "id": "w13-d1",
+     "legacyId": 73,
+     "day": 1,
+     "title": "SOC mock interview",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Explain detection logic, false positives and investigation evidence.",
+      "lab": "Record a five-minute answer about your SOC lab.",
+      "question": "How do you validate a detection?",
+      "answer": "Test expected matches, benign data and documented limitations.",
+      "resources": [
+       "https://attack.mitre.org/",
+       "https://www.linkedin.com/learning/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=SOC+mock+interview+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=SOC%20mock%20interview"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w13-d2",
+     "legacyId": 74,
+     "day": 2,
+     "title": "Cloud mock interview",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Explain identity, telemetry, exposure and response across AWS and GCP.",
+      "lab": "Present the multi-cloud project in five minutes.",
+      "question": "How do you investigate credential misuse?",
+      "answer": "Correlate identity, API activity, resource changes and response evidence.",
+      "resources": [
+       "https://attack.mitre.org/",
+       "https://www.linkedin.com/learning/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Cloud+mock+interview+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Cloud%20mock%20interview"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w13-d3",
+     "legacyId": 75,
+     "day": 3,
+     "title": "IAM mock interview",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Explain SSO, lifecycle, federation and privileged access.",
+      "lab": "Present your role matrix and a joiner/mover/leaver scenario.",
+      "question": "What is the difference between authentication and authorization?",
+      "answer": "Identity verification versus permission decisions.",
+      "resources": [
+       "https://attack.mitre.org/",
+       "https://www.linkedin.com/learning/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=IAM+mock+interview+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=IAM%20mock%20interview"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w13-d4",
+     "legacyId": 76,
+     "day": 4,
+     "title": "GRC mock interview",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Connect risks, control objectives, evidence and remediation.",
+      "lab": "Defend a sample risk rating and remediation recommendation.",
+      "question": "What is residual risk?",
+      "answer": "Risk remaining after controls are applied.",
+      "resources": [
+       "https://attack.mitre.org/",
+       "https://www.linkedin.com/learning/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=GRC+mock+interview+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=GRC%20mock%20interview"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w13-d5",
+     "legacyId": 77,
+     "day": 5,
+     "title": "DevSecOps mock interview",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Explain pipeline checks, dependencies, infrastructure and workload security.",
+      "lab": "Demonstrate one failed security check and its correction.",
+      "question": "What is shift left?",
+      "answer": "Integrating security earlier in development.",
+      "resources": [
+       "https://attack.mitre.org/",
+       "https://www.linkedin.com/learning/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=DevSecOps+mock+interview+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=DevSecOps%20mock%20interview"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w13-d6",
+     "legacyId": 78,
+     "day": 6,
+     "title": "Portfolio final review",
+     "status": "outline",
+     "file": null,
+     "outline": {
+      "concept": "Explain what you actually built, limitations and next steps.",
+      "lab": "Review all repositories; remove secrets and mark simulations; practice five STAR answers.",
+      "question": "How should lab experience be described?",
+      "answer": "As lab or project work, not production employment.",
+      "resources": [
+       "https://attack.mitre.org/",
+       "https://www.linkedin.com/learning/"
+      ],
+      "searchFallbacks": [
+       {
+        "label": "YouTube search (fallback - not a verified video)",
+        "url": "https://www.youtube.com/results?search_query=Portfolio+final+review+cybersecurity+tutorial+official"
+       },
+       {
+        "label": "LinkedIn Learning search (fallback, subscription)",
+        "url": "https://www.linkedin.com/learning/search?keywords=Portfolio%20final%20review"
+       }
+      ]
+     }
+    }
+   ],
+   "review": {
+    "id": "w13-r",
+    "title": "Week 13 review and assessment",
+    "status": "outline"
+   }
+  }
+ ],
+ "reviews": {
+  "w01-r": {
+   "id": "w1d7",
+   "week": 1,
+   "day": 7,
+   "title": "Week 1 review and assessment",
+   "review": true,
+   "summary": "Consolidate the week: retake missed flashcards, complete the 12-question assessment, run a 20-minute mock interview, and finish Project 1 milestones for weeks 1-2.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review all due flashcards (Flashcards page)",
+    "Complete the Week 1 assessment (score target 80%)",
+    "Answer the 6 Week 1 interview questions aloud, then reveal model answers and self-rate",
+    "Re-run your three best detections and confirm results",
+    "Update Project 1 README: what you built, what is simulated, what you learned",
+    "Write 3 weak topics in Notes and schedule them for revision"
+   ],
+   "mock": [
+    "Explain Splunk architecture and how data gets from an endpoint to a search result.",
+    "Write (verbally) an SPL and a KQL query for password spraying.",
+    "Walk through your synthetic investigation timeline and justify each ATT&CK mapping.",
+    "How would you reduce false positives on the encoded PowerShell rule?",
+    "What is the difference between brute force and password spraying, and why does it matter for detection?",
+    "What would you do differently if this were a production incident?"
+   ]
+  }
+ }
+}

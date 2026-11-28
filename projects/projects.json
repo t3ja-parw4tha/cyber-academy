@@ -1,0 +1,187 @@
+{
+ "schemaVersion": 1,
+ "projects": [
+  {
+   "id": "p1",
+   "title": "Security Operations Center lab",
+   "weeks": [
+    1,
+    2
+   ],
+   "status": "complete-weeks-1",
+   "objective": "Build a home SOC investigation lab in Splunk (with KQL equivalents) using synthetic and public datasets: ingestion, detections, ATT&CK mapping, a dashboard, and a written incident investigation you can walk an interviewer through.",
+   "honesty": "This is a lab/simulation built on synthetic or public data. Describe it as a home lab project - never as production or enterprise experience.",
+   "architecture": "Laptop -> Splunk Enterprise (trial/Free) single instance: index cyberlab <- CSV uploads (soc-sample.csv, soc-week1-extended.csv) and optionally BOTSv3. Saved searches + lookup (known_ips.csv) -> Dashboard Studio. Sigma rules in a Git repo converted with sigma-cli. KQL equivalents tested in the Azure Data Explorer help cluster via datatable. Week 2 adds endpoint telemetry (Sysmon on a lab VM or public datasets).",
+   "software": [
+    "Splunk Enterprise 60-day trial (converts to Free 500 MB/day)",
+    "Python 3 + pandas (CSV-only fallback)",
+    "sigma-cli + Splunk backend",
+    "ATT&CK Navigator (browser)",
+    "Git + GitHub (public repo only after review)",
+    "Optional: VirtualBox/Hyper-V Windows VM with Sysmon (week 2)"
+   ],
+   "hardware": "Any laptop with 8 GB RAM (16 GB recommended if you add a VM) and ~20 GB free disk.",
+   "freeAlternatives": [
+    "CSV-only path with pandas or a spreadsheet (label as simulation)",
+    "Elastic/Kibana free self-managed instead of Splunk",
+    "Azure Data Explorer help cluster for KQL practice",
+    "BOTSv3 and OTRF Security-Datasets instead of generating your own logs"
+   ],
+   "setup": [
+    "Create a folder/repo soc-lab with subfolders: data/, queries/, rules/, dashboards/, reports/, navigator/",
+    "Install Splunk Enterprise trial; create index cyberlab",
+    "Upload labs/datasets/soc-sample.csv (30 events) - see Lab w1-1",
+    "Upload labs/datasets/soc-week1-extended.csv (121 events) - see Lab w1-3",
+    "Create lookups/known_ips.csv",
+    "Install sigma-cli: python -m pip install sigma-cli; sigma plugin install splunk"
+   ],
+   "milestones": [
+    {
+     "week": 1,
+     "day": 1,
+     "text": "Index created, starter dataset ingested with correct timestamps"
+    },
+    {
+     "week": 1,
+     "day": 2,
+     "text": "Three documented SPL searches in queries/queries.md"
+    },
+    {
+     "week": 1,
+     "day": 3,
+     "text": "Correlation search + lookup + two-panel dashboard"
+    },
+    {
+     "week": 1,
+     "day": 4,
+     "text": "Navigator layer + Sigma rule + converted SPL + ADS doc"
+    },
+    {
+     "week": 1,
+     "day": 5,
+     "text": "KQL equivalents for every detection"
+    },
+    {
+     "week": 1,
+     "day": 6,
+     "text": "Incident report for the synthetic scenario"
+    },
+    {
+     "week": 2,
+     "day": 6,
+     "text": "Endpoint telemetry added, EDR-style triage write-up, final README (outline - Week 2 content pending)"
+    }
+   ],
+   "steps": [
+    "Ingest and validate: confirm event counts (30 / 121) and _time ranges.",
+    "Baseline: stats count by action, user, host; note normal logon times and sources.",
+    "Detection 1 - brute force: failures by user over 10-minute bins with threshold.",
+    "Detection 2 - password spraying: dc(user) by src_ip over 15-minute bins.",
+    "Detection 3 - success after failures: streamstats prior_failures by src_ip.",
+    "Detection 4 - encoded PowerShell: from Sigma rule, adapted to field names.",
+    "Detection 5 - scheduled task creation by a non-admin user.",
+    "Map each detection to ATT&CK and color a Navigator layer.",
+    "Build a dashboard: failures over time, top sources with labels, detections fired.",
+    "Investigate the extended scenario end to end; build a timeline.",
+    "Write the incident report (template below) and an ADS for one detection.",
+    "Write README: goal, architecture diagram, how to reproduce, what is simulated, lessons learned."
+   ],
+   "expectedOutputs": [
+    "queries/queries.md with SPL + KQL for 5 detections",
+    "rules/*.yml Sigma rules",
+    "navigator/layer.json",
+    "dashboards/screenshot.png (synthetic data only)",
+    "reports/incident-report.md",
+    "reports/ads-password-spraying.md",
+    "README.md"
+   ],
+   "testing": [
+    "Each detection returns the expected rows on the extended dataset (spray: 203.0.113.50 / 12 users; encoded PowerShell: lab-win-03 and the benign it_deploy event)",
+    "False-positive review: explain why it_deploy's encoded command is a benign true positive and how you would suppress it",
+    "Re-run all searches from a clean index to prove reproducibility",
+    "Ask someone (or yourself a day later) to follow the README from scratch"
+   ],
+   "troubleshooting": [
+    "0 results: time picker / wrong index",
+    "Wrong timestamps: re-ingest with timestamp field set",
+    "Sigma field mismatch: map Image->process, CommandLine->command_line",
+    "Dashboard empty: panel time range vs global input"
+   ],
+   "docTemplate": "# Incident report - SYNTHETIC TRAINING SCENARIO\\n## Executive summary (3 sentences)\\n## Scope (users, hosts, time window)\\n## Timeline (time | host | user | event | interpretation | ATT&CK | confidence)\\n## Evidence and queries used\\n## Alternative explanations considered\\n## Impact assessment\\n## Recommended containment and eradication\\n## Detection gaps and follow-up hunts\\n## Limitations of this analysis",
+   "githubDeliverables": [
+    "Public repo soc-lab (only after you review it for secrets and private data)",
+    "README with architecture diagram and reproduction steps",
+    "No real logs, hostnames, IPs or employer data - synthetic/public datasets only"
+   ],
+   "interview": [
+    "Walk me through your SOC lab - what did you build and why?",
+    "How did you validate your password-spraying detection, and what false positives did you find?",
+    "Why did you map encoded PowerShell to T1059.001, and how would an attacker evade your rule?",
+    "What would change if this were a production Splunk deployment with 500 GB/day?"
+   ],
+   "checklist": [
+    "Dataset ingested and validated",
+    "5 detections with SPL + KQL",
+    "Navigator layer exported",
+    "Dashboard screenshot",
+    "Incident report + ADS",
+    "README reviewed for secrets / private data",
+    "Portfolio publication only after your approval"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Multi-cloud security monitoring",
+   "weeks": [
+    3,
+    4
+   ],
+   "status": "outline",
+   "objective": "AWS and GCP security monitoring exercises covering IAM, security logs, threat detection and misconfiguration assessment.",
+   "deliverables": "Sample CloudTrail and GCP audit logs; IAM map; normalized schema; finding triage.",
+   "success": "Two provider-specific investigations and a comparison table.",
+   "costWarning": "Creating real AWS/GCP resources can incur charges. Prefer sample logs; if you use free tiers, set budget alerts first and delete resources after each lab."
+  },
+  {
+   "id": "p3",
+   "title": "Identity and privileged access lab",
+   "weeks": [
+    5,
+    6
+   ],
+   "status": "outline",
+   "objective": "Identity security lab covering authentication, access control, federation, RBAC and privileged access.",
+   "deliverables": "SSO diagram; local Keycloak optional; role matrix; access reviews; privileged workflow.",
+   "success": "Document three access tests and an exception process.",
+   "costWarning": "Okta Integrator (developer) accounts and Keycloak are free; enterprise PAM products are simulated and must be labeled."
+  },
+  {
+   "id": "p4",
+   "title": "Enterprise security assessment",
+   "weeks": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "status": "outline",
+   "objective": "Network security designs, vulnerability assessments, remediation reports, risk registers, compliance mappings and data protection policies.",
+   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1).",
+   "success": "Risk-based remediation report, audit evidence and six synthetic DLP tests.",
+   "costWarning": "Nessus Essentials is free for up to 16 IPs; scan only your own lab hosts."
+  },
+  {
+   "id": "p5",
+   "title": "DevSecOps security pipeline",
+   "weeks": [
+    11,
+    12
+   ],
+   "status": "outline",
+   "objective": "Security scanning pipeline using GitHub Actions, Docker, Kubernetes, Terraform, Snyk and programming-based automation.",
+   "deliverables": "Local container; Kubernetes manifests; Terraform validation; dependency scan; log parser.",
+   "success": "Reproducible pipeline, tests and documented fixes.",
+   "costWarning": "GitHub Actions is free for public repos within limits; run Kubernetes locally (kind/minikube); Terraform plan only - no apply to paid clouds without a budget."
+  }
+ ]
+}

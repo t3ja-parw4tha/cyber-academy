@@ -1,0 +1,16 @@
+id: "T403-p3-guide"
+title: "Full guide for P3 Identity and privileged access lab (all sections like P1)"
+owner: "copilot"
+depends_on:
+  - "T000-architecture"
+status: "pending"
+inputs:
+  - "projects/projects.json#p1 (reference)"
+outputs:
+  - "projects/projects.json#p3"
+acceptance:
+  - "same sections as P1 incl. cost warnings + cleanup"
+  - "no paid services without explicit warning"
+  - "simulated work labeled as home lab"
+prompt: "contrib/prompts/copilot.md"
+notes: ""

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-11-28 (search)
+
+### Fixed
+
+- Search no longer rebuilds the page, or the input, on each key. Results update in `#sresults` from an in-memory index. Focus, caret, and IME composition stay put.
+
+### Added
+
+- Smoke checks, on iPhone 390×844 and desktop 1280×900, for search focus, caret, input identity, lesson-fetch silence, keystroke and long-task budgets, a 5× index query, and route-navigation time. Suite result: 86/86 (was 66/66).
+
+### Changed
+
+- Service worker cache name `ca-2026-11-28-4`.
+
 ## 2026-11-28 (Week 3)
 
 ### Added

@@ -42,7 +42,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await go('#/flashcards'); await page.locator('#addall').click(); await page.waitForTimeout(200); await page.locator('#flip').click(); await page.locator('[data-grade="2"]').click(); ok('flashcard review schedules card', (await page.evaluate(() => Object.values(CAStore.get().cards).filter(c => c.reps === 1).length)) === 1);
     // search
     await go('#/search/password%20spraying'); ok('search finds results', (await page.locator('main .lesson-row').count()) > 3);
-    await go('#/search/SetIamPolicy'); ok('search index includes week 4 GCP lesson', /GCP IAM/.test(await page.locator('#sresults').innerText()));
+    await go('#/search/service%20account'); ok('search index includes week 4 GCP lesson', await page.evaluate(() => CAApp.query('service account').some(r => String(r.route).indexOf('#/lesson/w04-d1') === 0)));
     // theme
     await go('#/settings'); await page.locator('[data-theme=dark]').click(); ok('dark mode applies', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
     // export / import

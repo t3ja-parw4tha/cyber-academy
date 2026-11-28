@@ -58,7 +58,7 @@ Week 4 (GCP and SIEM) is implemented on this branch: lessons, review, labs, synt
 
 - `node tools/validate.mjs`: passed. 25 complete, 54 outline. 126 YouTube videos, 28 LinkedIn Learning courses, 152 resources, 79 labs.
 - `node tools/check_links.mjs`: 331 ok, 6 blocked with HTTP 403, 0 dead, of 337 URLs. The 403s are pre-existing (Splunk, `qradar-docs`, ISO, CMMC, one Week 1 outline URL). New Week 4 docs returned 200, including the QRadar product page used instead of the blocked docs host.
-- `node tests/smoke.mjs` at iPhone 390×844 and desktop: **68/68 passed**. Two Week 4 checks were added. No new visual or search checks were on `main` yet.
+- Rebased onto `b933087` (search index). `node tests/smoke.mjs` at iPhone 390×844 and desktop: **89/89 passed**. That is the 86 checks from `main`, the two Week 4 lesson checks, and one check that `service account` hits `w04-d1` in the new index. Service worker is `ca-2026-11-28-5`.
 
 ## Validation (Week 3, 2026-11-28)
 

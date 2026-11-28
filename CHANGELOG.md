@@ -21,7 +21,7 @@
 - Week 4 lessons `w04-d1`..`w04-d6` (GCP IAM, GCP logging, Google SecOps, Elastic, QRadar, multi-cloud milestone), review `w04-r`, labs, and synthetic `labs/datasets/gcp-week4.json`.
 - Project 2 Week 4 milestones. The full Project 2 guide is still unwritten.
 - 11 YouTube entries confirmed with oEmbed, and documentation pages that returned HTTP 200. QRadar lessons cite the product page because `ibm.com/docs` returned 403.
-- Week 4 smoke checks, plus a search check that `SetIamPolicy` finds the GCP IAM lesson in the new index. No `app.js` change.
+- Week 4 smoke checks, plus a search check that `service account` hits `w04-d1` in the index from `b933087`. Full suite after rebase: 89/89. No `app.js` change.
 
 ### Changed
 

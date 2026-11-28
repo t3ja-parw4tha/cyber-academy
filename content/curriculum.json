@@ -400,8 +400,8 @@
      "legacyId": 13,
      "day": 1,
      "title": "AWS IAM",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w03/w03-d1.json",
      "outline": {
       "concept": "Policies define permitted actions, resources and conditions; explicit deny overrides allow.",
       "lab": "Evaluate three sample IAM policies on paper; identify excessive permissions.",
@@ -430,8 +430,8 @@
      "legacyId": 14,
      "day": 2,
      "title": "CloudTrail",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w03/w03-d2.json",
      "outline": {
       "concept": "CloudTrail records AWS API activity for auditing and investigation.",
       "lab": "Inspect a sample CloudTrail JSON event; extract actor, action and source IP.",
@@ -460,8 +460,8 @@
      "legacyId": 15,
      "day": 3,
      "title": "GuardDuty",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w03/w03-d3.json",
      "outline": {
       "concept": "GuardDuty analyzes supported telemetry to generate threat findings.",
       "lab": "Review a sample finding and create a severity and triage checklist.",
@@ -490,8 +490,8 @@
      "legacyId": 16,
      "day": 4,
      "title": "Security Hub",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w03/w03-d4.json",
      "outline": {
       "concept": "Security Hub centralizes security findings and posture checks.",
       "lab": "Create a mock finding normalization table with severity, asset and owner.",
@@ -520,8 +520,8 @@
      "legacyId": 17,
      "day": 5,
      "title": "Wiz and CNAPP",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w03/w03-d5.json",
      "outline": {
       "concept": "CNAPP combines cloud posture, workload and related security signals; attack paths add context.",
       "lab": "Draw an exposure path from public workload to privileged identity using fictional assets.",
@@ -550,8 +550,8 @@
      "legacyId": 18,
      "day": 6,
      "title": "AWS milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w03/w03-d6.json",
      "outline": {
       "concept": "A cloud incident investigation needs identity, activity and configuration evidence.",
       "lab": "Document a simulated compromised credential investigation and remediation plan.",
@@ -579,7 +579,7 @@
    "review": {
     "id": "w03-r",
     "title": "Week 3 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2576,6 +2576,36 @@
     "Why is the it_deploy row a benign true positive candidate?",
     "When would you monitor instead of isolate?",
     "What makes your Week 2 detection reproducible, and what must the README not claim?"
+   ]
+  },
+  "w03-r": {
+   "id": "w3d7",
+   "week": 3,
+   "day": 7,
+   "title": "Week 3 review and assessment",
+   "review": true,
+   "summary": "Retake the AWS flashcards, finish the Week 3 assessment, and check the synthetic report against aws-week3.json. Project 2's full guide is still later. This review covers the AWS half only.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 3 flashcards",
+    "Score at least 80% on the Week 3 assessment",
+    "Re-rank policies A, B, and C from memory, then check the file",
+    "Rebuild the lab-alice timeline from the JSON",
+    "Quote the GuardDuty type without paraphrasing it",
+    "Confirm the report's first line says the scenario is synthetic",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "What is least privilege, and what does an explicit deny do?",
+    "Which CloudTrail fields establish who called an API?",
+    "Why is GuardDuty not a firewall?",
+    "Why normalize a GuardDuty finding and a failed control into one table?",
+    "What is an attack path in the lab story?",
+    "What must you not claim about AWS console experience?"
    ]
   }
  }

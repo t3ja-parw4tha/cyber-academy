@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "note": "Synthetic training data. Account 111122223333 is an account id used in AWS documentation examples, not a real account you can log into. IP addresses are RFC 5737 documentation ranges or the 198.51.100.0/24 documentation range. User names are fictional. This file contains no access keys.",
+ "policies": [
+  {
+   "id": "A",
+   "name": "lab-read-one-bucket",
+   "statement": {
+    "Effect": "Allow",
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::lab-finance-bucket/*"
+   }
+  },
+  {
+   "id": "B",
+   "name": "lab-star-star",
+   "statement": {
+    "Effect": "Allow",
+    "Action": "*",
+    "Resource": "*"
+   }
+  },
+  {
+   "id": "C",
+   "name": "lab-allow-with-deny",
+   "statements": [
+    {
+     "Effect": "Allow",
+     "Action": "s3:*",
+     "Resource": "arn:aws:s3:::lab-finance-bucket/*"
+    },
+    {
+     "Effect": "Deny",
+     "Action": "s3:DeleteBucket",
+     "Resource": "arn:aws:s3:::lab-finance-bucket"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "eventTime": "2026-11-28T09:00:00Z",
+   "eventName": "ConsoleLogin",
+   "eventSource": "signin.amazonaws.com",
+   "sourceIPAddress": "198.51.100.10",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "lab-deploy",
+    "accountId": "111122223333"
+   },
+   "errorCode": null
+  },
+  {
+   "eventTime": "2026-11-28T14:01:00Z",
+   "eventName": "ConsoleLogin",
+   "eventSource": "signin.amazonaws.com",
+   "sourceIPAddress": "203.0.113.50",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "lab-alice",
+    "accountId": "111122223333"
+   },
+   "errorCode": "Failed authentication"
+  },
+  {
+   "eventTime": "2026-11-28T14:04:00Z",
+   "eventName": "ConsoleLogin",
+   "eventSource": "signin.amazonaws.com",
+   "sourceIPAddress": "203.0.113.50",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "lab-alice",
+    "accountId": "111122223333"
+   },
+   "errorCode": null
+  },
+  {
+   "eventTime": "2026-11-28T14:06:00Z",
+   "eventName": "CreateAccessKey",
+   "eventSource": "iam.amazonaws.com",
+   "sourceIPAddress": "203.0.113.50",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "lab-alice",
+    "accountId": "111122223333"
+   },
+   "requestNote": "Key material omitted on purpose.",
+   "errorCode": null
+  },
+  {
+   "eventTime": "2026-11-28T14:08:00Z",
+   "eventName": "AttachUserPolicy",
+   "eventSource": "iam.amazonaws.com",
+   "sourceIPAddress": "203.0.113.50",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "lab-alice",
+    "accountId": "111122223333"
+   },
+   "requestParameters": {
+    "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+   },
+   "errorCode": null
+  },
+  {
+   "eventTime": "2026-11-28T14:12:00Z",
+   "eventName": "AssumeRole",
+   "eventSource": "sts.amazonaws.com",
+   "sourceIPAddress": "203.0.113.50",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "lab-alice",
+    "accountId": "111122223333"
+   },
+   "requestParameters": {
+    "roleArn": "arn:aws:iam::111122223333:role/lab-admin-role"
+   },
+   "errorCode": null
+  },
+  {
+   "eventTime": "2026-11-28T14:20:00Z",
+   "eventName": "GetObject",
+   "eventSource": "s3.amazonaws.com",
+   "sourceIPAddress": "203.0.113.50",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "userName": "lab-admin-role",
+    "accountId": "111122223333"
+   },
+   "requestParameters": {
+    "bucketName": "lab-finance-bucket",
+    "key": "lab-report.txt"
+   },
+   "errorCode": null
+  }
+ ],
+ "findings": [
+  {
+   "product": "GuardDuty",
+   "type": "UnauthorizedAccess:IAMUser/ConsoleLoginSuccess",
+   "severity": 8,
+   "resource": "arn:aws:iam::111122223333:user/lab-alice",
+   "sourceIPAddress": "203.0.113.50",
+   "title": "Synthetic finding: console login success for lab-alice",
+   "note": "Type string is from the public GuardDuty IAM finding-types page. The user and IP are fictional."
+  }
+ ],
+ "postureGap": {
+  "product": "Security standard",
+  "title": "Bucket policy on lab-finance-bucket is wider than the read-only role",
+  "severity": 6,
+  "resource": "arn:aws:s3:::lab-finance-bucket",
+  "kind": "control"
+ },
+ "attackPath": [
+  "Wide bucket statement",
+  "lab-admin-role can read the bucket",
+  "lab-alice can assume lab-admin-role",
+  "GetObject on lab-report.txt"
+ ]
+}

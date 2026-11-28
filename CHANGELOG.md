@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-28 (Week 3)
+
+### Added
+
+- Week 3 lessons `w03-d1`..`w03-d6` (IAM, CloudTrail, GuardDuty, Security Hub, Wiz and CNAPP, AWS milestone), review `w03-r`, labs, and synthetic `labs/datasets/aws-week3.json`.
+- Project 2 Week 3 milestones on the outline. The full Project 2 guide is still unwritten. Project 1 was not changed.
+- 10 YouTube entries (Amazon Web Services, AWS Events, Wiz, IBM Technology) and 10 AWS documentation resources. Titles confirmed with oEmbed. Runtimes left `unknown`.
+- Two smoke checks. Suite result: 66/66.
+
+### Changed
+
+- Service worker cache name `ca-2026-11-28-3`, precaching the Week 3 lessons and dataset.
+- Outline project pages show milestones when a full guide does not exist yet.
+- Official learner URL recorded as https://cyber-academy-4t1.pages.dev/. Hosting blocker marked resolved. DNS and GitHub Pages custom domain were not changed.
+
 ## 2026-11-28
 
 ### Added

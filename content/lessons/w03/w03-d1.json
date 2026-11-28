@@ -1,0 +1,452 @@
+{
+ "schemaVersion": 1,
+ "id": "w03-d1",
+ "legacyId": 13,
+ "week": 3,
+ "day": 1,
+ "title": "AWS IAM",
+ "status": "complete",
+ "difficulty": "Foundations / intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "IAM decides which principal may call which AWS action on which resource. A policy allows or denies. An explicit deny overrides an allow, and a request with no allow is implicitly denied. Least privilege means the policy names only the actions and resources the task needs. This lesson evaluates three sample policies on paper. It does not create an AWS account.",
+ "prerequisites": [
+  "Comfort reading a short JSON object",
+  "Week 1 idea that an identity is not the same thing as a permission"
+ ],
+ "objectives": [
+  "Explain least privilege with an IAM example",
+  "State that an explicit deny overrides an allow",
+  "Read Action, Resource, and Effect in a sample policy",
+  "Spot one excessive policy among three samples"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>IAM</b> is AWS Identity and Access Management. A <b>principal</b> is who is calling: a user, a role, or a service. A <b>policy</b> is a JSON document that allows or denies <b>actions</b> on <b>resources</b>. If no policy allows the call, AWS denies it. That default is an <b>implicit deny</b>.</p><p>An <b>explicit deny</b> in any applicable policy beats an allow. Least privilege means you grant only the actions and resources the task needs, not <code>Action</code> of <code>*</code> on <code>Resource</code> of <code>*</code>. This lab stays on paper. Creating real IAM users can be free and can also be a door into a bill if someone then starts resources. Do not open an AWS account for this exercise.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Read a statement in this order: <code>Effect</code>, <code>Action</code>, <code>Resource</code>, then <code>Condition</code> if it exists. <code>Allow</code> with <code>s3:GetObject</code> on one bucket ARN is a narrow read. <code>Allow</code> with <code>*</code> and <code>*</code> is the opposite of least privilege, even if the title says \"temporary admin\".</p><p>Identity-based policies attach to users, groups, and roles. Resource-based policies attach to the resource, such as an S3 bucket policy. Both can allow. A single explicit deny in either one still wins over those allows. Roles are the usual identity for workloads: the application assumes the role and receives short-lived credentials. Long-lived access keys on a user are a last resort, and they do not belong in source code.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>The full evaluation logic also includes permissions boundaries, session policies, and service control policies in Organizations. Those can set a maximum. An allow in an identity policy does nothing for an action the boundary or SCP already excludes. When you review a policy in isolation, say so: \"this JSON allows X, unless a boundary or SCP says otherwise.\" The AWS user guide page \"Policy evaluation logic\" is the source for that order. Do not invent a simpler order in an interview.</p><p>Access Analyzer and the IAM policy simulator are AWS tools for this. They need an account. This course uses three fictional policies in <code>aws-week3.json</code> instead. If you later use a personal account, turn on a budget alert before you create anything, and delete what you created. Never paste an employer account ID or a real key into the lab notes.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Principal",
+   "definition": "The identity making the request: user, role, or AWS service."
+  },
+  {
+   "term": "Least privilege",
+   "definition": "Grant only the permissions a task needs."
+  },
+  {
+   "term": "Explicit deny",
+   "definition": "A statement with Effect Deny. It overrides allows."
+  },
+  {
+   "term": "Implicit deny",
+   "definition": "The default result when no policy allows the request."
+  },
+  {
+   "term": "IAM role",
+   "definition": "An identity that provides temporary credentials when it is assumed."
+  }
+ ],
+ "useCases": [
+  "A reviewer rejects a policy that allows s3:* on * and replaces it with GetObject on one lab bucket.",
+  "A pipeline assumes a role that can upload to one prefix. The human user has no long-lived key."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "Allow, deny, and silence",
+   "teaches": "Three outcomes students mix up.",
+   "config": {
+    "columns": [
+     {
+      "title": "Allow",
+      "points": [
+       "Effect Allow matches",
+       "No explicit deny",
+       "Request can proceed"
+      ],
+      "example": "s3:GetObject on one bucket"
+     },
+     {
+      "title": "Explicit deny",
+      "points": [
+       "Effect Deny matches",
+       "Beats any allow",
+       "Request stops"
+      ],
+      "example": "Deny s3:DeleteBucket"
+     },
+     {
+      "title": "Implicit deny",
+      "points": [
+       "No matching allow",
+       "Not written as Deny",
+       "Request stops"
+      ],
+      "example": "No S3 statement at all"
+     }
+    ]
+   }
+  },
+  {
+   "component": "sequence",
+   "title": "A single-account evaluation",
+   "teaches": "Deny is checked before you celebrate an allow. Boundaries and SCPs are the advanced caveat.",
+   "caption": "Press Next. Illustrative evaluation, not the full AWS policy engine.",
+   "config": {
+    "actors": [
+     "Request",
+     "Policies",
+     "Decision"
+    ],
+    "steps": [
+     {
+      "from": "Request",
+      "to": "Policies",
+      "label": "action + resource",
+      "note": "Who called, which API, which ARN."
+     },
+     {
+      "from": "Policies",
+      "to": "Decision",
+      "label": "explicit deny?",
+      "note": "Any matching Deny wins."
+     },
+     {
+      "from": "Policies",
+      "to": "Decision",
+      "label": "any allow?",
+      "note": "If no deny, an Allow must still exist."
+     },
+     {
+      "from": "Decision",
+      "to": "Request",
+      "label": "allow or deny",
+      "note": "No allow means implicit deny."
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "How wide is the policy?",
+   "teaches": "Count the sample statements by how wide they are. Illustrative of the three lab policies.",
+   "caption": "Two of the three lab policies are wider than a single bucket read. The chart is a teaching count, not an account report.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "One object",
+     "One bucket",
+     "Star star"
+    ],
+    "series": [
+     {
+      "name": "Sample policies",
+      "values": [
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Policy fields",
+   "teaches": "Effect, action, and resource are the three fields to read before Condition.",
+   "caption": "Tap a box. This is a teaching diagram, not a live account.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "e",
+      "label": "Effect",
+      "x": 80,
+      "y": 110,
+      "detail": "Allow or Deny. Deny wins if it matches."
+     },
+     {
+      "id": "a",
+      "label": "Action",
+      "x": 250,
+      "y": 110,
+      "detail": "The API, such as s3:GetObject. Star is every action.",
+      "sub": "API"
+     },
+     {
+      "id": "r",
+      "label": "Resource",
+      "x": 430,
+      "y": 110,
+      "detail": "The ARN. Star is every resource of that service."
+     },
+     {
+      "id": "c",
+      "label": "Condition",
+      "x": 590,
+      "y": 110,
+      "detail": "Optional. Limits when the allow or deny applies."
+     }
+    ],
+    "edges": [
+     {
+      "source": "e",
+      "target": "a",
+      "animate": true
+     },
+     {
+      "source": "a",
+      "target": "r"
+     },
+     {
+      "source": "r",
+      "target": "c"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "9Pk2J_5qnlk",
+   "role": "intro"
+  },
+  {
+   "ref": "SXSqhTn2DuE",
+   "role": "intro"
+  },
+  {
+   "ref": "_ZCTvmaPgao",
+   "role": "deep"
+  },
+  {
+   "ref": "li-aws-administration-security-fundamentals-2296186",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "aws-iam",
+  "iam-eval",
+  "iam-policies",
+  "iam-best"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w03-d1",
+   "title": "Mark excessive permissions in three sample policies",
+   "environment": "The JSON file in a text editor. No AWS account.",
+   "cost": "Free. Do not create AWS resources for this lab. If you already have an account and choose to experiment later, set a budget alert and delete what you create.",
+   "steps": [
+    "Open <code>labs/datasets/aws-week3.json</code> and read the <code>policies</code> array. Users and the account id are fictional. <code>111122223333</code> is the account id AWS uses in documentation examples.",
+    "For policy A, list Effect, Action, and Resource in one line. Say whether a delete of the bucket would be allowed by this policy alone.",
+    "For policy B, quote the Action and Resource. Write one sentence on why it fails least privilege.",
+    "For policy C, find the explicit deny. State which of GetObject and DeleteBucket this policy allows if no other policy exists.",
+    "Rank the three from narrowest to widest. Write which one you would attach to a read-only lab role.",
+    "Add one sentence: what an SCP or permissions boundary could still change about your answer."
+   ],
+   "expected": "A is the narrow read. B is star-star and excessive. C allows GetObject and explicitly denies DeleteBucket, so DeleteBucket is denied even though another statement allows s3:*.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Both an allow and a deny seem to match DeleteBucket.",
+   "cause": "An explicit deny overrides the allow.",
+   "fix": "Record the deny as the result. Do not average the two statements."
+  },
+  {
+   "problem": "The policy has no Deny and the action is not listed.",
+   "cause": "That is an implicit deny, not an allow.",
+   "fix": "Say implicit deny. Only a matching Allow grants the call."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is least privilege?",
+   "a": "Least privilege means the identity receives only the permissions required for its task. In IAM that shows up as specific actions and resource ARNs, not Action star on Resource star. Extra permissions are removed when the task changes, not left because they were convenient.",
+   "followups": [
+    "Where does an explicit deny fit?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What wins when one statement allows s3:* and another denies s3:DeleteBucket?",
+   "a": "The explicit deny wins for DeleteBucket. Other S3 actions can still be allowed by the star statement if nothing else denies them. You should still narrow the allow. A deny is a backstop, not a design.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why is a paper review of one identity policy not the whole decision?",
+   "a": "Permissions boundaries, session policies, and organization SCPs can cap the maximum. Resource-based policies can add an allow or a deny. A review should say which documents were in scope. The sample file in this lab is only the three identity policies.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Least privilege",
+   "back": "Only the actions and resources the task needs."
+  },
+  {
+   "front": "Explicit deny vs allow",
+   "back": "A matching Deny overrides Allow."
+  },
+  {
+   "front": "Implicit deny",
+   "back": "No matching Allow. The call is denied by default."
+  },
+  {
+   "front": "What a role gives you",
+   "back": "Temporary credentials after AssumeRole, not a permanent access key."
+  },
+  {
+   "front": "Star star",
+   "back": "Action * on Resource * is the opposite of least privilege."
+  },
+  {
+   "front": "Three fields to read first",
+   "back": "Effect, Action, Resource. Then Condition."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which compare-card is an explicit deny?",
+   "options": [
+    "Allow",
+    "Explicit deny",
+    "Implicit deny",
+    "A role"
+   ],
+   "answer": 1,
+   "explain": "Effect Deny is an explicit deny and it overrides allows.",
+   "topic": "IAM evaluation",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart's tallest bar is star-star. What should a reviewer do with that policy?",
+   "options": [
+    "Attach it to every user",
+    "Treat it as excessive and replace it with named actions and ARNs",
+    "Ignore it because deny exists somewhere",
+    "Store the key in the repo"
+   ],
+   "answer": 1,
+   "explain": "Two sample policies are wider than a single-bucket read. Star-star is the one to reject.",
+   "topic": "Least privilege",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "IAM evaluation",
+   "q": "Put the single-account checks in the order this lesson uses.",
+   "items": [
+    "Look for a matching explicit deny",
+    "Look for a matching allow",
+    "If no allow, call it an implicit deny",
+    "Note that a boundary or SCP can still cap the allow"
+   ],
+   "explain": "Deny first, then allow, then default deny, then the advanced cap."
+  },
+  {
+   "type": "label",
+   "topic": "IAM policy",
+   "q": "Label the policy fields.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Effect",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 440,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Action",
+    "c": "Resource"
+   },
+   "choices": [
+    "Action",
+    "Resource",
+    "VPC",
+    "Trail"
+   ],
+   "explain": "Action is the API. Resource is the ARN."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Least privilege",
+   "q": "Tap the policy that is excessive.",
+   "steps": [
+    "GetObject on one bucket",
+    "Action * on Resource *",
+    "Deny DeleteBucket"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Star-star allows every action on every resource. The deny is a control, not the excessive grant."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 3 day 1: three sample IAM policies ranked, with the excessive one identified."
+  }
+ ],
+ "completion": [
+  "You can define least privilege and explicit deny",
+  "Policies A, B, and C are ranked",
+  "You did not create an AWS account for the exercise"
+ ],
+ "certObjectives": [
+  "Security+ identity and access concepts",
+  "AWS IAM policy evaluation concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

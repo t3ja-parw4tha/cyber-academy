@@ -1,0 +1,406 @@
+{
+ "schemaVersion": 1,
+ "id": "w03-d3",
+ "legacyId": 15,
+ "week": 3,
+ "day": 3,
+ "title": "GuardDuty",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "GuardDuty is a threat detection service. It reads supported logs, including CloudTrail, and produces findings. It is not a firewall and it does not block traffic by itself. A finding has a type, a severity, a resource, and evidence such as an IP. The lab triages one synthetic finding whose type is a documented GuardDuty IAM finding type. No detector is created.",
+ "prerequisites": [
+  "w03-d2 CloudTrail fields",
+  "The idea that a detection is not the same thing as a block"
+ ],
+ "objectives": [
+  "Say what GuardDuty does and what it does not do",
+  "Name the type, severity, resource, and IP on a finding",
+  "Tie the sample finding back to the CloudTrail rows",
+  "List two facts the finding still does not prove"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>GuardDuty</b> analyzes AWS telemetry and raises <b>findings</b>. A finding is a description of suspicious activity, with a type, a severity, and the resource involved. Turning on GuardDuty does not put a firewall in the path. Blocking is a separate decision: a security group, an IAM change, or a response playbook.</p><p>The sample type in the lab file is <code>UnauthorizedAccess:IAMUser/ConsoleLoginSuccess</code>. That string is copied from the GuardDuty IAM finding-types page. The rest of the sample, the user and the IP, is fictional. Do not treat the file as an export from a detector.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Triage a finding with a short checklist. <b>Type:</b> what behavior the detector claims. <b>Severity:</b> GuardDuty's score, not your final priority. <b>Resource:</b> which principal or instance. <b>Evidence:</b> IP, API, or other detail in the finding. <b>Corroboration:</b> the CloudTrail rows that match. <b>Benign lookalikes:</b> a known admin network, a penetration test, or a cloud scanner you run on purpose.</p><p>In the sample, the finding points at <code>lab-alice</code> and <code>203.0.113.50</code>. The CloudTrail rows show a failed login, a success, and later IAM changes from that same IP. That is corroboration inside the exercise. It is still not proof of how the password was obtained.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>GuardDuty finding types are a catalog. IAM types are documented separately from EC2 or S3 types. Quote the type exactly. A high severity means the detector is confident in its logic, not that your business impact is high. A console login on a break-glass user is a different impact from the same type on a abandoned lab user.</p><p>Response belongs to you. Typical early steps, written not executed here, are: confirm the principal, revoke active sessions, disable unused keys if any exist, and preserve CloudTrail. Do not delete the finding to make the console look clean. The AWS GuardDuty best-practices guide and the finding-types page are the references. A personal detector can be inexpensive and can still generate charges. This lesson does not ask you to enable one.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "GuardDuty",
+   "definition": "An AWS threat detection service that produces findings from supported logs."
+  },
+  {
+   "term": "Finding",
+   "definition": "A structured alert: type, severity, resource, and evidence."
+  },
+  {
+   "term": "Finding type",
+   "definition": "The catalog name of the behavior, such as an IAM console-login type."
+  },
+  {
+   "term": "Severity",
+   "definition": "The detector's score. It is not automatically your business priority."
+  },
+  {
+   "term": "Corroboration",
+   "definition": "Other logs, such as CloudTrail, that show the same actor and time."
+  }
+ ],
+ "useCases": [
+  "A SOC queues a GuardDuty IAM finding only after the type, the user, and the CloudTrail sequence are written down.",
+  "An engineer suppresses a known scanner IP with a documented exception instead of disabling the detector."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "Detector and firewall",
+   "teaches": "GuardDuty reports. Something else enforces.",
+   "config": {
+    "columns": [
+     {
+      "title": "GuardDuty",
+      "points": [
+       "Reads supported logs",
+       "Emits findings",
+       "Does not block by itself"
+      ],
+      "example": "ConsoleLoginSuccess finding"
+     },
+     {
+      "title": "A control",
+      "points": [
+       "Security group, IAM, or SCP",
+       "Can deny the next call",
+       "Needs a human or a playbook"
+      ],
+      "example": "Revoke the session"
+     }
+    ]
+   }
+  },
+  {
+   "component": "layers",
+   "title": "Triage stack",
+   "teaches": "Severity is one layer. The type and the logs sit under it.",
+   "config": {
+    "layers": [
+     {
+      "label": "Your priority",
+      "note": "Impact and whether the user should have logged in from there."
+     },
+     {
+      "label": "Severity",
+      "note": "The number on the finding."
+     },
+     {
+      "label": "Type and resource",
+      "note": "Which behavior, which principal."
+     },
+     {
+      "label": "CloudTrail",
+      "note": "The API rows that match or do not."
+     }
+    ],
+    "topLabel": "Decision",
+    "bottomLabel": "Evidence"
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Sample severity is not a count of users",
+   "teaches": "One finding can describe one principal. Do not multiply it into a fleet.",
+   "caption": "lab-alice is the finding. lab-deploy is the other user and has no finding in the file.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "This finding",
+     "Other users in the file"
+    ],
+    "series": [
+     {
+      "name": "Principals in the sample",
+      "values": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "Finding beside the log",
+   "teaches": "The finding should point at rows you already extracted.",
+   "caption": "Synthetic training scenario. Account 111122223333 is the AWS documentation example, not a real account.",
+   "config": {
+    "events": [
+     {
+      "t": "14:01",
+      "label": "CloudTrail fail",
+      "detail": "Login failure from 203.0.113.50.",
+      "severity": "medium"
+     },
+     {
+      "t": "14:04",
+      "label": "CloudTrail success",
+      "detail": "Login success, same IP.",
+      "severity": "high"
+     },
+     {
+      "t": "14:05",
+      "label": "Finding",
+      "detail": "Type UnauthorizedAccess:IAMUser/ConsoleLoginSuccess.",
+      "severity": "high",
+      "tag": "GD"
+     },
+     {
+      "t": "14:08",
+      "label": "IAM change",
+      "detail": "Policy attached after the login.",
+      "severity": "high"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "ng14ToMXnTA",
+   "role": "intro"
+  },
+  {
+   "ref": "3fR2PMtW7fs",
+   "role": "deep"
+  },
+  {
+   "ref": "eq3_H-aiHhk",
+   "role": "demo"
+  },
+  {
+   "ref": "li-introduction-to-aws-threat-detection",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "aws-guardduty",
+  "gd-findings",
+  "gd-iam-types",
+  "gd-best"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w03-d3",
+   "title": "Triage the synthetic GuardDuty finding",
+   "environment": "aws-week3.json and your CloudTrail table from day 2. No detector.",
+   "cost": "Free. Do not enable GuardDuty in a real account for this assignment.",
+   "steps": [
+    "Read <code>findings[0]</code>. Copy type, severity, resource, and source IP into a note.",
+    "Open the GuardDuty IAM finding-types documentation and confirm the type string exists on that page. Quote the page title in your note.",
+    "Match the finding to CloudTrail rows with the same user and IP. List those event names.",
+    "Write two things the finding does not prove. Include how the password was obtained, unless a field actually says so.",
+    "Write a next action you would recommend on paper: preserve the trail, review the new policy, and revoke sessions. Do not perform it.",
+    "Say whether GuardDuty blocked the login. The answer is no."
+   ],
+   "expected": "A checklist for UnauthorizedAccess:IAMUser/ConsoleLoginSuccess on lab-alice from 203.0.113.50, linked to the console login rows, with explicit gaps.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The severity number feels like an instruction to isolate the account immediately.",
+   "cause": "Severity is the detector's score.",
+   "fix": "Add business impact and whether this principal is supposed to exist. Then choose a paper action."
+  },
+  {
+   "problem": "You cannot find the finding in a console.",
+   "cause": "There is no detector. The JSON is the whole exercise.",
+   "fix": "Finish the paper triage. Enabling GuardDuty is a separate, cost-bearing choice."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Is GuardDuty a firewall?",
+   "a": "No. GuardDuty detects suspicious activity in supported AWS logs and produces findings. It does not sit in the packet path and block traffic by itself. Response is a separate step: IAM, a security group, or an automation you designed.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What do you read first on a GuardDuty finding?",
+   "a": "The type, the resource, the severity, and the evidence such as an IP or API. Then you corroborate with CloudTrail for the same principal and time. A type string should be quoted exactly from the finding, not paraphrased into a different catalog entry.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why might you not disable the user the moment a high finding appears?",
+   "a": "The principal might be a break-glass admin, a scanner, or a penetration test. Disabling it can be right, but you record the reason. You also avoid deleting the finding or the trail, because that removes the evidence you need for the next hour.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "GuardDuty is",
+   "back": "A detection service that emits findings. Not a firewall."
+  },
+  {
+   "front": "Finding type in the lab",
+   "back": "UnauthorizedAccess:IAMUser/ConsoleLoginSuccess, from the AWS finding-type catalog."
+  },
+  {
+   "front": "Severity is not",
+   "back": "Your business priority by itself."
+  },
+  {
+   "front": "Corroborate with",
+   "back": "CloudTrail rows for the same principal, IP, and time."
+  },
+  {
+   "front": "Do not delete",
+   "back": "The finding or the trail, just to clear the console."
+  },
+  {
+   "front": "Sample account id",
+   "back": "111122223333, an AWS documentation example, not your account."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which statement matches the compare diagram?",
+   "options": [
+    "GuardDuty blocks the IP",
+    "GuardDuty emits findings and a separate control enforces",
+    "GuardDuty replaces CloudTrail",
+    "GuardDuty is an S3 bucket"
+   ],
+   "answer": 1,
+   "explain": "Detection and enforcement are different boxes.",
+   "topic": "GuardDuty",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows one finding principal and one other user. Who is the finding about?",
+   "options": [
+    "lab-deploy",
+    "lab-alice",
+    "The account root only",
+    "Every IAM user"
+   ],
+   "answer": 1,
+   "explain": "The sample finding resource is lab-alice. lab-deploy is the contrast.",
+   "topic": "GuardDuty triage",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Finding triage",
+   "q": "Order the triage.",
+   "items": [
+    "Read the type and resource",
+    "Read severity and the IP",
+    "Match CloudTrail rows",
+    "Write what is still unproven"
+   ],
+   "explain": "Identity of the finding first, then logs, then the gaps."
+  },
+  {
+   "type": "label",
+   "topic": "GuardDuty",
+   "q": "Label the triage stack from the bottom.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "CloudTrail",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 460,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Type and resource",
+    "c": "Your priority"
+   },
+   "choices": [
+    "Type and resource",
+    "Your priority",
+    "NAT gateway",
+    "AMI"
+   ],
+   "explain": "The type names the behavior. Your priority adds impact."
+  },
+  {
+   "type": "spotpath",
+   "topic": "GuardDuty limits",
+   "q": "Tap the step GuardDuty did not do in this scenario.",
+   "steps": [
+    "Emit a finding",
+    "Name an IAM type",
+    "Block the console login",
+    "Point at an IP"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The login succeeded in the sample. GuardDuty reported it. It did not block it."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 3 day 3: triage note for the synthetic GuardDuty finding, linked to CloudTrail."
+  }
+ ],
+ "completion": [
+  "Type, severity, resource, and IP are copied exactly",
+  "CloudTrail rows are listed next to the finding",
+  "You can say GuardDuty is not a firewall"
+ ],
+ "certObjectives": [
+  "AWS GuardDuty concepts",
+  "Security+ detection versus prevention"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

@@ -299,55 +299,128 @@
    "id": "lab-w03-d1",
    "lesson": "w03-d1",
    "week": 3,
-   "title": "Evaluate three sample IAM policies on paper; identify excessive permissions.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Mark excessive permissions in three sample policies",
+   "status": "complete",
+   "steps": [
+    "Open <code>labs/datasets/aws-week3.json</code> and read the <code>policies</code> array. Users and the account id are fictional. <code>111122223333</code> is the account id AWS uses in documentation examples.",
+    "For policy A, list Effect, Action, and Resource in one line. Say whether a delete of the bucket would be allowed by this policy alone.",
+    "For policy B, quote the Action and Resource. Write one sentence on why it fails least privilege.",
+    "For policy C, find the explicit deny. State which of GetObject and DeleteBucket this policy allows if no other policy exists.",
+    "Rank the three from narrowest to widest. Write which one you would attach to a read-only lab role.",
+    "Add one sentence: what an SCP or permissions boundary could still change about your answer."
+   ],
+   "expected": "A is the narrow read. B is star-star and excessive. C allows GetObject and explicitly denies DeleteBucket, so DeleteBucket is denied even though another statement allows s3:*.",
+   "environment": "The JSON file in a text editor. No AWS account.",
+   "cost": "Free. Do not create AWS resources for this lab. If you already have an account and choose to experiment later, set a budget alert and delete what you create.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
   },
   {
    "id": "lab-w03-d2",
    "lesson": "w03-d2",
    "week": 3,
-   "title": "Inspect a sample CloudTrail JSON event; extract actor, action and source IP.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Extract actor, action, and source IP from synthetic events",
+   "status": "complete",
+   "steps": [
+    "Open <code>aws-week3.json</code> and sort the <code>events</code> by <code>eventTime</code>.",
+    "Make a table with columns time, user or role, eventName, sourceIPAddress, error.",
+    "Mark which rows belong to <code>lab-alice</code> and which belong to <code>lab-deploy</code>.",
+    "Write two sentences: what the 14:01 and 14:04 pair shows, and what it does not prove about a password.",
+    "Find the GetObject row. Record the bucket name in the request and the principal. State whether this file can prove data events are enabled in a real account. It cannot.",
+    "Note one control you would want on the trail bucket if this were real: the suspected user must not be able to delete the logs."
+   ],
+   "expected": "A table of the synthetic events. alice fails then succeeds from 203.0.113.50, then changes IAM and assumes a role. lab-deploy's morning login stays a separate, benign-looking row.",
+   "environment": "Text editor or any JSON viewer. No AWS account.",
+   "cost": "Free. Do not create a trail or any other AWS resource for this lab.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
   },
   {
    "id": "lab-w03-d3",
    "lesson": "w03-d3",
    "week": 3,
-   "title": "Review a sample finding and create a severity and triage checklist.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Triage the synthetic GuardDuty finding",
+   "status": "complete",
+   "steps": [
+    "Read <code>findings[0]</code>. Copy type, severity, resource, and source IP into a note.",
+    "Open the GuardDuty IAM finding-types documentation and confirm the type string exists on that page. Quote the page title in your note.",
+    "Match the finding to CloudTrail rows with the same user and IP. List those event names.",
+    "Write two things the finding does not prove. Include how the password was obtained, unless a field actually says so.",
+    "Write a next action you would recommend on paper: preserve the trail, review the new policy, and revoke sessions. Do not perform it.",
+    "Say whether GuardDuty blocked the login. The answer is no."
+   ],
+   "expected": "A checklist for UnauthorizedAccess:IAMUser/ConsoleLoginSuccess on lab-alice from 203.0.113.50, linked to the console login rows, with explicit gaps.",
+   "environment": "aws-week3.json and your CloudTrail table from day 2. No detector.",
+   "cost": "Free. Do not enable GuardDuty in a real account for this assignment.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
   },
   {
    "id": "lab-w03-d4",
    "lesson": "w03-d4",
    "week": 3,
-   "title": "Create a mock finding normalization table with severity, asset and owner.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Normalize two synthetic findings into one table",
+   "status": "complete",
+   "steps": [
+    "Create columns: product, title, severity, resource, owner, kind. Kind is either threat or control.",
+    "Row 1 is the GuardDuty finding from <code>aws-week3.json</code>. Kind is threat. Owner is \"lab SOC\".",
+    "Row 2 is the object <code>postureGap</code> in the same file. Kind is control. Owner is \"lab platform\".",
+    "Sort the table by severity, high to low. Do not delete a row because it is \"only configuration\".",
+    "Write one sentence on why these two rows must not be closed with the same action.",
+    "Add a source line: ASFF field names you used, and the user-guide page title you opened."
+   ],
+   "expected": "A two-row table. The threat row cites the GuardDuty type and lab-alice. The control row cites the wide bucket. Different owners. Neither row claims a live Security Hub account.",
+   "environment": "Spreadsheet or a markdown table. No Security Hub tenant.",
+   "cost": "Free. Do not enable Security Hub or a standard in AWS for this lab.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
   },
   {
    "id": "lab-w03-d5",
    "lesson": "w03-d5",
    "week": 3,
-   "title": "Draw an exposure path from public workload to privileged identity using fictional assets.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw the fictional exposure path",
+   "status": "complete",
+   "steps": [
+    "Read <code>attackPath</code> in the JSON. Copy the nodes in order.",
+    "Draw four boxes. Label each edge as configuration or identity.",
+    "Mark the GetObject event from day 2 as behavior that occurred in the story, not as the only reason the path matters.",
+    "Pick one control that breaks the path. Write the edge it removes.",
+    "Write one control that would only detect, using GuardDuty as the example.",
+    "Add the sentence: this is a synthetic drawing, not a Wiz or AWS console screenshot."
+   ],
+   "expected": "A four-node path from the wide bucket through the admin role and lab-alice to the object read, with one prevent control and one detect-only control.",
+   "environment": "Paper or a note, plus aws-week3.json. No Wiz login.",
+   "cost": "Free. Do not start a Wiz trial or an AWS account for this drawing.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
   },
   {
    "id": "lab-w03-d6",
    "lesson": "w03-d6",
    "week": 3,
-   "title": "Document a simulated compromised credential investigation and remediation plan.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write the synthetic AWS investigation report",
+   "status": "complete",
+   "steps": [
+    "Create <code>reports/aws-week3.md</code> in your own lab folder, not necessarily this repo.",
+    "First line: \"Synthetic training scenario. No AWS or Wiz console was used.\"",
+    "Paste the timeline of lab-alice and one line that keeps lab-deploy separate.",
+    "Section \"Proven\" may only cite fields from <code>aws-week3.json</code>.",
+    "Section \"Not proven\" must include phishing and data theft beyond the single GetObject.",
+    "Section \"Paper actions\" lists revoke session, remove the admin policy, and tighten the bucket. Mark each as not performed.",
+    "Re-read for real account ids, access key ids, and employer names. The documentation example account id is allowed only with the label you already used."
+   ],
+   "expected": "A one-page report another person can check against the JSON, with proven and unproven split, and no claim of console access.",
+   "environment": "A local markdown file. No AWS calls.",
+   "cost": "Free. The report must say not to create resources. aws.amazon.com/free describes free-tier limits if you later choose an account. Read it before spending.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
   },
   {
    "id": "lab-w04-d1",

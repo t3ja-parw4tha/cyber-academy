@@ -180,9 +180,41 @@
    ],
    "status": "outline",
    "objective": "AWS and GCP security monitoring exercises covering IAM, security logs, threat detection and misconfiguration assessment.",
-   "deliverables": "Sample CloudTrail and GCP audit logs; IAM map; normalized schema; finding triage.",
+   "deliverables": "Sample CloudTrail and GCP audit logs; IAM map; normalized schema; finding triage. Week 3 adds labs/datasets/aws-week3.json and the six milestones above. The full guide, including GCP, is not written yet.",
    "success": "Two provider-specific investigations and a comparison table.",
-   "costWarning": "Creating real AWS/GCP resources can incur charges. Prefer sample logs; if you use free tiers, set budget alerts first and delete resources after each lab."
+   "costWarning": "Creating real AWS/GCP resources can incur charges. Prefer sample logs; if you use free tiers, set budget alerts first and delete resources after each lab.",
+   "milestones": [
+    {
+     "week": 3,
+     "day": 1,
+     "text": "Three sample IAM policies ranked. The star-star policy is identified as excessive."
+    },
+    {
+     "week": 3,
+     "day": 2,
+     "text": "CloudTrail table for the synthetic events, with lab-deploy kept separate from lab-alice."
+    },
+    {
+     "week": 3,
+     "day": 3,
+     "text": "GuardDuty finding triage note quoting UnauthorizedAccess:IAMUser/ConsoleLoginSuccess."
+    },
+    {
+     "week": 3,
+     "day": 4,
+     "text": "Two-row normalized table: one threat finding and one control failure, with owners."
+    },
+    {
+     "week": 3,
+     "day": 5,
+     "text": "Drawn attack path with one prevent control and one detect-only control."
+    },
+    {
+     "week": 3,
+     "day": 6,
+     "text": "One-page synthetic investigation. Proven versus unproven. No console claim."
+    }
+   ]
   },
   {
    "id": "p3",

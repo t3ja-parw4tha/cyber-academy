@@ -1161,6 +1161,96 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "iam-eval",
+   "title": "IAM policy evaluation logic",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "iam-policies",
+   "title": "IAM policies and permissions",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "iam-best",
+   "title": "Security best practices in IAM",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "cloudtrail-record",
+   "title": "CloudTrail record contents",
+   "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gd-findings",
+   "title": "Understanding GuardDuty findings",
+   "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gd-iam-types",
+   "title": "GuardDuty IAM finding types",
+   "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gd-best",
+   "title": "GuardDuty best practices",
+   "url": "https://aws.github.io/aws-security-services-best-practices/guides/guardduty/",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "sh-asff",
+   "title": "AWS Security Finding Format",
+   "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings-format.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "sh-standards",
+   "title": "Security Hub standards",
+   "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/standards-view-manage.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "vpc-sec",
+   "title": "Security best practices for your VPC",
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html",
+   "provider": "AWS Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
   }
  ]
 }

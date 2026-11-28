@@ -1,0 +1,427 @@
+{
+ "schemaVersion": 1,
+ "id": "w03-d4",
+ "legacyId": 16,
+ "week": 3,
+ "day": 4,
+ "title": "Security Hub",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 95
+ },
+ "summary": "Security Hub collects findings from AWS security services and from posture checks against standards. It normalizes them into the AWS Security Finding Format so severity, resource, and title line up across products. Normalizing is what lets you sort a GuardDuty finding and a failed control in one queue. The lab builds that table from the synthetic file. It does not enable Security Hub.",
+ "prerequisites": [
+  "w03-d3 finding fields",
+  "The difference between a detection and a configuration check"
+ ],
+ "objectives": [
+  "Explain why findings are normalized",
+  "Name the ASFF ideas of title, severity, and resource",
+  "Put the sample GuardDuty finding and one failed control in one table",
+  "Keep a standard failure distinct from a threat finding"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Security Hub</b> is the place AWS security findings can be gathered. GuardDuty, IAM Access Analyzer, and security standards can all contribute. Without a common shape, every product has its own column names and you cannot sort them.</p><p>The common shape is the <b>AWS Security Finding Format</b> (ASFF). For this course you only need three ideas: a <b>title</b>, a <b>severity</b>, and a <b>resource</b>. The lab adds a product name and an owner so the table is usable. AWS documents the full format. You are not asked to reproduce every ASFF field.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p><b>Standards</b> are sets of controls, such as foundational best practices. A failed control is a posture gap: public access, a missing trail, a wide policy. A GuardDuty finding is a behavior observation. Both can appear as findings. They are not the same work. One is \"fix the configuration.\" The other is \"investigate this principal.\"</p><p>Normalization lets you give both a severity label, an asset id, and an owner. The owner is a person or a queue, not a hope. In the sample, the GuardDuty row is owned by the lab SOC queue and the failed control \"S3 bucket lab-finance-bucket allows a wide principal\" is owned by the lab platform queue. Those names are fictional.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Security Hub's console and APIs change names over time. The user guide currently introduces it as Security Hub CSPM. When you speak, say you read the user guide for the aggregation and ASFF behavior, and you did not click a tenant. Workflow status, such as NEW or NOTIFIED, is how a program tracks the queue. A green dashboard can hide suppressed findings. Suppression needs a reason and an expiry.</p><p>Do not enable the service, invite member accounts, or turn on standards in a personal account for this lesson. Those actions can have cost and can email other accounts. The paper table is the deliverable.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Security Hub",
+   "definition": "AWS service that aggregates security findings and posture checks."
+  },
+  {
+   "term": "ASFF",
+   "definition": "AWS Security Finding Format, the common structure for findings."
+  },
+  {
+   "term": "Standard",
+   "definition": "A set of controls used to check configuration, not a live attack story."
+  },
+  {
+   "term": "Normalization",
+   "definition": "Mapping different products onto the same fields so they can be compared."
+  },
+  {
+   "term": "Workflow status",
+   "definition": "Where a finding sits in the queue, separate from its severity."
+  }
+ ],
+ "useCases": [
+  "A queue sorts one GuardDuty behavior finding and one failed S3 control by severity and owner without opening two consoles.",
+  "A lead asks which rows are configuration and which are investigations, using the product column."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "Two kinds of finding",
+   "teaches": "Same table, different job.",
+   "config": {
+    "columns": [
+     {
+      "title": "Threat finding",
+      "points": [
+       "A behavior was observed",
+       "Start with CloudTrail",
+       "Example: console login type"
+      ],
+      "example": "GuardDuty"
+     },
+     {
+      "title": "Control failure",
+      "points": [
+       "A setting is wrong",
+       "Fix the configuration",
+       "Example: bucket policy too wide"
+      ],
+      "example": "A standard"
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Into one queue",
+   "teaches": "Products keep their names. The table uses shared columns.",
+   "caption": "Tap a box. This is a teaching diagram, not a live account.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "g",
+      "label": "GuardDuty",
+      "x": 80,
+      "y": 80,
+      "detail": "Behavior finding."
+     },
+     {
+      "id": "s",
+      "label": "Standard",
+      "x": 80,
+      "y": 160,
+      "detail": "Failed control."
+     },
+     {
+      "id": "h",
+      "label": "Security Hub",
+      "x": 300,
+      "y": 110,
+      "detail": "Aggregates and maps to ASFF."
+     },
+     {
+      "id": "q",
+      "label": "Queue",
+      "x": 520,
+      "y": 110,
+      "detail": "Sorted by severity, asset, and owner."
+     }
+    ],
+    "edges": [
+     {
+      "source": "g",
+      "target": "h",
+      "animate": true
+     },
+     {
+      "source": "s",
+      "target": "h"
+     },
+     {
+      "source": "h",
+      "target": "q",
+      "label": "ASFF"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Two rows, two jobs",
+   "teaches": "Normalizing does not merge them into one incident.",
+   "caption": "One of each, from the synthetic file. Not a tenant export.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Threat",
+     "Control"
+    ],
+    "series": [
+     {
+      "name": "Rows in the lab table",
+      "values": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "layers",
+   "title": "What normalization keeps",
+   "teaches": "You still need the product name after the columns match.",
+   "config": {
+    "layers": [
+     {
+      "label": "Owner",
+      "note": "Who acts."
+     },
+     {
+      "label": "Severity and resource",
+      "note": "Shared columns."
+     },
+     {
+      "label": "Product and type",
+      "note": "GuardDuty type or control id."
+     },
+     {
+      "label": "Raw record",
+      "note": "The JSON you started from."
+     }
+    ],
+    "topLabel": "Queue view",
+    "bottomLabel": "Source"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "Nm1wLiM6oSs",
+   "role": "intro"
+  },
+  {
+   "ref": "mYyBQYIeJzk",
+   "role": "deep"
+  },
+  {
+   "ref": "eq3_H-aiHhk",
+   "role": "demo"
+  },
+  {
+   "ref": "li-aws-security-and-compliance",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "aws-securityhub",
+  "sh-asff",
+  "sh-standards",
+  "aws-guardduty"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w03-d4",
+   "title": "Normalize two synthetic findings into one table",
+   "environment": "Spreadsheet or a markdown table. No Security Hub tenant.",
+   "cost": "Free. Do not enable Security Hub or a standard in AWS for this lab.",
+   "steps": [
+    "Create columns: product, title, severity, resource, owner, kind. Kind is either threat or control.",
+    "Row 1 is the GuardDuty finding from <code>aws-week3.json</code>. Kind is threat. Owner is \"lab SOC\".",
+    "Row 2 is the object <code>postureGap</code> in the same file. Kind is control. Owner is \"lab platform\".",
+    "Sort the table by severity, high to low. Do not delete a row because it is \"only configuration\".",
+    "Write one sentence on why these two rows must not be closed with the same action.",
+    "Add a source line: ASFF field names you used, and the user-guide page title you opened."
+   ],
+   "expected": "A two-row table. The threat row cites the GuardDuty type and lab-alice. The control row cites the wide bucket. Different owners. Neither row claims a live Security Hub account.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "You want one severity scale and the two products use different numbers.",
+   "cause": "That is why a format exists.",
+   "fix": "Map both into the same column and keep the original product value in a note."
+  },
+  {
+   "problem": "The control failure looks less exciting, so you drop it.",
+   "cause": "The wide bucket is how the later GetObject becomes possible in the story.",
+   "fix": "Keep the row. The attack-path lesson uses it."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why normalize findings?",
+   "a": "Different products use different field names and scores. A common format lets you sort, assign, and report across sources. AWS Security Finding Format is the Security Hub version of that idea. Normalization does not by itself prove two findings are the same incident.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "How is a failed security-standard control different from a GuardDuty finding?",
+   "a": "A failed control says a configuration does not meet a check. A GuardDuty finding says a detector observed behavior. Both can sit in Security Hub. You fix the setting for the control. You investigate the principal for the behavior finding.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What would you keep besides the normalized columns?",
+   "a": "The product name, the original type or control id, and a link to the raw record. If you drop those, you cannot tell a threat from a posture gap after the export. Workflow status and a suppression reason matter once a real queue exists. This lab has neither.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Security Hub aggregates",
+   "back": "Findings from AWS security services and from standards."
+  },
+  {
+   "front": "ASFF",
+   "back": "The common finding format: title, severity, resource, and many other fields."
+  },
+  {
+   "front": "Why normalize",
+   "back": "So different products can be sorted and assigned in one queue."
+  },
+  {
+   "front": "Control failure",
+   "back": "A configuration check failed. Not the same job as a threat finding."
+  },
+  {
+   "front": "Keep the product name",
+   "back": "Normalization should not erase where the row came from."
+  },
+  {
+   "front": "This lab enables Security Hub?",
+   "back": "No. The table is on paper."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the compare diagram, a failed control is which job?",
+   "options": [
+    "Investigate a login",
+    "Fix a configuration",
+    "Delete the trail",
+    "Assume a role"
+   ],
+   "answer": 1,
+   "explain": "Control failures are posture. Threat findings are behavior.",
+   "topic": "Security Hub",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart has one bar for each kind. What would be wrong?",
+   "options": [
+    "Leaving both rows in the table",
+    "Merging them into a single incident because both are findings",
+    "Recording an owner",
+    "Citing ASFF"
+   ],
+   "answer": 1,
+   "explain": "A shared format is not a shared root cause.",
+   "topic": "Normalization",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Normalization",
+   "q": "Order the table-building steps.",
+   "items": [
+    "Copy the GuardDuty finding",
+    "Copy the posture gap",
+    "Use the same columns for both",
+    "Say why the closures differ"
+   ],
+   "explain": "Same columns, different kind, different next action."
+  },
+  {
+   "type": "label",
+   "topic": "Security Hub",
+   "q": "Label the aggregation path.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "GuardDuty",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 270,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 470,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Security Hub",
+    "c": "Queue"
+   },
+   "choices": [
+    "Security Hub",
+    "Queue",
+    "Subnet",
+    "AMI"
+   ],
+   "explain": "Security Hub maps the finding. The queue is where a person sorts it."
+  },
+  {
+   "type": "spotpath",
+   "topic": "ASFF",
+   "q": "Tap the step that throws away evidence.",
+   "steps": [
+    "Record product name",
+    "Record type or control id",
+    "Drop the raw record to save space",
+    "Assign an owner"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The raw record is how you defend the normalized row later."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 3 day 4: two-row normalized finding table with owners."
+  }
+ ],
+ "completion": [
+  "Table has a threat row and a control row",
+  "You can define ASFF in one sentence",
+  "Security Hub was not enabled"
+ ],
+ "certObjectives": [
+  "Security Hub and ASFF concepts",
+  "Security+ security monitoring"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

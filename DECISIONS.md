@@ -30,6 +30,14 @@ Per-lesson progress is a new optional object `progress[lessonId]` with `opened`,
 
 The single "Week 2 day 6, content pending" milestone was replaced by six Week 2 milestones in day order. A browser that had already checked that old checkbox stored it as `p1:m6`. That key now refers to Week 2 day 1. Week 1 milestones `p1:m0`..`p1:m5` are unchanged.
 
+## Hosting
+
+Learners use https://cyber-academy-4t1.pages.dev/, a Cloudflare Pages `pages.dev` hostname that deploys from `main`. That URL returned HTTP 200 and the app title on 2026-11-28. The GitHub Pages custom domain and DNS were not changed. The old `github.io` redirect can stay. It is not the learner URL.
+
+## Week 3 project is Project 2
+
+`content/curriculum.json` sets week 3 `project` to `p2`, not `p1`. Project 1 was left as it was after Week 2. Week 3 milestones were added to the Project 2 outline only. The full Project 2 guide, including GCP, stays a later task (T402) because it also depends on Week 4.
+
 ## Links
 
 Only URLs that returned a real page, or YouTube IDs that oEmbed resolved, were added. Runtimes are recorded only when a primary page stated them. `unknown` is used otherwise, instead of a guessed length. LinkedIn Learning courses were added only when the course URL returned the course title. The one confirmed course was already in `content/videos.json`.

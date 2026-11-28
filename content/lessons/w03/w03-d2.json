@@ -1,0 +1,444 @@
+{
+ "schemaVersion": 1,
+ "id": "w03-d2",
+ "legacyId": 14,
+ "week": 3,
+ "day": 2,
+ "title": "CloudTrail",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "CloudTrail records AWS API activity. A management event says who called which API, from which IP, and whether it succeeded. Event history in the console is a short window of management events. A trail saves events for longer, usually in S3. The lab reads a synthetic file shaped like those fields. It is not a download from a real account.",
+ "prerequisites": [
+  "w03-d1 IAM principals and actions",
+  "Comfort with a JSON object"
+ ],
+ "objectives": [
+  "Say what CloudTrail is for",
+  "Extract actor, API name, and source IP from a record",
+  "Separate a failed console login from a later success",
+  "Explain why event history is not a full archive"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>CloudTrail</b> is the AWS API audit log. When someone calls <code>ConsoleLogin</code>, <code>AttachUserPolicy</code>, or <code>GetObject</code>, CloudTrail can record the time, the API name, the caller, and the source IP. That is the evidence you use to answer \"who did this?\"</p><p><b>Event history</b> shows recent management events in the account. It is not a place to keep years of data. A <b>trail</b> delivers events to an S3 bucket you control, and optionally to CloudWatch or CloudTrail Lake. Data events, such as object-level S3 reads, are not all on by default. If the lab file contains a GetObject, that is because the exercise included it. A real account must enable data events before you can expect them.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Fields to extract every time: <code>eventTime</code>, <code>eventName</code>, <code>eventSource</code>, <code>sourceIPAddress</code>, and <code>userIdentity</code> (type, user name, or role ARN). <code>errorCode</code> means the call did not succeed. A failed ConsoleLogin followed by a successful one from the same IP is a sequence, not two unrelated rows.</p><p>The synthetic file uses account <code>111122223333</code>, which is an account id AWS prints in documentation examples, and addresses in the RFC 5737 documentation ranges. There is no access key id in the file. Do not add one. Read-only review of the JSON is the whole lab.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Investigation quality depends on what was enabled. Management events cover control-plane calls such as IAM changes. Data events cover resource-level activity and cost more to store. If GetObject is missing, you cannot claim the object was not read. You can claim CloudTrail did not show it in the records you have.</p><p>Corroborate CloudTrail with the identity and with GuardDuty later this week. One log is a lead. Disabling the trail is itself an API call you would want to see. In a real account, protect the trail bucket and do not give the suspected user permission to delete the logs. This lab never calls AWS.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "CloudTrail",
+   "definition": "AWS service that records API activity for audit and investigation."
+  },
+  {
+   "term": "Management event",
+   "definition": "A control-plane API call, such as IAM or trail configuration."
+  },
+  {
+   "term": "Data event",
+   "definition": "A resource-level operation, such as an S3 object read. Often not logged until you enable it."
+  },
+  {
+   "term": "Event history",
+   "definition": "A limited recent view of management events. Not a long-term archive."
+  },
+  {
+   "term": "Trail",
+   "definition": "A configuration that delivers CloudTrail events to storage such as S3."
+  }
+ ],
+ "useCases": [
+  "An investigator pulls ConsoleLogin and AttachUserPolicy for lab-alice and builds a timeline before disabling any key.",
+  "A security engineer checks that a trail exists and that the suspected user cannot delete the log bucket."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "From API call to record",
+   "teaches": "The call, the record, and the place you read it are three different things.",
+   "caption": "Tap a box. This is a teaching diagram, not a live account.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "c",
+      "label": "API call",
+      "x": 80,
+      "y": 110,
+      "detail": "Someone calls an AWS API."
+     },
+     {
+      "id": "t",
+      "label": "CloudTrail",
+      "x": 260,
+      "y": 110,
+      "detail": "CloudTrail writes a record with actor, API, and IP."
+     },
+     {
+      "id": "h",
+      "label": "History",
+      "x": 440,
+      "y": 110,
+      "detail": "Event history shows recent management events."
+     },
+     {
+      "id": "s",
+      "label": "Trail",
+      "x": 590,
+      "y": 110,
+      "detail": "A trail keeps a copy, often in S3, for longer."
+     }
+    ],
+    "edges": [
+     {
+      "source": "c",
+      "target": "t",
+      "label": "record",
+      "animate": true
+     },
+     {
+      "source": "t",
+      "target": "h"
+     },
+     {
+      "source": "t",
+      "target": "s",
+      "label": "deliver"
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "Synthetic alice sequence",
+   "teaches": "Read the file in time order. Failure then success is one story.",
+   "caption": "Synthetic training scenario. Account 111122223333 is the AWS documentation example, not a real account.",
+   "config": {
+    "events": [
+     {
+      "t": "14:01",
+      "label": "Login failed",
+      "detail": "lab-alice, ConsoleLogin, error, 203.0.113.50.",
+      "severity": "medium",
+      "tag": "fail"
+     },
+     {
+      "t": "14:04",
+      "label": "Login succeeded",
+      "detail": "Same user and IP, no error.",
+      "severity": "high",
+      "tag": "success"
+     },
+     {
+      "t": "14:08",
+      "label": "Policy attached",
+      "detail": "AttachUserPolicy for AdministratorAccess.",
+      "severity": "high",
+      "tag": "iam"
+     },
+     {
+      "t": "14:20",
+      "label": "Object read",
+      "detail": "GetObject on the lab finance bucket by the assumed role.",
+      "severity": "high",
+      "tag": "data"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Event names in the sample",
+   "teaches": "The file is small on purpose. Count the event names before you invent a bigger story.",
+   "caption": "Illustrative counts of the synthetic file, including the benign lab-deploy login in a separate row you should not fold into alice.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Login fail",
+     "Login ok",
+     "IAM change",
+     "AssumeRole",
+     "GetObject"
+    ],
+    "series": [
+     {
+      "name": "Rows",
+      "values": [
+       1,
+       1,
+       2,
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "History and a trail",
+   "teaches": "Both are CloudTrail. They answer different retention questions.",
+   "config": {
+    "columns": [
+     {
+      "title": "Event history",
+      "points": [
+       "Recent management events",
+       "View in the console",
+       "Not a long archive"
+      ],
+      "example": "Last lookups during a live incident"
+     },
+     {
+      "title": "Trail",
+      "points": [
+       "Delivers to S3 or Lake",
+       "You choose what to keep",
+       "Must be protected"
+      ],
+      "example": "Months of IAM changes"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "kCmMeP1jPbU",
+   "role": "intro"
+  },
+  {
+   "ref": "cOeZaJt_k-w",
+   "role": "deep"
+  },
+  {
+   "ref": "6b_ENVFgCpA",
+   "role": "demo"
+  },
+  {
+   "ref": "CXbdsp9ThvM",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "aws-cloudtrail",
+  "cloudtrail-record",
+  "aws-iam"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w03-d2",
+   "title": "Extract actor, action, and source IP from synthetic events",
+   "environment": "Text editor or any JSON viewer. No AWS account.",
+   "cost": "Free. Do not create a trail or any other AWS resource for this lab.",
+   "steps": [
+    "Open <code>aws-week3.json</code> and sort the <code>events</code> by <code>eventTime</code>.",
+    "Make a table with columns time, user or role, eventName, sourceIPAddress, error.",
+    "Mark which rows belong to <code>lab-alice</code> and which belong to <code>lab-deploy</code>.",
+    "Write two sentences: what the 14:01 and 14:04 pair shows, and what it does not prove about a password.",
+    "Find the GetObject row. Record the bucket name in the request and the principal. State whether this file can prove data events are enabled in a real account. It cannot.",
+    "Note one control you would want on the trail bucket if this were real: the suspected user must not be able to delete the logs."
+   ],
+   "expected": "A table of the synthetic events. alice fails then succeeds from 203.0.113.50, then changes IAM and assumes a role. lab-deploy's morning login stays a separate, benign-looking row.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "You cannot find an access key id in the file.",
+   "cause": "The dataset omits key material on purpose.",
+   "fix": "Investigate with eventName and userIdentity. Do not invent a key id."
+  },
+  {
+   "problem": "GetObject feels out of place next to IAM events.",
+   "cause": "Object-level reads are data events. The sample includes one so you can practice seeing it.",
+   "fix": "Label it as included for the exercise. In a real account, confirm data events were enabled before you rely on their absence."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is CloudTrail used for?",
+   "a": "CloudTrail records AWS API activity so you can audit who called which action, from where, and whether it succeeded. Investigators use it for account activity. It is not a packet capture and it is not a host EDR log.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Why is event history not enough for an investigation that started months ago?",
+   "a": "Event history is a limited recent view of management events. A trail, CloudTrail Lake, or an export is what retains events. If the trail was not on, or data events were not enabled, those records were never collected. You cannot reconstruct them from memory.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Which fields establish the actor and the source of an API call?",
+   "a": "userIdentity for the principal, eventName and eventSource for the API, sourceIPAddress for the network source, and eventTime for the order. errorCode tells you the call failed. Read them from the record. Do not substitute the console user you are logged in as.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "CloudTrail records",
+   "back": "AWS API activity: who, what API, where from, and the result."
+  },
+  {
+   "front": "Event history",
+   "back": "Recent management events. Not a long-term archive."
+  },
+  {
+   "front": "Trail",
+   "back": "Delivers events to storage you can keep and must protect."
+  },
+  {
+   "front": "Management vs data event",
+   "back": "Control-plane APIs versus resource-level activity such as object reads."
+  },
+  {
+   "front": "Fields to extract",
+   "back": "eventTime, eventName, userIdentity, sourceIPAddress, errorCode."
+  },
+  {
+   "front": "A failed then successful login",
+   "back": "One sequence from the same principal and IP, not two unrelated users."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the path diagram, which box is the long-term copy?",
+   "options": [
+    "API call",
+    "History",
+    "Trail",
+    "IAM user"
+   ],
+   "answer": 2,
+   "explain": "The trail is what delivers events to storage. Event history is the short view.",
+   "topic": "CloudTrail",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The timeline starts with a failed ConsoleLogin. What is the honest conclusion?",
+   "options": [
+    "The password was stolen",
+    "alice later succeeded from the same documentation IP in this sample",
+    "GuardDuty is a firewall",
+    "The trail was deleted"
+   ],
+   "answer": 1,
+   "explain": "The sample shows failure then success. It does not show a password or a phishing page.",
+   "topic": "CloudTrail timeline",
+   "visualRef": 1
+  },
+  {
+   "type": "order",
+   "topic": "CloudTrail",
+   "q": "Order the alice events.",
+   "items": [
+    "ConsoleLogin failure",
+    "ConsoleLogin success",
+    "AttachUserPolicy",
+    "GetObject"
+   ],
+   "explain": "Time order from the synthetic file. AssumeRole sits between the policy change and the object read."
+  },
+  {
+   "type": "label",
+   "topic": "CloudTrail",
+   "q": "Label the CloudTrail path.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "API call",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "CloudTrail",
+    "c": "Trail"
+   },
+   "choices": [
+    "CloudTrail",
+    "Trail",
+    "WAF",
+    "Subnet"
+   ],
+   "explain": "CloudTrail writes the record. The trail keeps it."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Evidence limits",
+   "q": "Tap the step this JSON file cannot prove.",
+   "steps": [
+    "eventName is ConsoleLogin",
+    "source IP is 203.0.113.50",
+    "The password was phished",
+    "A later call attached a policy"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The record has no password and no mail log. Phishing is a hypothesis, not a field in the file."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 3 day 2: table of synthetic CloudTrail fields for lab-alice and lab-deploy."
+  }
+ ],
+ "completion": [
+  "Actor, API, and IP extracted for each row",
+  "Failure and success are one sequence",
+  "You can explain event history versus a trail"
+ ],
+ "certObjectives": [
+  "Security+ log sources",
+  "AWS CloudTrail investigation concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

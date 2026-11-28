@@ -1,0 +1,414 @@
+{
+ "schemaVersion": 1,
+ "id": "w03-d6",
+ "legacyId": 18,
+ "week": 3,
+ "day": 6,
+ "title": "AWS milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "A cloud investigation needs identity, API activity, and configuration. This milestone packages the week: the policy ranking, the CloudTrail table, the GuardDuty triage, the normalized rows, and the attack path. The write-up says the account is fictional and that no AWS or Wiz console was used. Evidence of API activity is the CloudTrail-shaped records, not a feeling that something happened.",
+ "prerequisites": [
+  "w03-d1 through w03-d5 notes",
+  "A folder where you can keep a markdown report"
+ ],
+ "objectives": [
+  "State which evidence shows API activity",
+  "Assemble the Week 3 notes into one short report",
+  "Separate containment ideas from actions you did not take",
+  "Keep the report free of real account ids and keys"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>The question for this day is the interview question from the outline: what evidence establishes API activity? In AWS that evidence is <b>CloudTrail</b> records: event name, principal, time, and source IP. GuardDuty can point you at those records. A bucket policy explains why a call might have been allowed. None of those is a substitute for the others.</p><p>Your package is five notes you already started, plus a one-page report. Title it synthetic. If a section is missing, the milestone is not done.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Recommended report headings: what you analyzed, timeline, what is proven, what is not proven, paper containment, and configuration fixes. Proven in this file: alice's console login failed then succeeded from 203.0.113.50, a policy was attached, a role was assumed, and GetObject was called. Not proven: phishing, malware on a laptop, or data leaving the bucket to a second host. The IP is a documentation address. It was never a live server you contacted.</p><p>Paper containment, not to be executed: revoke sessions for the fictional user, remove the admin policy, tighten the bucket, and keep the trail. Say you did not click those buttons. Configuration work and identity work are both in the fix list because the path used both.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>A reviewer should be able to repeat your table from <code>aws-week3.json</code> alone. If your report adds an access key id, an employer account, or a screenshot from a console you do not own, remove it. The AWS example account id may stay if you label it as the documentation example used in the sample.</p><p>Project 2's full guide, including GCP, is a later assignment. This week only adds the AWS milestones to the Project 2 outline. Do not start Week 4 files. Do not describe the report as production incident response.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "API activity evidence",
+   "definition": "CloudTrail records of the call, the principal, the time, and the source."
+  },
+  {
+   "term": "Paper containment",
+   "definition": "A written response plan you do not execute against a real account."
+  },
+  {
+   "term": "Proven vs hypothesis",
+   "definition": "A field in the sample is proven for the exercise. A story about phishing is a hypothesis until a source says so."
+  },
+  {
+   "term": "Milestone package",
+   "definition": "The notes and the one-page report another person can check against the JSON."
+  }
+ ],
+ "useCases": [
+  "A classmate repeats your timeline from the JSON and gets the same five alice events.",
+  "You explain in an interview which log proved the GetObject and which control would have removed the path."
+ ],
+ "visuals": [
+  {
+   "component": "pipeline",
+   "title": "Week 3 package",
+   "teaches": "The report fails the gate if it claims a console you did not use or hides the benign lab-deploy row.",
+   "config": {
+    "stages": [
+     {
+      "label": "JSON",
+      "tools": "aws-week3.json"
+     },
+     {
+      "label": "Tables",
+      "tools": "IAM, CloudTrail, findings",
+      "gate": true,
+      "catches": true,
+      "failNote": "Missing the lab-deploy contrast or the explicit deny fails the gate."
+     },
+     {
+      "label": "Path",
+      "tools": "four nodes"
+     },
+     {
+      "label": "Report",
+      "tools": "proven vs not",
+      "gate": true,
+      "catches": true,
+      "failNote": "A report that says you used a production account fails the gate."
+     }
+    ]
+   }
+  },
+  {
+   "component": "layers",
+   "title": "Three evidence types",
+   "teaches": "Identity, activity, and configuration answer different questions.",
+   "config": {
+    "layers": [
+     {
+      "label": "Configuration",
+      "note": "Policies and the bucket statement."
+     },
+     {
+      "label": "Activity",
+      "note": "CloudTrail event names and times."
+     },
+     {
+      "label": "Identity",
+      "note": "lab-alice versus lab-deploy."
+     }
+    ],
+    "topLabel": "Why it mattered",
+    "bottomLabel": "Who and what"
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "What the report must include",
+   "teaches": "Assemble in this order so the conclusion comes last.",
+   "caption": "Synthetic training scenario. Account 111122223333 is the AWS documentation example, not a real account.",
+   "config": {
+    "events": [
+     {
+      "t": "Day 1",
+      "label": "Policies",
+      "detail": "A narrow, B excessive, C deny wins.",
+      "severity": "info"
+     },
+     {
+      "t": "Day 2",
+      "label": "CloudTrail",
+      "detail": "Actor, API, IP.",
+      "severity": "info"
+     },
+     {
+      "t": "Day 3",
+      "label": "Finding",
+      "detail": "Type quoted from the catalog.",
+      "severity": "medium"
+     },
+     {
+      "t": "Day 5",
+      "label": "Path",
+      "detail": "One prevent, one detect.",
+      "severity": "medium"
+     },
+     {
+      "t": "Day 6",
+      "label": "Report",
+      "detail": "Synthetic label on the first line.",
+      "severity": "info",
+      "tag": "done"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Proven calls in the alice story",
+   "teaches": "Count only rows you can point to.",
+   "caption": "IAM here is CreateAccessKey plus AttachUserPolicy. Both are in the file. Neither is a real key.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Login fail",
+     "Login ok",
+     "IAM",
+     "GetObject"
+    ],
+    "series": [
+     {
+      "name": "Proven in the file",
+      "values": [
+       1,
+       1,
+       2,
+       1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "9Pk2J_5qnlk",
+   "role": "intro"
+  },
+  {
+   "ref": "cOeZaJt_k-w",
+   "role": "deep"
+  },
+  {
+   "ref": "eq3_H-aiHhk",
+   "role": "demo"
+  },
+  {
+   "ref": "li-aws-administration-security-fundamentals-2296186",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "aws-cloudtrail",
+  "cloudtrail-record",
+  "aws-guardduty",
+  "iam-best",
+  "aws-free"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w03-d6",
+   "title": "Write the synthetic AWS investigation report",
+   "environment": "A local markdown file. No AWS calls.",
+   "cost": "Free. The report must say not to create resources. aws.amazon.com/free describes free-tier limits if you later choose an account. Read it before spending.",
+   "steps": [
+    "Create <code>reports/aws-week3.md</code> in your own lab folder, not necessarily this repo.",
+    "First line: \"Synthetic training scenario. No AWS or Wiz console was used.\"",
+    "Paste the timeline of lab-alice and one line that keeps lab-deploy separate.",
+    "Section \"Proven\" may only cite fields from <code>aws-week3.json</code>.",
+    "Section \"Not proven\" must include phishing and data theft beyond the single GetObject.",
+    "Section \"Paper actions\" lists revoke session, remove the admin policy, and tighten the bucket. Mark each as not performed.",
+    "Re-read for real account ids, access key ids, and employer names. The documentation example account id is allowed only with the label you already used."
+   ],
+   "expected": "A one-page report another person can check against the JSON, with proven and unproven split, and no claim of console access.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The report says you disabled the user.",
+   "cause": "The lab is paper only.",
+   "fix": "Change the verb to \"would revoke\" and mark it not performed."
+  },
+  {
+   "problem": "You cannot remember which row was the benign login.",
+   "cause": "lab-deploy at 09:00 from 198.51.100.10.",
+   "fix": "Put that row in the report so the alice story is not the only identity in the file."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What evidence establishes API activity in AWS?",
+   "a": "CloudTrail records. You want the event name, the time, the principal in userIdentity, the source IP, and whether errorCode is present. GuardDuty can point at the activity. The policy explains authorization. The API record is still CloudTrail.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Walk through this week's synthetic investigation.",
+   "a": "A fictional user lab-alice failed a console login and then succeeded from 203.0.113.50, attached AdministratorAccess, assumed a role, and a GetObject followed. A GuardDuty IAM finding type matches the login. The bucket policy was already wide. I would revoke sessions and tighten the policy. I did not do that in a real account, and I cannot show how the password was obtained.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What would you add before calling this production-ready?",
+   "a": "A trail that the suspected principal cannot delete, data events if object reads matter, a named approver for session revocation, and a test that the benign automation user still works. I would also confirm whether an SCP changes the paper policy review. I would not load this JSON into a company account.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Evidence of an AWS API call",
+   "back": "A CloudTrail record: event name, principal, time, source IP, error if any."
+  },
+  {
+   "front": "GuardDuty's role in the report",
+   "back": "Points at activity. Does not replace the CloudTrail rows."
+  },
+  {
+   "front": "Paper action",
+   "back": "Written, not clicked. Say not performed."
+  },
+  {
+   "front": "lab-deploy",
+   "back": "The other user in the file. Do not merge that login into alice."
+  },
+  {
+   "front": "First line of the report",
+   "back": "Synthetic. No AWS or Wiz console was used."
+  },
+  {
+   "front": "Project 2 this week",
+   "back": "AWS milestones only. The full guide waits for the GCP week."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "The pipeline gate fails a report that does what?",
+   "options": [
+    "Cites the JSON",
+    "Claims you operated a production account",
+    "Separates lab-deploy",
+    "Lists paper actions"
+   ],
+   "answer": 1,
+   "explain": "Honesty about the console is the gate.",
+   "topic": "Milestone",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "Which layer answers who called GetObject?",
+   "options": [
+    "Configuration only",
+    "Activity records",
+    "A Wiz screenshot you do not have",
+    "The free-tier page"
+   ],
+   "answer": 1,
+   "explain": "Activity is CloudTrail. Configuration explains the policy.",
+   "topic": "Evidence",
+   "visualRef": 1
+  },
+  {
+   "type": "order",
+   "topic": "Report",
+   "q": "Order the write-up.",
+   "items": [
+    "Label it synthetic",
+    "Timeline from the JSON",
+    "Proven and not proven",
+    "Paper actions marked not performed"
+   ],
+   "explain": "The label comes first so the timeline cannot be misread as a job."
+  },
+  {
+   "type": "label",
+   "topic": "Milestone",
+   "q": "Label the evidence stack.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Identity",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 460,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Activity",
+    "c": "Configuration"
+   },
+   "choices": [
+    "Activity",
+    "Configuration",
+    "Invoice",
+    "AMI"
+   ],
+   "explain": "Activity is the API log. Configuration is the policy."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Scope",
+   "q": "Tap the step that does not belong in this week's report.",
+   "steps": [
+    "CloudTrail table",
+    "GuardDuty type",
+    "A GCP audit log from Week 4",
+    "Attack path"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Week 4 is not this package. GCP stays in the later project guide."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 3 day 6: one-page synthetic investigation report with proven and unproven split."
+  }
+ ],
+ "completion": [
+  "Report exists and starts with the synthetic label",
+  "CloudTrail is cited as the API evidence",
+  "No real credentials were added"
+ ],
+ "certObjectives": [
+  "Cloud incident investigation concepts",
+  "Security+ reporting concepts"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

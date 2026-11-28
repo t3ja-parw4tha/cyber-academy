@@ -1,0 +1,460 @@
+{
+ "schemaVersion": 1,
+ "id": "w03-d5",
+ "legacyId": 17,
+ "week": 3,
+ "day": 5,
+ "title": "Wiz and CNAPP",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "A cloud-native application protection platform combines posture, workload, and identity context. An attack path is a chain of relationships that could lead to a serious asset, such as a public bucket policy that a privileged role can use. Wiz is one CNAPP product. This lesson draws a fictional path. It does not log into Wiz or AWS.",
+ "prerequisites": [
+  "w03-d1 overly broad policies",
+  "w03-d4 difference between a control failure and a threat finding"
+ ],
+ "objectives": [
+  "Define an attack path",
+  "Define CNAPP at the level of posture plus workload plus identity",
+  "Draw a fictional path from a wide bucket to a privileged role",
+  "Name one control that breaks a step in that path"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>A single misconfiguration is often boring. A <b>path</b> is the boring fact connected to something that matters. Example from the lab file: a bucket policy is wide, a role can read that bucket, and that role can be assumed by <code>lab-alice</code> after she attaches an admin policy. The path is the story. Each hop is a relationship you can check.</p><p><b>CNAPP</b> is a product category that tries to show those relationships: cloud security posture (the settings), workload protection (what is running), and identity. <b>Wiz</b> is one vendor in that category. You can learn the idea from Wiz's public pages and from the attack-path exercise. You do not need a Wiz tenant.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>People mix three acronyms. <b>CSPM</b> checks configuration. <b>CWPP</b> watches workloads. A CNAPP is the pitch that those views, plus identity and network reachability, belong in one graph. An attack path in that graph is not proof an attacker walked it. It is a hypothesis: these edges exist at the same time.</p><p>The fictional path in the file is short on purpose. Public-style bucket statement, then the lab admin role, then alice who can assume it. Your drawing should label which edge is configuration and which edge is an IAM relationship. The GetObject in CloudTrail is the behavior that shows the read happened in the story. The path would have been worth fixing even before that event.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Breaking one edge is enough to break the path. Removing the wide bucket statement stops an anonymous or unexpected principal. Removing <code>AdministratorAccess</code> from alice stops the assume path you drew, if that was the only allow. GuardDuty does not remove either edge. It can detect the login. Say which control is prevent and which is detect when you toggle the diagram.</p><p>Vendor graphs hide assumptions: which data sources were connected, and how fresh they are. If the graph did not ingest the bucket policy, the path will not show it. In an interview, describe this lab as a drawing from synthetic records, not as Wiz experience. If you later use a personal cloud account, the cost warning on Project 2 still applies.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Attack path",
+   "definition": "A chain of relationships that could let someone reach a sensitive asset."
+  },
+  {
+   "term": "CNAPP",
+   "definition": "A platform category that combines cloud posture, workload, and related identity context."
+  },
+  {
+   "term": "CSPM",
+   "definition": "Cloud security posture management: configuration checks."
+  },
+  {
+   "term": "CWPP",
+   "definition": "Cloud workload protection: visibility and control of running workloads."
+  },
+  {
+   "term": "Edge",
+   "definition": "One relationship in the path, such as a policy that allows a role to read a bucket."
+  }
+ ],
+ "useCases": [
+  "A team prioritizes a wide bucket because a privileged role can read it, not because the bucket exists.",
+  "An analyst shows a reviewer which single control breaks the path, instead of listing fifty unrelated findings."
+ ],
+ "visuals": [
+  {
+   "component": "attackpath",
+   "title": "Fictional path to the lab bucket",
+   "teaches": "One broken edge is enough. Detect-only does not remove the relationship.",
+   "caption": "Toggle a control. Green means that step is blocked. Amber means detect-only.",
+   "config": {
+    "steps": [
+     {
+      "id": "bucket",
+      "label": "Wide bucket",
+      "tactic": "Exposure"
+     },
+     {
+      "id": "role",
+      "label": "Admin role",
+      "tactic": "Privilege"
+     },
+     {
+      "id": "alice",
+      "label": "lab-alice",
+      "tactic": "Identity"
+     },
+     {
+      "id": "read",
+      "label": "GetObject",
+      "tactic": "Collection"
+     }
+    ],
+    "controls": [
+     {
+      "id": "block",
+      "label": "Remove wide policy",
+      "breaks": [
+       "bucket"
+      ],
+      "note": "The bucket statement no longer grants the unexpected principal."
+     },
+     {
+      "id": "admin",
+      "label": "Remove admin attach",
+      "breaks": [
+       "alice",
+       "role"
+      ],
+      "note": "alice can no longer take the privileged path you drew."
+     },
+     {
+      "id": "gd",
+      "label": "GuardDuty only",
+      "breaks": [
+       "read"
+      ],
+      "detectOnly": true,
+      "note": "You may see the login or the API. The policy edge remains until you change it."
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "What a CNAPP graph relates",
+   "teaches": "Settings, identity, and the workload are different nodes.",
+   "caption": "Tap a box. This is a teaching diagram, not a live account.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "p",
+      "label": "Posture",
+      "x": 80,
+      "y": 110,
+      "detail": "Bucket policy, public flags, missing logs."
+     },
+     {
+      "id": "i",
+      "label": "Identity",
+      "x": 280,
+      "y": 110,
+      "detail": "Who can assume the role."
+     },
+     {
+      "id": "w",
+      "label": "Workload",
+      "x": 470,
+      "y": 110,
+      "detail": "The bucket or the instance the data sits on."
+     },
+     {
+      "id": "a",
+      "label": "Path",
+      "x": 600,
+      "y": 110,
+      "detail": "The chain across those nodes."
+     }
+    ],
+    "edges": [
+     {
+      "source": "p",
+      "target": "a"
+     },
+     {
+      "source": "i",
+      "target": "a",
+      "animate": true
+     },
+     {
+      "source": "w",
+      "target": "a"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "CSPM and the path",
+   "teaches": "A finding list is not yet a path.",
+   "config": {
+    "columns": [
+     {
+      "title": "CSPM row",
+      "points": [
+       "One setting is wrong",
+       "No neighbor required",
+       "Fix that setting"
+      ],
+      "example": "Bucket policy too wide"
+     },
+     {
+      "title": "Attack path",
+      "points": [
+       "Several facts at once",
+       "Shows why it matters",
+       "One break can be enough"
+      ],
+      "example": "Wide policy plus admin role"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Edges in the lab path",
+   "teaches": "Count the relationships you drew, not the number of consoles you opened.",
+   "caption": "Four teaching edges in the fictional story. Not a Wiz export.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Bucket",
+     "Role",
+     "Assume",
+     "Read"
+    ],
+    "series": [
+     {
+      "name": "Edges",
+      "values": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "qNOh2pv_MtY",
+   "role": "intro"
+  },
+  {
+   "ref": "N6hRVM7fo0E",
+   "role": "deep"
+  },
+  {
+   "ref": "3fR2PMtW7fs",
+   "role": "demo"
+  },
+  {
+   "ref": "li-introduction-to-aws-threat-detection",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "wiz-academy",
+  "iam-policies",
+  "sh-standards",
+  "aws-guardduty"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w03-d5",
+   "title": "Draw the fictional exposure path",
+   "environment": "Paper or a note, plus aws-week3.json. No Wiz login.",
+   "cost": "Free. Do not start a Wiz trial or an AWS account for this drawing.",
+   "steps": [
+    "Read <code>attackPath</code> in the JSON. Copy the nodes in order.",
+    "Draw four boxes. Label each edge as configuration or identity.",
+    "Mark the GetObject event from day 2 as behavior that occurred in the story, not as the only reason the path matters.",
+    "Pick one control that breaks the path. Write the edge it removes.",
+    "Write one control that would only detect, using GuardDuty as the example.",
+    "Add the sentence: this is a synthetic drawing, not a Wiz or AWS console screenshot."
+   ],
+   "expected": "A four-node path from the wide bucket through the admin role and lab-alice to the object read, with one prevent control and one detect-only control.",
+   "datasets": [
+    "labs/datasets/aws-week3.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The path looks like a list of unrelated findings.",
+   "cause": "The edges were not labeled.",
+   "fix": "Each arrow needs a relationship: policy allows, principal can assume, API was called."
+  },
+  {
+   "problem": "You have no Wiz tenant, so you think you cannot finish.",
+   "cause": "The lesson is a drawing.",
+   "fix": "Finish the drawing from the JSON. A tenant is out of scope."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is an attack path?",
+   "a": "An attack path is a chain of relationships that could let an adversary reach a sensitive asset. It connects configuration and identity, such as a wide bucket policy and a role that can use it. It is a hypothesis about exposure, not proof that someone walked every step.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What does CNAPP add beyond a list of misconfigurations?",
+   "a": "CNAPP is the category for products that combine posture, workload context, and identity so you can see relationships. A CSPM list says a setting is wrong. The path says why that setting is next to a privileged role. Wiz is one product in the category. This course draws the idea. It does not operate Wiz.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why is removing one edge a reasonable fix?",
+   "a": "The path only works if every relationship holds. Removing the wide bucket statement or the admin grant breaks the chain you drew. Detection such as GuardDuty can tell you the API happened and still leave the policy in place. Say which outcome you are buying.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Attack path",
+   "back": "A chain of relationships toward a sensitive asset, not a single finding."
+  },
+  {
+   "front": "CNAPP",
+   "back": "Posture, workload, and identity context in one platform category."
+  },
+  {
+   "front": "CSPM vs path",
+   "back": "CSPM flags a setting. A path shows why that setting matters."
+  },
+  {
+   "front": "One broken edge",
+   "back": "Can be enough to break the path you drew."
+  },
+  {
+   "front": "GuardDuty on this path",
+   "back": "Detect-only. It does not remove the bucket policy."
+  },
+  {
+   "front": "How to describe this lab",
+   "back": "A synthetic drawing, not Wiz or AWS console experience."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the attack-path diagram, what does a blocked step mean?",
+   "options": [
+    "The API was faster",
+    "A control you toggled breaks that relationship",
+    "Wiz logged you in",
+    "The bucket was deleted in a real account"
+   ],
+   "answer": 1,
+   "explain": "Blocked means the toggled control removes that step. Detect-only turns the step amber instead.",
+   "topic": "Attack path",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The compare diagram says a CSPM row by itself is missing what?",
+   "options": [
+    "A severity number",
+    "The neighboring relationship that makes it a path",
+    "An account id",
+    "A region"
+   ],
+   "answer": 1,
+   "explain": "A single setting is not yet a path.",
+   "topic": "CNAPP",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Attack path",
+   "q": "Order the fictional path.",
+   "items": [
+    "Wide bucket statement",
+    "Admin role that can read it",
+    "lab-alice can assume that role",
+    "GetObject shows up in the story"
+   ],
+   "explain": "Configuration and identity first. The API call is the behavior at the end of the sample."
+  },
+  {
+   "type": "label",
+   "topic": "CNAPP",
+   "q": "Label the CNAPP ingredients.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Posture",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Identity",
+    "c": "Path"
+   },
+   "choices": [
+    "Identity",
+    "Path",
+    "Invoice",
+    "AMI"
+   ],
+   "explain": "Identity is who can use the setting. The path is the chain."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Breaking the path",
+   "q": "Tap the step a GuardDuty finding does not remove.",
+   "steps": [
+    "Wide bucket policy remains",
+    "Finding is visible",
+    "You write a note"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Detection does not edit the bucket policy."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 3 day 5: drawn attack path with one prevent control and one detect-only control."
+  }
+ ],
+ "completion": [
+  "Path drawn from the JSON",
+  "Prevent and detect are labeled differently",
+  "You did not claim Wiz tenant access"
+ ],
+ "certObjectives": [
+  "Cloud attack-path concepts",
+  "CNAPP, CSPM, and CWPP vocabulary"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

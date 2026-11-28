@@ -6,21 +6,13 @@ Status values: `done`, `next`, `queued`, `blocked`, `superseded`.
 
 ## Open
 
-### T103-lessons-w03 — next
-
-- **Scope:** Week 3 AWS security. Full lessons `w03-d1` AWS IAM, `w03-d2` CloudTrail, `w03-d3` GuardDuty, `w03-d4` Security Hub, `w03-d5` Wiz and CNAPP, `w03-d6` AWS milestone. Include beginner / intermediate / advanced sections, quick 15 / standard 45 / deep modes, visuals from the existing component library, assessments (diagram, order, label, chart, spot-path), flashcards, interview items, verified docs and videos, the Week 3 labs, and review `w03-r`. Add only the Week 3 milestones to Project 2; do not write the full P2 guide yet.
-- **Inputs:** `content/curriculum.json` week 3 outlines, `schema/lesson.schema.json`, `schema/visual-components.md`, `templates/lesson.template.json`, `content/lessons/w02/w02-d1.json` as a second completed example, `labs/labs.json` `lab-w03-*`, `projects/projects.json` `p2`.
-- **Acceptance:** `node tools/validate.mjs` passes. Each lesson is `complete` in the curriculum and precached in `sw.js` with `VERSION` bumped. Labs are free or explicitly cost-warned. Every new URL is checked (YouTube oEmbed or HTTP 200). No invented links. Smoke test stays at least 64/64. `PROGRESS.md` and this queue updated.
-- **Depends on:** T000 (done). Not on an external media or visual task.
-- **Status:** next
-
-### T104-lessons-w04 — queued
+### T104-lessons-w04 — next
 
 - **Scope:** Week 4 GCP and SIEM (`w04-d1`..`w04-d6`), review `w04-r`, Week 4 labs, visuals, verified links. Same shape as Week 2.
 - **Inputs:** Week 4 outlines in `content/curriculum.json`, Week 2 or Week 3 lesson files, `lab-w04-*`.
 - **Acceptance:** Same bar as T103.
 - **Depends on:** T103.
-- **Status:** queued
+- **Status:** next
 
 ### T402-p2-guide — queued
 
@@ -166,5 +158,6 @@ These archive tasks are covered by the week items above. Their YAML files stay i
 | T002-ddos-lesson | `w07-b1` | done |
 | T003-video-catalog-seed | Initial verified catalogs | done |
 | T004-p1-week1 | Project 1 Week 1 guide | done |
-| T102-lessons-w02 | `w02-d1`..`w02-d6` and `w02-r` | done in this change |
-| T401-p1-week2 | Project 1 Week 2 milestones, Week 2 labs, `endpoint-week2.csv` | done in this change |
+| T102-lessons-w02 | `w02-d1`..`w02-d6` and `w02-r` | done |
+| T401-p1-week2 | Project 1 Week 2 milestones, Week 2 labs, `endpoint-week2.csv` | done |
+| T103-lessons-w03 | `w03-d1`..`w03-d6`, `w03-r`, Week 3 labs, `aws-week3.json`, Project 2 Week 3 milestones only | done |

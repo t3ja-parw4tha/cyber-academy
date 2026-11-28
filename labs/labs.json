@@ -426,55 +426,128 @@
    "id": "lab-w04-d1",
    "lesson": "w04-d1",
    "week": 4,
-   "title": "Draw organization, folder and project inheritance with two example roles.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw organization, folder, and project inheritance",
+   "status": "complete",
+   "steps": [
+    "Open <code>labs/datasets/gcp-week4.json</code>. Read <code>hierarchy</code> and the <code>SetIamPolicy</code> event.",
+    "Draw organization, folder, and project. Put <code>lab-finance</code> under <code>lab-workloads</code>.",
+    "Mark the owner binding on the folder and an arrow showing the project inherits it.",
+    "Name the two principals: the human who called SetIamPolicy, and the service account that received owner.",
+    "Write one sentence on a narrower role you would use for a reader. Do not claim that role is in the file.",
+    "State that the drawing does not include a deny policy."
+   ],
+   "expected": "A three-level drawing. lab-casey changes IAM. The service account is owner on the folder, so lab-finance inherits it. lab-ops is not on that arrow.",
+   "environment": "Paper and gcp-week4.json. No Google Cloud project.",
+   "cost": "Free. Do not create a project or attach billing for this lab.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
   },
   {
    "id": "lab-w04-d2",
    "lesson": "w04-d2",
    "week": 4,
-   "title": "Read a sample audit event and identify principal, method and resource.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Read principal, method, and resource on two audit events",
+   "status": "complete",
+   "steps": [
+    "List every event with columns: time, logType, principal, method, resource, source IP.",
+    "Circle the Admin Activity event whose method is SetIamPolicy. Record who called it.",
+    "Circle the Data Access event. Record the service account and the bucket.",
+    "Write why the lab-ops row is not part of the casey story.",
+    "Write one sentence: if the data-access row were missing in a real project, what you would check before saying the object was not read.",
+    "Do not add a service-account key to your notes."
+   ],
+   "expected": "A three-row table. casey and SetIamPolicy are admin. The service account and objects.get are data access. lab-ops stays separate.",
+   "environment": "gcp-week4.json in a text editor. No Cloud Logging project.",
+   "cost": "Free. Do not enable data access or create a log sink in a real project for this lab.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
   },
   {
    "id": "lab-w04-d3",
    "lesson": "w04-d3",
    "week": 4,
-   "title": "Map five fields from a fictional log into a UDM-style table.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Map five fields into a UDM-style table",
+   "status": "complete",
+   "steps": [
+    "Make columns: UDM idea, source field, value from the data-access event.",
+    "Fill time, principal, target resource, source IP, and raw method.",
+    "Open the UDM field list page and write the page title in your note. If you are not sure of an event-type enum, leave it blank and say so.",
+    "Do not write a YARA-L rule. Point at the examples page instead.",
+    "Add one sentence on how a parser could put the email in the wrong field.",
+    "Label the table synthetic."
+   ],
+   "expected": "Five filled rows for the service-account read, with source field names kept, and no invented YARA-L program.",
+   "environment": "A markdown table and gcp-week4.json. No SecOps tenant.",
+   "cost": "Free. Do not open a Google SecOps or Chronicle trial for this mapping.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
   },
   {
    "id": "lab-w04-d4",
    "lesson": "w04-d4",
    "week": 4,
-   "title": "Design a mapping for authentication JSON and a query for failures.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Design an auth mapping and a failure query",
+   "status": "complete",
+   "steps": [
+    "List field names and types for time, user, src_ip, action, and cloud.",
+    "Say why src_ip should not be stored only as an unparsed sentence.",
+    "From <code>signIns</code> in the JSON, count failures for <code>lab-casey@example.com</code> from <code>203.0.113.60</code>.",
+    "Write the filter in words or in the query syntax you actually use. Label designs as designs.",
+    "Add the success row to the note so the query is not the whole story.",
+    "Do not send the sample to a cluster you do not control."
+   ],
+   "expected": "A mapping with five fields and a failure count of two for casey from 203.0.113.60, plus the later success called out separately.",
+   "environment": "A note. Optional local Elastic only if you already run it and keep the data synthetic.",
+   "cost": "Free. Elastic Cloud trials can require a card. Do not start one for this design.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
   },
   {
    "id": "lab-w04-d5",
    "lesson": "w04-d5",
    "week": 4,
-   "title": "Sketch a rule for repeated failures followed by success.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Sketch a failures-then-success offense rule",
+   "status": "complete",
+   "steps": [
+    "Write the rule in sentences: count of failures, the success, the window, and the key fields.",
+    "Apply it to <code>lab-casey@example.com</code> and <code>203.0.113.60</code>. Say whether an offense opens.",
+    "Apply it to a single failure by another user if one exists, or state that a single failure must not open it.",
+    "Name the offense in words. Mark it synthetic.",
+    "Say why the key includes the user and not only the IP.",
+    "Cite the IBM page you actually opened. If the docs host returns 403, use the product page that returned 200 and say so."
+   ],
+   "expected": "One sketched offense for casey after two failures and a success inside 15 minutes. A lone failure does not open it. The key is user plus IP.",
+   "environment": "A note plus the sign-ins in gcp-week4.json. No QRadar install.",
+   "cost": "Free. Do not deploy QRadar or send logs to an IBM cloud for this sketch.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
   },
   {
    "id": "lab-w04-d6",
    "lesson": "w04-d6",
    "week": 4,
-   "title": "Create AWS/GCP event mapping and two sample detections.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Map AWS and GCP events and write two detections",
+   "status": "complete",
+   "steps": [
+    "Build a four-column map: common name, AWS field, GCP field, example value from each file.",
+    "Rows: time, actor, action, source IP. Add a fifth row called source action name that repeats eventName and methodName.",
+    "Detection A: privilege change. Cite AttachUserPolicy and SetIamPolicy.",
+    "Detection B: failures then success. Cite the AWS console pair and the GCP sign-in trio.",
+    "First line of the note: synthetic, no console was used.",
+    "Add one sentence on a collection gap: data events or data-access logs may be off."
+   ],
+   "expected": "A map that still shows eventName and methodName, plus two written detections that each name the source events. No live account ids from an employer.",
+   "environment": "A markdown note. Both synthetic JSON files. No cloud APIs.",
+   "cost": "Free. Do not create AWS or Google Cloud resources. If you already have an account, do not upload these files into it.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json",
+    "labs/datasets/aws-week3.json"
+   ]
   },
   {
    "id": "lab-w05-d1",

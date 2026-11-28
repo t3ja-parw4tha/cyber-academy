@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "note": "Synthetic training data. example.com is reserved for documentation. IP addresses are RFC 5737 ranges. No cloud account was used and no keys are included.",
+ "hierarchy": {
+  "organization": "example.com",
+  "folder": "lab-workloads",
+  "project": "lab-finance",
+  "bucket": "lab-finance-bucket"
+ },
+ "events": [
+  {
+   "time": "2026-11-28T09:10:00Z",
+   "logType": "ADMIN_ACTIVITY",
+   "principal": "lab-ops@example.com",
+   "method": "google.cloud.resourcemanager.v1.Projects.Get",
+   "resource": "projects/lab-finance",
+   "sourceIp": "198.51.100.20",
+   "note": "Routine read of project metadata. Keep separate from the lead."
+  },
+  {
+   "time": "2026-11-28T15:02:00Z",
+   "logType": "ADMIN_ACTIVITY",
+   "principal": "lab-casey@example.com",
+   "method": "SetIamPolicy",
+   "resource": "folders/lab-workloads",
+   "sourceIp": "203.0.113.60",
+   "note": "Grants roles/owner to the service account on the folder."
+  },
+  {
+   "time": "2026-11-28T15:11:00Z",
+   "logType": "DATA_ACCESS",
+   "principal": "lab-reader@lab-finance.iam.gserviceaccount.com",
+   "method": "storage.objects.get",
+   "resource": "lab-finance-bucket/lab-report.txt",
+   "sourceIp": "203.0.113.60",
+   "note": "Included so the lab can practice a data-access event. A real project must enable this log type."
+  }
+ ],
+ "signIns": [
+  {
+   "time": "2026-11-28T15:20:00Z",
+   "user": "lab-casey@example.com",
+   "src_ip": "203.0.113.60",
+   "action": "failure",
+   "cloud": "gcp"
+  },
+  {
+   "time": "2026-11-28T15:21:00Z",
+   "user": "lab-casey@example.com",
+   "src_ip": "203.0.113.60",
+   "action": "failure",
+   "cloud": "gcp"
+  },
+  {
+   "time": "2026-11-28T15:22:00Z",
+   "user": "lab-casey@example.com",
+   "src_ip": "203.0.113.60",
+   "action": "success",
+   "cloud": "gcp"
+  }
+ ]
+}

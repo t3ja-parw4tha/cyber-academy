@@ -21,6 +21,8 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await go('#/lesson/w02-d6/practice'); ok('w02-d6 practice has assessment', await page.locator('#quiz .qwrap').count() >= 5);
     await go('#/lesson/w03-d1/learn'); ok('w03-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
     await go('#/lesson/w03-d5/visualize'); ok('w03-d5 attack path renders', await page.locator('.chain .step').count() >= 3);
+    await go('#/lesson/w04-d1/learn'); ok('w04-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
+    await go('#/lesson/w04-d6/practice'); ok('w04-d6 practice has assessment', await page.locator('#quiz .qwrap').count() >= 5);
     await go('#/lesson/w07-b1/visualize'); await page.waitForTimeout(600); ok('DDoS canvas sim rendered', await page.locator('canvas.sim').count() === 1);
     await page.locator('[data-g=mode] .chip', { hasText: 'Volumetric' }).click(); await page.waitForTimeout(800); const over = await page.locator('.viz .detail').first().innerText(); 
     await page.locator('[data-g=mit] .chip', { hasText: 'Scrubbing' }).click(); await page.waitForTimeout(800); const after = await page.locator('.viz .detail').first().innerText();
@@ -40,6 +42,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await go('#/flashcards'); await page.locator('#addall').click(); await page.waitForTimeout(200); await page.locator('#flip').click(); await page.locator('[data-grade="2"]').click(); ok('flashcard review schedules card', (await page.evaluate(() => Object.values(CAStore.get().cards).filter(c => c.reps === 1).length)) === 1);
     // search
     await go('#/search/password%20spraying'); ok('search finds results', (await page.locator('main .lesson-row').count()) > 3);
+    await go('#/search/SetIamPolicy'); ok('search index includes week 4 GCP lesson', /GCP IAM/.test(await page.locator('#sresults').innerText()));
     // theme
     await go('#/settings'); await page.locator('[data-theme=dark]').click(); ok('dark mode applies', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
     // export / import

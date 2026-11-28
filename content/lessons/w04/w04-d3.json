@@ -1,0 +1,439 @@
+{
+ "schemaVersion": 1,
+ "id": "w04-d3",
+ "legacyId": 21,
+ "week": 4,
+ "day": 3,
+ "title": "Google SecOps Chronicle",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Google Security Operations, which includes Chronicle, normalizes security telemetry into the Unified Data Model. Detections can be written in YARA-L against those fields. This lesson maps five fields from the fictional audit event into a UDM-style table. It does not open a SecOps tenant or ship a detection rule.",
+ "prerequisites": [
+  "w04-d2 principal, method, and resource",
+  "The Week 3 idea of a common finding format"
+ ],
+ "objectives": [
+  "Define UDM as a common event representation",
+  "Map time, principal, target, IP, and event type from the sample",
+  "Say what YARA-L is for without claiming a working rule",
+  "Keep the original GCP field names next to the UDM names"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Google Security Operations</b> is Google's SIEM and SOAR family. Chronicle is the name you will still hear for the SIEM side. Telemetry from many products is parsed into the <b>Unified Data Model (UDM)</b> so a search can use the same field names.</p><p>UDM is a common event shape, the way ASFF is a common finding shape. It does not delete the original log. You keep the source field so you can show the raw method name later. This lab maps five ideas from the synthetic GCP event. It does not connect a feed.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>A small UDM-style row for the sample read uses: event time, principal user id (the service account email), target resource name (the bucket), source IP, and an event type you choose from the documented vocabulary only if you looked it up. If you are not sure of the enum, write the source method <code>storage.objects.get</code> in a source column and leave the UDM event type as \"see UDM list\" rather than inventing an enum.</p><p><b>YARA-L</b> is the detection language that matches UDM events, often with a time window and a count. The examples live in Google's YARA-L documentation. This course does not include a rule, because a wrong rule teaches the wrong syntax. Your job is the field map.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Normalization can hide a parser mistake. If the principal email lands in a target field, every detection that keys on principal is wrong. That is why the map has a source column. When you brief someone, show both.</p><p>SecOps tenants, ingestion, and YARA-L deployment are product work with contracts and cost. The public overview and the UDM field list are enough to finish the table. Describe the lab as a mapping exercise, not as Chronicle experience.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "UDM",
+   "definition": "Unified Data Model, a common representation for security events in Google SecOps."
+  },
+  {
+   "term": "Chronicle",
+   "definition": "The SIEM capability associated with Google Security Operations."
+  },
+  {
+   "term": "YARA-L",
+   "definition": "The detection language used to match UDM events."
+  },
+  {
+   "term": "Source field",
+   "definition": "The original vendor field you keep beside the normalized name."
+  },
+  {
+   "term": "Parser",
+   "definition": "The logic that copies a raw log into UDM fields."
+  }
+ ],
+ "useCases": [
+  "A detection engineer maps GCP method and principal into UDM and keeps the raw method name for evidence.",
+  "A reviewer rejects a detection draft that invents a UDM enum instead of checking the field list."
+ ],
+ "visuals": [
+  {
+   "component": "layers",
+   "title": "Raw log to detection",
+   "teaches": "Normalization sits between the source and the rule.",
+   "config": {
+    "layers": [
+     {
+      "label": "YARA-L",
+      "note": "Matches normalized fields. Not written in this lab."
+     },
+     {
+      "label": "UDM row",
+      "note": "Time, principal, target, IP, type."
+     },
+     {
+      "label": "GCP audit event",
+      "note": "methodName and principalEmail stay available."
+     }
+    ],
+    "topLabel": "Rule",
+    "bottomLabel": "Source"
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Five-field map",
+   "teaches": "Each UDM idea has a source field in the sample.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "t",
+      "label": "Time",
+      "x": 70,
+      "y": 70,
+      "detail": "Event timestamp."
+     },
+     {
+      "id": "p",
+      "label": "Principal",
+      "x": 220,
+      "y": 70,
+      "detail": "principal.user.userid from the email."
+     },
+     {
+      "id": "g",
+      "label": "Target",
+      "x": 380,
+      "y": 70,
+      "detail": "Resource name of the bucket."
+     },
+     {
+      "id": "i",
+      "label": "Source IP",
+      "x": 540,
+      "y": 70,
+      "detail": "Caller IP, documentation range."
+     },
+     {
+      "id": "e",
+      "label": "Raw method",
+      "x": 300,
+      "y": 160,
+      "detail": "storage.objects.get stays in the source column."
+     }
+    ],
+    "edges": [
+     {
+      "source": "t",
+      "target": "p"
+     },
+     {
+      "source": "p",
+      "target": "g",
+      "animate": true
+     },
+     {
+      "source": "g",
+      "target": "i"
+     },
+     {
+      "source": "g",
+      "target": "e"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Normalized and raw",
+   "teaches": "Keep the raw field next to the normalized name.",
+   "config": {
+    "columns": [
+     {
+      "title": "UDM column",
+      "points": [
+       "Same name across products",
+       "Good for a search",
+       "Can be parsed wrong"
+      ],
+      "example": "principal user id"
+     },
+     {
+      "title": "Source column",
+      "points": [
+       "Original field name",
+       "Proves the mapping",
+       "Product-specific"
+      ],
+      "example": "principalEmail"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Fields you must map",
+   "teaches": "Five required ideas for this lab. A zero means you have not filled that cell yet.",
+   "caption": "Teaching checklist, not a tenant statistic.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Time",
+     "Principal",
+     "Target",
+     "IP",
+     "Source method"
+    ],
+    "series": [
+     {
+      "name": "Required cells",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "VT4xpfPaD1w",
+   "role": "intro"
+  },
+  {
+   "ref": "2ZbkJlflt88",
+   "role": "deep"
+  },
+  {
+   "ref": "8vh-27XDvFg",
+   "role": "demo"
+  },
+  {
+   "ref": "HVMp-RCV-DE",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "gcp-secops",
+  "gcp-udm",
+  "gcp-udm-usage",
+  "gcp-yaral"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w04-d3",
+   "title": "Map five fields into a UDM-style table",
+   "environment": "A markdown table and gcp-week4.json. No SecOps tenant.",
+   "cost": "Free. Do not open a Google SecOps or Chronicle trial for this mapping.",
+   "steps": [
+    "Make columns: UDM idea, source field, value from the data-access event.",
+    "Fill time, principal, target resource, source IP, and raw method.",
+    "Open the UDM field list page and write the page title in your note. If you are not sure of an event-type enum, leave it blank and say so.",
+    "Do not write a YARA-L rule. Point at the examples page instead.",
+    "Add one sentence on how a parser could put the email in the wrong field.",
+    "Label the table synthetic."
+   ],
+   "expected": "Five filled rows for the service-account read, with source field names kept, and no invented YARA-L program.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "You want a single column and drop the raw method.",
+   "cause": "Then you cannot show how the map was built.",
+   "fix": "Keep the source column."
+  },
+  {
+   "problem": "The UDM event type enum is unfamiliar.",
+   "cause": "The vocabulary is large.",
+   "fix": "Leave it blank and cite the field list. Do not guess an enum."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is UDM?",
+   "a": "UDM is the Unified Data Model used by Google Security Operations. It is a common event representation so searches and detections can use shared field names across log sources. The original source fields should still be retained for evidence.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What is YARA-L for, in one sentence?",
+   "a": "YARA-L is the language used to write detections against UDM events, including conditions over a time window. This course points at Google's examples and does not treat a homemade rule as correct syntax.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why keep the GCP method name after you map the event?",
+   "a": "The normalized field can be wrong if the parser mis-assigns it. The raw method name is how you prove what the audit log actually said. A detection on the wrong principal field will miss or mis-fire.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "UDM",
+   "back": "Common event model in Google SecOps. Not a replacement for the raw log."
+  },
+  {
+   "front": "YARA-L",
+   "back": "Detection language for UDM events. Not authored in this lab."
+  },
+  {
+   "front": "Five map ideas",
+   "back": "Time, principal, target, source IP, raw method."
+  },
+  {
+   "front": "Chronicle",
+   "back": "SIEM side of Google Security Operations."
+  },
+  {
+   "front": "Parser risk",
+   "back": "A value copied into the wrong UDM field breaks later detections."
+  },
+  {
+   "front": "How to describe this lab",
+   "back": "A field-mapping exercise, not a SecOps tenant."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "The layer diagram puts YARA-L above UDM because it does what?",
+   "options": [
+    "Stores the raw bucket bytes",
+    "Matches normalized fields",
+    "Replaces Cloud Audit Logs",
+    "Grants roles/owner"
+   ],
+   "answer": 1,
+   "explain": "The rule runs on the normalized event. The audit log is still the source.",
+   "topic": "UDM",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "Which compare-card is the one you must not drop?",
+   "options": [
+    "The source column",
+    "A guessed event-type enum",
+    "A screenshot of a tenant you do not have",
+    "A second copy of roles/owner"
+   ],
+   "answer": 0,
+   "explain": "The source field proves the mapping.",
+   "topic": "UDM",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Normalization",
+   "q": "Order the mapping work.",
+   "items": [
+    "Read the raw audit event",
+    "Choose the UDM idea",
+    "Write the source field name beside it",
+    "Leave unknown enums blank"
+   ],
+   "explain": "Source evidence stays attached. Unknown vocabulary stays blank."
+  },
+  {
+   "type": "label",
+   "topic": "SecOps",
+   "q": "Label the map.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Audit event",
+      "x": 80,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 270,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 460,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "UDM row",
+    "c": "YARA-L"
+   },
+   "choices": [
+    "UDM row",
+    "YARA-L",
+    "Folder",
+    "Offense"
+   ],
+   "explain": "UDM is the normalized event. YARA-L is the detection language, not written here."
+  },
+  {
+   "type": "spotpath",
+   "topic": "UDM honesty",
+   "q": "Tap the step that invents product syntax.",
+   "steps": [
+    "Copy principalEmail",
+    "Copy methodName",
+    "Write a YARA-L rule from memory",
+    "Cite the examples page"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The lab stops at the field map and the official examples page."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 4 day 3: five-field UDM-style map with source columns kept."
+  }
+ ],
+ "completion": [
+  "Five fields mapped from the data-access event",
+  "No YARA-L program was submitted as if it were tested",
+  "Raw method name is still visible"
+ ],
+ "certObjectives": [
+  "Security operations normalization concepts",
+  "Google SecOps vocabulary"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

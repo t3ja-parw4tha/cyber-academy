@@ -1251,6 +1251,123 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-hierarchy",
+   "title": "Google Cloud resource hierarchy",
+   "url": "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-inherit",
+   "title": "IAM access control and inheritance",
+   "url": "https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-sa",
+   "title": "Service accounts overview",
+   "url": "https://docs.cloud.google.com/iam/docs/service-account-overview",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-audit",
+   "title": "Cloud Audit Logs overview",
+   "url": "https://docs.cloud.google.com/logging/docs/audit",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-audit-data",
+   "title": "Configure Data Access audit logs",
+   "url": "https://docs.cloud.google.com/logging/docs/audit/configure-data-access",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-audit-practices",
+   "title": "Audit log best practices",
+   "url": "https://docs.cloud.google.com/logging/docs/audit/best-practices",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-udm",
+   "title": "UDM field list",
+   "url": "https://docs.cloud.google.com/chronicle/docs/reference/udm-field-list",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-udm-usage",
+   "title": "UDM usage",
+   "url": "https://docs.cloud.google.com/chronicle/docs/unified-data-model/udm-usage",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "gcp-yaral",
+   "title": "YARA-L 2.0 examples",
+   "url": "https://docs.cloud.google.com/chronicle/docs/yara-l/yara-l-2-0-examples",
+   "provider": "Google Cloud Docs",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "elastic-stack",
+   "title": "The Elastic Stack",
+   "url": "https://www.elastic.co/docs/get-started/the-stack",
+   "provider": "Elastic",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "elastic-index",
+   "title": "Elasticsearch index fundamentals",
+   "url": "https://www.elastic.co/docs/manage-data/data-store/index-basics",
+   "provider": "Elastic",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "elastic-logstash",
+   "title": "Logstash reference",
+   "url": "https://www.elastic.co/docs/reference/logstash",
+   "provider": "Elastic",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "qradar-product",
+   "title": "IBM QRadar SIEM product page",
+   "url": "https://www.ibm.com/products/qradar-siem",
+   "provider": "IBM",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-11-28."
   }
  ]
 }

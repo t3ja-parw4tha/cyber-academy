@@ -1,0 +1,429 @@
+{
+ "schemaVersion": 1,
+ "id": "w04-d2",
+ "legacyId": 20,
+ "week": 4,
+ "day": 2,
+ "title": "GCP logging",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Cloud Audit Logs record who called a Google Cloud method. Admin Activity logs cover configuration changes and are on by default. Data Access logs cover reads and writes of user data and are usually off until you enable them. The lab reads one of each from a synthetic file and names the principal, method, and resource.",
+ "prerequisites": [
+  "w04-d1 principals and SetIamPolicy",
+  "Week 3 habit of separating a log from a guess"
+ ],
+ "objectives": [
+  "Distinguish admin activity from data access",
+  "Extract principal, method, and resource from a sample event",
+  "Explain why a missing data-access event is not proof nothing was read",
+  "Keep the benign admin event separate from the lead"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Cloud Audit Logs</b> are the Google Cloud record of API calls. Each event has a time, a <b>principal</b>, a <b>method</b> such as <code>SetIamPolicy</code> or <code>storage.objects.get</code>, and a <b>resource</b>.</p><p>Two kinds matter this week. <b>Admin Activity</b> is configuration: IAM changes, creating resources. It is on by default. <b>Data Access</b> is what was done to the data itself, such as reading an object. For many services it is off until you enable it, and it can cost more. If a read is absent, you may only conclude that you do not have a data-access record, not that the read never happened.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>The sample admin event is <code>lab-casey@example.com</code> calling <code>SetIamPolicy</code> on the folder. The sample data-access event is the service account calling <code>storage.objects.get</code> on <code>lab-finance-bucket</code> from <code>203.0.113.60</code>. A third event is <code>lab-ops@example.com</code> from <code>198.51.100.20</code> doing a routine admin call. That third row is the contrast. Do not merge it into the lead.</p><p>Fields in the file use short names that match the idea of <code>protoPayload.authenticationInfo.principalEmail</code>, <code>methodName</code>, and <code>resourceName</code>. The file is not an export from Cloud Logging. Addresses are documentation ranges. <code>example.com</code> is a reserved example domain.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Retention and sinks are how you keep logs. An admin who can delete the logging sink can damage the investigation. Note that as a control you would want, and do not build it here. Query cost and data-access volume are why teams enable data access on sensitive services first, not on every API.</p><p>Google's audit-log documentation separates Admin Activity, Data Access, and System Event. System Event is Google's own maintenance and is not in the sample. When you cite a page, the docs site may be <code>docs.cloud.google.com</code>. Read the page title before you quote a log type.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Admin Activity",
+   "definition": "Audit log of configuration changes. On by default."
+  },
+  {
+   "term": "Data Access",
+   "definition": "Audit log of data reads and writes. Often disabled until you turn it on."
+  },
+  {
+   "term": "Method",
+   "definition": "The API name, such as SetIamPolicy or storage.objects.get."
+  },
+  {
+   "term": "Principal email",
+   "definition": "The identity string on the audit event."
+  },
+  {
+   "term": "Absence of a data-access log",
+   "definition": "Not proof the read did not happen, if that log type was never enabled."
+  }
+ ],
+ "useCases": [
+  "An investigator uses Admin Activity to see who changed IAM, then checks whether Data Access was even on before concluding nobody read the bucket.",
+  "A platform owner enables data access only on the finance project and writes down the cost expectation."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "Two audit log types",
+   "teaches": "They answer different questions and are not enabled the same way.",
+   "config": {
+    "columns": [
+     {
+      "title": "Admin Activity",
+      "points": [
+       "Configuration changes",
+       "On by default",
+       "Example: SetIamPolicy"
+      ],
+      "example": "Who changed IAM?"
+     },
+     {
+      "title": "Data Access",
+      "points": [
+       "Reads and writes of data",
+       "Often off until enabled",
+       "Example: objects.get"
+      ],
+      "example": "Who read the object?"
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "Sample audit order",
+   "teaches": "Read admin and data access as different questions in one story.",
+   "caption": "Synthetic training scenario on example.com. Not a real Google Cloud organization.",
+   "config": {
+    "events": [
+     {
+      "t": "09:10",
+      "label": "Routine admin",
+      "detail": "lab-ops from 198.51.100.20. Keep this row separate.",
+      "severity": "info",
+      "tag": "benign"
+     },
+     {
+      "t": "15:02",
+      "label": "SetIamPolicy",
+      "detail": "lab-casey grants owner. Admin Activity.",
+      "severity": "high",
+      "tag": "admin"
+     },
+     {
+      "t": "15:11",
+      "label": "objects.get",
+      "detail": "Service account reads the bucket. Data Access.",
+      "severity": "high",
+      "tag": "data"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Log types in the file",
+   "teaches": "The file contains both types so you can practice the distinction.",
+   "caption": "Two admin events (ops and casey) and one data-access read. Illustrative of this file only.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Admin",
+     "Data access"
+    ],
+    "series": [
+     {
+      "name": "Sample events",
+      "values": [
+       2,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "From call to question",
+   "teaches": "The method tells you which question the event can answer.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "p",
+      "label": "Principal",
+      "x": 80,
+      "y": 110,
+      "detail": "Who called."
+     },
+     {
+      "id": "m",
+      "label": "Method",
+      "x": 250,
+      "y": 110,
+      "detail": "Which API."
+     },
+     {
+      "id": "r",
+      "label": "Resource",
+      "x": 430,
+      "y": 110,
+      "detail": "Which folder, project, or object."
+     },
+     {
+      "id": "q",
+      "label": "Question",
+      "x": 590,
+      "y": 110,
+      "detail": "Config change or data read."
+     }
+    ],
+    "edges": [
+     {
+      "source": "p",
+      "target": "m",
+      "animate": true
+     },
+     {
+      "source": "m",
+      "target": "r"
+     },
+     {
+      "source": "r",
+      "target": "q"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "SaLHDNqrZ80",
+   "role": "intro"
+  },
+  {
+   "ref": "dVBBKR3SgDQ",
+   "role": "deep"
+  },
+  {
+   "ref": "w0qveWm3VnE",
+   "role": "demo"
+  },
+  {
+   "ref": "li-google-cloud-security-for-beginners-tools-and-se",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "gcp-audit",
+  "gcp-audit-data",
+  "gcp-audit-practices"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w04-d2",
+   "title": "Read principal, method, and resource on two audit events",
+   "environment": "gcp-week4.json in a text editor. No Cloud Logging project.",
+   "cost": "Free. Do not enable data access or create a log sink in a real project for this lab.",
+   "steps": [
+    "List every event with columns: time, logType, principal, method, resource, source IP.",
+    "Circle the Admin Activity event whose method is SetIamPolicy. Record who called it.",
+    "Circle the Data Access event. Record the service account and the bucket.",
+    "Write why the lab-ops row is not part of the casey story.",
+    "Write one sentence: if the data-access row were missing in a real project, what you would check before saying the object was not read.",
+    "Do not add a service-account key to your notes."
+   ],
+   "expected": "A three-row table. casey and SetIamPolicy are admin. The service account and objects.get are data access. lab-ops stays separate.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Both events look like 'someone used the API'.",
+   "cause": "The method is the difference.",
+   "fix": "SetIamPolicy is a configuration change. storage.objects.get is a data read."
+  },
+  {
+   "problem": "You cannot find these events in a console.",
+   "cause": "There is no project.",
+   "fix": "Finish the table from the JSON."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why distinguish admin activity logs from data access logs?",
+   "a": "They answer different questions. Admin Activity shows configuration changes such as IAM edits and is on by default. Data Access shows reads and writes of user data and is often disabled until you enable it. A missing data-access event does not prove the read never happened.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Which three fields do you extract first from a GCP audit event?",
+   "a": "The principal, the method name, and the resource. Add the time and the source IP when they are present. Those fields tell you who called which API on what. The sample file uses those ideas without being a real Logging export.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What control would you want around the logs themselves?",
+   "a": "The principal under investigation should not be able to delete the sink or the retained copies. Admin Activity may show that deletion if it happens. This lab only notes the control. It does not create a sink.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Admin Activity",
+   "back": "Configuration changes. On by default. Example: SetIamPolicy."
+  },
+  {
+   "front": "Data Access",
+   "back": "Data reads and writes. Often off until enabled."
+  },
+  {
+   "front": "Missing data-access log",
+   "back": "Check whether the log was enabled before you claim no read occurred."
+  },
+  {
+   "front": "Three fields",
+   "back": "Principal, method, resource."
+  },
+  {
+   "front": "Sample data-access method",
+   "back": "storage.objects.get by the service account."
+  },
+  {
+   "front": "lab-ops row",
+   "back": "Separate benign-looking admin. Do not merge it into casey."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which compare-card is on by default in this lesson?",
+   "options": [
+    "Data Access",
+    "Admin Activity",
+    "A packet capture",
+    "A QRadar offense"
+   ],
+   "answer": 1,
+   "explain": "Admin Activity for configuration is on by default. Data Access often is not.",
+   "topic": "GCP logging",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows two admin events and one data-access event. Which method is the data-access one?",
+   "options": [
+    "SetIamPolicy",
+    "storage.objects.get",
+    "CreateBucket",
+    "AssumeRole"
+   ],
+   "answer": 1,
+   "explain": "objects.get is the read. SetIamPolicy is admin.",
+   "topic": "GCP logging",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Audit reading",
+   "q": "Order the reading steps.",
+   "items": [
+    "Note the log type",
+    "Read principal and method",
+    "Read the resource",
+    "Say what a missing data-access row would not prove"
+   ],
+   "explain": "Type first so you know which question the event can answer."
+  },
+  {
+   "type": "label",
+   "topic": "GCP logging",
+   "q": "Label the audit path.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Principal",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 440,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Method",
+    "c": "Resource"
+   },
+   "choices": [
+    "Method",
+    "Resource",
+    "Offense",
+    "Index"
+   ],
+   "explain": "Method is the API. Resource is the target."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Log limits",
+   "q": "Tap the claim a missing data-access log cannot support.",
+   "steps": [
+    "Admin Activity shows SetIamPolicy",
+    "Data Access was never enabled",
+    "Therefore nobody read the object",
+    "You still need to check enablement"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "No data-access record plus 'never enabled' does not prove there was no read."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 4 day 2: audit table with principal, method, resource, and log type."
+  }
+ ],
+ "completion": [
+  "Three events are classified",
+  "You can explain enablement of data access",
+  "No logging sink was created"
+ ],
+ "certObjectives": [
+  "Cloud audit log concepts",
+  "Security+ log sources"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

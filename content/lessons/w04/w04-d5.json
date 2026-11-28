@@ -1,0 +1,425 @@
+{
+ "schemaVersion": 1,
+ "id": "w04-d5",
+ "legacyId": 23,
+ "week": 4,
+ "day": 5,
+ "title": "QRadar",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 95
+ },
+ "summary": "IBM QRadar collects events and network flows and correlates them with rules. An offense is the correlated issue an analyst investigates, not a single raw event. The lab sketches a rule for repeated failures followed by a success. It does not require a QRadar console. IBM's product documentation site often blocks scripted clients; the product page used here returned HTTP 200.",
+ "prerequisites": [
+  "The failure-then-success pattern from the Elastic lesson",
+  "The idea that correlation is not the same thing as one log line"
+ ],
+ "objectives": [
+  "Define a QRadar offense",
+  "Separate events from flows at a high level",
+  "Sketch a rule for failures followed by success from one IP",
+  "Say what the sketch does not prove"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>QRadar</b> is IBM's SIEM. It takes in <b>events</b> (log records) and <b>flows</b> (network session summaries) and runs <b>rules</b>. When a rule matches, QRadar can open an <b>offense</b>. An offense is the correlated issue you investigate. It is not the same thing as one failed login line.</p><p>You will sketch a rule: several failures from one source IP, then a success from that IP, inside a short window. Use the synthetic sign-ins. Do not install QRadar and do not point it at a network you do not own.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>A useful sketch names the conditions, the window, and the offense title. Example in words: if <code>lab-casey@example.com</code> has two failures from <code>203.0.113.60</code> and then a success from that IP within 15 minutes, open an offense titled \"synthetic success after failures\". The sample times are 15:20, 15:21, and 15:22. They fit a 15-minute window. A single failure must not open the same offense.</p><p>IBM's docs host at <code>ibm.com/docs</code> returned HTTP 403 to this environment's scripted check. The public product page for QRadar SIEM returned 200. Cite the page you can actually open. Do not invent menu clicks.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Offenses group many events so the queue is not one row per log line. That grouping can also hide a second user if the rule keys only on IP. In the file, <code>lab-ops</code> does not use 203.0.113.60. If a future event did, a rule keyed only on IP would mix two people. Write the key as user and IP together.</p><p>Building a real offense requires a QRadar deployment, log sources, and tuning. None of that is this lab. Describe the result as a rule sketch on synthetic events.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Offense",
+   "definition": "A correlated security issue in QRadar for an analyst to investigate."
+  },
+  {
+   "term": "Event",
+   "definition": "A log record ingested by QRadar."
+  },
+  {
+   "term": "Flow",
+   "definition": "A summary of network traffic, not the same thing as a log line."
+  },
+  {
+   "term": "Rule",
+   "definition": "The logic that decides when events become an offense."
+  },
+  {
+   "term": "Rule key",
+   "definition": "The fields that decide which events belong to the same offense, such as user and IP together."
+  }
+ ],
+ "useCases": [
+  "A SOC lead asks why five failed logins became one offense instead of five tickets.",
+  "A tuner adds the username to the rule key so two people behind one address are not one offense."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "Event and offense",
+   "teaches": "Correlation is the difference.",
+   "config": {
+    "columns": [
+     {
+      "title": "Event",
+      "points": [
+       "One log line",
+       "May be noise",
+       "Example: one failure"
+      ],
+      "example": "15:20 failure"
+     },
+     {
+      "title": "Offense",
+      "points": [
+       "Rule matched",
+       "Grouped for a person",
+       "Example: failures then success"
+      ],
+      "example": "One offense for casey"
+     }
+    ]
+   }
+  },
+  {
+   "component": "sequence",
+   "title": "How the sketch fires",
+   "teaches": "The success is the step that opens the offense in this design. Two failures alone do not.",
+   "caption": "Press Next. Illustrative only.",
+   "config": {
+    "actors": [
+     "Log",
+     "Rule",
+     "Offense"
+    ],
+    "steps": [
+     {
+      "from": "Log",
+      "to": "Rule",
+      "label": "failure",
+      "note": "First failure from 203.0.113.60."
+     },
+     {
+      "from": "Log",
+      "to": "Rule",
+      "label": "failure",
+      "note": "Second failure, same user and IP."
+     },
+     {
+      "from": "Log",
+      "to": "Rule",
+      "label": "success",
+      "note": "Success inside the window."
+     },
+     {
+      "from": "Rule",
+      "to": "Offense",
+      "label": "open",
+      "note": "One offense, not three tickets."
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "What should open an offense",
+   "teaches": "A single failure is below the sketch's bar.",
+   "caption": "Illustrative of the rule design, not a QRadar console.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "One failure",
+     "Two failures then success"
+    ],
+    "series": [
+     {
+      "name": "Offenses in the sketch",
+      "values": [
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "attackpath",
+   "title": "Where the rule can be too wide",
+   "teaches": "Keying only on IP can mix people. Require user and IP.",
+   "caption": "Toggle a control. Green breaks the step. Amber is detect-only.",
+   "config": {
+    "steps": [
+     {
+      "id": "fail",
+      "label": "Failures",
+      "tactic": "Credential access"
+     },
+     {
+      "id": "ok",
+      "label": "Success",
+      "tactic": "Initial access"
+     },
+     {
+      "id": "mix",
+      "label": "Second user same IP",
+      "tactic": "Impact"
+     }
+    ],
+    "controls": [
+     {
+      "id": "both",
+      "label": "Key user and IP",
+      "breaks": [
+       "mix"
+      ],
+      "note": "A different user on that IP does not join this offense."
+     },
+     {
+      "id": "iponly",
+      "label": "Key IP only",
+      "breaks": [
+       "mix"
+      ],
+      "detectOnly": true,
+      "note": "You might notice the mix later. The offense already combined them."
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "SZFlUDJR5Rc",
+   "role": "intro"
+  },
+  {
+   "ref": "CFKJoSv93wU",
+   "role": "deep"
+  },
+  {
+   "ref": "0R5Rj9CIowQ",
+   "role": "demo"
+  },
+  {
+   "ref": "zWWkRGtgEbs",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "qradar-product",
+  "elastic-stack"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w04-d5",
+   "title": "Sketch a failures-then-success offense rule",
+   "environment": "A note plus the sign-ins in gcp-week4.json. No QRadar install.",
+   "cost": "Free. Do not deploy QRadar or send logs to an IBM cloud for this sketch.",
+   "steps": [
+    "Write the rule in sentences: count of failures, the success, the window, and the key fields.",
+    "Apply it to <code>lab-casey@example.com</code> and <code>203.0.113.60</code>. Say whether an offense opens.",
+    "Apply it to a single failure by another user if one exists, or state that a single failure must not open it.",
+    "Name the offense in words. Mark it synthetic.",
+    "Say why the key includes the user and not only the IP.",
+    "Cite the IBM page you actually opened. If the docs host returns 403, use the product page that returned 200 and say so."
+   ],
+   "expected": "One sketched offense for casey after two failures and a success inside 15 minutes. A lone failure does not open it. The key is user plus IP.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Three sign-in lines became three offenses in your sketch.",
+   "cause": "The rule never grouped them.",
+   "fix": "Group by user and IP inside the time window, and open one offense when the success arrives."
+  },
+  {
+   "problem": "ibm.com/docs returns 403 in a script.",
+   "cause": "The site blocks some clients.",
+   "fix": "Use the QRadar SIEM product page that returned HTTP 200, and do not invent console steps."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is an offense in QRadar?",
+   "a": "An offense is a correlated security issue that a rule opens for investigation. It groups related events and flows. It is not a single raw log line, and it is not automatically proof of compromise.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Why key a success-after-failure rule on user and IP together?",
+   "a": "The pattern is about one identity from one source. Keying only on IP can merge two people who share an address. Keying only on user can merge that user's activity from a known office and an unknown address into one story you did not intend.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does this sketch not prove?",
+   "a": "It does not prove a QRadar rule would compile, that the console menus match a video, or that the password was stolen. It proves you can state the correlation, the window, and the key on synthetic events.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Offense",
+   "back": "A correlated issue an analyst works. Not one raw event."
+  },
+  {
+   "front": "Event vs flow",
+   "back": "A log record versus a network session summary."
+  },
+  {
+   "front": "Rule",
+   "back": "The logic that opens an offense."
+  },
+  {
+   "front": "Sketch threshold",
+   "back": "Two failures then a success. One failure is not enough."
+  },
+  {
+   "front": "Rule key",
+   "back": "User and source IP together in this lab."
+  },
+  {
+   "front": "IBM docs 403",
+   "back": "Cite the product page that returned 200. Do not invent clicks."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which compare-card is the analyst's work item?",
+   "options": [
+    "One failure event",
+    "The offense",
+    "A Kibana index",
+    "A GCP folder"
+   ],
+   "answer": 1,
+   "explain": "The offense is the correlated item. One event is only an input.",
+   "topic": "QRadar",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart says one failure opens how many offenses in this sketch?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "The sketch waits for two failures and a success.",
+   "topic": "QRadar",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "QRadar",
+   "q": "Order the correlation.",
+   "items": [
+    "Ingest the sign-in events",
+    "Count failures for the same user and IP",
+    "See a success inside the window",
+    "Open one offense"
+   ],
+   "explain": "Group first. One offense, not one ticket per line."
+  },
+  {
+   "type": "label",
+   "topic": "QRadar",
+   "q": "Label the correlation path.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Log",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Rule",
+    "c": "Offense"
+   },
+   "choices": [
+    "Rule",
+    "Offense",
+    "Index",
+    "Folder"
+   ],
+   "explain": "The rule matches. The offense is what the analyst opens."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Rule keys",
+   "q": "Tap the key that can mix two people.",
+   "steps": [
+    "User and IP together",
+    "IP only",
+    "A 15 minute window",
+    "A synthetic title"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "IP alone merges everyone behind that address."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 4 day 5: QRadar-style rule sketch for success after failures, keyed by user and IP."
+  }
+ ],
+ "completion": [
+  "Offense is defined in your own words",
+  "The sketch fires once for casey",
+  "No QRadar system was installed"
+ ],
+ "certObjectives": [
+  "SIEM correlation concepts",
+  "QRadar offense vocabulary"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

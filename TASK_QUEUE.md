@@ -6,21 +6,13 @@ Status values: `done`, `next`, `queued`, `blocked`, `superseded`.
 
 ## Open
 
-### T104-lessons-w04 — next
+### T402-p2-guide — next
 
-- **Scope:** Week 4 GCP and SIEM (`w04-d1`..`w04-d6`), review `w04-r`, Week 4 labs, visuals, verified links. Same shape as Week 2.
-- **Inputs:** Week 4 outlines in `content/curriculum.json`, Week 2 or Week 3 lesson files, `lab-w04-*`.
-- **Acceptance:** Same bar as T103.
-- **Depends on:** T103.
-- **Status:** next
-
-### T402-p2-guide — queued
-
-- **Scope:** Full Project 2 guide (multi-cloud monitoring) at the same depth as Project 1: architecture, setup, milestones, steps, tests, troubleshooting, interview prompts, cost warning.
+- **Scope:** Full Project 2 guide (multi-cloud monitoring) at the same depth as Project 1: architecture, setup, milestones, steps, tests, troubleshooting, interview prompts, cost warning. Week 3 and Week 4 milestones are already on the outline. Do not replace them.
 - **Inputs:** `projects/projects.json` `p1` as the pattern, `p2` outline, completed Week 3 and Week 4 lessons.
 - **Acceptance:** Validator passes. Cloud steps prefer sample logs. Any real cloud use carries a budget warning and cleanup.
 - **Depends on:** T103, T104.
-- **Status:** queued
+- **Status:** next
 
 ### T105-lessons-w05 — queued
 
@@ -161,3 +153,4 @@ These archive tasks are covered by the week items above. Their YAML files stay i
 | T102-lessons-w02 | `w02-d1`..`w02-d6` and `w02-r` | done |
 | T401-p1-week2 | Project 1 Week 2 milestones, Week 2 labs, `endpoint-week2.csv` | done |
 | T103-lessons-w03 | `w03-d1`..`w03-d6`, `w03-r`, Week 3 labs, `aws-week3.json`, Project 2 Week 3 milestones only | done |
+| T104-lessons-w04 | `w04-d1`..`w04-d6`, `w04-r`, Week 4 labs, `gcp-week4.json`, Project 2 Week 4 milestones only | done |

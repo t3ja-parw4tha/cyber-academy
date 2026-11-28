@@ -1,0 +1,434 @@
+{
+ "schemaVersion": 1,
+ "id": "w04-d6",
+ "legacyId": 24,
+ "week": 4,
+ "day": 6,
+ "title": "Multi-cloud milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "A common schema lets you investigate AWS and GCP events together without erasing the original fields. This milestone maps CloudTrail and Cloud Audit Log ideas side by side, writes two detections in words, and keeps the source field names. It uses aws-week3.json and gcp-week4.json. It does not call AWS or Google Cloud.",
+ "prerequisites": [
+  "Week 3 CloudTrail table",
+  "w04-d2 audit fields and w04-d3 source columns"
+ ],
+ "objectives": [
+  "Map actor, action, time, and source IP across AWS and GCP",
+  "Explain why source fields stay in the record",
+  "Describe two detections that work on both samples",
+  "Package the notes as a synthetic multi-cloud report"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>AWS calls an API an <code>eventName</code> and a person a <code>userIdentity</code>. GCP calls an API a <code>methodName</code> and a person a principal email. A <b>common schema</b> gives both a column called actor and a column called action. You still keep the original names, or you cannot show the evidence later.</p><p>This milestone is the Project 2 comparison for the AWS week and the GCP week. The full Project 2 guide, with setup steps for real clouds, is still later. Today you only finish the mapping and two written detections.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Detection one, in words: an identity changes its own privileges. AWS sample: <code>AttachUserPolicy</code> to AdministratorAccess by lab-alice. GCP sample: <code>SetIamPolicy</code> granting owner, called by lab-casey. Detection two: failures then a success from the same actor and IP. The GCP sign-ins have that pattern. The AWS file has a failed ConsoleLogin then a success for lab-alice. Write both detections so a reader sees the common idea and the source event name.</p><p>Do not drop <code>eventName</code> or <code>methodName</code> after you copy them into <code>action</code>. The milestone fails if the report has only the common columns.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>A common schema can imply the events are the same kind of evidence. They are not. CloudTrail data events and GCP data-access logs have different enablement. A gap on one side is a collection gap, not a clean bill of health. Say that next to detection two.</p><p>The report's first line is the same rule as Week 3: synthetic, no cloud console was used. Do not paste employer project ids. <code>example.com</code> and the documentation account id stay labeled. Week 5 is a different project. Do not start it here.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Common schema",
+   "definition": "Shared column names so two products can be searched together."
+  },
+  {
+   "term": "Source field",
+   "definition": "The original product field, kept beside the shared name."
+  },
+  {
+   "term": "Collection gap",
+   "definition": "A log type that was not enabled, so absence is not innocence."
+  },
+  {
+   "term": "Cross-cloud detection",
+   "definition": "The same idea expressed against each product's events, with source names retained."
+  }
+ ],
+ "useCases": [
+  "A reviewer sees privilege changes in AWS and GCP in one table and can still name the original API.",
+  "An interview answer explains success-after-failure without pretending both clouds were production tenants."
+ ],
+ "visuals": [
+  {
+   "component": "pipeline",
+   "title": "Milestone package",
+   "teaches": "The package fails if source field names were discarded or a console was claimed.",
+   "config": {
+    "stages": [
+     {
+      "label": "Both JSON files",
+      "tools": "aws-week3 and gcp-week4"
+     },
+     {
+      "label": "Field map",
+      "tools": "actor, action, time, IP",
+      "gate": true,
+      "catches": true,
+      "failNote": "Dropping eventName or methodName fails the gate."
+     },
+     {
+      "label": "Two detections",
+      "tools": "privilege change; failures then success"
+     },
+     {
+      "label": "Report",
+      "tools": "synthetic label",
+      "gate": true,
+      "catches": true,
+      "failNote": "Claiming a live AWS or GCP console fails the gate."
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Same idea, two names",
+   "teaches": "Keep both columns.",
+   "config": {
+    "columns": [
+     {
+      "title": "AWS",
+      "points": [
+       "eventName",
+       "userIdentity",
+       "sourceIPAddress"
+      ],
+      "example": "AttachUserPolicy"
+     },
+     {
+      "title": "GCP",
+      "points": [
+       "methodName",
+       "principalEmail",
+       "source IP on the event"
+      ],
+      "example": "SetIamPolicy"
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Two detections",
+   "teaches": "Each detection has one AWS example and one GCP example.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "p",
+      "label": "Privilege",
+      "x": 140,
+      "y": 70,
+      "detail": "Admin or owner grant."
+     },
+     {
+      "id": "a",
+      "label": "AWS grant",
+      "x": 80,
+      "y": 160,
+      "detail": "AttachUserPolicy in the Week 3 file."
+     },
+     {
+      "id": "g",
+      "label": "GCP grant",
+      "x": 250,
+      "y": 160,
+      "detail": "SetIamPolicy in the Week 4 file."
+     },
+     {
+      "id": "s",
+      "label": "Then success",
+      "x": 460,
+      "y": 70,
+      "detail": "Failures followed by success."
+     },
+     {
+      "id": "b",
+      "label": "Both clouds",
+      "x": 460,
+      "y": 160,
+      "detail": "alice in AWS, casey sign-ins in GCP."
+     }
+    ],
+    "edges": [
+     {
+      "source": "p",
+      "target": "a"
+     },
+     {
+      "source": "p",
+      "target": "g",
+      "animate": true
+     },
+     {
+      "source": "s",
+      "target": "b"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Detections, not products",
+   "teaches": "Two ideas. Each idea should cite both clouds or say which file lacks the pattern.",
+   "caption": "A count of write-ups, not of events.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Privilege change",
+     "Fail then success"
+    ],
+    "series": [
+     {
+      "name": "Written detections",
+      "values": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "xQClVtAECdg",
+   "role": "intro"
+  },
+  {
+   "ref": "cOeZaJt_k-w",
+   "role": "deep"
+  },
+  {
+   "ref": "SaLHDNqrZ80",
+   "role": "demo"
+  },
+  {
+   "ref": "li-google-cloud-security-for-beginners-tools-and-se",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "aws-cloudtrail",
+  "gcp-audit",
+  "gcp-udm",
+  "elastic-index"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w04-d6",
+   "title": "Map AWS and GCP events and write two detections",
+   "environment": "A markdown note. Both synthetic JSON files. No cloud APIs.",
+   "cost": "Free. Do not create AWS or Google Cloud resources. If you already have an account, do not upload these files into it.",
+   "steps": [
+    "Build a four-column map: common name, AWS field, GCP field, example value from each file.",
+    "Rows: time, actor, action, source IP. Add a fifth row called source action name that repeats eventName and methodName.",
+    "Detection A: privilege change. Cite AttachUserPolicy and SetIamPolicy.",
+    "Detection B: failures then success. Cite the AWS console pair and the GCP sign-in trio.",
+    "First line of the note: synthetic, no console was used.",
+    "Add one sentence on a collection gap: data events or data-access logs may be off."
+   ],
+   "expected": "A map that still shows eventName and methodName, plus two written detections that each name the source events. No live account ids from an employer.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json",
+    "labs/datasets/aws-week3.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The map has only the common columns.",
+   "cause": "The source names were treated as clutter.",
+   "fix": "Add them back. The milestone requires them."
+  },
+  {
+   "problem": "Detection B ignores the AWS file.",
+   "cause": "The console failure and success are in aws-week3.json.",
+   "fix": "Cite both files or explicitly say which pattern is missing. Do not skip the AWS pair."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why retain source fields when you normalize cloud logs?",
+   "a": "Source fields preserve the original evidence and the provider-specific context. A shared column can be parsed wrong. eventName and methodName are how you show what the product actually recorded. Dropping them makes the common schema unverifiable.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Give one detection that applies to both sample files.",
+   "a": "A privilege-change detection: AWS AttachUserPolicy to an administrator policy, and GCP SetIamPolicy granting owner. The idea is the same. The API names stay in the write-up. A second detection is failures followed by a success for the same actor and IP.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What collection gap should you mention before you trust a quiet cloud?",
+   "a": "CloudTrail data events and GCP data-access logs are not always on. A report with only management or admin events cannot prove that object reads did not happen. Say what was enabled. These labs state the gap instead of enabling anything.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Why keep source fields",
+   "back": "So the common schema can be checked against the original API name."
+  },
+  {
+   "front": "AWS action field",
+   "back": "eventName, for example AttachUserPolicy or ConsoleLogin."
+  },
+  {
+   "front": "GCP action field",
+   "back": "methodName, for example SetIamPolicy or storage.objects.get."
+  },
+  {
+   "front": "Detection A",
+   "back": "Privilege change, cited in both samples."
+  },
+  {
+   "front": "Detection B",
+   "back": "Failures then success for the same actor and IP."
+  },
+  {
+   "front": "Collection gap",
+   "back": "Data events or data-access logs may be disabled, so silence is not proof."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "The pipeline gate fails a map that does what?",
+   "options": [
+    "Keeps eventName",
+    "Drops methodName after copying it to a common column",
+    "Cites both JSON files",
+    "Labels the work synthetic"
+   ],
+   "answer": 1,
+   "explain": "Source names are required. The common column is not a replacement.",
+   "topic": "Multi-cloud",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "Which pair is detection A?",
+   "options": [
+    "GetObject and objects.get only",
+    "AttachUserPolicy and SetIamPolicy",
+    "A QRadar flow and a Kibana lens",
+    "Two benign lab-ops events"
+   ],
+   "answer": 1,
+   "explain": "Those are the privilege-changing API names in the two files.",
+   "topic": "Multi-cloud",
+   "visualRef": 1
+  },
+  {
+   "type": "order",
+   "topic": "Normalization",
+   "q": "Order the milestone.",
+   "items": [
+    "Read both synthetic files",
+    "Map actor, action, time, and IP",
+    "Keep the source API names",
+    "Write two detections and the collection gap"
+   ],
+   "explain": "Map first, retain source names, then the detections."
+  },
+  {
+   "type": "label",
+   "topic": "Multi-cloud",
+   "q": "Label the two products on the compare idea.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Common actor",
+      "x": 80,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 280,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 470,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "a",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "eventName",
+    "c": "methodName"
+   },
+   "choices": [
+    "eventName",
+    "methodName",
+    "Offense",
+    "Folder"
+   ],
+   "explain": "eventName is the AWS API name. methodName is the GCP method."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Scope",
+   "q": "Tap the step that is out of scope for this week.",
+   "steps": [
+    "Map the two JSON files",
+    "Write the two detections",
+    "Build the full GCP production tenant",
+    "State the collection gap"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The milestone is a mapping and a report. It does not create a tenant."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 4 day 6: AWS and GCP field map with source names kept, plus two written detections."
+  }
+ ],
+ "completion": [
+  "Map includes source API names",
+  "Both detections cite the sample events",
+  "The report says no console was used"
+ ],
+ "certObjectives": [
+  "Multi-cloud logging concepts",
+  "Detection documentation"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

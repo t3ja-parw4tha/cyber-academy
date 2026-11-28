@@ -180,7 +180,7 @@
    ],
    "status": "outline",
    "objective": "AWS and GCP security monitoring exercises covering IAM, security logs, threat detection and misconfiguration assessment.",
-   "deliverables": "Sample CloudTrail and GCP audit logs; IAM map; normalized schema; finding triage. Week 3 adds labs/datasets/aws-week3.json and the six milestones above. The full guide, including GCP, is not written yet.",
+   "deliverables": "Sample CloudTrail and GCP audit logs; IAM map; normalized schema; finding triage. Week 3 adds labs/datasets/aws-week3.json and the six milestones above. The full guide, including GCP, is not written yet. Week 4 adds labs/datasets/gcp-week4.json and six GCP milestones. The full project guide is still not written.",
    "success": "Two provider-specific investigations and a comparison table.",
    "costWarning": "Creating real AWS/GCP resources can incur charges. Prefer sample logs; if you use free tiers, set budget alerts first and delete resources after each lab.",
    "milestones": [
@@ -213,6 +213,36 @@
      "week": 3,
      "day": 6,
      "text": "One-page synthetic investigation. Proven versus unproven. No console claim."
+    },
+    {
+     "week": 4,
+     "day": 1,
+     "text": "Hierarchy drawing: organization, folder, project, and the inherited owner grant."
+    },
+    {
+     "week": 4,
+     "day": 2,
+     "text": "Audit table with log type, principal, method, and resource. lab-ops kept separate."
+    },
+    {
+     "week": 4,
+     "day": 3,
+     "text": "Five-field UDM-style map with source column. No untested YARA-L rule."
+    },
+    {
+     "week": 4,
+     "day": 4,
+     "text": "Auth field mapping and the failure count for casey from 203.0.113.60."
+    },
+    {
+     "week": 4,
+     "day": 5,
+     "text": "QRadar-style offense sketch keyed by user and IP."
+    },
+    {
+     "week": 4,
+     "day": 6,
+     "text": "AWS and GCP field map retaining eventName and methodName, plus two written detections."
     }
    ]
   },

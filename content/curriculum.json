@@ -593,8 +593,8 @@
      "legacyId": 19,
      "day": 1,
      "title": "GCP IAM",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w04/w04-d1.json",
      "outline": {
       "concept": "GCP binds principals to roles on resources; permissions are inherited through hierarchy.",
       "lab": "Draw organization, folder and project inheritance with two example roles.",
@@ -623,8 +623,8 @@
      "legacyId": 20,
      "day": 2,
      "title": "GCP logging",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w04/w04-d2.json",
      "outline": {
       "concept": "Audit logs record administrative and supported data access activity.",
       "lab": "Read a sample audit event and identify principal, method and resource.",
@@ -653,8 +653,8 @@
      "legacyId": 21,
      "day": 3,
      "title": "Google SecOps Chronicle",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w04/w04-d3.json",
      "outline": {
       "concept": "Google SecOps uses normalized UDM events and YARA-L detections.",
       "lab": "Map five fields from a fictional log into a UDM-style table.",
@@ -683,8 +683,8 @@
      "legacyId": 22,
      "day": 4,
      "title": "Elastic ELK",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w04/w04-d4.json",
      "outline": {
       "concept": "Elasticsearch indexes documents; Logstash processes data; Kibana explores and visualizes it.",
       "lab": "Design a mapping for authentication JSON and a query for failures.",
@@ -713,8 +713,8 @@
      "legacyId": 23,
      "day": 5,
      "title": "QRadar",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w04/w04-d5.json",
      "outline": {
       "concept": "QRadar correlates events and flows into offenses using rules.",
       "lab": "Sketch a rule for repeated failures followed by success.",
@@ -743,8 +743,8 @@
      "legacyId": 24,
      "day": 6,
      "title": "Multi-cloud milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w04/w04-d6.json",
      "outline": {
       "concept": "A common schema enables cross-cloud investigation without erasing source context.",
       "lab": "Create AWS/GCP event mapping and two sample detections.",
@@ -772,7 +772,7 @@
    "review": {
     "id": "w04-r",
     "title": "Week 4 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2606,6 +2606,36 @@
     "Why normalize a GuardDuty finding and a failed control into one table?",
     "What is an attack path in the lab story?",
     "What must you not claim about AWS console experience?"
+   ]
+  },
+  "w04-r": {
+   "id": "w4d7",
+   "week": 4,
+   "day": 7,
+   "title": "Week 4 review and assessment",
+   "review": true,
+   "summary": "Retake the GCP and SIEM flashcards, finish the Week 4 assessment, and check the multi-cloud map against both synthetic files. The full Project 2 guide is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 4 flashcards",
+    "Score at least 80% on the Week 4 assessment",
+    "Redraw organization, folder, and project and mark the inherited owner grant",
+    "Classify the three audit events as admin or data access",
+    "Show the five-field map with source columns",
+    "Confirm detection A cites both AttachUserPolicy and SetIamPolicy",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "What is a GCP service account, and how is it different from lab-casey?",
+    "Why are admin activity and data access logs not interchangeable?",
+    "What is UDM, and why keep the raw method name?",
+    "What is an Elasticsearch index?",
+    "What is a QRadar offense?",
+    "Why retain source fields in a multi-cloud schema?"
    ]
   }
  }

@@ -34,6 +34,16 @@ The single "Week 2 day 6, content pending" milestone was replaced by six Week 2 
 
 Learners use https://cyber-academy-4t1.pages.dev/, a Cloudflare Pages `pages.dev` hostname that deploys from `main`. That URL returned HTTP 200 and the app title on 2026-11-28. The GitHub Pages custom domain and DNS were not changed. The old `github.io` redirect can stay. It is not the learner URL.
 
+## Week 4 project is still Project 2
+
+Week 4's curriculum project is `p2`, the same track as Week 3. Week 4 milestones were appended. Week 3 milestones were left in place. The full guide was not written, because that task also asks for architecture, setup, and tests at the depth of Project 1.
+
+No "visual design standards" section was in this file on `main` at `41c9d27`. Week 4 therefore uses the existing visual component configs only. `visuals.js` and CSS were not modified.
+
+Search performance landed in `b933087` while this branch was open. The index is built from each loaded lesson's summary, sections, terms, flashcards, and interview questions. Week 4 JSON is picked up with no `app.js` edit. The service worker version is `ca-2026-11-28-5` because `main` had already used `ca-2026-11-28-4`. Precache includes every path from both sides.
+
+IBM's QRadar documentation URL returns HTTP 403 to the link checker. The lessons cite `https://www.ibm.com/products/qradar-siem`, which returned 200, and they do not invent console steps.
+
 ## Week 3 project is Project 2
 
 `content/curriculum.json` sets week 3 `project` to `p2`, not `p1`. Project 1 was left as it was after Week 2. Week 3 milestones were added to the Project 2 outline only. The full Project 2 guide, including GCP, stays a later task (T402) because it also depends on Week 4.

@@ -1,0 +1,421 @@
+{
+ "schemaVersion": 1,
+ "id": "w04-d4",
+ "legacyId": 22,
+ "week": 4,
+ "day": 4,
+ "title": "Elastic ELK",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "The Elastic Stack stores documents in an Elasticsearch index, ingests them with Logstash or an agent, and searches them in Kibana. An index is a logical collection of documents, not a single file. The lab designs a mapping for the synthetic authentication events and a query that returns failures. It does not require a running cluster.",
+ "prerequisites": [
+  "Comfort with JSON fields",
+  "The idea of a search that filters before it counts"
+ ],
+ "objectives": [
+  "Name the roles of Elasticsearch, Logstash, and Kibana",
+  "Define an Elasticsearch index",
+  "Design fields for user, source IP, action, and time",
+  "Write a failure query against that design"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>The <b>Elastic Stack</b> is often still called ELK. <b>Elasticsearch</b> stores and searches JSON documents. <b>Logstash</b>, or an agent such as Elastic Agent, collects and parses logs. <b>Kibana</b> is where you explore and chart the results.</p><p>An <b>index</b> is a logical collection of documents, like a named drawer. It is not one giant text file. Documents in an index should share a mapping so <code>user</code> and <code>src_ip</code> mean the same thing on every row. This lab designs that mapping on paper using the synthetic events. You do not have to install Elasticsearch.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>A small auth mapping for this course: <code>@timestamp</code>, <code>user</code>, <code>src_ip</code>, <code>action</code> with values <code>success</code> or <code>failure</code>, and <code>cloud</code> with values <code>gcp</code> or <code>aws</code>. A failure query is a filter on <code>action:failure</code>, then a count by <code>user</code> and <code>src_ip</code>. Exact query syntax depends on Query DSL or ES|QL. Write the filter in words if you are not on a cluster, and label it as a design.</p><p>The sample file includes two failed sign-ins for <code>lab-casey@example.com</code> from <code>203.0.113.60</code> and one success. That is enough to practice the query. It is not a production index.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Mappings and ingest pipelines are where field types go wrong. An IP stored as text will not behave like an IP in every aggregation. A timestamp parsed in the wrong zone shifts the whole investigation. If you later run Elastic locally, use the official stack docs, keep the data synthetic, and do not point Filebeat at an employer laptop for this course.</p><p>Elastic Security builds detections on these documents. The end-to-end incident-response video from Elastic is the product tour. Your deliverable is still the mapping and the failure filter, not a cluster screenshot.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Elasticsearch index",
+   "definition": "A logical collection of indexed documents."
+  },
+  {
+   "term": "Logstash",
+   "definition": "A pipeline that ingests and transforms events. Agents can do this job too."
+  },
+  {
+   "term": "Kibana",
+   "definition": "The UI for search and visualization."
+  },
+  {
+   "term": "Mapping",
+   "definition": "The field names and types for documents in an index."
+  },
+  {
+   "term": "Filter",
+   "definition": "The part of a query that keeps only matching documents, such as failures."
+  }
+ ],
+ "useCases": [
+  "A lab index of synthetic sign-ins lets you chart failures by user without a cloud bill.",
+  "A mapping review catches a timestamp stored as a plain string before anyone trusts a timeline."
+ ],
+ "visuals": [
+  {
+   "component": "layers",
+   "title": "ELK from storage up",
+   "teaches": "Search sits on an index. The index sits on parsed documents.",
+   "config": {
+    "layers": [
+     {
+      "label": "Kibana",
+      "note": "Charts and the failure query."
+     },
+     {
+      "label": "Index",
+      "note": "Named collection of auth documents."
+     },
+     {
+      "label": "Ingest",
+      "note": "Logstash or an agent parses JSON."
+     },
+     {
+      "label": "Raw event",
+      "note": "The synthetic sign-in row."
+     }
+    ],
+    "topLabel": "What you see",
+    "bottomLabel": "What arrived"
+   }
+  },
+  {
+   "component": "flow",
+   "title": "One document's fields",
+   "teaches": "These four fields are enough for the failure query.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "u",
+      "label": "user",
+      "x": 80,
+      "y": 110,
+      "detail": "Principal email or name."
+     },
+     {
+      "id": "i",
+      "label": "src_ip",
+      "x": 230,
+      "y": 110,
+      "detail": "Documentation-range address."
+     },
+     {
+      "id": "a",
+      "label": "action",
+      "x": 390,
+      "y": 110,
+      "detail": "success or failure."
+     },
+     {
+      "id": "c",
+      "label": "cloud",
+      "x": 540,
+      "y": 110,
+      "detail": "gcp or aws, so the source is not lost."
+     }
+    ],
+    "edges": [
+     {
+      "source": "u",
+      "target": "i"
+     },
+     {
+      "source": "i",
+      "target": "a",
+      "animate": true
+     },
+     {
+      "source": "a",
+      "target": "c"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Sample sign-in results",
+   "teaches": "Failures and the later success are both required in the test.",
+   "caption": "Counts from gcp-week4.json sign-ins for that user and IP. Not a cluster metric.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "failure",
+     "success"
+    ],
+    "series": [
+     {
+      "name": "casey from 203.0.113.60",
+      "values": [
+       2,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Index and a file",
+   "teaches": "Do not describe an index as a single text file.",
+   "config": {
+    "columns": [
+     {
+      "title": "Index",
+      "points": [
+       "Many JSON documents",
+       "Shared mapping",
+       "Searchable fields"
+      ],
+      "example": "lab-auth"
+     },
+     {
+      "title": "A log file",
+      "points": [
+       "Lines of text",
+       "No types until parsed",
+       "Easy to lose field meaning"
+      ],
+      "example": "auth.csv"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "ZP0NmfyfsoM",
+   "role": "intro"
+  },
+  {
+   "ref": "C5bYHCjF4qI",
+   "role": "deep"
+  },
+  {
+   "ref": "wiQ8U5mFncw",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "elastic-stack",
+  "elastic-index",
+  "elastic-logstash"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w04-d4",
+   "title": "Design an auth mapping and a failure query",
+   "environment": "A note. Optional local Elastic only if you already run it and keep the data synthetic.",
+   "cost": "Free. Elastic Cloud trials can require a card. Do not start one for this design.",
+   "steps": [
+    "List field names and types for time, user, src_ip, action, and cloud.",
+    "Say why src_ip should not be stored only as an unparsed sentence.",
+    "From <code>signIns</code> in the JSON, count failures for <code>lab-casey@example.com</code> from <code>203.0.113.60</code>.",
+    "Write the filter in words or in the query syntax you actually use. Label designs as designs.",
+    "Add the success row to the note so the query is not the whole story.",
+    "Do not send the sample to a cluster you do not control."
+   ],
+   "expected": "A mapping with five fields and a failure count of two for casey from 203.0.113.60, plus the later success called out separately.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The success disappears because the query only asks for failures.",
+   "cause": "The filter is doing what you asked.",
+   "fix": "Keep a second note of successes. A detection needs both the match and the context."
+  },
+  {
+   "problem": "You have no cluster.",
+   "cause": "The lab is a design.",
+   "fix": "Finish the mapping on paper."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is an Elasticsearch index?",
+   "a": "An index is a logical collection of documents that share a mapping. It is the unit you search. It is not a single text file, and documents in it should use the same field names for the same facts.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What do Elasticsearch, Logstash, and Kibana each do?",
+   "a": "Elasticsearch stores and searches documents. Logstash, or an agent, ingests and parses events into those documents. Kibana is the interface for search and charts. Together they are the Elastic Stack, still often called ELK.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why does the mapping include a cloud field?",
+   "a": "A later multi-cloud view will mix GCP and AWS events. If you drop the source, you cannot tell which system produced the row. Normalized fields and source fields both belong in the document.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Elasticsearch",
+   "back": "Stores and searches JSON documents."
+  },
+  {
+   "front": "Logstash",
+   "back": "Ingests and transforms events. An agent can do this too."
+  },
+  {
+   "front": "Kibana",
+   "back": "Search and visualization UI."
+  },
+  {
+   "front": "Index",
+   "back": "A logical collection of documents, not one text file."
+  },
+  {
+   "front": "Failure filter",
+   "back": "Keep action = failure, then count by user and source IP."
+  },
+  {
+   "front": "Sample failure count",
+   "back": "Two failures for casey from 203.0.113.60, then a success."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the layer diagram, which layer is the named collection of documents?",
+   "options": [
+    "Kibana",
+    "Index",
+    "Raw event",
+    "A QRadar offense"
+   ],
+   "answer": 1,
+   "explain": "The index is the collection you search. Kibana is the UI above it.",
+   "topic": "Elastic",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart's failure bar is 2. What else must the note mention?",
+   "options": [
+    "That there was no success",
+    "The later success from the same user and IP",
+    "An access key id",
+    "A live cluster name"
+   ],
+   "answer": 1,
+   "explain": "The success is context. The failure filter alone hides it.",
+   "topic": "Elastic",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "ELK",
+   "q": "Order the path of one event.",
+   "items": [
+    "Raw sign-in JSON",
+    "Ingest parses fields",
+    "Document lands in the index",
+    "Kibana shows the failure query"
+   ],
+   "explain": "Parse, store, then search."
+  },
+  {
+   "type": "label",
+   "topic": "Elastic",
+   "q": "Label the stack.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Raw event",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Index",
+    "c": "Kibana"
+   },
+   "choices": [
+    "Index",
+    "Kibana",
+    "Folder",
+    "Offense"
+   ],
+   "explain": "The index holds documents. Kibana queries them."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Mappings",
+   "q": "Tap the storage choice that loses the IP type.",
+   "steps": [
+    "Store src_ip as an IP field",
+    "Store the whole line as one unparsed string",
+    "Store action as success or failure",
+    "Store the cloud name"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "An unparsed line is not a field you can aggregate as an IP."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 4 day 4: auth field mapping and a failure count from the synthetic sign-ins."
+  }
+ ],
+ "completion": [
+  "Five fields named",
+  "Failure count is two, with the success noted",
+  "No Elastic Cloud trial was started"
+ ],
+ "certObjectives": [
+  "Elastic Stack concepts",
+  "Security+ log analysis"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

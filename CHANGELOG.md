@@ -8,11 +8,24 @@
 
 ### Added
 
-- Smoke checks, on iPhone 390×844 and desktop 1280×900, for search focus, caret, input identity, lesson-fetch silence, keystroke and long-task budgets, a 5× index query, and route-navigation time. Suite result: 86/86 (was 66/66).
+- Smoke checks, on iPhone 390×844 and desktop 1280×900, for search focus, caret, input identity, lesson-fetch silence, keystroke and long-task budgets, a 5× index query, and route-navigation time. Suite result on that change: 86/86 (was 66/66).
 
 ### Changed
 
-- Service worker cache name `ca-2026-11-28-4`.
+- Service worker cache name `ca-2026-11-28-4` for the search change. Week 4, rebased on top, uses `ca-2026-11-28-5`.
+
+## 2026-11-28 (Week 4)
+
+### Added
+
+- Week 4 lessons `w04-d1`..`w04-d6` (GCP IAM, GCP logging, Google SecOps, Elastic, QRadar, multi-cloud milestone), review `w04-r`, labs, and synthetic `labs/datasets/gcp-week4.json`.
+- Project 2 Week 4 milestones. The full Project 2 guide is still unwritten.
+- 11 YouTube entries confirmed with oEmbed, and documentation pages that returned HTTP 200. QRadar lessons cite the product page because `ibm.com/docs` returned 403.
+- Week 4 smoke checks, plus a search check that `service account` hits `w04-d1` in the index from `b933087`. Full suite after rebase: 89/89. No `app.js` change.
+
+### Changed
+
+- Service worker cache name `ca-2026-11-28-5`. Precache keeps every lesson and dataset from `main` and adds the Week 4 lessons and `gcp-week4.json`.
 
 ## 2026-11-28 (Week 3)
 

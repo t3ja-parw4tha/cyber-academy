@@ -1,0 +1,450 @@
+{
+ "schemaVersion": 1,
+ "id": "w04-d1",
+ "legacyId": 19,
+ "week": 4,
+ "day": 1,
+ "title": "GCP IAM",
+ "status": "complete",
+ "difficulty": "Foundations / intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Google Cloud IAM binds principals to roles on a resource. A grant on an organization or folder is inherited by the projects underneath it. A service account is an identity for a workload, not a person. This lesson draws that hierarchy on paper. It does not create a Google Cloud project.",
+ "prerequisites": [
+  "Week 3 idea of least privilege",
+  "Comfort with the words user, role, and resource"
+ ],
+ "objectives": [
+  "Explain GCP role binding and inheritance",
+  "Place organization, folder, and project in order",
+  "Define a service account",
+  "Spot an owner grant that is wider than the task"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Cloud IAM</b> answers who can do what on which Google Cloud resource. A <b>principal</b> is a Google account, a group, or a service account. A <b>role</b> is a named set of permissions. A <b>binding</b> attaches principals to a role on one resource.</p><p>Resources sit in a tree: <b>organization</b>, then <b>folders</b>, then <b>projects</b>, then the product resources inside a project. A binding on a parent is <b>inherited</b> by everything under it. Granting <code>roles/owner</code> on a folder gives that principal owner on every project in the folder. You do not cancel that by forgetting to add the role on the project. This exercise is a drawing. Do not create a project or a billing account for it.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>A <b>service account</b> is an identity a workload uses. Its email looks like <code>name@project-id.iam.gserviceaccount.com</code>. People should not share a service account password. Prefer attaching the account to the workload. User-managed keys are a last resort and must be stored like any other secret. The lab file has no key.</p><p>Predefined roles such as <code>roles/storage.objectViewer</code> are narrower than <code>roles/owner</code>. Owner includes permission to change IAM. In the sample, <code>lab-casey@example.com</code> calls <code>SetIamPolicy</code> and grants owner to a service account. That is the lead. <code>lab-ops@example.com</code> is a separate benign-looking admin from a documentation address. Keep them apart.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Inheritance is convenient and dangerous. A role on the organization covers every folder and project, including ones created next month. Review parent bindings before you declare a project least-privilege. IAM deny policies can subtract permissions, but this lesson's file does not include one. Say that your drawing is of allow bindings only.</p><p>Google's resource hierarchy and IAM overview are the references. The docs host may show <code>docs.cloud.google.com</code> after a redirect from <code>cloud.google.com</code>. Either way, use the page you opened. A personal project can spend money once billing is on. This lab never turns billing on.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Binding",
+   "definition": "The link between principals and a role on one resource."
+  },
+  {
+   "term": "Inheritance",
+   "definition": "A parent IAM binding also applies to resources under that parent."
+  },
+  {
+   "term": "Service account",
+   "definition": "An identity used by a workload or application, not by a person."
+  },
+  {
+   "term": "roles/owner",
+   "definition": "A broad basic role that includes changing IAM. Not least privilege."
+  },
+  {
+   "term": "Resource hierarchy",
+   "definition": "Organization, folders, projects, then product resources."
+  }
+ ],
+ "useCases": [
+  "A reviewer finds owner granted on a folder and lists every project that inherited it.",
+  "A pipeline uses a service account with object viewer, not a human owner's key."
+ ],
+ "visuals": [
+  {
+   "component": "sequence",
+   "title": "Where a binding lands",
+   "teaches": "Parent grants apply downward. The project does not have to repeat them.",
+   "caption": "Press Next. Illustrative only.",
+   "config": {
+    "actors": [
+     "Org",
+     "Folder",
+     "Project"
+    ],
+    "steps": [
+     {
+      "from": "Org",
+      "to": "Folder",
+      "label": "inherits",
+      "note": "A binding on the organization covers folders under it."
+     },
+     {
+      "from": "Folder",
+      "to": "Project",
+      "label": "inherits",
+      "note": "A binding on the folder covers projects in that folder."
+     },
+     {
+      "from": "Project",
+      "to": "Project",
+      "label": "own binding",
+      "note": "The project can add narrower roles. It does not erase the parent grant."
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Sample grant",
+   "teaches": "Who received owner, and on which parent.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "c",
+      "label": "lab-casey",
+      "x": 80,
+      "y": 110,
+      "detail": "Human principal in the sample. example.com is not a real company."
+     },
+     {
+      "id": "s",
+      "label": "SetIamPolicy",
+      "x": 250,
+      "y": 110,
+      "detail": "The admin method that changes the policy."
+     },
+     {
+      "id": "f",
+      "label": "lab-folder",
+      "x": 430,
+      "y": 110,
+      "detail": "Parent of project lab-finance in the story."
+     },
+     {
+      "id": "a",
+      "label": "SA owner",
+      "x": 590,
+      "y": 110,
+      "detail": "Service account receives roles/owner in the sample."
+     }
+    ],
+    "edges": [
+     {
+      "source": "c",
+      "target": "s",
+      "animate": true
+     },
+     {
+      "source": "s",
+      "target": "f"
+     },
+     {
+      "source": "f",
+      "target": "a",
+      "label": "owner"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Roles in the sample story",
+   "teaches": "Count the wide grant separately from the narrow one you would have preferred.",
+   "caption": "The file records an owner grant. objectViewer is the narrower alternative discussed in the lesson, not a second row in the file.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "objectViewer",
+     "owner"
+    ],
+    "series": [
+     {
+      "name": "Grants in the story",
+      "values": [
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "attackpath",
+   "title": "Inherited owner path",
+   "teaches": "Removing the owner binding breaks the path. A log only detects it.",
+   "caption": "Toggle a control. Green breaks the step. Amber is detect-only.",
+   "config": {
+    "steps": [
+     {
+      "id": "bind",
+      "label": "Owner binding",
+      "tactic": "Privilege"
+     },
+     {
+      "id": "proj",
+      "label": "Project inherits",
+      "tactic": "Collection"
+     },
+     {
+      "id": "read",
+      "label": "Object read",
+      "tactic": "Collection"
+     }
+    ],
+    "controls": [
+     {
+      "id": "rm",
+      "label": "Remove owner",
+      "breaks": [
+       "bind",
+       "proj"
+      ],
+      "note": "Without the binding, the service account does not inherit owner."
+     },
+     {
+      "id": "log",
+      "label": "Audit log only",
+      "breaks": [
+       "read"
+      ],
+      "detectOnly": true,
+      "note": "You can see SetIamPolicy. The binding remains until someone changes it."
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "zd5d9Vv1ZFE",
+   "role": "intro"
+  },
+  {
+   "ref": "j8kvBQrjOjs",
+   "role": "intro"
+  },
+  {
+   "ref": "xQClVtAECdg",
+   "role": "deep"
+  },
+  {
+   "ref": "li-google-cloud-security-for-beginners-tools-and-se",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "gcp-iam",
+  "gcp-hierarchy",
+  "gcp-sa",
+  "gcp-inherit"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w04-d1",
+   "title": "Draw organization, folder, and project inheritance",
+   "environment": "Paper and gcp-week4.json. No Google Cloud project.",
+   "cost": "Free. Do not create a project or attach billing for this lab.",
+   "steps": [
+    "Open <code>labs/datasets/gcp-week4.json</code>. Read <code>hierarchy</code> and the <code>SetIamPolicy</code> event.",
+    "Draw organization, folder, and project. Put <code>lab-finance</code> under <code>lab-workloads</code>.",
+    "Mark the owner binding on the folder and an arrow showing the project inherits it.",
+    "Name the two principals: the human who called SetIamPolicy, and the service account that received owner.",
+    "Write one sentence on a narrower role you would use for a reader. Do not claim that role is in the file.",
+    "State that the drawing does not include a deny policy."
+   ],
+   "expected": "A three-level drawing. lab-casey changes IAM. The service account is owner on the folder, so lab-finance inherits it. lab-ops is not on that arrow.",
+   "datasets": [
+    "labs/datasets/gcp-week4.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "You removed the role on the project and think the parent grant is gone.",
+   "cause": "Inheritance still applies the parent binding.",
+   "fix": "Show the parent binding on the drawing. Say a child omission does not revoke it."
+  },
+  {
+   "problem": "The service account looks like an email, so you treat it as a person.",
+   "cause": "Service account emails are identifiers for workloads.",
+   "fix": "Label it non-human. There is no key in the file."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is a service account?",
+   "a": "A service account is an identity used by a workload or application. It is not a human user. In Google Cloud its identifier is an email ending in gserviceaccount.com. Prefer attaching it to the workload instead of downloading a long-lived key.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "How does IAM inheritance work down the resource hierarchy?",
+   "a": "A role binding on an organization or folder applies to the projects and resources under it. The child does not need its own copy of that binding. Removing the role only on the project does not cancel the parent grant. Deny policies are a separate mechanism and are not in this sample.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Why is roles/owner a poor default for a pipeline?",
+   "a": "Owner can change IAM and billing-related control, far beyond reading an object. A pipeline that only reads objects should use a narrower predefined role. An owner grant on a folder also covers every new project in that folder.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "GCP IAM binding",
+   "back": "Principals plus a role on one resource."
+  },
+  {
+   "front": "Inheritance direction",
+   "back": "Parent bindings apply to children. Children do not cancel them by omission."
+  },
+  {
+   "front": "Hierarchy order",
+   "back": "Organization, folder, project, then product resources."
+  },
+  {
+   "front": "Service account",
+   "back": "Workload identity. Not a person. No key in this lab file."
+  },
+  {
+   "front": "roles/owner",
+   "back": "Broad basic role, including IAM changes. Not least privilege."
+  },
+  {
+   "front": "Sample human vs SA",
+   "back": "lab-casey calls SetIamPolicy. The service account receives owner."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the sequence diagram, a folder binding applies to which box without being repeated?",
+   "options": [
+    "Only the organization",
+    "The project under that folder",
+    "A different organization",
+    "A DNS zone"
+   ],
+   "answer": 1,
+   "explain": "Inheritance moves downward to the project.",
+   "topic": "GCP IAM",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The attack-path control 'Remove owner' is prevent. What does the audit-log control do?",
+   "options": [
+    "Deletes the project",
+    "Detects the change and leaves the binding until someone edits it",
+    "Creates a service-account key",
+    "Grants owner again"
+   ],
+   "answer": 1,
+   "explain": "A log is detect-only. The binding stays until the policy changes.",
+   "topic": "GCP IAM",
+   "visualRef": 3
+  },
+  {
+   "type": "order",
+   "topic": "GCP hierarchy",
+   "q": "Order the hierarchy from the top.",
+   "items": [
+    "Organization",
+    "Folder",
+    "Project",
+    "Bucket inside the project"
+   ],
+   "explain": "Organization, then folder, then project, then the resource."
+  },
+  {
+   "type": "label",
+   "topic": "GCP IAM",
+   "q": "Label the hierarchy.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Organization",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Folder",
+    "c": "Project"
+   },
+   "choices": [
+    "Folder",
+    "Project",
+    "Subnet",
+    "Offense"
+   ],
+   "explain": "Folder sits under the organization. The project sits under the folder."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Service accounts",
+   "q": "Tap the identity that is not a person.",
+   "steps": [
+    "lab-casey@example.com",
+    "lab-ops@example.com",
+    "lab-reader service account"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The service account is the workload identity. The other two are human principals in the story."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p2",
+   "milestone": "Week 4 day 1: hierarchy drawing showing the inherited owner grant."
+  }
+ ],
+ "completion": [
+  "Drawing shows org, folder, and project",
+  "Service account is labeled non-human",
+  "No Google Cloud project was created"
+ ],
+ "certObjectives": [
+  "Google Cloud IAM concepts",
+  "Security+ access control"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

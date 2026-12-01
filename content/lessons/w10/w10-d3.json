@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "w10-d3",
+ "legacyId": 57,
+ "week": 10,
+ "day": 3,
+ "title": "Data lifecycle",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "Retention decides how long content stays and when it can be permanently deleted. A hold preserves content for an investigation so that a retention rule does not delete it. The retention Learn page says items on an eDiscovery hold cannot be permanently deleted by a retention policy. This lab uses a fictional schedule and the hold LAB-HOLD-1. It is not a legal case.",
+ "prerequisites": ["w10-d1 file names", "The idea that a worksheet is not a tenant"],
+ "objectives": [
+  "Separate retain from delete",
+  "Write the two-row fictional schedule",
+  "Define a hold from the pages that returned 200",
+  "Keep LAB-HOLD-1 from being treated as a real matter"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>The retention Learn page returned HTTP 200. It describes two actions. <b>Retain</b> keeps content from permanent deletion and available for eDiscovery. <b>Delete</b> permanently removes content. The fictional schedule is short. <code>lab-notes.txt</code> is kept 1 year, then deleted. <code>lab-payroll.txt</code> is kept 7 years, then deleted. Those periods are exercise choices, not a statute you looked up.</p><p>A <b>hold</b> is different. The current eDiscovery page, also HTTP 200, says a hold preserves content so it is not deleted, inadvertently or on purpose, during an investigation. The retention page adds that an item on an eDiscovery hold cannot be permanently deleted by a retention policy or a retention label. When the hold is released, retention applies again.</p>"},
+  {"heading": "Intermediate", "html": "<p>Put <code>LAB-HOLD-1</code> on <code>lab-payroll.txt</code>. The owner is jordan.patel. While the hold is open, the 7-year delete does not permanently remove the file. Write that in one sentence so the schedule and the hold are not merged into one row.</p><p>The older holds article says its click-by-click guidance applies to organizations hosted by 21Vianet. This lesson does not use that article as the procedure. It uses the retention principle and the current eDiscovery description of a hold. There is no case, no mailbox, and no portal.</p>"},
+  {"heading": "Advanced", "html": "<p>Do not treat seven years as a legal requirement you verified. The retention page mentions rules such as a seven-year example from outside this course. Your 7-year row is labeled fictional. If a real schedule is required, read the rule that applies. This page does not name one for the lab.</p><p>Releasing the hold is a separate act. After release, the file is back under the retention row. Do not delete it in the exercise. Stop at the sentence that says the hold is still open.</p>"}
+ ],
+ "terms": [
+  {"term": "Retain", "definition": "Prevent permanent deletion and keep the content available for eDiscovery."},
+  {"term": "Delete", "definition": "Permanently remove content. The second retention action."},
+  {"term": "Hold", "definition": "Preserve content during an investigation so retention does not permanently delete it."},
+  {"term": "LAB-HOLD-1", "definition": "The fictional hold on lab-payroll.txt. Not a real case."},
+  {"term": "Release", "definition": "When a hold ends, retention applies again. This lab does not release it."}
+ ],
+ "useCases": [
+  "lab-notes.txt can be deleted after 1 year because no hold names it.",
+  "lab-payroll.txt stays while LAB-HOLD-1 is open, even though a 7-year delete exists."
+ ],
+ "visuals": [
+  {"component": "compare", "title": "Schedule and hold", "teaches": "A retention row says when deletion is allowed. A hold says not yet.", "config": {"columns": [
+    {"title": "Retention", "points": ["lab-notes.txt: 1 year", "lab-payroll.txt: 7 years", "Then delete"], "example": "schedule"},
+    {"title": "Hold", "points": ["LAB-HOLD-1", "lab-payroll.txt only", "No permanent delete while open"], "example": "preserve"}
+  ]}},
+  {"component": "flow", "title": "What wins while the hold is open", "teaches": "The hold stops permanent deletion. Retention resumes after release.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "r", "label": "7 years", "x": 40, "y": 80, "sub": "then delete", "detail": "The fictional retention row for lab-payroll.txt."},
+    {"id": "h", "label": "Hold", "x": 220, "y": 80, "sub": "open", "detail": "LAB-HOLD-1 blocks permanent deletion."},
+    {"id": "a", "label": "After", "x": 410, "y": 80, "sub": "not today", "detail": "When the hold is released, retention applies again."}
+  ], "edges": [{"source": "r", "target": "h", "label": "paused"}, {"source": "h", "target": "a", "label": "if released"}]}},
+  {"component": "sequence", "title": "Write both rows", "teaches": "Schedule first, then the hold, then the line that the hold is still open.", "caption": "Press Next.", "config": {"actors": ["Schedule", "Hold", "Page"], "steps": [
+    {"from": "Schedule", "to": "Page", "label": "two files", "note": "1 year for notes. 7 years for payroll. Both are fictional."},
+    {"from": "Hold", "to": "Page", "label": "LAB-HOLD-1", "note": "jordan.patel. Payroll file only."},
+    {"from": "Page", "to": "Page", "label": "still open", "note": "Do not delete the file in this exercise."}
+  ]}},
+  {"component": "chart", "title": "Years in the fictional schedule", "teaches": "The numbers are the exercise periods, not a statute.", "caption": "Years each file is kept before a delete action.", "config": {"type": "bar", "yLabel": "years", "xLabels": ["lab-notes", "lab-payroll"], "series": [{"name": "Keep", "values": [1, 7]}]}}
+ ],
+ "videos": [
+  {"ref": "Ynkfu8OF0wQ", "role": "intro"},
+  {"ref": "li-complete-guide-to-microsoft-purview", "role": "course"},
+  {"ref": "aOpGbr11Uz0", "role": "demo"}
+ ],
+ "docs": ["purview-retention", "purview-edisc"],
+ "exercises": [{
+  "id": "lab-w10-d3",
+  "title": "Write a retention schedule and one hold",
+  "environment": "A short table and data-week10.json. No eDiscovery case.",
+  "cost": "Free. Do not open a legal matter or a Purview case for this lab.",
+  "steps": [
+   "Write the 1-year row for lab-notes.txt and the 7-year row for lab-payroll.txt.",
+   "Label both periods as fictional.",
+   "Add LAB-HOLD-1 on lab-payroll.txt, owner jordan.patel.",
+   "State that the hold stops permanent deletion while it is open.",
+   "State that you did not follow the 21Vianet holds article."
+  ],
+  "expected": "Two retention rows and one open hold. The hold and the schedule are separate. No real case.",
+  "datasets": ["labs/datasets/data-week10.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The hold deleted the payroll file.", "cause": "Hold and delete were swapped.", "fix": "A hold preserves. Delete is the retention action that waits until the hold is released."},
+  {"problem": "Seven years is described as the law.", "cause": "An example on the docs page was copied as a requirement.", "fix": "Write fictional. This course did not verify a retention statute for the lab."}
+ ],
+ "interview": [
+  {"q": "What is a legal hold?", "a": "On the current eDiscovery page, a hold preserves content so it is not deleted, inadvertently or on purpose, during an investigation. The retention page says an item on an eDiscovery hold cannot be permanently deleted by a retention policy or retention label. When the hold is released, retention applies again. LAB-HOLD-1 is a fictional hold, not a real case.", "difficulty": "fundamental"},
+  {"q": "How do retain and delete differ?", "a": "Retain prevents permanent deletion and keeps content available for eDiscovery. Delete permanently removes content. The lab keeps lab-notes.txt for 1 year and lab-payroll.txt for 7 years, then would delete them. Those periods are exercise choices. The open hold on the payroll file stops that permanent delete for now.", "difficulty": "intermediate"},
+  {"q": "Why not follow the older holds article click by click?", "a": "That article says its guidance applies to organizations hosted by 21Vianet. This lesson cites the retention principle and the current eDiscovery description instead. It does not invent portal steps, and it does not open a case.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Retain", "back": "Do not permanently delete. Keep it available for eDiscovery."},
+  {"front": "Delete", "back": "Permanently remove content after the keep period."},
+  {"front": "Hold", "back": "Preserves content during an investigation."},
+  {"front": "While open", "back": "Retention cannot permanently delete a held item."},
+  {"front": "LAB-HOLD-1", "back": "Fictional. jordan.patel. lab-payroll.txt."},
+  {"front": "7 years", "back": "An exercise period, not a statute this course verified."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What does an open hold do to lab-payroll.txt?", "options": ["Permanently deletes it", "Stops permanent deletion", "Changes its label to public", "Blocks email"], "answer": 1, "explain": "A hold preserves. The retention delete waits.", "topic": "Hold", "visualRef": 1},
+  {"type": "mcq", "q": "The 7-year row is what?", "options": ["A verified statute", "A fictional schedule", "A simulation policy", "A sensitivity label"], "answer": 1, "explain": "The period is an exercise choice.", "topic": "Schedule", "visualRef": 3},
+  {"type": "order", "topic": "Lifecycle", "q": "Order the page.", "items": ["Write the two retention rows", "Mark the periods fictional", "Add the open hold", "Say the file is not deleted today"], "explain": "Schedule, label, hold, limit."},
+  {"type": "label", "topic": "Actions", "q": "Label the actions. The middle blank keeps content. The right blank preserves it during an investigation.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "lifecycle", "x": 40, "y": 90}, {"id": "b", "label": "?", "x": 240, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "retain", "c": "hold"}, "choices": ["retain", "hold", "public", "simulation"], "explain": "Retain is the keep action. A hold preserves for an investigation."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what this lesson does not do.", "steps": ["Write 1 year and 7 years", "Add LAB-HOLD-1", "Open a real legal case", "Leave the hold open"], "answer": [2], "explain": "The hold id is fictional."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 10 day 3: fictional retention rows and one open hold."}],
+ "completion": ["Retain and delete are separate", "The hold is open on one file", "The periods are marked fictional"],
+ "certObjectives": ["Retention vocabulary", "Hold versus delete"],
+ "authors": ["lead-dev"]
+}

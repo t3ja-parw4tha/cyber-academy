@@ -1822,8 +1822,8 @@
      "legacyId": 57,
      "day": 3,
      "title": "Data lifecycle",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d3.json",
      "outline": {
       "concept": "Retention and deletion requirements must be balanced with legal holds.",
       "lab": "Build a fictional retention schedule and exception workflow.",

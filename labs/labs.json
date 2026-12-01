@@ -1215,10 +1215,21 @@
    "id": "lab-w10-d3",
    "lesson": "w10-d3",
    "week": 10,
-   "title": "Build a fictional retention schedule and exception workflow.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a retention schedule and one hold",
+   "status": "complete",
+   "steps": [
+    "Write the 1-year row for lab-notes.txt and the 7-year row for lab-payroll.txt.",
+    "Label both periods as fictional.",
+    "Add LAB-HOLD-1 on lab-payroll.txt, owner jordan.patel.",
+    "State that the hold stops permanent deletion while it is open.",
+    "State that you did not follow the 21Vianet holds article."
+   ],
+   "expected": "Two retention rows and one open hold. The hold and the schedule are separate. No real case.",
+   "environment": "A short table and data-week10.json. No eDiscovery case.",
+   "cost": "Free. Do not open a legal matter or a Purview case for this lab.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d4",

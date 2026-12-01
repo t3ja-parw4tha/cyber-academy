@@ -368,7 +368,7 @@
       b.setAttribute('aria-pressed', on.has(id));
       ui.setDetail(say().html);
     }));
-    bindSteps(ui.body, ui.detail, elx => { const m = modes[+elx.dataset.step]; return m ? `<p><b>${esc(m.label)}</b></p><p>${esc(m.kind === 'normal' ? 'Everyday traffic stays inside capacity.' : 'This attack shape raises load until a mitigation that matches it is on.')}</p>` : ''; });
+    bindSteps(ui.body, ui.detail, elx => { const m = modes[+elx.dataset.step]; if (!m) return ''; mode = m; return say().html; });
     function fit() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(280, Math.round(cv.clientWidth || 320));
@@ -438,12 +438,12 @@
       raf = requestAnimationFrame(loop);
     }
     function kick() { if (!raf && onscreen && !document.hidden && cv.isConnected) raf = requestAnimationFrame(loop); }
-    const io = new IntersectionObserver(entries => { onscreen = entries.some(e => e.isIntersecting); if (onscreen) kick(); }, { threshold: 0.05 });
+    const io = new IntersectionObserver(entries => { onscreen = entries.some(e => e.isIntersecting); if (onscreen) kick(); }, { threshold: 0 });
+    const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); return; } fit(); if (onscreen) kick(); });
+    fit();
     io.observe(cv);
-    const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); return; } fit(); });
     ro.observe(cv);
     document.addEventListener('visibilitychange', kick);
-    fit();
     kick();
   }
 

@@ -1072,10 +1072,21 @@
    "id": "lab-w09-d2",
    "lesson": "w09-d2",
    "week": 9,
-   "title": "Map a fictional cloud service to access-control evidence and a POA&M entry.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Map one evidence note and one POA&M",
+   "status": "complete",
+   "steps": [
+    "Copy the POA&M weakness, owner, milestone, and due date.",
+    "Write one evidence note for lab-web using the synthetic sign-in.",
+    "State that the note does not show every account-management requirement.",
+    "State that the page is not an authorization.",
+    "Do not add impact levels or template columns you did not read."
+   ],
+   "expected": "The printer weakness has jordan.patel and 2026-12-31. The lab-web note is one sign-in line. No authorization is claimed.",
+   "environment": "Paper and grc-week9.json. No authorization portal.",
+   "cost": "Free. Do not file a FedRAMP package.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d3",

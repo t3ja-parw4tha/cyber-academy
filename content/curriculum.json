@@ -1605,8 +1605,8 @@
      "legacyId": 50,
      "day": 2,
      "title": "FedRAMP",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d2.json",
      "outline": {
       "concept": "FedRAMP provides a federal cloud security assessment and authorization framework.",
       "lab": "Map a fictional cloud service to access-control evidence and a POA&M entry.",

@@ -1557,6 +1557,15 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nist-800-37",
+   "title": "NIST SP 800-37 Rev. 2, Risk Management Framework",
+   "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

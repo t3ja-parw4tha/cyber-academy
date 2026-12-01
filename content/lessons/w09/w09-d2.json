@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "w09-d2",
+ "legacyId": 50,
+ "week": 9,
+ "day": 2,
+ "title": "FedRAMP",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "FedRAMP is the US federal program for assessing and authorizing cloud services. A POA&M is a plan of action and milestones for a weakness: what is wrong, who owns the fix, and when it is due. This lesson maps fictional lab-web to one access-control note and one POA&M row. It does not file an authorization.",
+ "prerequisites": ["w09-d1 difference between a control name and a certificate", "w08-d5 idea of an owner and a date"],
+ "objectives": [
+  "Define a POA&M",
+  "Write one weakness, owner, milestone, and due date",
+  "Attach one access-control evidence note to lab-web",
+  "Avoid claiming a FedRAMP authorization"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p><b>FedRAMP</b> is the federal program, run with the General Services Administration, for security assessment and authorization of cloud services used by US agencies. The public site https://www.fedramp.gov/ returned HTTP 200 and the title FedRAMP. This lesson does not walk an authorization package. A <b>plan of action and milestones (POA&M)</b> is the list of known weaknesses, the fix you intend, the owner, and the due date.</p><p>The sample weakness is from the JSON: lab-print's TLS service was not confirmed. The owner is jordan.patel. The milestone is to confirm the service or close the finding. The due date in the file is 2026-12-31.</p>"},
+  {"heading": "Intermediate", "html": "<p>Map <code>lab-web</code> to one evidence note, not to a whole control catalog. The note is: morgan.chen is the account-management owner, and the synthetic record says morgan.chen signed in to lab-web on 2026-12-01 at 09:10. That record is evidence of a log line. It is not evidence that every account-management requirement is met.</p><p>Keep the POA&M row separate. It is about lab-print, not about the sign-in. Two different weaknesses do not share one sentence. Do not invent FedRAMP impact levels or template columns you did not read on the site.</p>"},
+  {"heading": "Advanced", "html": "<p>An authorization is a decision by an agency, not a worksheet. Writing a POA&M does not authorize lab-web. Do not add the FedRAMP mark. The rev5 path on the public site responded with a script that sends the browser to another URL. This lesson cites the homepage that returned a title, not that redirect.</p><p>Dates on a POA&M are commitments. 2026-12-31 is the sample due date. If the finding is closed earlier, the row should say closed, not disappear.</p>"}
+ ],
+ "terms": [
+  {"term": "FedRAMP", "definition": "The US federal program for security assessment and authorization of cloud services."},
+  {"term": "POA&M", "definition": "A plan of action and milestones: weakness, fix, owner, and due date."},
+  {"term": "Authorization", "definition": "An agency decision. This worksheet is not one."},
+  {"term": "Evidence note", "definition": "A recorded fact, such as a sign-in line. Not a completed control."}
+ ],
+ "useCases": [
+  "The POA&M row tracks the unconfirmed TLS service on lab-print until 2026-12-31.",
+  "The lab-web note shows one synthetic sign-in. It does not authorize the service."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "One POA&M row", "teaches": "A weakness needs an owner, a milestone, and a date.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "w", "label": "Weakness", "x": 40, "y": 80, "sub": "lab-print", "detail": "TLS service was not confirmed."},
+    {"id": "o", "label": "jordan.patel", "x": 220, "y": 80, "sub": "owner", "detail": "Owns the milestone."},
+    {"id": "m", "label": "Confirm", "x": 400, "y": 40, "sub": "milestone", "detail": "Confirm the service or close the finding."},
+    {"id": "d", "label": "2026-12-31", "x": 400, "y": 150, "sub": "due", "detail": "The sample date. Closing early should be written, not deleted."}
+  ], "edges": [{"source": "w", "target": "o", "label": "owns"}, {"source": "o", "target": "m", "label": "does"}, {"source": "m", "target": "d", "label": "by"}]}},
+  {"component": "compare", "title": "Note and authorization", "teaches": "A sign-in line is not an authorization decision.", "config": {"columns": [
+    {"title": "Evidence note", "points": ["One synthetic sign-in", "Names morgan.chen", "Does not authorize"], "example": "lab-web"},
+    {"title": "Authorization", "points": ["An agency decision", "Not this page", "No FedRAMP mark"], "example": "not claimed"}
+  ]}},
+  {"component": "sequence", "title": "Two separate rows", "teaches": "The sign-in note and the printer weakness are not the same item.", "caption": "Press Next.", "config": {"actors": ["lab-web", "POA&M"], "steps": [
+    {"from": "lab-web", "to": "POA&M", "label": "not the same", "note": "The sign-in is an evidence note."},
+    {"from": "POA&M", "to": "POA&M", "label": "lab-print", "note": "Unconfirmed TLS. Owner jordan.patel."},
+    {"from": "POA&M", "to": "lab-web", "label": "no mark", "note": "Neither row authorizes a cloud service."}
+  ]}},
+  {"component": "chart", "title": "Rows you will write", "teaches": "One evidence note and one POA&M. Not a package.", "caption": "Counts for the lab.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["evidence note", "POA&M"], "series": [{"name": "Sample", "values": [1, 1]}]}}
+ ],
+ "videos": [
+  {"ref": "jPA6gbsT2IQ", "role": "intro"},
+  {"ref": "d8Z1RyhmRXg", "role": "deep"},
+  {"ref": "li-cybersecurity-foundations-governance-risk-and-co", "role": "course"}
+ ],
+ "docs": ["fedramp", "nist-800-37"],
+ "exercises": [{
+  "id": "lab-w09-d2",
+  "title": "Map one evidence note and one POA&M",
+  "environment": "Paper and grc-week9.json. No authorization portal.",
+  "cost": "Free. Do not file a FedRAMP package.",
+  "steps": [
+   "Copy the POA&M weakness, owner, milestone, and due date.",
+   "Write one evidence note for lab-web using the synthetic sign-in.",
+   "State that the note does not show every account-management requirement.",
+   "State that the page is not an authorization.",
+   "Do not add impact levels or template columns you did not read."
+  ],
+  "expected": "The printer weakness has jordan.patel and 2026-12-31. The lab-web note is one sign-in line. No authorization is claimed.",
+  "datasets": ["labs/datasets/grc-week9.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The page says FedRAMP authorized.", "cause": "A worksheet was treated as an agency decision.", "fix": "Remove the mark. These are two sample rows."},
+  {"problem": "The sign-in and the printer weakness were merged into one row.", "cause": "Two issues were collapsed.", "fix": "Keep the evidence note and the POA&M separate."}
+ ],
+ "interview": [
+  {"q": "What is a POA&M?", "a": "A plan of action and milestones records a weakness, the fix you intend, the owner, and the due date. In the sample, lab-print's unconfirmed TLS service is owned by jordan.patel, the milestone is to confirm the service or close the finding, and the due date is 2026-12-31. It is not an authorization.", "difficulty": "fundamental"},
+  {"q": "What is FedRAMP, at the level this lesson uses?", "a": "FedRAMP is the US federal program for security assessment and authorization of cloud services. The public homepage returned HTTP 200. This lesson does not describe authorization steps or impact levels that were not read on that site. The lab is one evidence note and one POA&M row.", "difficulty": "intermediate"},
+  {"q": "What does the lab-web sign-in fail to prove?", "a": "It proves a synthetic log line exists in the exercise file. It does not prove account management is fully implemented, that an agency authorized the service, or that the sign-in was real.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "FedRAMP", "back": "US federal program for cloud security assessment and authorization."},
+  {"front": "POA&M", "back": "Weakness, milestone, owner, and due date."},
+  {"front": "Sample weakness", "back": "lab-print TLS was not confirmed."},
+  {"front": "POA&M owner", "back": "jordan.patel. Due 2026-12-31."},
+  {"front": "Evidence note", "back": "One synthetic sign-in on lab-web. Not an authorization."},
+  {"front": "Not claimed", "back": "No FedRAMP authorization and no impact level."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What is the sample POA&M about?", "options": ["A FedRAMP authorization", "Unconfirmed TLS on lab-print", "ISO certification", "An EPSS score"], "answer": 1, "explain": "The weakness is the printer service, with a due date.", "topic": "POA&M", "visualRef": 0},
+  {"type": "mcq", "q": "The lab-web sign-in is what?", "options": ["An authorization", "An evidence note", "A POA&M", "A certificate"], "answer": 1, "explain": "A log line is not an agency decision.", "topic": "Evidence", "visualRef": 1},
+  {"type": "order", "topic": "POA&M", "q": "Order the row.", "items": ["Name the weakness", "Name jordan.patel", "Name the milestone", "Write 2026-12-31"], "explain": "What, who, what they will do, when."},
+  {"type": "label", "topic": "POA&M", "q": "Label the row. The middle blank is the owner. The right blank is the due date.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "lab-print", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "jordan.patel", "c": "2026-12-31"}, "choices": ["jordan.patel", "2026-12-31", "morgan.chen", "authorized"], "explain": "jordan.patel owns the milestone due on that date."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap the claim this page must not make.", "steps": ["Define a POA&M", "Cite the FedRAMP homepage", "Say lab-web is FedRAMP authorized", "Keep the sign-in separate"], "answer": [2], "explain": "No authorization was filed."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 9 day 2: one evidence note and one POA&M. Not an authorization."}],
+ "completion": ["POA&M has owner, milestone, and date", "Sign-in note is separate", "No authorization claim"],
+ "certObjectives": ["POA&M vocabulary", "FedRAMP at a program level"],
+ "authors": ["lead-dev"]
+}

@@ -1635,8 +1635,8 @@
      "legacyId": 51,
      "day": 3,
      "title": "CMMC",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d3.json",
      "outline": {
       "concept": "CMMC assesses specified cybersecurity requirements for relevant defense contracting contexts.",
       "lab": "Create a practice evidence checklist for a fictional contractor; verify current official requirements.",

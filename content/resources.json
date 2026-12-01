@@ -1566,6 +1566,24 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nist-800-171",
+   "title": "NIST SP 800-171 Rev. 2",
+   "url": "https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nara-cui",
+   "title": "Controlled Unclassified Information (CUI)",
+   "url": "https://www.archives.gov/cui",
+   "provider": "National Archives",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

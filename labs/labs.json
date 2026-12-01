@@ -1092,10 +1092,22 @@
    "id": "lab-w09-d3",
    "lesson": "w09-d3",
    "week": 9,
-   "title": "Create a practice evidence checklist for a fictional contractor; verify current official requirements.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write an evidence checklist without a CMMC level",
+   "status": "complete",
+   "steps": [
+    "Define CUI in one sentence from the public name.",
+    "Copy the filename and the note that it is not real CUI.",
+    "Write three questions: owner, storage location, and whether access changes are recorded.",
+    "Answer the log question with \"not shown.\"",
+    "Write that the DoD CMMC page returned 403, so no level is listed.",
+    "Do not copy practices from memory."
+   ],
+   "expected": "CUI is defined. The filename is marked fictional. Three questions are asked. The log is not shown. No CMMC level appears.",
+   "environment": "Paper and grc-week9.json. Do not use a real contract file.",
+   "cost": "Free. Do not pay for a CMMC assessment.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d4",

@@ -104,6 +104,8 @@ https://cyber-academy-4t1.pages.dev/ returned HTTP 200 and the title Cyber Acade
 
 Standard QA before merge is `node tools/validate.mjs`, `node tools/check_links.mjs`, and `node tests/smoke.mjs` (iPhone 390×844 and desktop 1280×900). Smoke includes search responsiveness: the input keeps focus, value, and caret while typing, the input node is not replaced, lesson JSON is not fetched again per keystroke, keystroke work stays under the long-task budget, and route changes stay responsive. Those checks run in CI on every pull request (`.github/workflows/validate.yml`). Week 4 lessons are picked up by that index from their JSON (sections, terms, flashcards, interview questions). No `app.js` edit was required.
 
+Visual QA checklist (Weeks 1-5 and `w07-b1`, both viewports): no horizontal overflow unless the element is inside an intentional scroller; computed font-size at least 14px on visual text; Expand opens and closes; selecting a step updates the explanation panel. Sizes, spacing, and the 720px breakpoint are in DECISIONS.md.
+
 ## Week 4 link verification
 
 New YouTube ids were confirmed with oEmbed on 2026-11-28 (Google Cloud Tech, Google Cloud, Google Cloud Events, Mandiant and Google Cloud Security, IBM, IBM Technology, IBM Product Hub). Runtime is `unknown` where oEmbed does not return it. Re-checked catalog videos used here: `j8kvBQrjOjs`, `w0qveWm3VnE`, `8vh-27XDvFg`, `C5bYHCjF4qI`, `wiQ8U5mFncw`, `zWWkRGtgEbs`.

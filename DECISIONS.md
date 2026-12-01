@@ -1,5 +1,29 @@
 # Decisions
 
+## Visual design standards
+
+These rules live in the renderer (`app/js/visuals.js` and the visuals section of `app/css/app.css`). Lesson JSON stays config. Do not hand-tune pixel sizes per lesson.
+
+| | Standard |
+|---|---|
+| Body copy inside a visual | 16px, line-height 1.5 |
+| Labels, axis text, step numbers, tags, hints | at least 14px, line-height about 1.4 |
+| Code and SPL commands | 15px monospace, in a chip when the command is the step itself |
+| Card padding | 14–16px |
+| Gap between stacked steps | about 8–10px, plus a connector |
+| Gap beside a horizontal connector | 16px |
+| Narrow layout | container width under 720px, which covers a 390px phone. Flows and chains stack. Connectors point down. |
+| Wide layout | 720px and up. Chains and flows run left to right and wrap onto another row when the row is full. |
+| Explanation | a panel under the diagram. Tap, hover, Enter, or arrow keys select a step. |
+| Expand | every visual. Native dialog, Close button, Escape, focus trap, safe-area padding. |
+| Motion | `prefers-reduced-motion` drops packet animation and timed playback. The DDoS canvas still draws, at a lower spawn rate, and pauses when off screen or the tab is hidden. It sizes its bitmap with `devicePixelRatio` capped at 2. |
+| Scroll | only when labels cannot wrap (a wide chart or an ASCII sketch). The scroller is `scroll-behavior: smooth` and shows a "Swipe sideways" hint. |
+| Contrast | text uses `--text` on `--panel`, `--panel2`, or `--bg`. Muted text uses `--muted` (about 5:1 on light, higher on dark). Selected steps use `--accent2` with `--text`, not white text on the light dark-theme accent. Step numbers use `--accent2` with a `--text` numeral. Heatmap badges use white on the light-theme accent and near-black on the dark-theme accent. |
+
+An SPL pipeline is a `flow` whose title contains the word "SPL", or whose config sets `layout` or `variant` to `"spl"`, or whose every node label contains `=` or `|`. The label is the command. `sub` is the plain-language line. `detail` is the longer note in the panel. Other flows are redrawn from the edges, not from the old x,y boxes, so a phone does not shrink the type. Labeling quizzes still use `flowSVG` and the authored coordinates.
+
+Future lessons should keep a diagram to about 10 nodes, put the teaching sentence in `teaches`, and put the words a learner should read in `label`, `sub`, and `detail`. They do not need a custom width for phones.
+
 ## Lesson count: 7 + 72 is 79, and the 78 are all present
 
 `content/curriculum.json` has 79 lesson entries. 78 of them match `wNN-dD` for weeks 1-13 and days 1-6. None of those IDs are missing or duplicated. `legacyId` 1 through 78 are unique. The extra entry is bonus lesson `w07-b1` (DDoS), which has no `legacyId`.
@@ -36,7 +60,7 @@ Learners use https://cyber-academy-4t1.pages.dev/, a Cloudflare Pages `pages.dev
 
 ## Week 5 project is Project 3
 
-Week 5's curriculum project is `p3` (identity and privileged access), not Project 1 or Project 2. Six Week 5 milestones were added to the Project 3 outline. Status stays `outline` because the full guide also needs Week 6. Project 1 and Project 2 milestones were not edited. `visuals.js` and CSS were not edited; a concurrent visual polish was already using those files and service worker `ca-2026-11-28-6`. This branch rebased onto `main` at `ace2bca` (`ca-2026-11-28-5`) and set the cache name to `ca-2026-11-28-7`.
+Week 5's curriculum project is `p3` (identity and privileged access), not Project 1 or Project 2. Six Week 5 milestones were added to the Project 3 outline. Status stays `outline` because the full guide also needs Week 6. Project 1 and Project 2 milestones were not edited. The Week 5 lesson commit did not edit `visuals.js` or CSS. It rebased onto `main` at `ace2bca` (`ca-2026-11-28-5`) and set the cache name to `ca-2026-11-28-7`. The visual readability pass, rebased after that, does edit `visuals.js` and CSS and uses `ca-2026-11-28-8`.
 
 Week 5 links were checked on 2026-12-01. YouTube titles come from oEmbed. New docs that returned HTTP 200 include Microsoft Kerberos, conditional access, MFA, Entra ID Governance, Entra roles, Keycloak guides, PingFederate, RFC 6749, and RFC 7636. The Entra catalog URL may redirect to the current "what is Microsoft Entra" article. The Ping product site redirects to a regional page; lessons cite the PingFederate docs page that returned 200. Durations stay `unknown` when oEmbed does not provide a runtime. No client secrets, tenant steps, or exploit procedures are in the lessons.
 

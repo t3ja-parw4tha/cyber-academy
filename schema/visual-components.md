@@ -36,7 +36,10 @@ Every entry in a lesson's `visuals[]`:
 `topic` feeds weak-topic tracking (<70% accuracy flags the topic on the Progress page).
 
 ## Design rules
-- Phone first: keep `flow` nodes within a 640-wide viewBox, labels <= 18 chars, `sub` <= 22 chars.
+- Phone first. The renderer stacks flows and chains below a 720px container and points connectors down. At 720px and up they run left to right and wrap. Do not shrink type to make a diagram fit.
+- Body text in a visual is 16px. Labels are at least 14px. The full size, spacing, and contrast table is in DECISIONS.md under "Visual design standards".
+- `label` is the short name. `sub` is the second line. `detail` is the sentence in the panel under the diagram. For an SPL pipeline, `label` is the command (shown in a monospace chip) and `sub` is the plain-language line. Set `config.layout` to `"spl"` when the title does not already contain the word SPL.
+- Labeling quizzes still use authored `x` and `y`. Keep those nodes within a 640-wide viewBox and keep quiz labels short (about 18 characters).
 - Max ~10 nodes per diagram; split into two visuals rather than crowd one.
 - Numbers in charts/simulations are illustrative unless a source is cited in `caption`.
 - Never embed third-party images or scripts. New component types need a PR to `app/js/visuals.js` + this file + `schema/lesson.schema.json` (lead dev review).

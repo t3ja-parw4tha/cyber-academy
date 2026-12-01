@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w07-d3",
+ "legacyId": 39,
+ "week": 7,
+ "day": 3,
+ "title": "Zscaler",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "Zero Trust Network Access gives a person a path to one application, not a route into the whole network. Zscaler's glossary describes that private-access idea. This lesson draws sam.lee reaching lab-files through a named connector, and not reaching the rest of trust. It does not create a Zscaler tenant.",
+ "prerequisites": ["w07-d1 idea that an application can be named", "The difference between a host and an application"],
+ "objectives": [
+  "Define ZTNA as access to a specific application",
+  "Draw user, broker, connector, and lab-files",
+  "Say what a broad VPN tunnel would have included",
+  "Label the drawing a design"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p><b>Zero Trust Network Access (ZTNA)</b> connects a person to an application after the identity is checked. It is not a tunnel that makes the person look like they are sitting on the whole office network. Zscaler's glossary page titled \"What Is Zero-Trust Network Access (ZTNA)?\" is the reference for that wording. The drawing uses fictional names from the JSON: <code>sam.lee</code>, the application <code>lab-files</code>, and a connector called <code>lab-connector</code>.</p><p>Sam does not receive a route to every host in trust. The only box on the far side is lab-files.</p>"},
+  {"heading": "Intermediate", "html": "<p>Three hops are enough. Sam is the user. The broker checks the identity and the application. The connector publishes lab-files. It is not a VPN concentrator for the subnet. Write the destination as the application name, not as <code>198.51.100.0/24</code>. The address in the dns object is where the name points. It is not a network you are routing.</p><p>A traditional remote-access VPN would have drawn a tunnel to the trust zone. Leave that out. If the connector is down, Sam does not get a side door. Say that. Do not sign up for Zscaler.</p>"},
+  {"heading": "Advanced", "html": "<p>ZTNA does not replace the firewall rules from day 1. Those rules are for traffic the network sees. This drawing is for an application published to a user. Someone allowed lab-files here is still subject to the guest deny if they are on the guest LAN instead. Write which path you mean.</p><p>Do not invent Zscaler console clicks. The glossary and the ZPA help home are the pages to cite. The help home is a scripted site. Use the title of the glossary page you opened.</p>"}
+ ],
+ "terms": [
+  {"term": "ZTNA", "definition": "Access to a specific private application after identity is checked, not a route to the network."},
+  {"term": "Connector", "definition": "The sample's lab-connector. It publishes lab-files. It is not a subnet tunnel."},
+  {"term": "Broker", "definition": "The check in the middle: who the user is, and which application they asked for."},
+  {"term": "Broad tunnel", "definition": "A VPN path into a zone. This drawing does not include one."}
+ ],
+ "useCases": [
+  "sam.lee reaches lab-files through lab-connector. The drawing has no route to the rest of trust.",
+  "A guest on the LAN is still denied lab-files by the day 1 rule. That is a different path."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "One application", "teaches": "The path ends at lab-files. It does not enter the zone.", "caption": "Tap a box. A design, not a tenant.", "config": {"nodes": [
+    {"id": "u", "label": "sam.lee", "x": 40, "y": 80, "sub": "user", "detail": "Asks for one application."},
+    {"id": "b", "label": "Broker", "x": 200, "y": 80, "sub": "check", "detail": "Checks the user and the application name."},
+    {"id": "c", "label": "Connector", "x": 360, "y": 80, "sub": "publish", "detail": "lab-connector publishes lab-files only."},
+    {"id": "a", "label": "lab-files", "x": 520, "y": 80, "sub": "app", "detail": "The only destination on this path."}
+  ], "edges": [{"source": "u", "target": "b", "label": "ask"}, {"source": "b", "target": "c", "label": "allow"}, {"source": "c", "target": "a", "label": "app"}]}},
+  {"component": "compare", "title": "Tunnel and ZTNA", "teaches": "A zone route and an application path are different grants.", "config": {"columns": [
+    {"title": "VPN tunnel", "points": ["Path into trust", "Many hosts become reachable", "Not this drawing"], "example": "subnet"},
+    {"title": "ZTNA", "points": ["Path to lab-files", "Connector is named", "No zone route"], "example": "one app"}
+  ]}},
+  {"component": "sequence", "title": "The ask", "teaches": "Identity is checked before the application is reached.", "caption": "Press Next.", "config": {"actors": ["sam.lee", "Broker", "lab-files"], "steps": [
+    {"from": "sam.lee", "to": "Broker", "label": "request", "note": "The user names lab-files and nothing else."},
+    {"from": "Broker", "to": "lab-files", "label": "connector", "note": "lab-connector publishes that application."},
+    {"from": "Broker", "to": "sam.lee", "label": "stop", "note": "No route to the rest of the trust zone."}
+  ]}},
+  {"component": "chart", "title": "Destinations on the drawing", "teaches": "One application is on the path. The zone is not.", "caption": "1 means the drawing includes it.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["lab-files", "trust zone"], "series": [{"name": "On the ZTNA path", "values": [1, 0]}]}}
+ ],
+ "videos": [
+  {"ref": "jVGRHuxHZx0", "role": "intro"},
+  {"ref": "li-firewall-administration-essential-training-24372", "role": "course"},
+  {"ref": "5sFu3JUMwvA", "role": "demo"}
+ ],
+ "docs": ["zscaler-ztna", "zscaler-help"],
+ "exercises": [{
+  "id": "lab-w07-d3",
+  "title": "Draw access to one private application",
+  "environment": "Paper and network-week7.json. No Zscaler tenant.",
+  "cost": "Free. Do not create a Zscaler account or a private-access tenant.",
+  "steps": [
+   "Copy user, application, and connector name from <code>ztna</code> in the JSON.",
+   "Draw sam.lee, the broker, the connector, and lab-files.",
+   "Write that there is no route to the trust zone.",
+   "Add one sentence contrasting this with a VPN tunnel into the zone.",
+   "Note that the day 1 guest deny is a different path and still stands.",
+   "Label the page a design."
+  ],
+  "expected": "The path is sam.lee to lab-files through lab-connector. The trust zone is not a destination. No tenant was created.",
+  "datasets": ["labs/datasets/network-week7.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The drawing is a tunnel into 198.51.100.0/24.", "cause": "ZTNA was drawn as a VPN.", "fix": "End the path at lab-files. Do not add the subnet."},
+  {"problem": "You removed the day 1 guest deny because ZTNA exists.", "cause": "Two paths were collapsed.", "fix": "Keep the LAN rule. This drawing is only the published application."}
+ ],
+ "interview": [
+  {"q": "What is ZTNA?", "a": "Zero Trust Network Access gives a checked identity a path to a specific application. It is not a tunnel that places the person on the internal network. In the sample, sam.lee reaches lab-files through lab-connector and does not receive a route to the trust zone.", "difficulty": "fundamental"},
+  {"q": "How is this different from a remote-access VPN?", "a": "A remote-access VPN often connects the client to a zone, so many hosts on that network become reachable. The ZTNA drawing names one application and a connector. The firewall rules from day 1 still apply to traffic that is actually on the LAN.", "difficulty": "intermediate"},
+  {"q": "What does the drawing fail to prove?", "a": "It does not prove a Zscaler tenant authenticated Sam, that the connector was healthy, or that the application enforced its own permission. It proves you can separate an application path from a network route.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "ZTNA", "back": "A path to one application, not a route into the network."},
+  {"front": "Sample user", "back": "sam.lee asks for lab-files."},
+  {"front": "lab-connector", "back": "Publishes lab-files. Not a subnet tunnel."},
+  {"front": "Not included", "back": "No route to the trust zone."},
+  {"front": "Still true", "back": "The day 1 guest deny still applies on the LAN."},
+  {"front": "Not a tenant", "back": "The page is a design. Zscaler was not configured."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Where does the ZTNA drawing end?", "options": ["The trust zone", "lab-files", "Every host on tcp/445", "The guest deny rule"], "answer": 1, "explain": "The path is to one application.", "topic": "ZTNA", "visualRef": 0},
+  {"type": "mcq", "q": "The chart's trust-zone bar is zero. Why?", "options": ["The zone is not a destination on this path", "Sam is denied lab-files", "The connector is a VPN", "Dns failed"], "answer": 0, "explain": "ZTNA here does not grant the zone.", "topic": "ZTNA", "visualRef": 3},
+  {"type": "order", "topic": "ZTNA", "q": "Order the path.", "items": ["sam.lee asks for lab-files", "The broker checks the request", "lab-connector publishes that application", "No other trust host is added"], "explain": "Ask, check, one application, stop."},
+  {"type": "label", "topic": "ZTNA", "q": "Label the path. The middle blank is the connector. The right blank is the application.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "sam.lee", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "lab-connector", "c": "lab-files"}, "choices": ["lab-connector", "lab-files", "trust zone", "guest"], "explain": "The connector publishes lab-files."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what this design does not include.", "steps": ["A named user", "One application", "A route to the whole trust subnet", "A connector name"], "answer": [2], "explain": "The subnet route is the VPN picture, not this one."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 7 day 3: ZTNA drawing. sam.lee to lab-files only. No trust-zone route."}],
+ "completion": ["User, connector, and application are named", "The zone route is explicitly absent", "No Zscaler tenant was created"],
+ "certObjectives": ["ZTNA vocabulary", "Application access versus network access"],
+ "authors": ["lead-dev"]
+}

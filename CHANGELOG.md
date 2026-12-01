@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-01 (Week 7)
+
+### Added
+
+- Week 7 lessons `w07-d1`..`w07-d6` (Palo Alto, Fortinet, Zscaler, Netskope, network troubleshooting, network milestone), review `w07-r`, labs, and synthetic `labs/datasets/network-week7.json`.
+- Project 4 Week 7 milestones. The full Project 4 guide was not written. Week 8 was not started.
+- The DDoS bonus `w07-b1` now uses Beginner, Intermediate, and Advanced sections. The simulator is unchanged.
+- Docs that returned HTTP 200: Palo Alto App-ID overview, Fortinet's stateful-firewall glossary, Zscaler's ZTNA glossary, Netskope's CASB and SASE pages, and RFC 1035. LinkedIn Learning "Firewall Administration Essential Training" returned HTTP 200 and that title.
+
+### Fixed
+
+- While offline, the service worker returns the cached response and does not call `fetch`. A failed `fetch` was logged as `net::ERR_FAILED` even when the cache had the file. The maskable icon and `favicon.ico` are now precached. Complete lesson files were already on the list.
+
+### Changed
+
+- Rebased onto `eb5b72b` (`ca-2026-11-28-11`). This branch uses `ca-2026-11-28-12`. `visuals.js` and CSS were not edited.
+
 ## 2026-12-01 (wrapped flow rows)
 
 ### Fixed

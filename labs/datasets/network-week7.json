@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "note": "Synthetic policy for lab.example. IP addresses are RFC 5737 documentation ranges. No product configuration and no packet captures.",
+ "zones": [
+  "trust",
+  "guest",
+  "untrust"
+ ],
+ "rules": [
+  {
+   "id": 1,
+   "from": "trust",
+   "to": "untrust",
+   "app": "dns",
+   "action": "allow"
+  },
+  {
+   "id": 2,
+   "from": "trust",
+   "to": "untrust",
+   "app": "web-browsing",
+   "action": "allow"
+  },
+  {
+   "id": 3,
+   "from": "guest",
+   "to": "trust",
+   "app": "lab-files",
+   "action": "deny"
+  },
+  {
+   "id": 4,
+   "from": "any",
+   "to": "any",
+   "app": "any",
+   "action": "deny"
+  }
+ ],
+ "samples": [
+  {
+   "src": "198.51.100.10",
+   "zone": "trust",
+   "app": "web-browsing",
+   "dst": "203.0.113.10",
+   "expect": "allow"
+  },
+  {
+   "src": "198.51.100.40",
+   "zone": "guest",
+   "app": "lab-files",
+   "dst": "198.51.100.20",
+   "expect": "deny"
+  }
+ ],
+ "logs": [
+  {
+   "t": "09:01",
+   "src": "198.51.100.10",
+   "dst": "203.0.113.53",
+   "proto": "udp/53",
+   "action": "allow",
+   "note": "dns from trust"
+  },
+  {
+   "t": "09:02",
+   "src": "198.51.100.40",
+   "dst": "198.51.100.20",
+   "proto": "tcp/445",
+   "action": "deny",
+   "note": "guest toward lab-files"
+  }
+ ],
+ "dns": {
+  "name": "files.lab.example",
+  "answer": "198.51.100.20"
+ },
+ "ztna": {
+  "user": "sam.lee",
+  "app": "lab-files",
+  "broker": "lab-connector"
+ },
+ "casb": {
+  "user": "jordan.patel",
+  "cloud": "personal-drive",
+  "action": "block upload",
+  "object": "sample-notes.txt"
+ }
+}

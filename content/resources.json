@@ -1512,6 +1512,51 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "panw-app-id",
+   "title": "App-ID overview",
+   "url": "https://docs.paloaltonetworks.com/ngfw/administration/app-id/app-id-overview",
+   "provider": "Palo Alto Networks",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01. Title: App-ID Overview."
+  },
+  {
+   "id": "fortinet-stateful",
+   "title": "What Is a Stateful Firewall?",
+   "url": "https://www.fortinet.com/resources/cyberglossary/stateful-firewall",
+   "provider": "Fortinet",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "zscaler-ztna",
+   "title": "What Is Zero-Trust Network Access (ZTNA)?",
+   "url": "https://www.zscaler.com/resources/security-terms-glossary/what-is-zero-trust-network-access",
+   "provider": "Zscaler",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01. Title: What Is Zero-Trust Network Access (ZTNA)?"
+  },
+  {
+   "id": "netskope-casb",
+   "title": "What is a Cloud Access Security Broker (CASB)?",
+   "url": "https://www.netskope.com/security-defined/what-is-casb",
+   "provider": "Netskope",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01. Title: What is a Cloud Access Security Broker (CASB)?"
+  },
+  {
+   "id": "rfc1035",
+   "title": "RFC 1035 Domain names - implementation and specification",
+   "url": "https://datatracker.ietf.org/doc/html/rfc1035",
+   "provider": "IETF",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

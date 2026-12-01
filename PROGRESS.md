@@ -4,19 +4,19 @@ Read this with [TASK_QUEUE.md](TASK_QUEUE.md), [DECISIONS.md](DECISIONS.md), [BL
 
 ## Lesson counts
 
-Counted from `content/curriculum.json` and `content/lessons/` after Week 6.
+Counted from `content/curriculum.json` and `content/lessons/` after Week 7.
 
-| | After Week 5 | After Week 6 |
+| | After Week 6 | After Week 7 |
 |---|---|---|
 | Curriculum lesson entries | 79 | 79 |
 | Daily lessons `w01-d1`..`w13-d6` | 78, no gaps, no duplicates | 78, unchanged |
-| Bonus | `w07-b1` | `w07-b1` |
-| Complete lessons | 31 | 37 |
-| Outline lessons | 48 | 42 |
-| Lesson files | 31 | 37 |
-| Review objects | through `w05-r` | those plus `w06-r` |
+| Bonus | `w07-b1` | `w07-b1`, now with three depth sections |
+| Complete lessons | 37 | 43 |
+| Outline lessons | 42 | 36 |
+| Lesson files | 37 | 43 |
+| Review objects | through `w06-r` | those plus `w07-r` |
 
-Complete after Week 6 adds `w06-d1`, `w06-d2`, `w06-d3`, `w06-d4`, `w06-d5`, `w06-d6`. The 37 complete lessons are the 36 daily lessons in weeks 1-6 plus bonus `w07-b1`.
+Complete after Week 7 adds `w07-d1` through `w07-d6`. The 43 complete lessons are the 42 daily lessons in weeks 1-7 plus bonus `w07-b1`.
 
 Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) and 72 outlines. 7 + 72 = 79 because the bonus is not one of the 78 daily slots. See [DECISIONS.md](DECISIONS.md).
 
@@ -54,7 +54,11 @@ Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) an
 
 ## Current work
 
-Week 6 (PAM and governance) is implemented on this branch: lessons, review, labs, synthetic `pam-week6.json`, and Project 3 Week 6 milestones. `app/js/visuals.js` and `app/css/app.css` were not edited. The full Project 2 guide, the full Project 3 guide, and Week 7 were not started.
+Week 7 (network security) is implemented on this branch: six daily lessons, the review, labs, synthetic `network-week7.json`, Project 4 Week 7 milestones, and a three-level rewrite of the DDoS bonus. `app/js/visuals.js` and `app/css/app.css` were not edited. The full Project 2, Project 3, and Project 4 guides, and Week 8, were not started.
+
+## Offline load errors
+
+A live check reported six `net::ERR_FAILED` console errors on https://cyber-academy-4t1.pages.dev/, likely while offline. An offline reload of that site in this environment still reached `body.ready` and did not surface page-level failures, because the worker caught the network error and used the cache. Complete lesson JSON files were already precached. Two referenced files were not: `icons/icon-maskable-512.png` (in the manifest) and `/favicon.ico` (the browser requests it; the live host was returning the HTML page for that path). The worker also called `fetch` for every JSON file even when offline, and Chrome logs that failed attempt. The worker now skips `fetch` when `navigator.onLine` is false and answers from cache.
 
 ## Dependencies
 
@@ -137,6 +141,16 @@ YouTube titles and channels for new Week 6 ids were confirmed with oEmbed on 202
 
 Docs that returned HTTP 200: Entra Privileged Identity Management ("What is Privileged Identity Management?"), NIST glossary entries for privileged account, least privilege, and separation of duty, CyberArk docs portal, SailPoint documentation and the certifications overview, Saviynt IGA and segregation-of-duties pages. LinkedIn Learning "Learning Identity Governance" returned HTTP 200 and that title. `docs.saviyntcloud.com` redirected to a sign-in page and was not cited. `www.cyberark.com` redirected away from a stable product page; lessons cite the docs portal.
 
+## Validation (Week 7, 2026-12-01)
+
+- `node tools/validate.mjs`: passed. 43 complete, 36 outline. 136 YouTube videos, 28 LinkedIn Learning courses, 173 resources, 79 labs.
+- `node tools/check_links.mjs`: 364 ok, 3 blocked with HTTP 403, 0 dead, of 367 URLs. The 403s are pre-existing (`qradar-docs`, `iso27001`, `cmmc`).
+- `node tests/smoke.mjs` on iPhone 390×844 and desktop 1280×900: **1417/1417**. That includes search, perf, the Week 7 learn check, and visual QA for Weeks 1-7 plus `w07-b1`. Service worker is `ca-2026-11-28-12`.
+
+## Week 7 link verification
+
+New docs returned HTTP 200 on 2026-12-01: App-ID overview (title "App-ID Overview"), Fortinet "What Is a Stateful Firewall?", Zscaler "What Is Zero-Trust Network Access (ZTNA)?", Netskope CASB and SASE pages, and RFC 1035. LinkedIn Learning "Firewall Administration Essential Training" returned HTTP 200 and that title. Re-checked catalog videos: `jVGRHuxHZx0` (Zscaler Inc.), `z503nLsfe5s` (IBM Technology), `5sFu3JUMwvA` and `kjs3KZtFeTM` (Cloudflare). Unofficial firewall tutorials already in the catalog were not cited. No Palo Alto Networks channel video was found that oEmbed confirmed, so the Palo Alto lesson cites the App-ID page and the verified firewall course.
+
 ## Next executable assignment
 
-The full Project 2 guide (T402) remains the next open item. Week 7 is the following curriculum week. The full Project 3 guide (T403) now has Week 5 and Week 6 milestones to build on. Do not start any of those in the Week 6 pull request.
+The full Project 2 guide (T402) remains the next open item. Week 8 is the following curriculum week. Do not start either in the Week 7 pull request.

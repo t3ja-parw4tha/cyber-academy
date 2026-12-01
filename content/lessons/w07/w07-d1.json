@@ -1,0 +1,430 @@
+{
+ "schemaVersion": 1,
+ "id": "w07-d1",
+ "legacyId": 37,
+ "week": 7,
+ "day": 1,
+ "title": "Palo Alto",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "App-ID is how a Palo Alto Networks firewall names the application, instead of trusting the port alone. A least-privilege rule table for lab.example allows dns and web-browsing from trust, and ends in a default deny. This lesson draws that table. It does not log in to a firewall.",
+ "prerequisites": [
+  "The idea that a port number is not the same as an application",
+  "Comfort with allow and deny"
+ ],
+ "objectives": [
+  "Say what App-ID adds beyond a port rule",
+  "Write four rules for the fictional zones",
+  "Put default deny last",
+  "State what the paper table does not prove"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>A <b>next-generation firewall</b> asks which application the traffic is, not only which port it uses. Palo Alto Networks calls that classification <b>App-ID</b>. The public App-ID overview says the firewall uses signatures, protocol decoding, and heuristics, and that decryption can be required before an encrypted application is named. You do not need a firewall to learn the idea.</p><p>The sample network has three zones: <code>trust</code>, <code>guest</code>, and <code>untrust</code>. Rules are read from the top. The last rule denies everything that did not match. That last rule is <b>default deny</b>.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Copy four rules from <code>network-week7.json</code>. Trust may use <code>dns</code> and <code>web-browsing</code> toward untrust. Guest has no allow. Rule 3 denies <code>lab-files</code> from guest to trust, and anything else hits default deny. A guest laptop at <code>198.51.100.40</code> trying to reach <code>198.51.100.20</code> for lab-files is the deny example. A trust host at <code>198.51.100.10</code> browsing to <code>203.0.113.10</code> is the allow example. Those addresses are documentation ranges.</p><p>Port 443 alone is not web-browsing. Many applications share it. The table names the application. Do not paste these rows into a product, and do not start a Palo Alto trial.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>App-ID can still see an encrypted session as a generic application until a decryption policy exists. This page does not turn decryption on, and it does not describe how to intercept TLS. Write that limit on the table. The docs page is the reference for how Palo Alto describes the classification steps. You did not watch those steps on a console.</p><p>Rule order matters. A broad allow above the guest deny would hide the deny. Default deny only works if it is last. The drawing is finished when each sample flow names the rule that matched.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "App-ID",
+   "definition": "Palo Alto Networks' name for identifying the application, not only the port."
+  },
+  {
+   "term": "Zone",
+   "definition": "A grouping of interfaces, such as trust, guest, and untrust in the sample."
+  },
+  {
+   "term": "Default deny",
+   "definition": "The last rule. Traffic that matched nothing earlier is blocked."
+  },
+  {
+   "term": "Application-default",
+   "definition": "The idea that an allowed application should use its expected port. Named here, not configured."
+  },
+  {
+   "term": "Security rule",
+   "definition": "One row: from zone, to zone, application, and allow or deny."
+  }
+ ],
+ "useCases": [
+  "Trust to untrust web-browsing is allowed. Guest to trust lab-files is denied by an earlier specific rule.",
+  "A port-443 rule would have allowed both. The application name is what separates them."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Four rules, top to bottom",
+   "teaches": "The first matching rule wins. Default deny is last.",
+   "caption": "Tap a box. A paper policy, not a live firewall.",
+   "config": {
+    "nodes": [
+     {
+      "id": "d",
+      "label": "Allow dns",
+      "x": 40,
+      "y": 40,
+      "detail": "Trust to untrust. Application dns.",
+      "sub": "rule 1"
+     },
+     {
+      "id": "w",
+      "label": "Allow web",
+      "x": 40,
+      "y": 140,
+      "detail": "Trust to untrust. Application web-browsing.",
+      "sub": "rule 2"
+     },
+     {
+      "id": "g",
+      "label": "Deny files",
+      "x": 280,
+      "y": 40,
+      "detail": "Guest to trust. Application lab-files.",
+      "sub": "rule 3"
+     },
+     {
+      "id": "x",
+      "label": "Deny rest",
+      "x": 280,
+      "y": 140,
+      "detail": "Anything still unmatched. This row is last.",
+      "sub": "rule 4"
+     }
+    ],
+    "edges": [
+     {
+      "source": "d",
+      "target": "w",
+      "label": "then"
+     },
+     {
+      "source": "w",
+      "target": "g",
+      "label": "then"
+     },
+     {
+      "source": "g",
+      "target": "x",
+      "label": "then"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Port and application",
+   "teaches": "The same port can carry more than one application.",
+   "config": {
+    "columns": [
+     {
+      "title": "Port only",
+      "points": [
+       "443 is allowed",
+       "The application is unnamed",
+       "Guest and trust look the same"
+      ],
+      "example": "tcp/443"
+     },
+     {
+      "title": "App-ID",
+      "points": [
+       "web-browsing is named",
+       "lab-files is a different name",
+       "The guest rule can deny one"
+      ],
+      "example": "application"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Two sample flows",
+   "teaches": "One allow and one deny. Not a traffic report.",
+   "caption": "1 is allow. 0 is deny.",
+   "config": {
+    "type": "bar",
+    "yLabel": "allow",
+    "xLabels": [
+     "trust web",
+     "guest files"
+    ],
+    "series": [
+     {
+      "name": "Rule result",
+      "values": [
+       1,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "sequence",
+   "title": "Which rule matched",
+   "teaches": "Name the zone, the application, and the action.",
+   "caption": "Press Next. Illustrative match, not a packet capture.",
+   "config": {
+    "actors": [
+     "Guest",
+     "Policy",
+     "Trust"
+    ],
+    "steps": [
+     {
+      "from": "Guest",
+      "to": "Policy",
+      "label": "lab-files",
+      "note": "Source 198.51.100.40 in the guest zone."
+     },
+     {
+      "from": "Policy",
+      "to": "Trust",
+      "label": "no match allow",
+      "note": "The allow rules are trust to untrust, not guest to trust."
+     },
+     {
+      "from": "Policy",
+      "to": "Guest",
+      "label": "deny",
+      "note": "Rule 3 denies lab-files from guest to trust."
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "li-firewall-administration-essential-training-24372",
+   "role": "course"
+  },
+  {
+   "ref": "z503nLsfe5s",
+   "role": "intro"
+  },
+  {
+   "ref": "5sFu3JUMwvA",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "panw-app-id",
+  "panw-docs"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w07-d1",
+   "title": "Draw a least-privilege rule table",
+   "environment": "Paper and network-week7.json. No firewall.",
+   "cost": "Free. Do not start a Palo Alto Networks trial or connect a firewall.",
+   "steps": [
+    "Copy the four rules from <code>rules</code> in the JSON. Keep default deny last.",
+    "Mark the trust web sample as allow and name the rule.",
+    "Mark the guest lab-files sample as deny and name the rule.",
+    "Write one sentence: port 443 is not the application name.",
+    "Write one sentence on what you did not configure, including decryption.",
+    "Label the page a paper policy."
+   ],
+   "expected": "Four rules in order, default deny last. Trust web is allow. Guest lab-files is deny. The page says it is not a live firewall.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The guest deny never matches because a broad allow is above it.",
+   "cause": "First match wins.",
+   "fix": "Keep the guest lab-files deny above default deny, and do not put an any-any allow above it."
+  },
+  {
+   "problem": "Both samples are allowed because the rule says port 443.",
+   "cause": "The application was not named.",
+   "fix": "Use web-browsing and lab-files from the file. They are not the same row."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is App-ID conceptually?",
+   "a": "App-ID is Palo Alto Networks' classification of the application inside a session, using signatures, protocol decoding, and heuristics. A policy can then allow or deny that application instead of only a port. Encrypted traffic may stay generic until a decryption policy exists. This lesson does not configure decryption.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Why is default deny last?",
+   "a": "Rules are evaluated from the top and the first match wins. Default deny is the row that blocks whatever did not match an earlier allow. If it is not last, it can hide the allows beneath it. In the sample it is rule 4.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does a four-row paper policy fail to prove?",
+   "a": "It does not prove a firewall identified the application, that decryption was enabled, or that the guest host was actually blocked. It proves you can order allow, a specific deny, and a final deny, and that you named applications instead of only ports.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "App-ID",
+   "back": "Names the application. A port number is not that name."
+  },
+  {
+   "front": "Default deny",
+   "back": "Last rule. Unmatched traffic is blocked."
+  },
+  {
+   "front": "Trust web sample",
+   "back": "198.51.100.10 to 203.0.113.10 web-browsing. Allow."
+  },
+  {
+   "front": "Guest files sample",
+   "back": "198.51.100.40 to 198.51.100.20 lab-files. Deny."
+  },
+  {
+   "front": "First match",
+   "back": "The top matching rule wins. Order is the policy."
+  },
+  {
+   "front": "Not configured",
+   "back": "No firewall login and no decryption policy in this lab."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which sample does rule 3 deny?",
+   "options": [
+    "Trust host browsing to 203.0.113.10",
+    "Guest host reaching lab-files on trust",
+    "Dns from trust",
+    "The default deny row itself"
+   ],
+   "answer": 1,
+   "explain": "Rule 3 is guest to trust for lab-files.",
+   "topic": "App-ID",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart's guest-files bar is zero. That means what?",
+   "options": [
+    "The flow is allowed",
+    "The flow is denied",
+    "The firewall is off",
+    "Port 443 was opened"
+   ],
+   "answer": 1,
+   "explain": "Zero is deny for that sample.",
+   "topic": "Rules",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Rule order",
+   "q": "Order the sample rules.",
+   "items": [
+    "Allow dns from trust",
+    "Allow web-browsing from trust",
+    "Deny lab-files from guest to trust",
+    "Deny everything else"
+   ],
+   "explain": "Specific allows, then the specific deny, then default deny."
+  },
+  {
+   "type": "label",
+   "topic": "Rules",
+   "q": "Label the path. The middle blank is the application the guest tried. The right blank is the action.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "guest",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 440,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "lab-files",
+    "c": "deny"
+   },
+   "choices": [
+    "lab-files",
+    "deny",
+    "web-browsing",
+    "allow"
+   ],
+   "explain": "The guest sample is lab-files and the action is deny."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Scope",
+   "q": "Tap the step this paper table does not do.",
+   "steps": [
+    "Name the application",
+    "Put default deny last",
+    "Log in to a Palo Alto firewall",
+    "Deny guest lab-files"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Nothing was configured on a firewall."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p4",
+   "milestone": "Week 7 day 1: four-rule table. App-ID names the application. Default deny is last."
+  }
+ ],
+ "completion": [
+  "Four rules are in order",
+  "Both samples have an expected action",
+  "No firewall was opened"
+ ],
+ "certObjectives": [
+  "Next-generation firewall vocabulary",
+  "Default deny"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

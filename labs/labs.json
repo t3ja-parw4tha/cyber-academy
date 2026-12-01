@@ -805,55 +805,125 @@
    "id": "lab-w07-d1",
    "lesson": "w07-d1",
    "week": 7,
-   "title": "Design a least-privilege rule table for a fictional network.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw a least-privilege rule table",
+   "status": "complete",
+   "steps": [
+    "Copy the four rules from <code>rules</code> in the JSON. Keep default deny last.",
+    "Mark the trust web sample as allow and name the rule.",
+    "Mark the guest lab-files sample as deny and name the rule.",
+    "Write one sentence: port 443 is not the application name.",
+    "Write one sentence on what you did not configure, including decryption.",
+    "Label the page a paper policy."
+   ],
+   "expected": "Four rules in order, default deny last. Trust web is allow. Guest lab-files is deny. The page says it is not a live firewall.",
+   "environment": "Paper and network-week7.json. No firewall.",
+   "cost": "Free. Do not start a Palo Alto Networks trial or connect a firewall.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d2",
    "lesson": "w07-d2",
    "week": 7,
-   "title": "Compare stateful firewall rules and inspect sample allow/deny logs.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Compare the allow log and the deny log",
+   "status": "complete",
+   "steps": [
+    "Copy both objects in <code>logs</code>: time, source, destination, protocol, and action.",
+    "Next to the allow row, write that a reply would match this state.",
+    "Next to the deny row, write that no state was created.",
+    "Name one difference from App-ID: this page is about connection state, not the application name.",
+    "Label the page sample logs. Do not add fields that are not in the file."
+   ],
+   "expected": "Both rows are copied. Only the 09:01 allow is described as having state. The 09:02 deny has none. No product was opened.",
+   "environment": "Paper and network-week7.json. No FortiGate.",
+   "cost": "Free. Do not start a Fortinet trial or import a log.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d3",
    "lesson": "w07-d3",
    "week": 7,
-   "title": "Diagram user-to-private-app access without a broad network tunnel.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw access to one private application",
+   "status": "complete",
+   "steps": [
+    "Copy user, application, and connector name from <code>ztna</code> in the JSON.",
+    "Draw sam.lee, the broker, the connector, and lab-files.",
+    "Write that there is no route to the trust zone.",
+    "Add one sentence contrasting this with a VPN tunnel into the zone.",
+    "Note that the day 1 guest deny is a different path and still stands.",
+    "Label the page a design."
+   ],
+   "expected": "The path is sam.lee to lab-files through lab-connector. The trust zone is not a destination. No tenant was created.",
+   "environment": "Paper and network-week7.json. No Zscaler tenant.",
+   "cost": "Free. Do not create a Zscaler account or a private-access tenant.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d4",
    "lesson": "w07-d4",
    "week": 7,
-   "title": "Design a policy for sensitive uploads to unmanaged cloud storage.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a block-upload policy for unmanaged storage",
+   "status": "complete",
+   "steps": [
+    "Copy user, cloud, object, and action from <code>casb</code>.",
+    "Write the policy as: this user, this cloud, this object, block upload.",
+    "State that blocking the whole app would be a different rule.",
+    "State that you did not test with a real document.",
+    "Label the page a sample. Do not describe a way around the block."
+   ],
+   "expected": "jordan.patel, personal-drive, sample-notes.txt, and block upload are all named. The page says the whole app was not blocked and no tenant was used.",
+   "environment": "Paper and network-week7.json. No Netskope tenant.",
+   "cost": "Free. Do not create a Netskope account or upload a real file.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d5",
    "lesson": "w07-d5",
    "week": 7,
-   "title": "Create a diagnostic decision tree for a blocked application.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a name-then-rule decision tree",
+   "status": "complete",
+   "steps": [
+    "Copy the dns object: name and answer.",
+    "Write the first question: did the name answer 198.51.100.20?",
+    "Write what you do if it did not: stop, and do not call it a firewall deny.",
+    "Write what you do if it did: name the zone, then the matching rule.",
+    "Use the guest lab-files sample as the policy-deny case.",
+    "Label the page a tree. Do not add a capture procedure."
+   ],
+   "expected": "The name comes first. A missing answer is not called a deny. A resolved guest lab-files attempt uses rule 3. No capture was taken.",
+   "environment": "Paper and network-week7.json. No packet capture.",
+   "cost": "Free. Do not run scans or captures.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d6",
    "lesson": "w07-d6",
    "week": 7,
-   "title": "Produce network diagram, policy matrix and test cases.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Publish the diagram, the rules, and three tests",
+   "status": "complete",
+   "steps": [
+    "Draw trust, guest, and untrust. Put default deny last.",
+    "Copy the four rules.",
+    "Write test 1: trust web to 203.0.113.10. Expected allow.",
+    "Write test 2: guest lab-files to 198.51.100.20. Expected deny.",
+    "Write test 3: no DNS answer for files.lab.example. Not a deny yet.",
+    "Add one line each for the ZTNA path and the CASB upload block, and one line on what you did not prove."
+   ],
+   "expected": "The page has the zones, four rules with default deny last, and three tests with expected results. ZTNA and CASB are not stuffed into the rule table. The limit sentence is present.",
+   "environment": "One page and network-week7.json. No product.",
+   "cost": "Free. Do not start a firewall, Zscaler, or Netskope trial.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w08-d1",

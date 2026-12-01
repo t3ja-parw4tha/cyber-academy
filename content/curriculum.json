@@ -1166,8 +1166,8 @@
      "legacyId": 37,
      "day": 1,
      "title": "Palo Alto",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d1.json",
      "outline": {
       "concept": "Next-generation firewalls use application, identity and network context in policy.",
       "lab": "Design a least-privilege rule table for a fictional network.",
@@ -1196,8 +1196,8 @@
      "legacyId": 38,
      "day": 2,
      "title": "Fortinet",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d2.json",
      "outline": {
       "concept": "FortiGate combines firewall policy with security inspection features.",
       "lab": "Compare stateful firewall rules and inspect sample allow/deny logs.",
@@ -1226,8 +1226,8 @@
      "legacyId": 39,
      "day": 3,
      "title": "Zscaler",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d3.json",
      "outline": {
       "concept": "SSE can provide secure web access and private application access through policy.",
       "lab": "Diagram user-to-private-app access without a broad network tunnel.",
@@ -1256,8 +1256,8 @@
      "legacyId": 40,
      "day": 4,
      "title": "Netskope",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d4.json",
      "outline": {
       "concept": "SSE and CASB capabilities help govern cloud and web access.",
       "lab": "Design a policy for sensitive uploads to unmanaged cloud storage.",
@@ -1286,8 +1286,8 @@
      "legacyId": 41,
      "day": 5,
      "title": "Network troubleshooting",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d5.json",
      "outline": {
       "concept": "Routing, DNS, TLS and firewall logs help isolate connectivity issues.",
       "lab": "Create a diagnostic decision tree for a blocked application.",
@@ -1316,8 +1316,8 @@
      "legacyId": 42,
      "day": 6,
      "title": "Network milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d6.json",
      "outline": {
       "concept": "Security policy must balance least privilege and business access.",
       "lab": "Produce network diagram, policy matrix and test cases.",
@@ -1362,7 +1362,7 @@
    "review": {
     "id": "w07-r",
     "title": "Week 7 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2698,6 +2698,37 @@
     "What is segregation of duties?",
     "Why preserve session records?",
     "How does IGA differ from PAM?"
+   ]
+  },
+  "w07-r": {
+   "id": "w7d7",
+   "week": 7,
+   "day": 7,
+   "title": "Week 7 review and assessment",
+   "review": true,
+   "summary": "Retake the network flashcards, finish the Week 7 assessment, and check the milestone page against network-week7.json. The DDoS bonus is a separate lesson. The full Project 4 guide is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 7 flashcards",
+    "Score at least 80% on the Week 7 assessment",
+    "Redraw the four rules with default deny last",
+    "Say which log row has state",
+    "Redraw sam.lee to lab-files with no trust-zone route",
+    "Confirm the upload block is not a full-app deny",
+    "Put the DNS question before the firewall rule",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "What is App-ID conceptually?",
+    "What is a stateful firewall?",
+    "What is ZTNA?",
+    "What is CASB?",
+    "Why check DNS before firewall rules?",
+    "What is default deny?"
    ]
   }
  }

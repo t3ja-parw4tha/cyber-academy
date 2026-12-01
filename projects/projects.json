@@ -332,9 +332,41 @@
    ],
    "status": "outline",
    "objective": "Network security designs, vulnerability assessments, remediation reports, risk registers, compliance mappings and data protection policies.",
-   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1).",
+   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1). Week 7 adds network-week7.json and six milestones. The full guide is not written yet.",
    "success": "Risk-based remediation report, audit evidence and six synthetic DLP tests.",
-   "costWarning": "Nessus Essentials is free for up to 16 IPs; scan only your own lab hosts."
+   "costWarning": "Nessus Essentials is free for up to 16 IPs; scan only your own lab hosts.",
+   "milestones": [
+    {
+     "week": 7,
+     "day": 1,
+     "text": "Four-rule table. App-ID names the application. Default deny is last."
+    },
+    {
+     "week": 7,
+     "day": 2,
+     "text": "Two log rows. Only the dns allow has state."
+    },
+    {
+     "week": 7,
+     "day": 3,
+     "text": "ZTNA drawing. sam.lee to lab-files only. No trust-zone route."
+    },
+    {
+     "week": 7,
+     "day": 4,
+     "text": "Block upload of sample-notes.txt to personal-drive. The app itself is not the deny."
+    },
+    {
+     "week": 7,
+     "day": 5,
+     "text": "Name, then path, then rule. A missing DNS answer is not a deny."
+    },
+    {
+     "week": 7,
+     "day": 6,
+     "text": "Zones, four rules, three tests. Full Project 4 guide is still later."
+    }
+   ]
   },
   {
    "id": "p5",

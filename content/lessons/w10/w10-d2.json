@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "w10-d2",
+ "legacyId": 56,
+ "week": 10,
+ "day": 2,
+ "title": "DLP",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "Data loss prevention is the practice of stopping people from sharing sensitive data with the wrong audience. In Purview, that practice is a DLP policy. The Learn page says to deploy a policy in simulation mode and evaluate its impact before a more restrictive mode. This lab writes that policy for the marker LAB-TEST-0000. It does not block anything.",
+ "prerequisites": ["w10-d1 names for the three files", "The rule that LAB-TEST-0000 is not a real card number"],
+ "objectives": [
+  "Define DLP from the page that returned 200",
+  "State what simulation mode is for",
+  "Write a one-line policy for the whole marker",
+  "Name morgan.chen as the policy owner"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p><b>Data loss prevention (DLP)</b> is how an organization reduces the chance that sensitive data is shared with people who should not have it. The Learn page \"Learn about data loss prevention\" returned HTTP 200. It says you implement DLP in Purview by defining and applying DLP policies, and that a policy can help identify, monitor, and automatically protect sensitive data. The same page says DLP uses deep content analysis, not a simple text scan.</p><p>This worksheet is still a paper rule. The rule is: if the whole marker <code>LAB-TEST-0000</code> appears, raise an alert. The owner is morgan.chen. The mode is <b>simulation</b>. Nothing is blocked.</p>"},
+  {"heading": "Intermediate", "html": "<p>The same Learn page says you should plan policies and deploy them in <b>simulation mode</b>, and evaluate their impact, before you run them in a more restrictive mode. The course outline called that first step audit mode. The page's name is simulation mode. Use that name. Evaluating impact means you look at what would have matched before you stop a person from sending a file.</p><p>Do not paste a real card number to \"make the lab realistic.\" The marker stands in for that example. Do not invent a portal screen, a notification template, or a location such as Exchange or SharePoint. Those locations exist in the product. They are not configured here.</p>"},
+  {"heading": "Advanced", "html": "<p>The policy-design page, also HTTP 200, says designing a policy before you implement it avoids unintended issues, and that a written design helps communication, review, troubleshooting, and later tuning. Your one sentence is that design. It is not a deployed policy.</p><p>Because the product page says matching is deeper than a simple text scan, do not claim the paper rule is how Purview would decide. Say what the paper rule does: it looks for the whole marker and, in simulation, it would only record the hit.</p>"}
+ ],
+ "terms": [
+  {"term": "DLP", "definition": "The practice of reducing inappropriate sharing of sensitive data."},
+  {"term": "DLP policy", "definition": "The Purview object that identifies, monitors, and can protect. This lab only writes the intent."},
+  {"term": "Simulation mode", "definition": "Deploy and evaluate impact before a more restrictive mode. The Learn page's name for that step."},
+  {"term": "Paper rule", "definition": "Alert on the whole marker LAB-TEST-0000. Not a claim about Purview's matcher."},
+  {"term": "Policy owner", "definition": "morgan.chen. Accountable for this fictional policy."}
+ ],
+ "useCases": [
+  "The policy stays in simulation, so a hit is recorded and the file is not blocked.",
+  "A real card number is refused. The marker is the only token."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "Simulate before you restrict", "teaches": "Simulation records the hit. A restrictive mode is a later choice.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "d", "label": "Design", "x": 40, "y": 80, "sub": "one sentence", "detail": "Alert when the whole marker appears."},
+    {"id": "s", "label": "Simulate", "x": 230, "y": 80, "sub": "evaluate", "detail": "See the impact before you restrict anyone."},
+    {"id": "r", "label": "Restrict", "x": 430, "y": 80, "sub": "not yet", "detail": "This lab does not block a file."}
+  ], "edges": [{"source": "d", "target": "s", "label": "first"}, {"source": "s", "target": "r", "label": "later"}]}},
+  {"component": "compare", "title": "Paper rule and product", "teaches": "The worksheet looks for one marker. The Learn page says Purview's analysis is deeper than a text scan.", "config": {"columns": [
+    {"title": "This lab", "points": ["Whole marker only", "Simulation", "No block"], "example": "paper"},
+    {"title": "Learn page", "points": ["Deep content analysis", "Not a simple text scan", "Evaluate impact first"], "example": "docs"}
+  ]}},
+  {"component": "sequence", "title": "Write the policy", "teaches": "Intent, mode, and owner are three different fields.", "caption": "Press Next.", "config": {"actors": ["Intent", "Mode", "Owner"], "steps": [
+    {"from": "Intent", "to": "Mode", "label": "marker", "note": "Alert when LAB-TEST-0000 appears as a whole token."},
+    {"from": "Mode", "to": "Owner", "label": "simulation", "note": "Evaluate impact. Do not block."},
+    {"from": "Owner", "to": "Owner", "label": "morgan.chen", "note": "The person accountable for the fictional policy."}
+  ]}},
+  {"component": "chart", "title": "What the policy does today", "teaches": "One alert rule. Zero blocks.", "caption": "Counts in the worksheet, not a live tenant.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["alert rule", "blocks"], "series": [{"name": "Worksheet", "values": [1, 0]}]}}
+ ],
+ "videos": [
+  {"ref": "Ynkfu8OF0wQ", "role": "intro"},
+  {"ref": "li-complete-guide-to-microsoft-purview", "role": "course"},
+  {"ref": "ZbJQBD3cwwk", "role": "demo"}
+ ],
+ "docs": ["purview-dlp", "purview-dlp-design"],
+ "exercises": [{
+  "id": "lab-w10-d2",
+  "title": "Write a simulation policy for the marker",
+  "environment": "Three lines and data-week10.json. No tenant.",
+  "cost": "Free. Do not start a Microsoft 365 trial or send real personal data through a DLP product.",
+  "steps": [
+   "Write the intent: alert when the whole marker appears.",
+   "Set the mode to simulation.",
+   "Name morgan.chen as the owner.",
+   "Write that the file is not blocked.",
+   "Write that this paper rule is not Purview's matcher."
+  ],
+  "expected": "Intent, simulation mode, and owner are separate. Nothing is blocked. No real card number appears.",
+  "datasets": ["labs/datasets/data-week10.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The policy says block.", "cause": "Simulation was skipped.", "fix": "Change the mode to simulation. A block is a later decision."},
+  {"problem": "The page says Purview matched the marker the same way.", "cause": "The paper rule was treated as the product.", "fix": "Say the Learn page describes deep content analysis. The worksheet only looks for the whole marker."}
+ ],
+ "interview": [
+  {"q": "Why use simulation mode first?", "a": "The data-loss-prevention Learn page says to plan policies and deploy them in simulation mode, and to evaluate their impact, before running them in a more restrictive mode. In this lab that means an alert on LAB-TEST-0000 is recorded and the file is not blocked. The outline's phrase audit mode is the same idea. The page's name is simulation mode.", "difficulty": "fundamental"},
+  {"q": "What is a DLP policy in this lesson?", "a": "A DLP policy is how Purview implements data loss prevention: identify, monitor, and automatically protect sensitive data. The lab writes only the intent, the simulation mode, and the owner morgan.chen. It does not create the policy in a tenant, and it does not claim the paper token search is Purview's deep content analysis.", "difficulty": "intermediate"},
+  {"q": "Why not test the policy with a real card number?", "a": "The Learn page lists credit card numbers as an example of sensitive data. Putting a real number, or someone else's number, into a lab file creates the data the control is meant to protect. LAB-TEST-0000 is a marker invented for the worksheet. The lesson refuses the real value.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "DLP", "back": "Reduce sharing of sensitive data with the wrong audience."},
+  {"front": "Simulation mode", "back": "Evaluate impact before a more restrictive mode."},
+  {"front": "Not audit mode", "back": "The Learn page's name is simulation mode."},
+  {"front": "Paper rule", "back": "Whole marker LAB-TEST-0000. Alert only."},
+  {"front": "Policy owner", "back": "morgan.chen."},
+  {"front": "Not the matcher", "back": "Purview's page says analysis is deeper than a text scan."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which mode does the Learn page name for the first deployment?", "options": ["Block", "Simulation", "Delete", "Hold"], "answer": 1, "explain": "Simulation mode comes before a more restrictive mode.", "topic": "Mode", "visualRef": 0},
+  {"type": "mcq", "q": "What does this policy do to a matching file?", "options": ["Deletes it", "Blocks it", "Records an alert only", "Encrypts it"], "answer": 2, "explain": "Simulation evaluates impact. It does not block.", "topic": "Action", "visualRef": 3},
+  {"type": "order", "topic": "Policy", "q": "Order the design.", "items": ["Write the intent", "Set simulation mode", "Name the owner", "Say the file is not blocked"], "explain": "Intent, mode, owner, limit."},
+  {"type": "label", "topic": "Fields", "q": "Label the fields. The middle blank is the mode. The right blank is the owner.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "policy", "x": 50, "y": 90}, {"id": "b", "label": "?", "x": 240, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "simulation", "c": "morgan.chen"}, "choices": ["simulation", "morgan.chen", "block", "public"], "explain": "The mode is simulation. morgan.chen owns the policy."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what this lab does not claim.", "steps": ["The marker to watch", "Simulation mode", "That the paper rule is Purview's matcher", "The policy owner"], "answer": [2], "explain": "The product page describes deep content analysis."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 10 day 2: one simulation policy. No block."}],
+ "completion": ["The mode is simulation", "The owner is named", "The paper rule is not described as the product matcher"],
+ "certObjectives": ["DLP vocabulary", "Simulation before enforcement"],
+ "authors": ["lead-dev"]
+}

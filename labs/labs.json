@@ -1195,10 +1195,21 @@
    "id": "lab-w10-d2",
    "lesson": "w10-d2",
    "week": 10,
-   "title": "Write a policy for test credit-card-like data; avoid real personal data.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a simulation policy for the marker",
+   "status": "complete",
+   "steps": [
+    "Write the intent: alert when the whole marker appears.",
+    "Set the mode to simulation.",
+    "Name morgan.chen as the owner.",
+    "Write that the file is not blocked.",
+    "Write that this paper rule is not Purview's matcher."
+   ],
+   "expected": "Intent, simulation mode, and owner are separate. Nothing is blocked. No real card number appears.",
+   "environment": "Three lines and data-week10.json. No tenant.",
+   "cost": "Free. Do not start a Microsoft 365 trial or send real personal data through a DLP product.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d3",

@@ -1795,8 +1795,8 @@
      "legacyId": 56,
      "day": 2,
      "title": "DLP",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d2.json",
      "outline": {
       "concept": "DLP policies identify sensitive content and apply restrictions or alerts.",
       "lab": "Write a policy for test credit-card-like data; avoid real personal data.",

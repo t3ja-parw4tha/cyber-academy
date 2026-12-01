@@ -4,19 +4,19 @@ Read this with [TASK_QUEUE.md](TASK_QUEUE.md), [DECISIONS.md](DECISIONS.md), [BL
 
 ## Lesson counts
 
-Counted from `content/curriculum.json` and `content/lessons/` after Week 9.
+Counted from `content/curriculum.json` and `content/lessons/` after Week 10.
 
-| | After Week 7 | After Week 8 | After Week 9 |
+| | After Week 8 | After Week 9 | After Week 10 |
 |---|---|---|---|
 | Curriculum lesson entries | 79 | 79 | 79 |
-| Daily lessons `w01-d1`..`w13-d6` | 78, no gaps, no duplicates | 78, unchanged | 78, unchanged |
-| Bonus | `w07-b1` | `w07-b1`, unchanged this week | `w07-b1`, unchanged |
-| Complete lessons | 43 | 49 | 55 |
-| Outline lessons | 36 | 30 | 24 |
-| Lesson files | 43 | 49 | 55 |
-| Review objects | through `w07-r` | those plus `w08-r` | those plus `w09-r` |
+| Daily lessons `w01-d1`..`w13-d6` | 78, unchanged | 78, unchanged | 78, unchanged |
+| Bonus | `w07-b1`, unchanged this week | `w07-b1`, unchanged | `w07-b1`, unchanged |
+| Complete lessons | 49 | 55 | 61 |
+| Outline lessons | 30 | 24 | 18 |
+| Lesson files | 49 | 55 | 61 |
+| Review objects | those plus `w08-r` | those plus `w09-r` | those plus `w10-r` |
 
-Complete after Week 9 adds `w09-d1` through `w09-d6`. The 55 complete lessons are the 54 daily lessons in weeks 1-9 plus bonus `w07-b1`.
+Complete after Week 10 adds `w10-d1` through `w10-d6`. The 61 complete lessons are the 60 daily lessons in weeks 1-10 plus bonus `w07-b1`.
 
 Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) and 72 outlines. 7 + 72 = 79 because the bonus is not one of the 78 daily slots. See [DECISIONS.md](DECISIONS.md).
 
@@ -54,7 +54,7 @@ Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) an
 
 ## Current work
 
-Week 9 (GRC and compliance) is implemented on this branch: six daily lessons, the review, labs, synthetic `grc-week9.json`, and Project 4 Week 9 milestones. Week 7 and Week 8 milestones on that outline were left in place. `app/js/visuals.js` and `app/css/app.css` were not edited. The full project guides and Week 10 were not started.
+Week 10 (data protection) is implemented on this branch: six daily lessons, the review, labs, synthetic `data-week10.json`, and Project 4 Week 10 milestones. Week 7, Week 8, and Week 9 milestones on that outline were left in place. `app/js/visuals.js` and `app/css/app.css` were not edited. `app.js` now checks for a service-worker update on load and when the page becomes visible. The full project guides and Week 11 were not started.
 
 EPSS values in the dataset were read from `https://api.first.org/data/v1/epss` on 2026-12-01. KEV `dateAdded` values were read from the CISA catalog dated 2026-11-30. The lessons tell the reader those figures move.
 
@@ -177,6 +177,16 @@ Docs that returned HTTP 200 on 2026-12-01: FedRAMP homepage (title "FedRAMP | Fe
 
 `https://www.iso.org/standard/27001` and `https://dodcio.defense.gov/cmmc/` returned HTTP 403, so the lessons do not quote Annex A or list CMMC levels. `https://www.fedramp.gov/rev5/` returned a script that only redirects, so it is not cited. The ServiceNow product page timed out, so no menu path is described. Unofficial FedRAMP and CMMC videos already in the catalog were not cited.
 
+## Validation (Week 10, 2026-12-01)
+
+- `node tools/validate.mjs`: passed. 61 complete, 18 outline. 137 YouTube videos, 28 LinkedIn Learning courses, 181 resources, 79 labs.
+- `node tools/check_links.mjs`: 371 ok, 5 blocked with HTTP 403, 0 dead, of 376 URLs. The 403s are pre-existing (`splunk-free-courses`, `qradar-docs`, `iso27001`, `cmmc`, and the Week 1 outline Splunk tutorials URL).
+- `node tests/smoke.mjs` on iPhone 390×844 and desktop 1280×900: **2325/2325**, including search, perf, the Week 10 learn check, visual QA for Weeks 1-10 plus `w07-b1`, the SPL grid checks, and a check that a new service worker takes control and the page reloads onto that version. Service worker is `ca-2026-11-28-17`, one above main's `ca-2026-11-28-16`.
+
+## Week 10 link verification
+
+Docs that returned HTTP 200 on 2026-12-01: Purview overview ("Learn about Microsoft Purview"), sensitivity labels, data loss prevention, retention policies and labels, eDiscovery (`/purview/edisc`, "Learn about eDiscovery"), Insider Risk Management, and "Design a data loss prevention policy". The DLP page says to deploy in simulation mode and evaluate impact before a more restrictive mode, and that analysis is not a simple text scan. The retention page says an eDiscovery hold cannot be permanently deleted by a retention policy. The older holds article limits its steps to 21Vianet, so it is not used as a procedure. `Ynkfu8OF0wQ` oEmbed resolved as Microsoft Mechanics, "Manage Data Risks from Employee Insiders with Microsoft Purview". LinkedIn Learning returned HTTP 200 and the title "Complete Guide to Microsoft Purview". The Davyn Limited demos already in the catalog were oEmbed-confirmed and are not used as console steps. No real card number is in the dataset.
+
 ## Next executable assignment
 
-The full Project 2 guide (T402) remains the next open item. Week 10 is the following curriculum week. Do not start either in the Week 9 pull request.
+The full Project 2 guide (T402) remains the next open item. Week 11 is the following curriculum week. Do not start either in the Week 10 pull request.

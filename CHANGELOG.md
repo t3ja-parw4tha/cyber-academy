@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-01 (Week 10)
+
+### Added
+
+- Week 10 lessons `w10-d1`..`w10-d6` (Purview classification, DLP, data lifecycle, insider risk, DLP testing, data protection milestone), review `w10-r`, labs, and synthetic `labs/datasets/data-week10.json`.
+- Project 4 Week 10 milestones. Week 7, Week 8, and Week 9 milestones were left in place. The full guide was not written. Week 11 was not started.
+- Docs that returned HTTP 200: Purview overview, sensitivity labels, data loss prevention, retention, eDiscovery, Insider Risk Management, and DLP policy design. The marker in the dataset is fictional. No CMMC or ISO text is added this week.
+
+### Changed
+
+- Service worker `ca-2026-11-28-17`, one above main's `ca-2026-11-28-16`. Precache adds the six Week 10 lessons and `data-week10.json`. `visuals.js` and CSS were not edited.
+- Visual QA in `tests/smoke.mjs` opens Weeks 1-10 plus `w07-b1`. Smoke: 2325/2325.
+
+### Fixed
+
+- An installed app checks for a new service worker on load and when the page becomes visible, at most once a minute, and reloads once when that worker takes control. The first install does not reload. Navigations, `index.html`, and the app JS and CSS are network-first while online and fall back to cache offline.
+
 ## 2026-12-01 (Week 9)
 
 ### Added

@@ -125,3 +125,9 @@ Week 9's curriculum project is `p4`, the same enterprise-assessment outline as W
 `https://www.iso.org/standard/27001` and `https://dodcio.defense.gov/cmmc/` returned HTTP 403 on 2026-12-01. The lessons do not quote Annex A or list CMMC levels. ISO 27001 is taught from ISO's own YouTube video `jPA6gbsT2IQ`, which oEmbed resolved. CUI is taught from the National Archives page and NIST SP 800-171, both HTTP 200. FedRAMP is the homepage only; `/rev5/` was a redirect script. ServiceNow is `https://docs.servicenow.com/`, which returned 200. The product page timed out, so no console clicks are described. The worksheet is not a certification, an authorization, or a CMMC score.
 
 `visuals.js` and CSS were not edited on this branch. The rebase onto the SPL grid (`e7d930e`, cache `ca-2026-11-28-15`) keeps that renderer. This branch's cache name is `ca-2026-11-28-16`. Precache keeps every path from both sides, including the Week 9 lessons and `grc-week9.json`.
+
+## Week 10 stays on paper, and installed apps reload once
+
+Week 10's curriculum project is still `p4`. Six milestones were appended. Earlier milestones stay. Status stays `outline` because the full guide is T404. The DLP page's name for the first deployment is simulation mode. The worksheet's whole-token rule is not described as Purview's matcher. The marker `LAB-TEST-0000` is fictional. No tenant is required.
+
+An installed PWA was keeping an old service worker, so the SPL grid did not replace the previous SVG. `app.js` keeps the registration, calls `reg.update()` on load and when the document becomes visible, at most once a minute, and reloads once on `controllerchange`. The first install, when there was no controller, does not reload. Navigations, `index.html`, and the app JS and CSS are network-first while online and use the cache offline. The cache name is `ca-2026-11-28-17`, one above main's `ca-2026-11-28-16`. `visuals.js` and CSS were not edited.

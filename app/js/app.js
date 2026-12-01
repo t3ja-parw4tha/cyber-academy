@@ -364,6 +364,26 @@
     const warm = () => { try { ensureIndex(); } catch (err) { /* content not ready */ } };
     if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 1500 }); else setTimeout(warm, 400);
   }).catch(e => { app.innerHTML = `<section class="panel warn"><h2>Could not load content</h2><p>${esc(e.message)}</p><p>If you are offline, open the app once online so it can cache content.</p></section>`; });
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    let hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) { hadController = true; return; }
+      if (reloading) return;
+      reloading = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+      let lastCheck = 0;
+      const check = () => {
+        const now = Date.now();
+        if (now - lastCheck < 60000) return;
+        lastCheck = now;
+        reg.update().catch(() => {});
+      };
+      check();
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    }).catch(() => {});
+  }
   window.CAApp = { D, route, contentVersion, ensureSearchIndex: ensureIndex, invalidateSearch, query: search, perf: searchPerf, benchSearch, searchIndex: () => searchIndex };
 })();

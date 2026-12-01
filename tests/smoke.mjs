@@ -370,6 +370,53 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await ctx.close();
   }
 }
+// A newer service worker takes control and the page reloads onto that VERSION once.
+// The update check fetches sw.js from the server, so the test swaps the cache name on disk and restores it.
+{
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const swPath = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'sw.js');
+  const original = fs.readFileSync(swPath, 'utf8');
+  const withVersion = v => original.replace(/const VERSION = '[^']+';/, `const VERSION = '${v}';`);
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const swVersion = async () => {
+    try {
+      return await page.evaluate(() => new Promise(resolve => {
+        const c = navigator.serviceWorker && navigator.serviceWorker.controller;
+        if (!c) return resolve('');
+        const channel = new MessageChannel();
+        const timer = setTimeout(() => resolve(''), 2000);
+        channel.port1.onmessage = e => { clearTimeout(timer); resolve(e.data); };
+        c.postMessage('version', [channel.port2]);
+      }));
+    } catch (err) { return ''; }
+  };
+  let loads = 0;
+  page.on('load', () => { loads += 1; });
+  try {
+    fs.writeFileSync(swPath, withVersion('ca-test-old'));
+    await page.goto(BASE);
+    await page.waitForSelector('body.ready', { timeout: 15000 });
+    let first = '';
+    for (let i = 0; i < 40 && first !== 'ca-test-old'; i++) { first = await swVersion(); if (first !== 'ca-test-old') await page.waitForTimeout(250); }
+    const loadsAfterInstall = loads;
+    await page.waitForTimeout(1000);
+    ok('first service worker stays on its version', first === 'ca-test-old' && loads === loadsAfterInstall, first + ' loads ' + loads);
+    fs.writeFileSync(swPath, withVersion('ca-test-new'));
+    const loadsBefore = loads;
+    await page.reload().catch(() => {});
+    let settled = '';
+    for (let i = 0; i < 60 && settled !== 'ca-test-new'; i++) { settled = await swVersion(); if (settled !== 'ca-test-new') await page.waitForTimeout(250); }
+    await page.waitForTimeout(1000);
+    settled = await swVersion();
+    const extra = loads - loadsBefore;
+    ok('new sw version takes control and the page reloads onto it', settled === 'ca-test-new' && extra === 2, settled + ' extra loads ' + extra);
+  } finally {
+    fs.writeFileSync(swPath, original);
+    await ctx.close();
+  }
+}
 await browser.close();
 results.forEach(r => console.log(r.join('  ')));
 const fails = results.filter(r => r[0] === 'FAIL').length; console.log(`\n${results.length - fails}/${results.length} passed`); process.exit(fails ? 1 : 0);

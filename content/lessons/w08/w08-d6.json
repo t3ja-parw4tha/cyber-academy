@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w08-d6",
+ "legacyId": 48,
+ "week": 8,
+ "day": 6,
+ "title": "Vulnerability milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 110},
+ "summary": "A remediation report is reproducible when a reader can see the inputs: exposure, the KEV catalog date, and the EPSS read date. This milestone ranks the three sample assets, calls out the printer as a possible false positive, and points at the ticket and the exception. The full Project 4 guide is still later.",
+ "prerequisites": ["w08-d1 through w08-d5", "The dated EPSS and KEV figures"],
+ "objectives": [
+  "Publish a one-page ranking with the three inputs written down",
+  "Define a false positive and apply it to lab-print",
+  "Point at the lab-web ticket and the lab-file exception",
+  "State what the page does not prove"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>A <b>false positive</b> is a finding that does not reflect the claimed weakness on that host. The scanner reported CVE-2014-0160 on lab-print, and the file says the printer does not run TLS. Until someone confirms the service, the row is a candidate false positive, not a 7-day emergency.</p><p>The report puts lab-web first, lab-file second, and lab-print in the check pile. It also names the 7-day ticket and the expiring exception. Project 4's full guide is not this page.</p>"},
+  {"heading": "Intermediate", "html": "<p>Reproducible means another person can rebuild the order from the page. Write: internet versus internal versus guest, KEV catalog date 2026-11-30, EPSS read date 2026-12-01, and the three values already in the JSON. If you re-read EPSS and the number changed, add the new date. Do not hide the change.</p><p>The ticket pointer is morgan.chen and lab-web. The exception pointer is sam.lee, lab-file, and the calendar date you chose on day 5. Those are references, not new decisions.</p>"},
+  {"heading": "Advanced", "html": "<p>A report that sorts by EPSS alone would tie lab-web and lab-print. The page has to say why that tie is rejected: one host is internet-facing and the other may not run the service. That sentence is the ranking method. A method you cannot restate is not transparent.</p><p>Do not claim a scan, an incident, or a current EPSS value without a date. Week 9 is not started. The DDoS bonus stays in its own lesson.</p>"}
+ ],
+ "terms": [
+  {"term": "False positive", "definition": "A finding that does not reflect the claimed weakness on that host."},
+  {"term": "Reproducible rank", "definition": "Another person can rebuild the order from the written inputs."},
+  {"term": "Inputs", "definition": "Exposure, KEV catalog date, and EPSS read date."},
+  {"term": "Candidate", "definition": "lab-print, until the missing TLS service is checked."}
+ ],
+ "useCases": [
+  "The report ranks lab-web, then lab-file, and holds lab-print for a service check.",
+  "A reader can see 2026-12-01 next to the EPSS values and 2026-11-30 next to the catalog."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "The page", "teaches": "Rank, dates, ticket, and exception are one report.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "r", "label": "Rank", "x": 40, "y": 80, "sub": "order", "detail": "lab-web, lab-file, then check the printer."},
+    {"id": "d", "label": "Dates", "x": 200, "y": 80, "sub": "inputs", "detail": "KEV 2026-11-30. EPSS 2026-12-01."},
+    {"id": "t", "label": "Ticket", "x": 380, "y": 40, "sub": "lab-web", "detail": "morgan.chen. Seven days. Then a check."},
+    {"id": "e", "label": "Exception", "x": 380, "y": 150, "sub": "lab-file", "detail": "sam.lee. A written expiry."}
+  ], "edges": [{"source": "r", "target": "d", "label": "because"}, {"source": "d", "target": "t", "label": "fix"}, {"source": "d", "target": "e", "label": "wait"}]}},
+  {"component": "compare", "title": "Real finding and false match", "teaches": "A false positive is about this host, not about whether the CVE exists.", "config": {"columns": [
+    {"title": "lab-web", "points": ["Service is in scope", "Internet-facing", "Fix path"], "example": "CVE-2021-44228"},
+    {"title": "lab-print", "points": ["No TLS in the file", "CVE may not apply", "Check first"], "example": "candidate"}
+  ]}},
+  {"component": "chart", "title": "Report order", "teaches": "1 is first. The printer is not first even though its EPSS was high that day.", "caption": "Teaching rank, not a CVSS score.", "config": {"type": "bar", "yLabel": "rank", "xLabels": ["lab-web", "lab-file", "lab-print"], "series": [{"name": "Fix order", "values": [1, 2, 3]}]}},
+  {"component": "sequence", "title": "How a reader rebuilds it", "teaches": "The inputs come before the order.", "caption": "Press Next.", "config": {"actors": ["Reader", "Page"], "steps": [
+    {"from": "Reader", "to": "Page", "label": "dates", "note": "Catalog date and EPSS date."},
+    {"from": "Reader", "to": "Page", "label": "exposure", "note": "Internet, internal, or guest."},
+    {"from": "Page", "to": "Reader", "label": "order", "note": "Web, file, then check the printer."}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "li-vulnerability-management-in-cybersecurity-the-ba", "role": "course"},
+  {"ref": "li-vulnerability-management-with-nessus", "role": "course"},
+  {"ref": "2zIQSzf7hQk", "role": "intro"}
+ ],
+ "docs": ["cvss", "epss", "kev"],
+ "exercises": [{
+  "id": "lab-w08-d6",
+  "title": "Publish the ranking worksheet and the report",
+  "environment": "One page and vuln-week8.json. No scanner.",
+  "cost": "Free. Do not start a paid vulnerability-management trial.",
+  "steps": [
+   "Write the order: lab-web, lab-file, check lab-print.",
+   "Write the inputs: exposure, KEV catalog date 2026-11-30, EPSS date 2026-12-01.",
+   "Define false positive in one sentence and apply it to the printer.",
+   "Point at the lab-web ticket and the lab-file exception.",
+   "State that you did not scan, and that EPSS may already have moved.",
+   "Say the full Project 4 guide is not this page."
+  ],
+  "expected": "A reader can rebuild the order from the written inputs. The printer is a candidate false positive. The ticket and the exception are referenced. No scan is claimed.",
+  "datasets": ["labs/datasets/vuln-week8.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The sort is EPSS descending, so the printer ties the web host.", "cause": "Context was dropped.", "fix": "Write why the tie is rejected: exposure and the missing TLS service."},
+  {"problem": "The report says the CVEs were exploited on lab.example.", "cause": "KEV was read as a local incident.", "fix": "KEV is evidence somewhere. Your page does not claim a local incident."}
+ ],
+ "interview": [
+  {"q": "What is a false positive?", "a": "A false positive is a finding that does not reflect the claimed weakness in context. The scanner attached CVE-2014-0160 to lab-print, and the inventory says that printer does not run TLS. The CVE can be real in the world and still be the wrong claim on that host until the service is confirmed.", "difficulty": "fundamental"},
+  {"q": "What makes the ranking reproducible?", "a": "The page lists the inputs: which host is internet-facing, the KEV catalog date 2026-11-30, and the EPSS values with 2026-12-01. Another person can see why lab-web is first and why the printer is held. A sort that hides those inputs is not reproducible.", "difficulty": "intermediate"},
+  {"q": "What is still not written?", "a": "The full Project 4 guide. This page also does not prove a scan ran, that an update was installed, or that today's EPSS matches 2026-12-01. Week 9 was not started.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "False positive", "back": "The finding does not match the weakness on that host."},
+  {"front": "Candidate", "back": "lab-print and CVE-2014-0160 until TLS is confirmed."},
+  {"front": "Order", "back": "lab-web, lab-file, then check the printer."},
+  {"front": "Inputs", "back": "Exposure, KEV date 2026-11-30, EPSS date 2026-12-01."},
+  {"front": "Ticket pointer", "back": "morgan.chen and lab-web."},
+  {"front": "Not the guide", "back": "Project 4 stays an outline."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which row is the false-positive candidate?", "options": ["lab-web", "lab-file", "lab-print", "All KEV rows"], "answer": 2, "explain": "The printer does not run TLS in the file.", "topic": "False positive", "visualRef": 1},
+  {"type": "mcq", "q": "The chart's first bar is lab-web. Why is that not an EPSS sort?", "options": ["EPSS tied the printer with the web host", "lab-web has the lowest EPSS", "Charts cannot show rank", "KEV excluded lab-web"], "answer": 0, "explain": "Context breaks a tie that EPSS did not break on that date.", "topic": "Rank", "visualRef": 2},
+  {"type": "order", "topic": "Report", "q": "Order the page.", "items": ["Write exposure and the two dates", "Write the rank", "Name the false-positive candidate", "Point at the ticket and the exception"], "explain": "Inputs, order, exception to the order, then the work already written."},
+  {"type": "label", "topic": "Pointers", "q": "Label the work. The middle blank is the fix ticket's asset. The right blank is the exception's asset.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "report", "x": 60, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "lab-web", "c": "lab-file"}, "choices": ["lab-web", "lab-file", "lab-print", "EPSS"], "explain": "The ticket is lab-web. The exception is lab-file."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what the report does not claim.", "steps": ["Dated inputs", "A rank", "A completed scan of lab.example", "A false-positive candidate"], "answer": [2], "explain": "No scan was run."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 8 day 6: reproducible rank and a false-positive candidate. Full guide still later."}],
+ "completion": ["Inputs are written", "Printer is the candidate false positive", "Ticket and exception are referenced", "No scan is claimed"],
+ "certObjectives": ["False positives", "Transparent prioritization"],
+ "authors": ["lead-dev"]
+}

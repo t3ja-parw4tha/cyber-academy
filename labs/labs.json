@@ -1031,10 +1031,22 @@
    "id": "lab-w08-d6",
    "lesson": "w08-d6",
    "week": 8,
-   "title": "Publish a remediation report and risk-based ranking worksheet.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Publish the ranking worksheet and the report",
+   "status": "complete",
+   "steps": [
+    "Write the order: lab-web, lab-file, check lab-print.",
+    "Write the inputs: exposure, KEV catalog date 2026-11-30, EPSS date 2026-12-01.",
+    "Define false positive in one sentence and apply it to the printer.",
+    "Point at the lab-web ticket and the lab-file exception.",
+    "State that you did not scan, and that EPSS may already have moved.",
+    "Say the full Project 4 guide is not this page."
+   ],
+   "expected": "A reader can rebuild the order from the written inputs. The printer is a candidate false positive. The ticket and the exception are referenced. No scan is claimed.",
+   "environment": "One page and vuln-week8.json. No scanner.",
+   "cost": "Free. Do not start a paid vulnerability-management trial.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w09-d1",

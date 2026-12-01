@@ -1531,8 +1531,8 @@
      "legacyId": 48,
      "day": 6,
      "title": "Vulnerability milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d6.json",
      "outline": {
       "concept": "Prioritization should be transparent and reproducible.",
       "lab": "Publish a remediation report and risk-based ranking worksheet.",

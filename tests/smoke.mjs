@@ -158,7 +158,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
   const path = await import('node:path');
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
   const lessonIds = [];
-  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05', 'w06']) {
+  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05', 'w06', 'w07', 'w08']) {
     for (const f of readdirSync(path.join(root, 'content/lessons', week)).sort()) {
       if (/^w\d\d-d\d\.json$/.test(f)) lessonIds.push(f.replace(/\.json$/, ''));
     }
@@ -276,6 +276,93 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
       if (wrapped.wrapped) ok(`${vp.name} ${id} wrapped rows do not touch`, wrapped.minGap >= 12 && wrapped.dangling === 0, JSON.stringify(wrapped));
     }
     ok(`${vp.name}: visual QA no JS errors`, errs.length === 0, errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+}
+// Desktop SPL grid. Fails on the flex-wrap layout: a hidden full-width
+// connector still sits between rows, and the visible joins are dashes.
+{
+  const splAudit = () => {
+    const chain = document.querySelector('.chain.spl');
+    if (!chain) return { ok: false, detail: 'missing spl chain' };
+    const steps = [...chain.querySelectorAll(':scope > .step')].map(s => {
+      const r = s.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height, width: r.width };
+    });
+    const rows = [];
+    steps.forEach(r => {
+      let row = rows.find(g => Math.abs(g.top - r.top) < 3);
+      if (!row) rows.push(row = { top: r.top, bottom: r.bottom, heights: [], widths: [] });
+      row.top = Math.min(row.top, r.top);
+      row.bottom = Math.max(row.bottom, r.bottom);
+      row.heights.push(r.height);
+      row.widths.push(r.width);
+    });
+    rows.sort((a, b) => a.top - b.top);
+    const problems = [];
+    if (rows.length < 2) problems.push('expected at least 2 rows, got ' + rows.length);
+    for (let i = 1; i < rows.length; i++) {
+      const gap = rows[i].top - rows[i - 1].bottom;
+      if (gap < 12) problems.push('row gap ' + gap.toFixed(1));
+      if (rows[i].top < rows[i - 1].bottom - 0.5) problems.push('rows overlap');
+    }
+    rows.forEach((row, i) => {
+      if (Math.max(...row.heights) - Math.min(...row.heights) > 2) problems.push('height row ' + i);
+      if (Math.max(...row.widths) - Math.min(...row.widths) > 2) problems.push('width row ' + i);
+    });
+    const arrows = [...chain.querySelectorAll(':scope > .arrow')];
+    const shown = a => {
+      const cs = getComputedStyle(a);
+      const r = a.getBoundingClientRect();
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 1 && r.height > 1;
+    };
+    arrows.forEach((a, n) => {
+      if (!shown(a)) return;
+      const ar = a.getBoundingClientRect();
+      const midY = (ar.top + ar.bottom) / 2;
+      const band = (s) => Math.abs(((s.top + s.bottom) / 2) - midY);
+      const next = steps.filter(s => s.left >= ar.right - 8).sort((p, q) => band(p) - band(q) || p.left - q.left)[0];
+      const prev = steps.filter(s => s.right <= ar.left + 8).sort((p, q) => band(p) - band(q) || q.right - p.right)[0];
+      const glyph = (a.querySelector('.dir-right') || a).textContent || '';
+      if (!next) problems.push('connector ' + n + ' missing right neighbour');
+      else if (!prev || Math.abs(prev.top - next.top) > 3) problems.push('connector ' + n + ' reaches another row');
+      else if (midY < prev.top - 4 || midY > prev.bottom + 4 || ar.left < prev.right - 8 || ar.right > next.left + 8) problems.push('connector ' + n + ' is not in the gap');
+      else if (!glyph.includes('→')) problems.push('connector ' + n + ' is not a directional arrow');
+    });
+    const visible = arrows.filter(a => shown(a) && (a.textContent || '').includes('→')).length;
+    if (!visible) problems.push('no directional arrow between cards');
+    const stepEls = [...chain.querySelectorAll(':scope > .step')];
+    stepEls.forEach((s, i) => {
+      const raw = getComputedStyle(s, '::after').content;
+      if (!raw || raw === 'none' || raw === 'normal') return;
+      const text = raw.replace(/^["']|["']$/g, '');
+      if (!/[↓↩]/.test(text)) return;
+      const next = stepEls[i + 1];
+      if (!next) { problems.push('wrap marker after the last step'); return; }
+      const mid = (s.getBoundingClientRect().left + s.getBoundingClientRect().right) / 2;
+      const nr = next.getBoundingClientRect();
+      if (mid < nr.left - 8 || mid > nr.left + Math.min(48, nr.width)) problems.push('down marker on step ' + (i + 1) + ' does not meet step ' + (i + 2));
+    });
+    const cues = [...chain.querySelectorAll(':scope > .wrap-cue')];
+    if (rows.length > 1 && !cues.length) problems.push('missing wrap cue');
+    cues.forEach((cue, n) => {
+      if (parseFloat(getComputedStyle(cue).fontSize) < 14) problems.push('wrap cue ' + n + ' is under 14px');
+      const said = ((cue.textContent || '').match(/step\s+(\d+)/) || [])[1];
+      let next = cue.nextElementSibling;
+      while (next && !next.classList.contains('step')) next = next.nextElementSibling;
+      const no = next && next.querySelector('.step-no') ? next.querySelector('.step-no').textContent.trim() : '';
+      if (said !== no) problems.push('wrap cue ' + n + ' says step ' + said + ' but the next card is ' + no);
+    });
+    return { ok: problems.length === 0, detail: problems.join('; ') || ('rows ' + rows.length + ' arrows ' + visible) };
+  };
+  for (const vp of [{ name: 'desktop-1280', width: 1280, height: 900 }, { name: 'desktop-1024', width: 1024, height: 768 }]) {
+    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '#/lesson/w01-d2/visualize');
+    await page.waitForSelector('.chain.spl');
+    await page.waitForTimeout(350);
+    const result = await page.evaluate(splAudit);
+    ok(`${vp.name} SPL grid rows, gap, and same-row arrows`, result.ok, result.detail);
     await ctx.close();
   }
 }

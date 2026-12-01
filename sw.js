@@ -1,5 +1,5 @@
 /* Cache-first for app-owned files (offline lessons); network for everything else. Bump VERSION on each deploy. */
-const VERSION = 'ca-2026-11-28-14';
+const VERSION = 'ca-2026-11-28-15';
 const CORE = ['./', './index.html', './manifest.json', './app/css/app.css', './app/js/store.js', './app/js/visuals.js', './app/js/assess.js', './app/js/app.js',
   './content/curriculum.json', './content/videos.json', './content/resources.json', './content/library.json', './content/interview.json', './labs/labs.json', './projects/projects.json',
   './content/lessons/w01/w01-d1.json', './content/lessons/w01/w01-d2.json', './content/lessons/w01/w01-d3.json', './content/lessons/w01/w01-d4.json', './content/lessons/w01/w01-d5.json', './content/lessons/w01/w01-d6.json', './content/lessons/w07/w07-b1.json', './content/lessons/w07/w07-d1.json', './content/lessons/w07/w07-d2.json', './content/lessons/w07/w07-d3.json', './content/lessons/w07/w07-d4.json', './content/lessons/w07/w07-d5.json', './content/lessons/w07/w07-d6.json', './content/lessons/w08/w08-d1.json', './content/lessons/w08/w08-d2.json', './content/lessons/w08/w08-d3.json', './content/lessons/w08/w08-d4.json', './content/lessons/w08/w08-d5.json', './content/lessons/w08/w08-d6.json',

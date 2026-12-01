@@ -13,7 +13,7 @@ These rules live in the renderer (`app/js/visuals.js` and the visuals section of
 | Gap between stacked steps | about 8–10px, plus a connector |
 | Gap beside a horizontal connector | 16px |
 | Narrow layout | container width under 720px, which covers a 390px phone. Flows and chains stack. Connectors point down. |
-| Wide layout | 720px and up. Chains and flows run left to right and wrap onto another row when the row is full. The row gap is the same 16px column gap. A connector is not drawn when the next card starts the next row. Cards on one row share a height. |
+| Wide layout | 720px and up. Chains are a CSS grid of equal column tracks with a 20px row gap. A → arrow sits only between two cards on the same row. Between rows, a full-width line says which step the next row starts at, for example "↩ continues at step 3". Cards in a row share a height and a width. |
 | Explanation | a panel under the diagram. Tap, hover, Enter, or arrow keys select a step. |
 | Expand | every visual. Native dialog, Close button, Escape, focus trap, safe-area padding. |
 | Motion | `prefers-reduced-motion` drops packet animation and timed playback. The DDoS canvas still draws, at a lower spawn rate, and pauses when off screen or the tab is hidden. It sizes its bitmap with `devicePixelRatio` capped at 2. |

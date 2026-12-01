@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 (grid flow rows)
+
+### Fixed
+
+- Desktop chains, including the SPL pipeline, use a CSS grid of equal column tracks. Row gap is 20px. A directional arrow is drawn only between two cards on the same row. Between rows, a full-width line names the next step ("↩ continues at step 3") so the wrap does not point at the card on the right. Cards in a row share one height.
+- Service worker cache name `ca-2026-11-28-15`, above Week 8's `ca-2026-11-28-14`. Week 8 lessons and `vuln-week8.json` stay in the precache.
+
 ## 2026-12-01 (Week 8)
 
 ### Added
@@ -10,7 +17,7 @@
 
 ### Changed
 
-- Service worker `ca-2026-11-28-14`. `main` was `ca-2026-11-28-12`. `ca-2026-11-28-13` is left for the concurrent visual fix. Precache adds the six Week 8 lessons and `vuln-week8.json`. `visuals.js` and CSS were not edited.
+- Service worker `ca-2026-11-28-14`. `main` was `ca-2026-11-28-12`. Precache adds the six Week 8 lessons and `vuln-week8.json`. `visuals.js` and CSS were not edited on the Week 8 branch.
 
 ## 2026-12-01 (Week 7)
 

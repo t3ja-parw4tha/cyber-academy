@@ -280,7 +280,7 @@
     const geom = [];
     layers.forEach((layer, li) => {
       const col = li % per;
-      if (col === 0 && li) { y += rowMax + gutter; rowMax = 0; }
+      if (col === 0 && li) { y += rowMax + gutter - 8; rowMax = 0; }
       const x = 4 + col * (colW + gutter);
       let ly = 0;
       const mine = [];

@@ -22,14 +22,6 @@ Status values: `done`, `next`, `queued`, `blocked`, `superseded`.
 - **Depends on:** T105, T106.
 - **Status:** queued
 
-### T107-lessons-w07 — queued
-
-- **Scope:** Week 7 network security daily lessons `w07-d1`..`w07-d6` and `w07-r`. Do not rewrite bonus `w07-b1`.
-- **Inputs:** Week 7 outlines, completed `w07-b1` as a visual reference, `lab-w07-*` except the DDoS lab already completed.
-- **Acceptance:** Same bar as T103. `w07-b1` remains complete and unchanged unless a validator failure requires a fix.
-- **Depends on:** T106.
-- **Status:** queued
-
 ### T108-lessons-w08 — queued
 
 - **Scope:** Week 8 vulnerability management (`w08-d1`..`w08-d6`), `w08-r`, labs, verified links.
@@ -140,3 +132,4 @@ These archive tasks are covered by the week items above. Their YAML files stay i
 | T104-lessons-w04 | `w04-d1`..`w04-d6`, `w04-r`, Week 4 labs, `gcp-week4.json`, Project 2 Week 4 milestones only | done |
 | T105-lessons-w05 | `w05-d1`..`w05-d6`, `w05-r`, Week 5 labs, `identity-week5.json`, Project 3 Week 5 milestones only | done |
 | T106-lessons-w06 | `w06-d1`..`w06-d6`, `w06-r`, Week 6 labs, `pam-week6.json`, Project 3 Week 6 milestones only | done |
+| T107-lessons-w07 | `w07-d1`..`w07-d6`, `w07-r`, Week 7 labs, `network-week7.json`, Project 4 Week 7 milestones, and a three-level `w07-b1` | done |

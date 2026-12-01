@@ -1,0 +1,40 @@
+{
+ "schemaVersion": 1,
+ "note": "Fictional lab.example governance records. Not an audit, not real CUI, and not a certification. Control names AC-2 and AU-2 are the public NIST SP 800-53 Rev. 5 identifiers for account management and event logging. The control text itself is not copied here.",
+ "risks": [
+  {
+   "id": "R1",
+   "asset": "lab-file",
+   "statement": "Guest accounts can reach the share because ownership is unclear.",
+   "owner": "sam.lee",
+   "treatment": "mitigate"
+  }
+ ],
+ "controls": [
+  {
+   "id": "AC-2",
+   "name": "Account management",
+   "owner": "morgan.chen",
+   "applicable": true,
+   "why": "The lab creates and removes accounts."
+  },
+  {
+   "id": "AU-2",
+   "name": "Event logging",
+   "owner": "sam.lee",
+   "applicable": true,
+   "why": "Admin sign-ins are supposed to be logged."
+  }
+ ],
+ "poam": {
+  "weakness": "lab-print TLS service was not confirmed",
+  "owner": "jordan.patel",
+  "milestone": "Confirm the service or close the finding",
+  "due": "2026-12-31"
+ },
+ "evidence": {
+  "policy": "Log administrative sign-ins.",
+  "record": "2026-12-01 09:10 morgan.chen signed in to lab-web. Synthetic row."
+ },
+ "cuiLabel": "lab-partner-notes.txt is a fictional filename. It is not real CUI."
+}

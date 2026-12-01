@@ -1575,8 +1575,8 @@
      "legacyId": 49,
      "day": 1,
      "title": "ISO 27001",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d1.json",
      "outline": {
       "concept": "ISO 27001 specifies ISMS requirements; risk treatment determines applicable controls.",
       "lab": "Create a risk register and sample statement of applicability.",
@@ -1605,8 +1605,8 @@
      "legacyId": 50,
      "day": 2,
      "title": "FedRAMP",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d2.json",
      "outline": {
       "concept": "FedRAMP provides a federal cloud security assessment and authorization framework.",
       "lab": "Map a fictional cloud service to access-control evidence and a POA&M entry.",
@@ -1635,8 +1635,8 @@
      "legacyId": 51,
      "day": 3,
      "title": "CMMC",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d3.json",
      "outline": {
       "concept": "CMMC assesses specified cybersecurity requirements for relevant defense contracting contexts.",
       "lab": "Create a practice evidence checklist for a fictional contractor; verify current official requirements.",
@@ -1665,8 +1665,8 @@
      "legacyId": 52,
      "day": 4,
      "title": "NIST 800-53",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d4.json",
      "outline": {
       "concept": "The catalog organizes security and privacy controls into families.",
       "lab": "Map AC-2 and AU-2 to sample policies and evidence.",
@@ -1695,8 +1695,8 @@
      "legacyId": 53,
      "day": 5,
      "title": "ServiceNow GRC",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d5.json",
      "outline": {
       "concept": "IRM/GRC workflows track risks, controls, issues and evidence.",
       "lab": "Create a simulated risk-to-control-to-issue workflow in a spreadsheet.",
@@ -1725,8 +1725,8 @@
      "legacyId": 54,
      "day": 6,
      "title": "GRC milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d6.json",
      "outline": {
       "concept": "Evidence must support specific control requirements and documented risk decisions.",
       "lab": "Publish a fictional audit package, risk register and POA&M.",
@@ -1754,7 +1754,7 @@
    "review": {
     "id": "w09-r",
     "title": "Week 9 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2760,6 +2760,37 @@
     "What does KEV indicate?",
     "Why retest after patching?",
     "What is a false positive?"
+   ]
+  },
+  "w09-r": {
+   "id": "w9d7",
+   "week": 9,
+   "day": 7,
+   "title": "Week 9 review and assessment",
+   "review": true,
+   "summary": "Retake the GRC flashcards, finish the Week 9 assessment, and check the folder against grc-week9.json. Policy and evidence stay on different lines. The full Project 4 guide is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 9 flashcards",
+    "Score at least 80% on the Week 9 assessment",
+    "Define an ISMS without claiming a certification",
+    "Separate the sign-in note from the POA&M",
+    "Confirm no CMMC level is listed",
+    "Confirm AC-2's account list is marked not shown",
+    "Confirm the risk owner and the control owner are different people",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "What is an ISMS?",
+    "What is a POA&M?",
+    "What is CUI?",
+    "What is a control assessment?",
+    "What is a control owner?",
+    "How is evidence different from a policy?"
    ]
   }
  }

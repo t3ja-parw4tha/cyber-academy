@@ -1557,6 +1557,42 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nist-800-37",
+   "title": "NIST SP 800-37 Rev. 2, Risk Management Framework",
+   "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nist-800-171",
+   "title": "NIST SP 800-171 Rev. 2",
+   "url": "https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final",
+   "provider": "NIST",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nara-cui",
+   "title": "Controlled Unclassified Information (CUI)",
+   "url": "https://www.archives.gov/cui",
+   "provider": "National Archives",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "servicenow-docs",
+   "title": "ServiceNow product documentation",
+   "url": "https://docs.servicenow.com/",
+   "provider": "ServiceNow",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01. Title Docs | ServiceNow. Product marketing page timed out, so lessons cite this host only."
   }
  ]
 }

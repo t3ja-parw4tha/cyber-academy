@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w09-d3",
+ "legacyId": 51,
+ "week": 9,
+ "day": 3,
+ "title": "CMMC",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "CUI is Controlled Unclassified Information. NIST SP 800-171 is the publication on protecting that information in nonfederal systems, and its page returned HTTP 200. The DoD CMMC page returned HTTP 403 on 2026-12-01, so this lesson does not list levels or practices. The lab is an evidence checklist for a fictional contractor, not a compliance claim.",
+ "prerequisites": ["w09-d1 rule against quoting a document you did not open", "The idea of evidence versus a slogan"],
+ "objectives": [
+  "Define CUI from the public pages that returned 200",
+  "Say what this lesson will not list about CMMC",
+  "Write three evidence questions for a fictional contractor",
+  "Label the file name as not real CUI"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p><b>Controlled Unclassified Information (CUI)</b> is information the government requires to be protected but that is not classified. The National Archives CUI page and the NIST glossary both returned HTTP 200 with that name. <b>NIST SP 800-171 Rev. 2</b> is the publication titled for protecting CUI in nonfederal systems. Its CSRC page returned HTTP 200.</p><p><b>CMMC</b> is the Department of Defense program for assessing whether contractors meet specified cybersecurity requirements in relevant contracts. The DoD CIO page used in the old outline returned HTTP 403 to the link checker on 2026-12-01. This lesson therefore does not list levels, practices, or phases. Verify the current program on a page you can open.</p>"},
+  {"heading": "Intermediate", "html": "<p>The lab is a checklist of questions, not a score. For a fictional contractor who keeps <code>lab-partner-notes.txt</code>, ask: who owns the file, where it is stored, and whether access changes are recorded. The JSON says the filename is not real CUI. Write that on the page so a reader does not treat the exercise as handling government information.</p><p>A question is not evidence. \"Do you record access changes?\" is a prompt. A log line would be evidence. You do not have that log for this fictional file. Leave the answer blank or write \"not shown.\"</p>"},
+  {"heading": "Advanced", "html": "<p>Do not map the checklist onto a CMMC level. That mapping would invent a requirement from a page that did not load. If a contract names a level, read the current official description before you teach it. This course will not guess which phase is in force.</p><p>800-171 and CMMC are related and not identical. Cite 800-171 for the publication you opened. Say the CMMC page was not retrieved.</p>"}
+ ],
+ "terms": [
+  {"term": "CUI", "definition": "Controlled Unclassified Information. Unclassified information the government requires to be protected."},
+  {"term": "SP 800-171", "definition": "NIST publication on protecting CUI in nonfederal systems. The CSRC page returned 200."},
+  {"term": "CMMC", "definition": "A DoD assessment program. Current levels were not copied because the DoD page returned 403."},
+  {"term": "Not real CUI", "definition": "lab-partner-notes.txt is a fictional name in the exercise file."}
+ ],
+ "useCases": [
+  "The checklist asks who owns the fictional file and whether access changes are recorded.",
+  "The page refuses to assign a CMMC level."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "Questions, not a level", "teaches": "Three questions can be asked without claiming a CMMC score.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "f", "label": "File", "x": 40, "y": 80, "sub": "fictional", "detail": "lab-partner-notes.txt is not real CUI."},
+    {"id": "o", "label": "Owner?", "x": 220, "y": 40, "sub": "ask", "detail": "Who is accountable for the file?"},
+    {"id": "s", "label": "Stored?", "x": 220, "y": 140, "sub": "ask", "detail": "Where does it live?"},
+    {"id": "a", "label": "Access log?", "x": 420, "y": 80, "sub": "not shown", "detail": "No log is in the file. Write not shown."}
+  ], "edges": [{"source": "f", "target": "o", "label": "who"}, {"source": "f", "target": "s", "label": "where"}, {"source": "s", "target": "a", "label": "logged"}]}},
+  {"component": "compare", "title": "Opened and not opened", "teaches": "Cite the publication that returned 200. Do not fill in the page that returned 403.", "config": {"columns": [
+    {"title": "Opened", "points": ["NARA CUI page", "NIST CUI glossary", "SP 800-171 title page"], "example": "HTTP 200"},
+    {"title": "Not opened", "points": ["DoD CMMC page", "No levels listed", "No practices copied"], "example": "HTTP 403"}
+  ]}},
+  {"component": "sequence", "title": "How to leave a blank", "teaches": "A missing log stays blank. It is not guessed.", "caption": "Press Next.", "config": {"actors": ["Question", "File", "Page"], "steps": [
+    {"from": "Question", "to": "File", "label": "access log?", "note": "The JSON has no log for this filename."},
+    {"from": "File", "to": "Page", "label": "not shown", "note": "Write that. Do not invent a record."},
+    {"from": "Page", "to": "Page", "label": "no level", "note": "Do not add a CMMC level."}
+  ]}},
+  {"component": "chart", "title": "Sources used", "teaches": "Three public pages were opened. The DoD page was not.", "caption": "1 means HTTP 200 on 2026-12-01.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["NARA", "800-171", "DoD CMMC"], "series": [{"name": "Opened", "values": [1, 1, 0]}]}}
+ ],
+ "videos": [
+  {"ref": "jPA6gbsT2IQ", "role": "intro"},
+  {"ref": "d8Z1RyhmRXg", "role": "deep"},
+  {"ref": "li-iso-27001-2022-compliant-cybersecurity-getting-s", "role": "course"}
+ ],
+ "docs": ["nist-800-171", "nara-cui"],
+ "exercises": [{
+  "id": "lab-w09-d3",
+  "title": "Write an evidence checklist without a CMMC level",
+  "environment": "Paper and grc-week9.json. Do not use a real contract file.",
+  "cost": "Free. Do not pay for a CMMC assessment.",
+  "steps": [
+   "Define CUI in one sentence from the public name.",
+   "Copy the filename and the note that it is not real CUI.",
+   "Write three questions: owner, storage location, and whether access changes are recorded.",
+   "Answer the log question with \"not shown.\"",
+   "Write that the DoD CMMC page returned 403, so no level is listed.",
+   "Do not copy practices from memory."
+  ],
+  "expected": "CUI is defined. The filename is marked fictional. Three questions are asked. The log is not shown. No CMMC level appears.",
+  "datasets": ["labs/datasets/grc-week9.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The page assigns CMMC Level 2.", "cause": "A level was remembered instead of read.", "fix": "Delete the level. The DoD page was not retrieved."},
+  {"problem": "You invented a log line for the partner file.", "cause": "A blank felt incomplete.", "fix": "Write not shown. Evidence you made up is not evidence."}
+ ],
+ "interview": [
+  {"q": "What is CUI?", "a": "Controlled Unclassified Information is unclassified information that the government requires to be protected. The National Archives CUI page and the NIST glossary returned HTTP 200 with that name. The exercise filename lab-partner-notes.txt is fictional and is not CUI.", "difficulty": "fundamental"},
+  {"q": "Why does this lesson not list CMMC levels?", "a": "The DoD CIO CMMC page returned HTTP 403 on 2026-12-01, so the current levels and practices were not read. Listing them from memory would invent requirements. The lesson cites NIST SP 800-171, whose publication page returned 200, and tells you to verify the DoD program on a page you can open.", "difficulty": "intermediate"},
+  {"q": "How is SP 800-171 different from CMMC in this lesson?", "a": "SP 800-171 is the NIST publication on protecting CUI in nonfederal systems, and its title page was opened. CMMC is the DoD assessment program, and its page was not opened. The lesson does not treat them as the same document and does not score a contractor.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "CUI", "back": "Unclassified information the government requires to be protected."},
+  {"front": "SP 800-171", "back": "NIST publication on protecting CUI in nonfederal systems. Page returned 200."},
+  {"front": "CMMC page", "back": "DoD URL returned 403. No levels are listed here."},
+  {"front": "Fictional file", "back": "lab-partner-notes.txt is not real CUI."},
+  {"front": "Log answer", "back": "Not shown. Do not invent the record."},
+  {"front": "Not a score", "back": "The checklist does not assign a CMMC level."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which source was not opened?", "options": ["NARA CUI page", "NIST SP 800-171 title page", "DoD CMMC page", "The sample JSON"], "answer": 2, "explain": "That URL returned 403, so levels are not listed.", "topic": "CMMC", "visualRef": 3},
+  {"type": "mcq", "q": "What is the right answer for the access log?", "options": ["Pass", "Not shown", "Level 2", "CUI"], "answer": 1, "explain": "The file has no log. Do not invent one.", "topic": "Evidence", "visualRef": 2},
+  {"type": "order", "topic": "Checklist", "q": "Order the lab.", "items": ["Define CUI", "Mark the filename as not real CUI", "Ask owner, location, and log", "Refuse to add a level"], "explain": "Definition, fiction label, questions, limit."},
+  {"type": "label", "topic": "Sources", "q": "Label the sources. The middle blank returned 200. The right blank returned 403.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "pages", "x": 60, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "SP 800-171", "c": "DoD CMMC"}, "choices": ["SP 800-171", "DoD CMMC", "Annex A", "Level 2"], "explain": "800-171 was opened. The DoD page was not."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap the step this lesson skips.", "steps": ["Define CUI", "Ask three questions", "Assign a CMMC level", "Mark the file fictional"], "answer": [2], "explain": "No level is assigned."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 9 day 3: CUI defined, checklist written, no CMMC level."}],
+ "completion": ["CUI is defined from a page that returned 200", "The log is not shown", "No level is listed"],
+ "certObjectives": ["CUI vocabulary", "Not inventing unread requirements"],
+ "authors": ["lead-dev"]
+}

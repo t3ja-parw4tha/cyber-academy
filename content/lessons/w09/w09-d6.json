@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "w09-d6",
+ "legacyId": 54,
+ "week": 9,
+ "day": 6,
+ "title": "GRC milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 110},
+ "summary": "The Week 9 package is a fictional audit folder: a risk register, a statement of applicability, one evidence note, and a POA&M. A policy states what should happen. Evidence shows what did happen. This folder is not an ISO certification, a FedRAMP authorization, or a CMMC score. The full Project 4 guide is still later.",
+ "prerequisites": ["w09-d1 through w09-d5", "The rule that unread pages are not quoted"],
+ "objectives": [
+  "Assemble the four pieces of the folder",
+  "Separate a policy sentence from an evidence sentence",
+  "Keep the POA&M distinct from the sign-in note",
+  "State what the folder does not claim"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>A <b>policy</b> states an expectation. The sample line is \"Log administrative sign-ins.\" <b>Evidence</b> is a record that the expectation happened. The sample record is the synthetic sign-in: 2026-12-01 09:10 morgan.chen signed in to lab-web. One record does not prove the policy is always followed.</p><p>The folder has four pieces: the risk register (R1, owner sam.lee, treatment mitigate), the applicability note (AC-2 applies because accounts are created and removed; AU-2 applies because admin sign-ins are supposed to be logged), the evidence note, and the POA&amp;M (lab-print TLS not confirmed, owner jordan.patel, due 2026-12-31).</p>"},
+  {"heading": "Intermediate", "html": "<p>Put the pieces on separate lines so a reader does not merge them. The sign-in is not the POA&amp;M. The POA&amp;M is not an authorization. The applicability sentence is not a certification. The CUI filename stays labeled fictional, and no CMMC level is added, because the DoD page returned 403.</p><p>Name the owners. Risk R1 is sam.lee. Control AC-2 is morgan.chen. The printer weakness is jordan.patel. Mixing those names hides who is accountable.</p>"},
+  {"heading": "Advanced", "html": "<p>An auditor would ask for more than one sign-in and for the account list that is still marked not shown. This milestone stops at the sample and says so. The full Project 4 guide, which would turn these milestones into a longer assessment, is not written yet. Week 10 is not started.</p><p>Do not pay for a standard, an authorization package, or a GRC tenant to finish this page. The JSON and a sheet are enough.</p>"}
+ ],
+ "terms": [
+  {"term": "Policy", "definition": "A statement of what should happen."},
+  {"term": "Evidence", "definition": "A record of what did happen."},
+  {"term": "Audit package", "definition": "The four pieces together: risk, applicability, evidence, POA&M."},
+  {"term": "Not a claim", "definition": "The folder is not a certification, an authorization, or a CMMC score."}
+ ],
+ "useCases": [
+  "The sign-in sits under AU-2. The printer weakness sits on the POA&M.",
+  "The folder's last line says what it does not claim."
+ ],
+ "visuals": [
+  {"component": "layers", "title": "The folder", "teaches": "Four pieces stay in order. None of them is a certification.", "caption": "Tap a layer.", "config": {"topLabel": "Folder", "bottomLabel": "Not a certification", "layers": [
+    {"label": "Risk", "note": "sam.lee mitigates unclear ownership of lab-file."},
+    {"label": "Applicability", "note": "AC-2 and AU-2 apply for the reasons in the file. This is not a certification."},
+    {"label": "Evidence", "note": "One synthetic sign-in: 2026-12-01 09:10 morgan.chen on lab-web."},
+    {"label": "POA&M", "note": "lab-print TLS was not confirmed. jordan.patel. Due 2026-12-31."}
+  ]}},
+  {"component": "compare", "title": "Policy and evidence", "teaches": "The policy is the expectation. The sign-in is the only record.", "config": {"columns": [
+    {"title": "Policy", "points": ["Log administrative sign-ins", "States the expectation", "Does not prove it happened"], "example": "should"},
+    {"title": "Evidence", "points": ["One synthetic sign-in", "Shows one event", "Not a full logging program"], "example": "did"}
+  ]}},
+  {"component": "flow", "title": "What the folder is not", "teaches": "Stop before the claims this sample cannot support.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "f", "label": "Folder", "x": 40, "y": 80, "sub": "four pieces", "detail": "Risk, applicability, evidence, POA&M."},
+    {"id": "n", "label": "Not ISO", "x": 220, "y": 30, "sub": "no cert", "detail": "A worksheet is not a certification."},
+    {"id": "a", "label": "Not ATO", "x": 220, "y": 110, "sub": "no auth", "detail": "A POA&M is not an authorization."},
+    {"id": "c", "label": "Not CMMC", "x": 420, "y": 80, "sub": "no level", "detail": "The DoD page was not opened. No level."}
+  ], "edges": [{"source": "f", "target": "n", "label": "not"}, {"source": "f", "target": "a", "label": "not"}, {"source": "a", "target": "c", "label": "not"}]}},
+  {"component": "chart", "title": "Pieces in the folder", "teaches": "Count the pieces. Do not turn the count into a score.", "caption": "One of each.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["risk", "SoA", "evidence", "POA&M"], "series": [{"name": "Pieces", "values": [1, 1, 1, 1]}]}}
+ ],
+ "videos": [
+  {"ref": "jPA6gbsT2IQ", "role": "intro"},
+  {"ref": "d8Z1RyhmRXg", "role": "deep"},
+  {"ref": "li-cybersecurity-foundations-governance-risk-and-co", "role": "course"}
+ ],
+ "docs": ["nist-53", "fedramp"],
+ "exercises": [{
+  "id": "lab-w09-d6",
+  "title": "Assemble the fictional audit folder",
+  "environment": "One page and grc-week9.json. No paid standard and no tenant.",
+  "cost": "Free. Do not buy the ISO standard, file a FedRAMP package, or hire a CMMC assessor for this lab.",
+  "steps": [
+   "Write the risk line: R1, sam.lee, mitigate.",
+   "Write the applicability lines for AC-2 and AU-2.",
+   "Write the policy sentence and, on the next line, the one sign-in.",
+   "Write the POA&M: weakness, jordan.patel, milestone, 2026-12-31.",
+   "Add the line that the filename is not real CUI and that no CMMC level is listed.",
+   "End with what the folder is not: not a certification, not an authorization."
+  ],
+  "expected": "Four pieces are separate. Policy and evidence are different lines. The page refuses the three claims.",
+  "datasets": ["labs/datasets/grc-week9.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The sign-in was written on the POA&M.", "cause": "The two records were merged.", "fix": "The sign-in is evidence for logging. The POA&M is the unconfirmed printer service."},
+  {"problem": "The last line says certified.", "cause": "A worksheet was treated as an outcome.", "fix": "Replace it with the three refusals: not certified, not authorized, no CMMC level."}
+ ],
+ "interview": [
+  {"q": "What is the difference between a policy and evidence?", "a": "A policy states the expectation. The sample policy is to log administrative sign-ins. Evidence is a record that something happened. The sample evidence is one synthetic sign-in by morgan.chen to lab-web on 2026-12-01. The policy does not prove the logging happened, and one record does not prove the policy is always followed.", "difficulty": "fundamental"},
+  {"q": "What belongs in this week's audit folder?", "a": "A risk register line for R1, an applicability note for AC-2 and AU-2, one evidence note, and a POA&M for the unconfirmed lab-print TLS service. Owners stay with their rows. The folder says it is not an ISO certification, not a FedRAMP authorization, and not a CMMC score.", "difficulty": "intermediate"},
+  {"q": "Why is the full Project 4 guide still later?", "a": "Week 9 adds six milestones to the Project 4 outline. It does not replace the Week 7 and Week 8 milestones and it does not write the full assessment guide. Week 10, which is also part of that project, has not been written. The folder is the practice package for this week only.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Policy", "back": "Log administrative sign-ins. An expectation."},
+  {"front": "Evidence", "back": "One synthetic sign-in. A record, not the policy."},
+  {"front": "Four pieces", "back": "Risk, applicability, evidence, POA&M."},
+  {"front": "POA&M owner", "back": "jordan.patel. Due 2026-12-31."},
+  {"front": "Not claimed", "back": "Not certified, not authorized, no CMMC level."},
+  {"front": "Full guide", "back": "Project 4's full guide is still later."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which line is evidence?", "options": ["Log administrative sign-ins", "The synthetic sign-in", "The due date", "A certification mark"], "answer": 1, "explain": "The sign-in is a record. The first line is the policy.", "topic": "Evidence", "visualRef": 1},
+  {"type": "mcq", "q": "What does the folder claim?", "options": ["ISO certification", "FedRAMP authorization", "Nothing of those", "CMMC Level 2"], "answer": 2, "explain": "The last line refuses those claims.", "topic": "Scope", "visualRef": 2},
+  {"type": "order", "topic": "Folder", "q": "Order the page.", "items": ["Risk line", "Applicability lines", "Policy, then the sign-in", "POA&M and the refusals"], "explain": "Risk, applicability, evidence, weakness and limits."},
+  {"type": "label", "topic": "Owners", "q": "Label the owners. The middle blank owns the risk. The right blank owns the POA&M.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "folder", "x": 60, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "sam.lee", "c": "jordan.patel"}, "choices": ["sam.lee", "jordan.patel", "morgan.chen", "ISO"], "explain": "sam.lee owns R1. jordan.patel owns the printer weakness."},
+  {"type": "spotpath", "topic": "Limit", "q": "Tap the claim to refuse.", "steps": ["Write the risk", "Write the sign-in", "Mark the folder certified", "Write the due date"], "answer": [2], "explain": "A worksheet is not a certification."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 9 day 6: four-piece folder. Not a certification. Full guide still later."}],
+ "completion": ["Policy and evidence are separate", "The POA&M has an owner and a date", "The three claims are refused"],
+ "certObjectives": ["Evidence versus policy", "Scope of a practice package"],
+ "authors": ["lead-dev"]
+}

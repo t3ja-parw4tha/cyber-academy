@@ -1052,55 +1052,124 @@
    "id": "lab-w09-d1",
    "lesson": "w09-d1",
    "week": 9,
-   "title": "Create a risk register and sample statement of applicability.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write one risk and one applicability sentence",
+   "status": "complete",
+   "steps": [
+    "Copy risk R1, its owner, and the treatment.",
+    "Write one applicability sentence for AC-2 using the reason in the file.",
+    "State that you did not open the ISO clause text because iso.org returned 403 to the checker.",
+    "State that the page is not a certification.",
+    "Do not paste Annex A."
+   ],
+   "expected": "R1 is owned by sam.lee and marked mitigate. AC-2 applies because accounts are created and removed. The page disclaims certification and the unread standard text.",
+   "environment": "Paper and grc-week9.json. The ISO standard text is not required.",
+   "cost": "Free. Do not buy the ISO standard for this page.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d2",
    "lesson": "w09-d2",
    "week": 9,
-   "title": "Map a fictional cloud service to access-control evidence and a POA&M entry.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Map one evidence note and one POA&M",
+   "status": "complete",
+   "steps": [
+    "Copy the POA&M weakness, owner, milestone, and due date.",
+    "Write one evidence note for lab-web using the synthetic sign-in.",
+    "State that the note does not show every account-management requirement.",
+    "State that the page is not an authorization.",
+    "Do not add impact levels or template columns you did not read."
+   ],
+   "expected": "The printer weakness has jordan.patel and 2026-12-31. The lab-web note is one sign-in line. No authorization is claimed.",
+   "environment": "Paper and grc-week9.json. No authorization portal.",
+   "cost": "Free. Do not file a FedRAMP package.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d3",
    "lesson": "w09-d3",
    "week": 9,
-   "title": "Create a practice evidence checklist for a fictional contractor; verify current official requirements.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write an evidence checklist without a CMMC level",
+   "status": "complete",
+   "steps": [
+    "Define CUI in one sentence from the public name.",
+    "Copy the filename and the note that it is not real CUI.",
+    "Write three questions: owner, storage location, and whether access changes are recorded.",
+    "Answer the log question with \"not shown.\"",
+    "Write that the DoD CMMC page returned 403, so no level is listed.",
+    "Do not copy practices from memory."
+   ],
+   "expected": "CUI is defined. The filename is marked fictional. Three questions are asked. The log is not shown. No CMMC level appears.",
+   "environment": "Paper and grc-week9.json. Do not use a real contract file.",
+   "cost": "Free. Do not pay for a CMMC assessment.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d4",
    "lesson": "w09-d4",
    "week": 9,
-   "title": "Map AC-2 and AU-2 to sample policies and evidence.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Map AC-2 and AU-2 to policy and evidence",
+   "status": "complete",
+   "steps": [
+    "Make two rows: AC-2 and AU-2.",
+    "Write a policy sentence for each, using the file's wording for logging.",
+    "For AC-2 evidence, write not shown.",
+    "For AU-2 evidence, copy the single synthetic sign-in.",
+    "Add one sentence defining a control assessment, and say this table is not one.",
+    "Do not paste the NIST control statements."
+   ],
+   "expected": "AC-2 has an owner and no account list. AU-2 has one sign-in. The page says this is not a completed assessment.",
+   "environment": "A four-cell table and grc-week9.json. Do not paste the control catalog.",
+   "cost": "Free. The NIST publication page is public.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d5",
    "lesson": "w09-d5",
    "week": 9,
-   "title": "Create a simulated risk-to-control-to-issue workflow in a spreadsheet.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Link a risk, a control, and an issue",
+   "status": "complete",
+   "steps": [
+    "Row 1: R1, the statement, owner sam.lee.",
+    "Row 2: AC-2, account management, owner morgan.chen.",
+    "Row 3: an issue that the guest path is still open, pointing at R1 and AC-2.",
+    "State that the account list is not shown.",
+    "State that you did not click through ServiceNow."
+   ],
+   "expected": "Three linked rows. Risk owner and control owner are different people. No tenant and no invented stage names.",
+   "environment": "A spreadsheet or three boxes, plus grc-week9.json. No ServiceNow tenant.",
+   "cost": "Free. Do not start a ServiceNow trial or developer instance.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d6",
    "lesson": "w09-d6",
    "week": 9,
-   "title": "Publish a fictional audit package, risk register and POA&M.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Assemble the fictional audit folder",
+   "status": "complete",
+   "steps": [
+    "Write the risk line: R1, sam.lee, mitigate.",
+    "Write the applicability lines for AC-2 and AU-2.",
+    "Write the policy sentence and, on the next line, the one sign-in.",
+    "Write the POA&M: weakness, jordan.patel, milestone, 2026-12-31.",
+    "Add the line that the filename is not real CUI and that no CMMC level is listed.",
+    "End with what the folder is not: not a certification, not an authorization."
+   ],
+   "expected": "Four pieces are separate. Policy and evidence are different lines. The page refuses the three claims.",
+   "environment": "One page and grc-week9.json. No paid standard and no tenant.",
+   "cost": "Free. Do not buy the ISO standard, file a FedRAMP package, or hire a CMMC assessor for this lab.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w10-d1",

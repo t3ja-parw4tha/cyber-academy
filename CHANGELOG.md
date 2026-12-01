@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-01 (Week 9)
+
+### Added
+
+- Week 9 lessons `w09-d1`..`w09-d6` (ISO 27001, FedRAMP, CMMC, NIST 800-53, ServiceNow GRC, GRC milestone), review `w09-r`, labs, and synthetic `labs/datasets/grc-week9.json`.
+- Project 4 Week 9 milestones. Week 7 and Week 8 milestones were left in place. The full guide was not written. Week 10 was not started.
+- Docs that returned HTTP 200: FedRAMP homepage, NIST SP 800-53, SP 800-37, SP 800-171, the National Archives CUI page, and ServiceNow docs. The ISO standard page and the DoD CMMC page returned 403, so those texts are not quoted and no CMMC level is listed.
+
+### Changed
+
+- Service worker `ca-2026-11-28-16`, one above main's `ca-2026-11-28-15` (the SPL grid). Precache keeps the grid's list and adds the six Week 9 lessons and `grc-week9.json`. `visuals.js` and CSS were not edited on this branch.
+- Visual QA in `tests/smoke.mjs` now opens Weeks 1-9 plus `w07-b1`. Smoke after the rebase: 2097/2097.
+
 ## 2026-12-01 (grid flow rows)
 
 ### Fixed

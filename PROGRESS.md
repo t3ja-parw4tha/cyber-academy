@@ -4,19 +4,19 @@ Read this with [TASK_QUEUE.md](TASK_QUEUE.md), [DECISIONS.md](DECISIONS.md), [BL
 
 ## Lesson counts
 
-Counted from `content/curriculum.json` and `content/lessons/` after Week 8.
+Counted from `content/curriculum.json` and `content/lessons/` after Week 9.
 
-| | After Week 7 | After Week 8 |
-|---|---|---|
-| Curriculum lesson entries | 79 | 79 |
-| Daily lessons `w01-d1`..`w13-d6` | 78, no gaps, no duplicates | 78, unchanged |
-| Bonus | `w07-b1` | `w07-b1`, unchanged this week |
-| Complete lessons | 43 | 49 |
-| Outline lessons | 36 | 30 |
-| Lesson files | 43 | 49 |
-| Review objects | through `w07-r` | those plus `w08-r` |
+| | After Week 7 | After Week 8 | After Week 9 |
+|---|---|---|---|
+| Curriculum lesson entries | 79 | 79 | 79 |
+| Daily lessons `w01-d1`..`w13-d6` | 78, no gaps, no duplicates | 78, unchanged | 78, unchanged |
+| Bonus | `w07-b1` | `w07-b1`, unchanged this week | `w07-b1`, unchanged |
+| Complete lessons | 43 | 49 | 55 |
+| Outline lessons | 36 | 30 | 24 |
+| Lesson files | 43 | 49 | 55 |
+| Review objects | through `w07-r` | those plus `w08-r` | those plus `w09-r` |
 
-Complete after Week 8 adds `w08-d1` through `w08-d6`. The 49 complete lessons are the 48 daily lessons in weeks 1-8 plus bonus `w07-b1`.
+Complete after Week 9 adds `w09-d1` through `w09-d6`. The 55 complete lessons are the 54 daily lessons in weeks 1-9 plus bonus `w07-b1`.
 
 Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) and 72 outlines. 7 + 72 = 79 because the bonus is not one of the 78 daily slots. See [DECISIONS.md](DECISIONS.md).
 
@@ -54,7 +54,7 @@ Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) an
 
 ## Current work
 
-Week 8 (vulnerability management) is implemented on this branch: six daily lessons, the review, labs, synthetic `vuln-week8.json`, and Project 4 Week 8 milestones. Week 7 milestones on that outline were left in place. `app/js/visuals.js` and `app/css/app.css` were not edited. The full project guides and Week 9 were not started.
+Week 9 (GRC and compliance) is implemented on this branch: six daily lessons, the review, labs, synthetic `grc-week9.json`, and Project 4 Week 9 milestones. Week 7 and Week 8 milestones on that outline were left in place. `app/js/visuals.js` and `app/css/app.css` were not edited. The full project guides and Week 10 were not started.
 
 EPSS values in the dataset were read from `https://api.first.org/data/v1/epss` on 2026-12-01. KEV `dateAdded` values were read from the CISA catalog dated 2026-11-30. The lessons tell the reader those figures move.
 
@@ -165,6 +165,18 @@ Docs that returned HTTP 200 on 2026-12-01: FIRST CVSS, FIRST EPSS, the CISA KEV 
 
 EPSS on 2026-12-01 from the FIRST API: CVE-2021-44228 0.99999, CVE-2017-0144 0.99230, CVE-2014-0160 0.99999. All three were in the KEV catalog dated 2026-11-30, with dateAdded 2021-12-10, 2022-02-10, and 2022-05-04.
 
+## Validation (Week 9, 2026-12-01)
+
+- `node tools/validate.mjs`: passed. 55 complete, 24 outline. 136 YouTube videos, 28 LinkedIn Learning courses, 177 resources, 79 labs.
+- `node tools/check_links.mjs`: 367 ok, 4 blocked with HTTP 403, 0 dead, of 371 URLs. The 403s are pre-existing (`qradar-docs`, `iso27001`, `cmmc`, and the Week 1 outline Splunk tutorials URL). New Week 9 docs are not in that set.
+- `node tests/smoke.mjs` on iPhone 390×844 and desktop 1280×900: **2097/2097**, including search, perf, the Week 9 learn check, visual QA for Weeks 1-9 plus `w07-b1`, and the SPL grid checks from `e7d930e`. That commit's cache is `ca-2026-11-28-15`. This branch's service worker is `ca-2026-11-28-16`.
+
+## Week 9 link verification
+
+Docs that returned HTTP 200 on 2026-12-01: FedRAMP homepage (title "FedRAMP | FedRAMP.gov"), NIST SP 800-53 Rev. 5 publication page, NIST SP 800-37 Rev. 2 publication page, NIST SP 800-171 Rev. 2 publication page, the National Archives CUI page, and `https://docs.servicenow.com/` (title "Docs | ServiceNow"). ISO's YouTube video `jPA6gbsT2IQ` re-checked with oEmbed as ISO, "What is ISO/IEC 27001? Guide to Information Security Management Systems". `d8Z1RyhmRXg` re-checked as Mike Chapple, "CertMike Explains NIST Risk Management Framework". LinkedIn Learning returned HTTP 200 and the titles "ISO 27001:2022-Compliant Cybersecurity: Getting Started" and "Cybersecurity Foundations: Governance, Risk, and Compliance (GRC)".
+
+`https://www.iso.org/standard/27001` and `https://dodcio.defense.gov/cmmc/` returned HTTP 403, so the lessons do not quote Annex A or list CMMC levels. `https://www.fedramp.gov/rev5/` returned a script that only redirects, so it is not cited. The ServiceNow product page timed out, so no menu path is described. Unofficial FedRAMP and CMMC videos already in the catalog were not cited.
+
 ## Next executable assignment
 
-The full Project 2 guide (T402) remains the next open item. Week 9 is the following curriculum week. Do not start either in the Week 8 pull request.
+The full Project 2 guide (T402) remains the next open item. Week 10 is the following curriculum week. Do not start either in the Week 9 pull request.

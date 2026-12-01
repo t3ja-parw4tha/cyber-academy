@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "w09-d1",
+ "legacyId": 49,
+ "week": 9,
+ "day": 1,
+ "title": "ISO 27001",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "An ISMS is the management system for information security: how the organization finds risks and decides which controls apply. ISO/IEC 27001 is the requirements standard for that system. This lesson writes a one-line risk and a statement of applicability for account management. It does not quote the paid standard, because the ISO.org standard page returned HTTP 403 on 2026-12-01.",
+ "prerequisites": ["The idea that a policy is not the same as proof it is followed", "w08-d3 inventory with owners"],
+ "objectives": [
+  "Define an ISMS in plain language",
+  "Write one risk with an owner and a treatment",
+  "Say why account management applies to this lab",
+  "Avoid claiming the standard text was opened"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>An <b>information security management system (ISMS)</b> is the way an organization decides what to protect, which risks matter, which controls it will use, and how it checks that those choices still work. <b>ISO/IEC 27001</b> is the international standard that states requirements for that system. The official explainer used here is the ISO YouTube video \"What is ISO/IEC 27001?\". The standard's own page on iso.org returned HTTP 403 to the link checker on 2026-12-01, so this lesson does not quote clauses or Annex A.</p><p>A <b>statement of applicability</b> is the list of controls you will use, each with a reason. A <b>risk register</b> is the list of risks, owners, and what you will do about them.</p>"},
+  {"heading": "Intermediate", "html": "<p>From <code>grc-week9.json</code>, risk R1 is: guest accounts can reach <code>lab-file</code> because ownership is unclear. The owner is <code>sam.lee</code>. The treatment is mitigate, not ignore. The control row is <b>AC-2</b>, which NIST SP 800-53 Rev. 5 identifies as account management. It applies because this lab creates and removes accounts. That reason is the applicability sentence. It is not a claim that you implemented every part of AC-2.</p><p>Risk treatment is the decision. Mitigate means you will reduce the risk. The register does not assign a fake ISO score. High, medium, and low would be your labels. This row does not need a number.</p>"},
+  {"heading": "Advanced", "html": "<p>Certification is a separate decision. Writing a register does not make the lab certified. Do not put a certification mark on the page. Do not paste Annex A. If you later buy or borrow the standard, replace this summary with what you actually read, and cite the edition.</p><p>NIST SP 800-53 is a different catalog. It is cited so the control has a public name. It is not ISO 27001. Say which document a sentence comes from.</p>"}
+ ],
+ "terms": [
+  {"term": "ISMS", "definition": "The management system for deciding, applying, and checking information security."},
+  {"term": "ISO/IEC 27001", "definition": "The requirements standard for an ISMS. The clause text was not opened for this lesson."},
+  {"term": "Statement of applicability", "definition": "Which controls apply, and why."},
+  {"term": "Risk treatment", "definition": "What you will do about a risk. Here, mitigate."},
+  {"term": "AC-2", "definition": "The NIST SP 800-53 Rev. 5 identifier for account management."}
+ ],
+ "useCases": [
+  "R1 names an unclear owner on lab-file and assigns sam.lee to mitigate it.",
+  "AC-2 is applicable because accounts are created and removed, not because a certificate says so."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "From risk to control", "teaches": "A risk needs an owner. Applicability needs a reason.", "caption": "Tap a box. Not a certificate.", "config": {"nodes": [
+    {"id": "r", "label": "R1", "x": 40, "y": 80, "sub": "risk", "detail": "Unclear ownership on lab-file."},
+    {"id": "o", "label": "sam.lee", "x": 200, "y": 80, "sub": "owner", "detail": "Treatment is mitigate."},
+    {"id": "c", "label": "AC-2", "x": 380, "y": 80, "sub": "applies", "detail": "Accounts are created and removed in this lab."}
+  ], "edges": [{"source": "r", "target": "o", "label": "owns"}, {"source": "o", "target": "c", "label": "why"}]}},
+  {"component": "compare", "title": "Standard and catalog", "teaches": "ISO 27001 and NIST SP 800-53 are different documents.", "config": {"columns": [
+    {"title": "ISO/IEC 27001", "points": ["ISMS requirements", "Clause text not opened", "ISO video is the explainer"], "example": "403 on iso.org"},
+    {"title": "NIST SP 800-53", "points": ["Control catalog", "AC-2 is account management", "Publication page returned 200"], "example": "Rev. 5"}
+  ]}},
+  {"component": "sequence", "title": "What you write", "teaches": "Risk, treatment, then why a control applies.", "caption": "Press Next.", "config": {"actors": ["Register", "SoA"], "steps": [
+    {"from": "Register", "to": "SoA", "label": "R1", "note": "Owner sam.lee. Treatment mitigate."},
+    {"from": "SoA", "to": "Register", "label": "AC-2 applies", "note": "Reason: the lab creates and removes accounts."},
+    {"from": "SoA", "to": "SoA", "label": "not certified", "note": "A worksheet is not a certification."}
+  ]}},
+  {"component": "chart", "title": "Rows on the page", "teaches": "One risk and one applicable control. Not a full annex.", "caption": "Counts from the sample file.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["risks", "applicable controls"], "series": [{"name": "Sample", "values": [1, 1]}]}}
+ ],
+ "videos": [
+  {"ref": "jPA6gbsT2IQ", "role": "intro"},
+  {"ref": "li-iso-27001-2022-compliant-cybersecurity-getting-s", "role": "course"},
+  {"ref": "li-cybersecurity-foundations-governance-risk-and-co", "role": "course"}
+ ],
+ "docs": ["nist-53", "nist-rmf"],
+ "exercises": [{
+  "id": "lab-w09-d1",
+  "title": "Write one risk and one applicability sentence",
+  "environment": "Paper and grc-week9.json. The ISO standard text is not required.",
+  "cost": "Free. Do not buy the ISO standard for this page.",
+  "steps": [
+   "Copy risk R1, its owner, and the treatment.",
+   "Write one applicability sentence for AC-2 using the reason in the file.",
+   "State that you did not open the ISO clause text because iso.org returned 403 to the checker.",
+   "State that the page is not a certification.",
+   "Do not paste Annex A."
+  ],
+  "expected": "R1 is owned by sam.lee and marked mitigate. AC-2 applies because accounts are created and removed. The page disclaims certification and the unread standard text.",
+  "datasets": ["labs/datasets/grc-week9.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The page says ISO 27001 certified.", "cause": "A worksheet was treated as an audit.", "fix": "Remove the claim. This is a sample register."},
+  {"problem": "Annex A text was pasted from memory.", "cause": "The unread standard was quoted.", "fix": "Keep the applicability sentence in your own words and cite NIST for the control name."}
+ ],
+ "interview": [
+  {"q": "What is an ISMS?", "a": "An information security management system is how an organization decides what to protect, which risks it will treat, which controls it will use, and how it will check those choices. ISO/IEC 27001 states requirements for that system. This lesson uses the official ISO video because the standard page returned HTTP 403 and the clause text was not opened.", "difficulty": "fundamental"},
+  {"q": "What is a statement of applicability?", "a": "It records which controls apply and why. In the sample, AC-2 account management applies because the lab creates and removes accounts. The sentence is a reason, not a claim that every part of the control is implemented, and not a quotation from ISO Annex A.", "difficulty": "intermediate"},
+  {"q": "Why cite NIST on an ISO lesson?", "a": "The control identifier AC-2 is from NIST SP 800-53 Rev. 5, whose publication page returned HTTP 200. The ISO clause text was not available to this check. Saying which document a name comes from keeps the page honest.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "ISMS", "back": "How the organization decides, applies, and checks information security."},
+  {"front": "ISO/IEC 27001", "back": "ISMS requirements. Clause text was not opened. iso.org returned 403."},
+  {"front": "SoA", "back": "Which controls apply, and why."},
+  {"front": "R1", "back": "Unclear ownership on lab-file. Owner sam.lee. Mitigate."},
+  {"front": "AC-2", "back": "NIST name for account management. Applies because accounts change."},
+  {"front": "Not certified", "back": "A worksheet is not an ISO certificate."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What did this lesson not open?", "options": ["The ISO YouTube video", "The NIST publication page", "The ISO standard clause text", "The sample JSON"], "answer": 2, "explain": "iso.org returned 403. The clause text is not quoted.", "topic": "ISMS", "visualRef": 1},
+  {"type": "mcq", "q": "Why does AC-2 apply in the sample?", "options": ["The lab is certified", "Accounts are created and removed", "EPSS is high", "Annex A was pasted"], "answer": 1, "explain": "Applicability is a reason, not a certificate.", "topic": "SoA", "visualRef": 0},
+  {"type": "order", "topic": "Register", "q": "Order the page.", "items": ["Name risk R1", "Name sam.lee and mitigate", "Say AC-2 applies and why", "Say this is not a certification"], "explain": "Risk, treatment, applicability, limit."},
+  {"type": "label", "topic": "SoA", "q": "Label the row. The middle blank is the owner. The right blank is the control.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "R1", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "sam.lee", "c": "AC-2"}, "choices": ["sam.lee", "AC-2", "AU-2", "certified"], "explain": "sam.lee owns the risk. AC-2 is the applicable control."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap the claim this page must not make.", "steps": ["Name an ISMS in plain language", "Give a reason for AC-2", "Say the lab is ISO certified", "Cite the 403 on the standard page"], "answer": [2], "explain": "Certification was not performed."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 9 day 1: one risk and one applicability sentence. Not a certification."}],
+ "completion": ["R1 has an owner and a treatment", "AC-2 has a reason", "No certification claim", "No Annex A paste"],
+ "certObjectives": ["ISMS vocabulary", "Statement of applicability"],
+ "authors": ["lead-dev"]
+}

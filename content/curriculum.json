@@ -1849,8 +1849,8 @@
      "legacyId": 58,
      "day": 4,
      "title": "Insider risk",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d4.json",
      "outline": {
       "concept": "Behavioral signals need context, privacy safeguards and human review.",
       "lab": "Write a triage policy for unusual downloads without assuming malicious intent.",

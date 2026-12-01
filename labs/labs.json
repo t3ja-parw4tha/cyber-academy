@@ -1235,10 +1235,21 @@
    "id": "lab-w10-d4",
    "lesson": "w10-d4",
    "week": 10,
-   "title": "Write a triage policy for unusual downloads without assuming malicious intent.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Triage one download signal",
+   "status": "complete",
+   "steps": [
+    "Write the signal: sam.lee, 40 copies, lab-notes.txt, one hour.",
+    "Add three questions: backup, deadline, shared account.",
+    "Leave the answers blank.",
+    "Write that the note does not say theft.",
+    "Do not paste the contents of lab-notes.txt."
+   ],
+   "expected": "One signal, three unanswered questions, no verdict, and no file body.",
+   "environment": "A short note and data-week10.json. No insider-risk tenant.",
+   "cost": "Free. Do not put a real person's activity into a worksheet or a trial tenant.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d5",

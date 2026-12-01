@@ -1011,10 +1011,21 @@
    "id": "lab-w08-d5",
    "lesson": "w08-d5",
    "week": 8,
-   "title": "Build a risk acceptance form with owner and expiry.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a rescan line and an exception that expires",
+   "status": "complete",
+   "steps": [
+    "For lab-web, write the action and the check: vendor update, then confirm CVE-2021-44228 is not reported.",
+    "State that lab-web is not an exception.",
+    "For lab-file, name sam.lee, the reason (internal, maintenance window), and a calendar expiry 30 days out.",
+    "Write what happens on that date: the ticket is open again.",
+    "Do not add commands."
+   ],
+   "expected": "lab-web has a retest. lab-file has an owner, a reason, and an expiry that reopens the ticket. No command lines.",
+   "environment": "Two short forms and vuln-week8.json. No patch is applied.",
+   "cost": "Free. Do not buy a scanner or open a vendor console.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d6",

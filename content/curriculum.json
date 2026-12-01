@@ -1500,8 +1500,8 @@
      "legacyId": 47,
      "day": 5,
      "title": "Remediation and validation",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d5.json",
      "outline": {
       "concept": "Fixes require retesting and documented exceptions.",
       "lab": "Build a risk acceptance form with owner and expiry.",

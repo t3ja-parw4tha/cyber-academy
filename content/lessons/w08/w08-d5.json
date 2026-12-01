@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "w08-d5",
+ "legacyId": 47,
+ "week": 8,
+ "day": 5,
+ "title": "Remediation and validation",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "A patch is a claim until a later check shows the finding is gone. An exception is a written decision with an owner and an expiry, not a silent skip. This lesson writes a rescan line for lab-web and an exception for lab-file that ends. It does not apply a patch.",
+ "prerequisites": ["w08-d2 ticket with a close condition", "The 30-day internal SLA"],
+ "objectives": [
+  "Explain why a rescan or equivalent check follows a fix",
+  "Write an exception with owner, reason, and expiry",
+  "Say what happens when the exception expires",
+  "Leave lab-web on the fix path, not the exception path"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>Remediation is unfinished until you <b>retest</b>. The later check asks whether the scanner, or another agreed test, still reports the finding. \"We installed the update\" is the work. The retest is the evidence. Without it, the ticket from day 2 stays open.</p><p>An <b>exception</b> is a decision to wait, with an owner and a date when the decision dies. It is not a deleted row. lab-file may use one because it is internal and the file's SLA is 30 days. lab-web does not. It stays on the 7-day fix.</p>"},
+  {"heading": "Intermediate", "html": "<p>The exception form has five lines. Asset: lab-file. CVE: CVE-2017-0144. Owner: sam.lee. Reason: maintenance window, internal host only. Expiry: 30 days from the day you write the form, and you write that calendar date. When it expires, the ticket is open again. Nobody extends it by silence.</p><p>The lab-web line is different. Action remains apply the vendor update. Done remains a check that CVE-2021-44228 is no longer reported. Do not move lab-web onto the exception form because the SLA feels short.</p>"},
+  {"heading": "Advanced", "html": "<p>A retest that only pings the host does not answer the question. The check has to look for the same finding. Name that. This page still does not run it.</p><p>An exception with no expiry becomes the new baseline. That is how accepted risk turns into forgotten risk. The date is the control. Do not add patch commands or scanner flags.</p>"}
+ ],
+ "terms": [
+  {"term": "Retest", "definition": "A later check that the same finding is gone."},
+  {"term": "Exception", "definition": "A written delay with an owner, a reason, and an expiry."},
+  {"term": "Expiry", "definition": "The day the exception ends and the ticket is open again."},
+  {"term": "Not an exception", "definition": "lab-web. It stays on the 7-day fix path."}
+ ],
+ "useCases": [
+  "lab-web is closed only by a check that CVE-2021-44228 is gone.",
+  "lab-file may wait 30 days under sam.lee, and the wait ends on a written date."
+ ],
+ "visuals": [
+  {"component": "compare", "title": "Fix and exception", "teaches": "One asset is on the fix path. The other may wait, with a date.", "config": {"columns": [
+    {"title": "lab-web", "points": ["Vendor update", "Then a check", "Not an exception"], "example": "7 days"},
+    {"title": "lab-file", "points": ["Owner sam.lee", "Internal only", "Expires"], "example": "30 days"}
+  ]}},
+  {"component": "flow", "title": "Exception fields", "teaches": "Without an expiry the delay does not end.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "a", "label": "lab-file", "x": 40, "y": 80, "sub": "asset", "detail": "CVE-2017-0144. Internal."},
+    {"id": "o", "label": "sam.lee", "x": 200, "y": 80, "sub": "owner", "detail": "Accountable until the date."},
+    {"id": "e", "label": "Expiry", "x": 380, "y": 80, "sub": "ends", "detail": "Write the calendar date. Then the ticket reopens."}
+  ], "edges": [{"source": "a", "target": "o", "label": "owns"}, {"source": "o", "target": "e", "label": "until"}]}},
+  {"component": "sequence", "title": "After the update", "teaches": "The check is a separate step from installing the update.", "caption": "Press Next.", "config": {"actors": ["Owner", "Host", "Check"], "steps": [
+    {"from": "Owner", "to": "Host", "label": "update", "note": "Apply the vendor update on lab-web."},
+    {"from": "Check", "to": "Host", "label": "same CVE", "note": "Look for CVE-2021-44228 again."},
+    {"from": "Check", "to": "Owner", "label": "gone or not", "note": "Close only if it is gone."}
+  ]}},
+  {"component": "timeline", "title": "The exception clock", "teaches": "The delay has a start and an end. Silence does not extend it.", "caption": "Illustrative 30-day window. Write your own calendar dates.", "config": {"events": [
+    {"t": "Day 0", "label": "Opened", "detail": "sam.lee accepts the internal delay.", "severity": "info", "tag": "open"},
+    {"t": "Day 30", "label": "Expires", "detail": "The ticket is open again unless a new form is written.", "severity": "high", "tag": "end"}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "li-vulnerability-management-with-nessus", "role": "course"},
+  {"ref": "li-vulnerability-management-in-cybersecurity-the-ba", "role": "course"},
+  {"ref": "2zIQSzf7hQk", "role": "intro"}
+ ],
+ "docs": ["insightvm", "kev"],
+ "exercises": [{
+  "id": "lab-w08-d5",
+  "title": "Write a rescan line and an exception that expires",
+  "environment": "Two short forms and vuln-week8.json. No patch is applied.",
+  "cost": "Free. Do not buy a scanner or open a vendor console.",
+  "steps": [
+   "For lab-web, write the action and the check: vendor update, then confirm CVE-2021-44228 is not reported.",
+   "State that lab-web is not an exception.",
+   "For lab-file, name sam.lee, the reason (internal, maintenance window), and a calendar expiry 30 days out.",
+   "Write what happens on that date: the ticket is open again.",
+   "Do not add commands."
+  ],
+  "expected": "lab-web has a retest. lab-file has an owner, a reason, and an expiry that reopens the ticket. No command lines.",
+  "datasets": ["labs/datasets/vuln-week8.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "Both assets are exceptions.", "cause": "The short SLA was avoided.", "fix": "lab-web stays on the 7-day fix and a check. Only lab-file may wait."},
+  {"problem": "The exception says until further notice.", "cause": "Expiry was left open.", "fix": "Write a calendar date. On that date the ticket reopens."}
+ ],
+ "interview": [
+  {"q": "Why retest after patching?", "a": "Installing an update is a claim. A retest asks whether the same finding is still reported. The lab-web ticket closes only when a check no longer shows CVE-2021-44228. A reply that says patched, with no check, leaves the ticket open.", "difficulty": "fundamental"},
+  {"q": "What makes an exception safer than deleting the row?", "a": "An exception names the owner, the reason, and the day it ends. sam.lee can hold lab-file for 30 days because it is internal. When the date arrives, the ticket is open again unless someone writes a new form. Deleting the row hides the finding.", "difficulty": "intermediate"},
+  {"q": "What does this pair of forms fail to prove?", "a": "It does not prove an update was installed, that a scanner was run, or that the maintenance window happened. It proves the fix path and the delay path are different, and that the delay has an end.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Retest", "back": "Check that the same finding is gone."},
+  {"front": "lab-web path", "back": "Vendor update, then a check. Not an exception."},
+  {"front": "Exception", "back": "Owner, reason, and an expiry. The row stays."},
+  {"front": "lab-file owner", "back": "sam.lee. Internal. 30 days."},
+  {"front": "On expiry", "back": "The ticket is open again."},
+  {"front": "Not a command", "back": "The forms do not include patch commands."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which asset may be an exception?", "options": ["lab-web", "lab-file", "Both", "lab-print, because it is in KEV"], "answer": 1, "explain": "Only the internal host is allowed to wait in this lesson.", "topic": "Exception", "visualRef": 0},
+  {"type": "mcq", "q": "What closes lab-web?", "options": ["The word patched", "A check that the CVE is not reported", "The exception expiry", "EPSS falling"], "answer": 1, "explain": "The retest is the evidence.", "topic": "Retest", "visualRef": 2},
+  {"type": "order", "topic": "Exception", "q": "Order the form.", "items": ["Name lab-file and the CVE", "Name sam.lee", "Write the reason", "Write the calendar expiry"], "explain": "Asset, owner, reason, end date."},
+  {"type": "label", "topic": "Paths", "q": "Label the paths. The middle blank is the fix asset. The right blank is the exception asset.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "forms", "x": 60, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "lab-web", "c": "lab-file"}, "choices": ["lab-web", "lab-file", "lab-print", "KEV"], "explain": "lab-web is fixed and retested. lab-file may wait."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what these forms do not include.", "steps": ["A rescan line", "An expiry", "Patch commands", "An owner"], "answer": [2], "explain": "No commands are part of the lab."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 8 day 5: lab-web is retested. lab-file's exception has an expiry."}],
+ "completion": ["lab-web has a check", "lab-file has an owner and a date", "No commands were added"],
+ "certObjectives": ["Retest after remediation", "Time-boxed risk acceptance"],
+ "authors": ["lead-dev"]
+}

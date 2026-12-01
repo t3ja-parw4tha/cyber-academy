@@ -908,10 +908,22 @@
    "id": "lab-w07-d6",
    "lesson": "w07-d6",
    "week": 7,
-   "title": "Produce network diagram, policy matrix and test cases.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Publish the diagram, the rules, and three tests",
+   "status": "complete",
+   "steps": [
+    "Draw trust, guest, and untrust. Put default deny last.",
+    "Copy the four rules.",
+    "Write test 1: trust web to 203.0.113.10. Expected allow.",
+    "Write test 2: guest lab-files to 198.51.100.20. Expected deny.",
+    "Write test 3: no DNS answer for files.lab.example. Not a deny yet.",
+    "Add one line each for the ZTNA path and the CASB upload block, and one line on what you did not prove."
+   ],
+   "expected": "The page has the zones, four rules with default deny last, and three tests with expected results. ZTNA and CASB are not stuffed into the rule table. The limit sentence is present.",
+   "environment": "One page and network-week7.json. No product.",
+   "cost": "Free. Do not start a firewall, Zscaler, or Netskope trial.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w08-d1",

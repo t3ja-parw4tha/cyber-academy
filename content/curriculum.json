@@ -1316,8 +1316,8 @@
      "legacyId": 42,
      "day": 6,
      "title": "Network milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d6.json",
      "outline": {
       "concept": "Security policy must balance least privilege and business access.",
       "lab": "Produce network diagram, policy matrix and test cases.",

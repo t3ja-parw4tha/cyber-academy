@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w07-d6",
+ "legacyId": 42,
+ "week": 7,
+ "day": 6,
+ "title": "Network milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 110},
+ "summary": "The Week 7 page puts the rule table, the two log rows, the application path, the upload block, and the DNS check on one sheet. Default deny is the last rule. Three tests say what is allowed, what is denied, and what is not a deny yet. The full Project 4 guide is still later.",
+ "prerequisites": ["w07-d1 through w07-d5", "Comfort saying which control owns which question"],
+ "objectives": [
+  "Draw the trust, guest, and untrust zones with default deny",
+  "List three tests with expected results",
+  "Keep ZTNA, CASB, and the LAN rules as different paths",
+  "State what the page does not prove"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p><b>Default deny</b> means traffic is blocked unless an earlier rule allowed it. The sample's last rule is that deny. The milestone is one page: a small diagram of the three zones, the four rules, and three tests. Test 1: trust web-browsing to <code>203.0.113.10</code> is allow. Test 2: guest lab-files to <code>198.51.100.20</code> is deny. Test 3: if <code>files.lab.example</code> has no answer, you do not call it a deny yet.</p><p>Project 4's full guide is not this page. The project stays an outline.</p>"},
+  {"heading": "Intermediate", "html": "<p>Add the other paths in one line each so they are not mixed into the rule table. <b>State:</b> only the 09:01 dns allow would have a reply. <b>ZTNA:</b> sam.lee to lab-files through lab-connector, with no trust-zone route. <b>CASB:</b> block jordan.patel's upload of sample-notes.txt. Those three are not extra firewall rows.</p><p>The diagram can be three boxes and four rule lines. Do not draw a product chassis. Do not start a firewall, Zscaler, or Netskope trial to finish the page.</p>"},
+  {"heading": "Advanced", "html": "<p>A test without an expected result is not a test. Write allow, deny, or not-a-deny-yet next to each of the three. If default deny is not last, say so and fix the order before you claim the tests. The page should also say it did not prove a live policy, a session table, a connector, or a cloud inspection.</p><p>Week 8 is vulnerability management. Do not start it here. The DDoS bonus stays its own lesson.</p>"}
+ ],
+ "terms": [
+  {"term": "Default deny", "definition": "Block unless an earlier rule allowed it. In the sample it is the last rule."},
+  {"term": "Policy matrix", "definition": "The four rules: two allows, one specific deny, one final deny."},
+  {"term": "Test", "definition": "A case with an expected result: allow, deny, or not a deny yet."},
+  {"term": "Separate path", "definition": "ZTNA and CASB are not extra rows in the LAN rule table."}
+ ],
+ "useCases": [
+  "Trust web to 203.0.113.10 expects allow. Guest lab-files expects deny.",
+  "A missing DNS answer is the third test and is not scored as a firewall deny."
+ ],
+ "visuals": [
+  {"component": "layers", "title": "Three questions", "teaches": "The LAN rule, the published app, and the cloud activity are different controls.", "config": {"topLabel": "Question", "bottomLabel": "Control", "layers": [
+    {"label": "LAN rule", "note": "Allow, deny, and default deny for zones."},
+    {"label": "ZTNA", "note": "sam.lee to lab-files only."},
+    {"label": "CASB", "note": "Block one upload. Not the whole app."}
+  ]}},
+  {"component": "flow", "title": "Zones and the last rule", "teaches": "Default deny sits after the specific rules.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "t", "label": "trust", "x": 40, "y": 40, "sub": "allows", "detail": "dns and web-browsing to untrust."},
+    {"id": "g", "label": "guest", "x": 40, "y": 150, "sub": "no allow", "detail": "lab-files to trust is denied."},
+    {"id": "u", "label": "untrust", "x": 240, "y": 80, "sub": "outside", "detail": "The far side of the trust allows."},
+    {"id": "d", "label": "Deny rest", "x": 420, "y": 80, "sub": "last", "detail": "Anything unmatched is blocked."}
+  ], "edges": [{"source": "t", "target": "u", "label": "allow"}, {"source": "g", "target": "d", "label": "deny"}, {"source": "u", "target": "d", "label": "else"}]}},
+  {"component": "chart", "title": "Three tests", "teaches": "Allow is 1. Deny and not-yet are 0 on an allow chart.", "caption": "Not a live hit count.", "config": {"type": "bar", "yLabel": "allow", "xLabels": ["trust web", "guest files", "no DNS"], "series": [{"name": "Expected allow", "values": [1, 0, 0]}]}},
+  {"component": "compare", "title": "Deny and not yet", "teaches": "A policy deny and a missing name are both not-allow, for different reasons.", "config": {"columns": [
+    {"title": "Guest files", "points": ["Name can work", "Rule 3", "Expected deny"], "example": "policy"},
+    {"title": "No DNS answer", "points": ["Name failed", "No session yet", "Not called a deny"], "example": "name"}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "li-firewall-administration-essential-training-24372", "role": "course"},
+  {"ref": "jVGRHuxHZx0", "role": "intro"},
+  {"ref": "z503nLsfe5s", "role": "demo"}
+ ],
+ "docs": ["panw-app-id", "fortinet-stateful", "netskope-casb"],
+ "exercises": [{
+  "id": "lab-w07-d6",
+  "title": "Publish the diagram, the rules, and three tests",
+  "environment": "One page and network-week7.json. No product.",
+  "cost": "Free. Do not start a firewall, Zscaler, or Netskope trial.",
+  "steps": [
+   "Draw trust, guest, and untrust. Put default deny last.",
+   "Copy the four rules.",
+   "Write test 1: trust web to 203.0.113.10. Expected allow.",
+   "Write test 2: guest lab-files to 198.51.100.20. Expected deny.",
+   "Write test 3: no DNS answer for files.lab.example. Not a deny yet.",
+   "Add one line each for the ZTNA path and the CASB upload block, and one line on what you did not prove."
+  ],
+  "expected": "The page has the zones, four rules with default deny last, and three tests with expected results. ZTNA and CASB are not stuffed into the rule table. The limit sentence is present.",
+  "datasets": ["labs/datasets/network-week7.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "All three tests say allow.", "cause": "The expected result was copied from test 1.", "fix": "Only trust web is allow. Guest files is deny. No DNS answer is not a deny yet."},
+  {"problem": "ZTNA became rule 5 allowing the subnet.", "cause": "The application path was turned into a zone route.", "fix": "Keep it as a separate line: sam.lee to lab-files only."}
+ ],
+ "interview": [
+  {"q": "What is default deny?", "a": "Default deny blocks traffic unless an earlier rule explicitly allowed it. In the sample it is the last of four rules. If it is not last, it can hide the allows. The milestone tests only make sense after that order is fixed.", "difficulty": "fundamental"},
+  {"q": "What are the three tests?", "a": "Trust web-browsing to 203.0.113.10 expects allow. Guest lab-files to 198.51.100.20 expects deny. A missing answer for files.lab.example is not called a firewall deny. Each line needs the expected result.", "difficulty": "intermediate"},
+  {"q": "What is still not written?", "a": "The full Project 4 guide. This page also does not prove a live firewall, a session table, a Zscaler connector, or a CASB inspection. Week 8 was not started.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Default deny", "back": "Last rule. Unmatched traffic is blocked."},
+  {"front": "Test 1", "back": "Trust web to 203.0.113.10. Allow."},
+  {"front": "Test 2", "back": "Guest lab-files to 198.51.100.20. Deny."},
+  {"front": "Test 3", "back": "No DNS answer. Not a deny yet."},
+  {"front": "ZTNA line", "back": "sam.lee to lab-files. Not a subnet rule."},
+  {"front": "Not the guide", "back": "Project 4 stays an outline."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which test expects allow?", "options": ["Guest lab-files", "Trust web", "No DNS answer", "The CASB upload"], "answer": 1, "explain": "Only the trust web sample is an allow.", "topic": "Tests", "visualRef": 2},
+  {"type": "mcq", "q": "Where does default deny sit?", "options": ["First", "Last", "Instead of the guest deny", "Inside the ZTNA path"], "answer": 1, "explain": "It is the final rule so earlier allows can match.", "topic": "Default deny", "visualRef": 1},
+  {"type": "order", "topic": "Milestone", "q": "Order the page.", "items": ["Draw the three zones", "Write the four rules with deny last", "Write the three tests", "State what was not proved"], "explain": "Diagram, rules, tests, limit."},
+  {"type": "label", "topic": "Tests", "q": "Label test 2. The middle blank is the application. The right blank is the expected result.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "guest", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "lab-files", "c": "deny"}, "choices": ["lab-files", "deny", "web-browsing", "allow"], "explain": "Guest lab-files expects deny."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what this milestone does not include.", "steps": ["Three tests", "Default deny last", "A full Project 4 setup guide", "A separate ZTNA line"], "answer": [2], "explain": "The guide stays unwritten."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 7 day 6: zones, four rules, three tests. Full Project 4 guide is still later."}],
+ "completion": ["Default deny is last", "Three tests have expected results", "ZTNA and CASB stay off the rule table", "No product was opened"],
+ "certObjectives": ["Default deny", "Writing an access test"],
+ "authors": ["lead-dev"]
+}

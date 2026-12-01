@@ -66,8 +66,8 @@ Week 6 (PAM and governance) is implemented on this branch: lessons, review, labs
 ## Validation (Week 6, 2026-12-01)
 
 - `node tools/validate.mjs`: passed. 37 complete, 42 outline. 136 YouTube videos, 28 LinkedIn Learning courses, 168 resources, 79 labs.
-- `node tools/check_links.mjs`: 359 ok, 3 blocked with HTTP 403, 0 dead, of 362 URLs. The 403s are pre-existing (`qradar-docs`, `iso27001`, `cmmc`). New Week 6 docs returned 200.
-- `node tests/smoke.mjs` at iPhone 390×844 and desktop 1280×900: **95/95 passed**. That is the 92 checks from Week 5, two Week 6 lesson checks (`w06-d1` sections, `w06-d6` assessment), and one check that `just-in-time` hits `w06-d1`. The outline check now opens `w07-d1`. Perf checks still pass. Service worker is `ca-2026-11-28-9`.
+- `node tools/check_links.mjs`: 357 ok, 5 blocked with HTTP 403, 0 dead, of 362 URLs. The 403s are pre-existing (`splunk-free-courses`, `qradar-docs`, `iso27001`, `cmmc`, and one Week 1 outline URL). New Week 6 docs returned 200.
+- `node tests/smoke.mjs` at iPhone 390×844 and desktop 1280×900: **1379/1379 passed** after the rebase onto `b91ae3d`. That includes the search and perf checks, the Week 6 lesson checks, and visual QA for Weeks 1-6 plus `w07-b1` (overflow, 14px type, expand, step explanation, and flow direction). The outline check opens `w07-d1`. Service worker is `ca-2026-11-28-10`.
 
 ## Validation (Week 5, 2026-12-01)
 

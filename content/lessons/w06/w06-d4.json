@@ -337,7 +337,7 @@
   {
    "type": "label",
    "topic": "SoD",
-   "q": "Label the pair.",
+   "q": "Label the pair. The left blank is the vendor entitlement. The right blank is the payment entitlement.",
    "config": {
     "width": 560,
     "height": 180,

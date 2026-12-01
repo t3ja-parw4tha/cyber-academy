@@ -183,7 +183,7 @@
    "caption": "The live login stays at zero. You did not sign in.",
    "config": {
     "type": "bar",
-    "yLabel": "hours",
+    "yLabel": "count",
     "xLabels": [
      "Vault",
      "Rotation",

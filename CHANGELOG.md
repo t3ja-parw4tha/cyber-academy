@@ -7,7 +7,7 @@
 - Week 6 lessons `w06-d1`..`w06-d6` (PAM fundamentals, CyberArk, SailPoint, Saviynt, PAM incident, identity governance milestone), review `w06-r`, labs, and synthetic `labs/datasets/pam-week6.json`.
 - Project 3 Week 6 milestones. The full Project 3 guide was not written. Week 7 was not started.
 - YouTube entries confirmed with oEmbed on 2026-12-01 (Microsoft Mechanics, Microsoft Azure, SailPoint, Saviynt, Saviynt University). Catalog CyberArk videos were reused after the same check. Durations for new ids stay `unknown`.
-- Smoke checks for `w06-d1` sections and `w06-d6` assessment, plus a search check that `just-in-time` hits `w06-d1`. The outline check now opens `w07-d1`. Week 6 is included in the visual readability checks.
+- Smoke checks for `w06-d1` sections and `w06-d6` assessment, plus a search check that `just-in-time` hits `w06-d1`. The outline check now opens `w07-d1`. Week 6 is included in the visual readability checks. Full suite after rebase: 1379/1379.
 
 ### Changed
 

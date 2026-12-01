@@ -929,10 +929,22 @@
    "id": "lab-w08-d1",
    "lesson": "w08-d1",
    "week": 8,
-   "title": "Use a sample vulnerability list and rank findings by context.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Rank three sample findings by context",
+   "status": "complete",
+   "steps": [
+    "Copy each asset, its exposure, and its CVE from the JSON.",
+    "Copy the EPSS value and the date 2026-12-01. Write that the number will change.",
+    "Note that all three CVEs were in the KEV catalog dated 2026-11-30.",
+    "Rank lab-web first, lab-file second, and lab-print as check-the-service.",
+    "Write one sentence: CVSS is not a complete risk score.",
+    "Do not add exploit steps or a scan command."
+   ],
+   "expected": "The order is internet-facing, then internal, then the printer that may not run the service. Each EPSS number has the read date. No scan was run.",
+   "environment": "Paper and vuln-week8.json. No scanner.",
+   "cost": "Free. Do not start a Nessus scan. Essentials is free only inside its host limit, and this lab does not use it.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d2",

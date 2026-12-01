@@ -1376,8 +1376,8 @@
      "legacyId": 43,
      "day": 1,
      "title": "Tenable and CVSS",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d1.json",
      "outline": {
       "concept": "Vulnerability scanners identify potential weaknesses; CVSS describes severity.",
       "lab": "Use a sample vulnerability list and rank findings by context.",

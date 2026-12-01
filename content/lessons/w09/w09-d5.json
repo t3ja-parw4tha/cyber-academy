@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "w09-d5",
+ "legacyId": 53,
+ "week": 9,
+ "day": 5,
+ "title": "ServiceNow GRC",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "A GRC workflow links a risk to a control and to an issue when the control is not doing the job. ServiceNow publishes product documentation at docs.servicenow.com, which returned HTTP 200. This lesson is a three-row spreadsheet, not a tenant. The control owner is the person accountable for that control.",
+ "prerequisites": ["w09-d1 risk R1 and control AC-2", "w09-d4 distinction between a policy and a record"],
+ "objectives": [
+  "Define a control owner",
+  "Link R1, AC-2, and one issue in a sheet",
+  "Name morgan.chen as the control owner",
+  "Avoid inventing ServiceNow clicks"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>Governance, risk, and compliance tools track risks, controls, issues, and evidence so they stay connected. <b>ServiceNow</b> is one vendor in that market. The docs site returned HTTP 200. The product marketing page timed out for the checker, so this lesson cites the docs host and does not describe menus.</p><p>A <b>control owner</b> is the person accountable for operating or overseeing a control. In the file, morgan.chen owns AC-2. That is not the same person as the risk owner. sam.lee owns risk R1.</p>"},
+  {"heading": "Intermediate", "html": "<p>Make three linked rows. Risk: R1, guest accounts can reach lab-file because ownership is unclear, owner sam.lee. Control: AC-2, account management, owner morgan.chen. Issue: the guest path is still open, so the control is not yet shown to be working. The issue does not delete the risk. It records the gap.</p><p>Evidence stays what you have. The account list is not shown. Do not type a fake workflow number or a ServiceNow state such as a stage name you did not read in the docs.</p>"},
+  {"heading": "Advanced", "html": "<p>A spreadsheet is a model of a workflow. It will not notify anyone. The value is the link: a reader can go from the issue back to the control and the risk. If those three rows use different words for the same problem, the link is broken. Use R1 and AC-2 as the ids.</p><p>Do not create a ServiceNow instance, a trial, or a developer instance for this page. Do not paste employer data into a public sheet.</p>"}
+ ],
+ "terms": [
+  {"term": "Control owner", "definition": "The person accountable for operating or overseeing a control."},
+  {"term": "Issue", "definition": "A recorded gap. Here, the guest path is still open."},
+  {"term": "Workflow", "definition": "Risk, then control, then issue. Linked by ids."},
+  {"term": "Not a tenant", "definition": "The sheet is not a ServiceNow instance."}
+ ],
+ "useCases": [
+  "R1 stays owned by sam.lee while AC-2 stays owned by morgan.chen.",
+  "The issue points at both ids instead of restating the story in new words."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "Risk, control, issue", "teaches": "The issue points back at the control and the risk.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "r", "label": "R1", "x": 40, "y": 80, "sub": "sam.lee", "detail": "Unclear ownership. Guest path to lab-file."},
+    {"id": "c", "label": "AC-2", "x": 220, "y": 80, "sub": "morgan.chen", "detail": "Account management. List not shown."},
+    {"id": "i", "label": "Issue", "x": 420, "y": 80, "sub": "open", "detail": "The guest path is still open."}
+  ], "edges": [{"source": "r", "target": "c", "label": "treated by"}, {"source": "c", "target": "i", "label": "gap"}]}},
+  {"component": "compare", "title": "Two owners", "teaches": "The risk owner and the control owner can be different people.", "config": {"columns": [
+    {"title": "Risk owner", "points": ["sam.lee", "Owns R1", "Treatment mitigate"], "example": "risk"},
+    {"title": "Control owner", "points": ["morgan.chen", "Owns AC-2", "Accountable for the control"], "example": "control"}
+  ]}},
+  {"component": "sequence", "title": "Read the sheet", "teaches": "Start at the issue and walk back to the risk.", "caption": "Press Next.", "config": {"actors": ["Issue", "Control", "Risk"], "steps": [
+    {"from": "Issue", "to": "Control", "label": "AC-2", "note": "The gap is that the control is not shown to be working."},
+    {"from": "Control", "to": "Risk", "label": "R1", "note": "The risk the control was meant to treat."},
+    {"from": "Risk", "to": "Issue", "label": "still open", "note": "The issue does not delete the risk."}
+  ]}},
+  {"component": "chart", "title": "Linked rows", "teaches": "Three rows, one chain. Not three unrelated notes.", "caption": "Count of rows in the sheet.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["risk", "control", "issue"], "series": [{"name": "Rows", "values": [1, 1, 1]}]}}
+ ],
+ "videos": [
+  {"ref": "li-cybersecurity-foundations-governance-risk-and-co", "role": "course"},
+  {"ref": "d8Z1RyhmRXg", "role": "intro"},
+  {"ref": "jPA6gbsT2IQ", "role": "deep"}
+ ],
+ "docs": ["servicenow-docs", "nist-53"],
+ "exercises": [{
+  "id": "lab-w09-d5",
+  "title": "Link a risk, a control, and an issue",
+  "environment": "A spreadsheet or three boxes, plus grc-week9.json. No ServiceNow tenant.",
+  "cost": "Free. Do not start a ServiceNow trial or developer instance.",
+  "steps": [
+   "Row 1: R1, the statement, owner sam.lee.",
+   "Row 2: AC-2, account management, owner morgan.chen.",
+   "Row 3: an issue that the guest path is still open, pointing at R1 and AC-2.",
+   "State that the account list is not shown.",
+   "State that you did not click through ServiceNow."
+  ],
+  "expected": "Three linked rows. Risk owner and control owner are different people. No tenant and no invented stage names.",
+  "datasets": ["labs/datasets/grc-week9.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The sheet uses a ServiceNow state name you did not read.", "cause": "A demo was imagined.", "fix": "Use open or not shown. Do not invent product states."},
+  {"problem": "sam.lee is listed as the control owner.", "cause": "The two owner fields were merged.", "fix": "sam.lee owns R1. morgan.chen owns AC-2."}
+ ],
+ "interview": [
+  {"q": "What is a control owner?", "a": "A control owner is the person accountable for operating or overseeing a control. In the sample, morgan.chen owns AC-2, account management. That can be a different person from the risk owner. sam.lee owns risk R1. The spreadsheet keeps both names.", "difficulty": "fundamental"},
+  {"q": "Why link a risk to an issue instead of rewriting it?", "a": "The issue records that the guest path is still open. The risk is the reason that matters. Linking R1 and AC-2 lets a reader see which control was supposed to treat the risk and that the account list is still not shown. A new paragraph with new wording breaks that trail.", "difficulty": "intermediate"},
+  {"q": "What does the spreadsheet fail to prove?", "a": "It does not prove a ServiceNow workflow ran, that anyone was notified, or that account management is effective. It proves you can connect a risk, a control, and a gap without inventing product screens.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Control owner", "back": "Accountable for the control. morgan.chen owns AC-2."},
+  {"front": "Risk owner", "back": "sam.lee owns R1."},
+  {"front": "Issue", "back": "Guest path still open. Points at R1 and AC-2."},
+  {"front": "Docs cited", "back": "docs.servicenow.com returned 200. No menus are described."},
+  {"front": "Not a tenant", "back": "The sheet is not a ServiceNow instance."},
+  {"front": "Still not shown", "back": "The account list is not in the file."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Who owns AC-2?", "options": ["sam.lee", "morgan.chen", "jordan.patel", "The issue"], "answer": 1, "explain": "The control owner and the risk owner are different.", "topic": "Owner", "visualRef": 1},
+  {"type": "mcq", "q": "What does the issue record?", "options": ["That the risk is deleted", "That the guest path is still open", "A ServiceNow stage name", "A certification"], "answer": 1, "explain": "The issue is the gap. It does not erase R1.", "topic": "Issue", "visualRef": 0},
+  {"type": "order", "topic": "Workflow", "q": "Order the sheet.", "items": ["Write R1 and sam.lee", "Write AC-2 and morgan.chen", "Write the open issue", "Point the issue at both ids"], "explain": "Risk, control, gap, links."},
+  {"type": "label", "topic": "Owners", "q": "Label the owners. The middle blank owns the risk. The right blank owns the control.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "sheet", "x": 60, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "sam.lee", "c": "morgan.chen"}, "choices": ["sam.lee", "morgan.chen", "jordan.patel", "ServiceNow"], "explain": "sam.lee owns R1. morgan.chen owns AC-2."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what this lab does not include.", "steps": ["A risk id", "A control id", "A ServiceNow click path", "An issue"], "answer": [2], "explain": "No product screens are described."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 9 day 5: risk, control, and issue linked. No ServiceNow tenant."}],
+ "completion": ["Two owners are distinct", "The issue points at R1 and AC-2", "No tenant was created"],
+ "certObjectives": ["Control owner", "Risk-to-issue traceability"],
+ "authors": ["lead-dev"]
+}

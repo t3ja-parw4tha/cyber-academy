@@ -1584,6 +1584,15 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "servicenow-docs",
+   "title": "ServiceNow product documentation",
+   "url": "https://docs.servicenow.com/",
+   "provider": "ServiceNow",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01. Title Docs | ServiceNow. Product marketing page timed out, so lessons cite this host only."
   }
  ]
 }

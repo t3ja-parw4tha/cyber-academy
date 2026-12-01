@@ -1134,10 +1134,21 @@
    "id": "lab-w09-d5",
    "lesson": "w09-d5",
    "week": 9,
-   "title": "Create a simulated risk-to-control-to-issue workflow in a spreadsheet.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Link a risk, a control, and an issue",
+   "status": "complete",
+   "steps": [
+    "Row 1: R1, the statement, owner sam.lee.",
+    "Row 2: AC-2, account management, owner morgan.chen.",
+    "Row 3: an issue that the guest path is still open, pointing at R1 and AC-2.",
+    "State that the account list is not shown.",
+    "State that you did not click through ServiceNow."
+   ],
+   "expected": "Three linked rows. Risk owner and control owner are different people. No tenant and no invented stage names.",
+   "environment": "A spreadsheet or three boxes, plus grc-week9.json. No ServiceNow tenant.",
+   "cost": "Free. Do not start a ServiceNow trial or developer instance.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d6",

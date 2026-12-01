@@ -1695,8 +1695,8 @@
      "legacyId": 53,
      "day": 5,
      "title": "ServiceNow GRC",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d5.json",
      "outline": {
       "concept": "IRM/GRC workflows track risks, controls, issues and evidence.",
       "lab": "Create a simulated risk-to-control-to-issue workflow in a spreadsheet.",

@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "w07-d2",
+ "legacyId": 38,
+ "week": 7,
+ "day": 2,
+ "title": "Fortinet",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "A stateful firewall remembers the connection it allowed, so the reply can return without a second wide-open rule. Fortinet's glossary describes that tracking. This lesson compares two sample log rows: dns allowed, and a guest file attempt denied. It does not open a FortiGate.",
+ "prerequisites": ["w07-d1 rule order and default deny", "The idea of a request and a reply"],
+ "objectives": [
+  "Define a stateful firewall as one that tracks connection state",
+  "Read the two sample log rows",
+  "Say which row created state and which row did not",
+  "Keep the exercise labeled as sample logs"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>A <b>stateful firewall</b> allows a connection and remembers it. The reply packets that belong to that connection are part of the same state. A rule that only lists ports, and forgets the connection, cannot tell a reply from a new attempt. Fortinet's stateful-firewall glossary is the plain-language page for this idea. FortiGate is one product that implements it. You will not sign in.</p><p>The file has two log rows. At 09:01, trust sends dns to <code>203.0.113.53</code> and the action is allow. At 09:02, guest sends <code>tcp/445</code> toward <code>198.51.100.20</code> and the action is deny.</p>"},
+  {"heading": "Intermediate", "html": "<p>The allow row is the one that would create state: a dns query went out, so the matching reply is expected. The deny row creates no state. There is no return path to draw, because the attempt was blocked. Write those two sentences next to the rows. Do not invent extra log fields. The protocol strings in the file are <code>udp/53</code> and <code>tcp/445</code>.</p><p>Stateful tracking is not the same as App-ID. Day 1 named the application. Today you name whether a connection was remembered. A product can do both. This page only does the state question, on paper.</p>"},
+  {"heading": "Advanced", "html": "<p>A denied connection that you then allow a reply for is a confused rule. There is no reply to allow. State belongs to the connection you permitted. UDP dns is still a tracked exchange in this teaching example even though UDP has no handshake. Say that you are using the sample's allow action as the marker, not a packet capture.</p><p>Do not paste FortiGate commands. The docs library is the reference if you later read a real guide. The lab stops at the two rows and the state sentence.</p>"}
+ ],
+ "terms": [
+  {"term": "Stateful firewall", "definition": "A firewall that tracks connections it allowed, so replies can match that state."},
+  {"term": "State", "definition": "The remembered connection. A deny does not create one."},
+  {"term": "Allow row", "definition": "The 09:01 dns row. The reply is part of that exchange."},
+  {"term": "Deny row", "definition": "The 09:02 guest attempt. No return path."}
+ ],
+ "useCases": [
+  "The dns allow at 09:01 is the row that would have state for the reply.",
+  "The tcp/445 deny at 09:02 has no state, because the new attempt was blocked."
+ ],
+ "visuals": [
+  {"component": "compare", "title": "Allow and deny", "teaches": "Only the allowed connection has state for a reply.", "config": {"columns": [
+    {"title": "09:01 allow", "points": ["udp/53 from trust", "Action allow", "Reply can match this state"], "example": "dns"},
+    {"title": "09:02 deny", "points": ["tcp/445 from guest", "Action deny", "No state to match"], "example": "lab-files"}
+  ]}},
+  {"component": "timeline", "title": "Two log rows", "teaches": "Read time, source, destination, and action before you invent a story.", "caption": "Synthetic rows. Not a FortiGate export.", "config": {"events": [
+    {"t": "09:01", "label": "dns allow", "detail": "198.51.100.10 to 203.0.113.53 udp/53. Allow.", "severity": "info", "tag": "allow"},
+    {"t": "09:02", "label": "files deny", "detail": "198.51.100.40 to 198.51.100.20 tcp/445. Deny.", "severity": "high", "tag": "deny"}
+  ]}},
+  {"component": "flow", "title": "Where state is created", "teaches": "State follows an allow. A deny stops the new attempt.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "q", "label": "Query", "x": 40, "y": 40, "sub": "09:01", "detail": "Trust sends dns."},
+    {"id": "s", "label": "State", "x": 220, "y": 40, "sub": "reply ok", "detail": "The allow remembers the exchange."},
+    {"id": "g", "label": "Guest", "x": 40, "y": 140, "sub": "09:02", "detail": "New attempt toward lab-files."},
+    {"id": "n", "label": "No state", "x": 220, "y": 140, "sub": "blocked", "detail": "The deny does not remember a connection."}
+  ], "edges": [{"source": "q", "target": "s", "label": "allow"}, {"source": "g", "target": "n", "label": "deny"}]}},
+  {"component": "chart", "title": "Actions in the two rows", "teaches": "One allow and one deny. A count, not a byte total.", "caption": "Illustrative of the sample file.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["allow", "deny"], "series": [{"name": "Log rows", "values": [1, 1]}]}}
+ ],
+ "videos": [
+  {"ref": "li-firewall-administration-essential-training-24372", "role": "course"},
+  {"ref": "z503nLsfe5s", "role": "intro"},
+  {"ref": "jVGRHuxHZx0", "role": "demo"}
+ ],
+ "docs": ["fortinet-stateful", "fortinet-docs"],
+ "exercises": [{
+  "id": "lab-w07-d2",
+  "title": "Compare the allow log and the deny log",
+  "environment": "Paper and network-week7.json. No FortiGate.",
+  "cost": "Free. Do not start a Fortinet trial or import a log.",
+  "steps": [
+   "Copy both objects in <code>logs</code>: time, source, destination, protocol, and action.",
+   "Next to the allow row, write that a reply would match this state.",
+   "Next to the deny row, write that no state was created.",
+   "Name one difference from App-ID: this page is about connection state, not the application name.",
+   "Label the page sample logs. Do not add fields that are not in the file."
+  ],
+  "expected": "Both rows are copied. Only the 09:01 allow is described as having state. The 09:02 deny has none. No product was opened.",
+  "datasets": ["labs/datasets/network-week7.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "You drew a reply path for the deny.", "cause": "State was treated as automatic.", "fix": "State follows the allow. The deny has nothing to reply to."},
+  {"problem": "The table adds usernames and bytes that are not in the file.", "cause": "A product log was imagined.", "fix": "Keep the five fields from the JSON."}
+ ],
+ "interview": [
+  {"q": "What is a stateful firewall?", "a": "A stateful firewall tracks connections it has allowed. Packets that belong to that connection, including the reply, match the remembered state. A new attempt that hits a deny does not create state. Fortinet's glossary describes this tracking. The lab uses two synthetic rows, not a FortiGate session table.", "difficulty": "fundamental"},
+  {"q": "Which sample row has connection state?", "a": "The 09:01 dns allow, from 198.51.100.10 to 203.0.113.53. The reply is part of that exchange. The 09:02 deny of tcp/445 from the guest does not create a connection to track.", "difficulty": "intermediate"},
+  {"q": "What do these two rows fail to prove?", "a": "They do not prove a firewall built a session table, that UDP tracking works the way a handshake does, or that you used FortiGate. They prove you can tell an allowed exchange from a denied new attempt.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Stateful firewall", "back": "Remembers an allowed connection so the reply can match."},
+  {"front": "09:01", "back": "dns allow. This row is the one with state."},
+  {"front": "09:02", "back": "tcp/445 deny. No state."},
+  {"front": "Not App-ID", "back": "State is about the connection. App-ID is about the application name."},
+  {"front": "FortiGate in this lab", "back": "Not opened. The glossary is the reference."},
+  {"front": "Deny reply", "back": "There is no reply path for a connection you denied."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which row would create state for a reply?", "options": ["09:02 deny", "09:01 allow", "Both", "Neither, because UDP cannot be logged"], "answer": 1, "explain": "The allow is the remembered exchange.", "topic": "State", "visualRef": 1},
+  {"type": "mcq", "q": "The chart shows one allow and one deny. Why is that not a byte graph?", "options": ["The file has no byte counts", "Firewalls cannot count", "Deny means zero bytes always", "State is a port number"], "answer": 0, "explain": "The sample only has two actions. The axis is a count of rows.", "topic": "Logs", "visualRef": 3},
+  {"type": "order", "topic": "State", "q": "Order the allow story.", "items": ["Trust sends dns", "The rule allows it", "State remembers the exchange", "A matching reply is expected"], "explain": "Allow first, then state, then the reply."},
+  {"type": "label", "topic": "Logs", "q": "Label the deny. The middle blank is the protocol. The right blank is the action.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "guest", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "tcp/445", "c": "deny"}, "choices": ["tcp/445", "deny", "udp/53", "allow"], "explain": "The 09:02 row is tcp/445 and deny."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what these rows do not show.", "steps": ["An allow at 09:01", "A deny at 09:02", "A FortiGate session table you exported", "That deny creates no state"], "answer": [2], "explain": "The rows are synthetic. Nothing was exported."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 7 day 2: two log rows. Only the dns allow has state."}],
+ "completion": ["Both rows are copied", "State is tied to the allow", "No FortiGate was opened"],
+ "certObjectives": ["Stateful firewall vocabulary", "Reading an allow and a deny"],
+ "authors": ["lead-dev"]
+}

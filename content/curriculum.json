@@ -1196,8 +1196,8 @@
      "legacyId": 38,
      "day": 2,
      "title": "Fortinet",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d2.json",
      "outline": {
       "concept": "FortiGate combines firewall policy with security inspection features.",
       "lab": "Compare stateful firewall rules and inspect sample allow/deny logs.",

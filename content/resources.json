@@ -1521,6 +1521,15 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01. Title: App-ID Overview."
+  },
+  {
+   "id": "fortinet-stateful",
+   "title": "What Is a Stateful Firewall?",
+   "url": "https://www.fortinet.com/resources/cyberglossary/stateful-firewall",
+   "provider": "Fortinet",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

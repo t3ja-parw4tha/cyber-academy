@@ -182,7 +182,11 @@
   function fitChain(chain) {
     if (!chain || chain.dataset.fitting === '1') return;
     const steps = [...chain.querySelectorAll(':scope > .step')];
-    const arrowBefore = i => { const a = steps[i] && steps[i].previousElementSibling; return a && a.classList.contains('arrow') ? a : null; };
+    const arrowBefore = i => {
+      let a = steps[i] && steps[i].previousElementSibling;
+      while (a && a.classList.contains('wrap-cue')) a = a.previousElementSibling;
+      return a && a.classList.contains('arrow') ? a : null;
+    };
     const wide = window.matchMedia('(min-width:720px)').matches;
     const resetArrows = () => {
       for (let i = 1; i < steps.length; i++) {
@@ -192,23 +196,45 @@
         a.style.cssText = '';
       }
     };
+    const dropCues = () => chain.querySelectorAll(':scope > .wrap-cue').forEach(el => el.remove());
     if (!wide || steps.length < 2) {
       chain.classList.remove('is-grid');
       chain.style.removeProperty('--chain-cols');
       steps.forEach(s => { s.classList.remove('row-end'); s.style.minHeight = ''; });
       resetArrows();
+      dropCues();
       return;
     }
     chain.dataset.fitting = '1';
     const gap = 40;
-    const cols = Math.max(1, Math.min(steps.length, Math.floor((chain.clientWidth + gap) / (240 + gap)) || 1));
-    chain.style.setProperty('--chain-cols', String(cols));
-    chain.classList.add('is-grid');
-    if (chain.dataset.cols !== String(cols)) {
-      chain.dataset.cols = String(cols);
+    const widthNow = Math.round(chain.clientWidth);
+    const cols = Math.max(1, Math.min(steps.length, Math.floor((widthNow + gap) / (240 + gap)) || 1));
+    const layoutKey = widthNow + 'x' + cols;
+    if (chain.dataset.layout !== layoutKey) {
+      chain.dataset.layout = layoutKey;
       steps.forEach(s => { s.style.minHeight = ''; });
     }
-    steps.forEach((s, i) => s.classList.toggle('row-end', i % cols === cols - 1 && i !== steps.length - 1));
+    chain.style.setProperty('--chain-cols', String(cols));
+    chain.classList.add('is-grid');
+    const wanted = [];
+    steps.forEach((s, i) => {
+      const rowEnd = i % cols === cols - 1 && i !== steps.length - 1;
+      s.classList.toggle('row-end', rowEnd);
+      if (rowEnd) wanted.push(String(i + 2));
+    });
+    const cues = [...chain.querySelectorAll(':scope > .wrap-cue')];
+    const cuesMatch = cues.length === wanted.length && cues.every((c, n) => c.dataset.next === wanted[n]);
+    if (!cuesMatch) {
+      dropCues();
+      wanted.forEach(next => {
+        const cue = document.createElement('p');
+        cue.className = 'wrap-cue';
+        cue.dataset.next = next;
+        cue.textContent = '↩ continues at step ' + next;
+        const arrow = arrowBefore(+next - 1);
+        (arrow || steps[+next - 2]).after(cue);
+      });
+    }
     resetArrows();
     const host = chain.getBoundingClientRect();
     const place = [];

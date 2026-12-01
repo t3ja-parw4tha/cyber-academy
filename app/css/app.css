@@ -96,7 +96,7 @@ a.ext{word-break:break-word}
   .chain.is-grid > .arrow .dir-right{display:inline;font-size:22px;line-height:1}
   .chain.is-grid > .arrow .dir-down{display:none}
   .chain.is-grid > .arrow.is-wrap{display:none}
-  .chain.is-grid > .step.row-end::after{content:"↓";position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);height:16px;font-size:16px;line-height:16px;color:var(--muted);pointer-events:none}
+  .chain.is-grid > .wrap-cue{grid-column:1 / -1;margin:0;padding:8px 12px;font-size:15px;line-height:1.4;font-weight:600;color:var(--text);background:var(--accent2);border-radius:10px;text-align:center}
 }
 .step{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);font:inherit;font-size:16px;line-height:1.45;color:var(--text);text-align:left;cursor:pointer;touch-action:manipulation}
 .step b{font-size:16px;line-height:1.4}

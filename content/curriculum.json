@@ -1407,8 +1407,8 @@
      "legacyId": 44,
      "day": 2,
      "title": "Rapid7",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d2.json",
      "outline": {
       "concept": "Vulnerability platforms support asset discovery, assessment and remediation tracking.",
       "lab": "Design a remediation ticket and verification workflow using fictional findings.",

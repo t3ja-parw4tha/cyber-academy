@@ -950,10 +950,21 @@
    "id": "lab-w08-d2",
    "lesson": "w08-d2",
    "week": 8,
-   "title": "Design a remediation ticket and verification workflow using fictional findings.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a seven-day ticket for lab-web",
+   "status": "complete",
+   "steps": [
+    "Copy asset, owner, and CVE for lab-web.",
+    "Set the due date to 7 days, and cite the internet-facing KEV line in the file.",
+    "Write the action as apply the vendor update. Stop there.",
+    "Write the done test: a later check no longer reports that CVE on lab-web.",
+    "State that lab-file is a different SLA and is not this ticket."
+   ],
+   "expected": "One ticket. morgan.chen, lab-web, CVE-2021-44228, 7 days, and a rescan as the close. No exploit text and no product login.",
+   "environment": "Paper and vuln-week8.json. No InsightVM login.",
+   "cost": "Free. Do not create a Rapid7 account.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d3",

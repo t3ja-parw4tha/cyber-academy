@@ -141,6 +141,110 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
   ok(`${vp.name}: no JS errors`, errs.length === 0, errs.slice(0, 3).join(' | '));
   await ctx.close();
 }
+// ============================================================================
+// Visual readability QA (append-only section)
+// Weeks 1-5 and w07-b1, iPhone 390x844 and desktop 1280x900.
+// Kept separate from the search/perf checks above.
+// ============================================================================
+{
+  const { readdirSync } = await import('node:fs');
+  const path = await import('node:path');
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+  const lessonIds = [];
+  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05']) {
+    for (const f of readdirSync(path.join(root, 'content/lessons', week)).sort()) {
+      if (/^w\d\d-d\d\.json$/.test(f)) lessonIds.push(f.replace(/\.json$/, ''));
+    }
+  }
+  lessonIds.push('w07-b1');
+  const auditJs = () => {
+    const rows = [];
+    document.querySelectorAll('figure.viz').forEach(viz => {
+      const title = (viz.querySelector('.viz-title') || {}).textContent || 'visual';
+      const overflow = [], fonts = [];
+      const walk = el => {
+        for (const child of el.children) {
+          const cs = getComputedStyle(child);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          const r = child.getBoundingClientRect();
+          const inScroll = !!(child.closest('.viz-scroll') && !child.classList.contains('viz-scroll'));
+          if (!inScroll && r.width > 1 && child.parentElement) {
+            const p = child.parentElement.getBoundingClientRect();
+            if (r.left < p.left - 4 || r.right > p.right + 4) {
+              const name = (child.className && child.className.baseVal !== undefined) ? child.className.baseVal : (child.className || child.tagName);
+              overflow.push(String(name).slice(0, 48));
+            }
+          }
+          const hasText = [...child.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || child.tagName === 'text';
+          const fs = parseFloat(cs.fontSize);
+          if (hasText && fs < 14) fonts.push(fs.toFixed(1) + ' ' + child.tagName + ' ' + (child.textContent || '').trim().slice(0, 24));
+          walk(child);
+        }
+      };
+      walk(viz);
+      rows.push({ title, overflow: overflow.slice(0, 5), fonts: fonts.slice(0, 5), steps: viz.querySelectorAll('[data-step]').length });
+    });
+    return rows;
+  };
+  for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { name: 'desktop', width: 1280, height: 900, mobile: false }]) {
+    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.mobile, hasTouch: vp.mobile });
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    for (const id of lessonIds) {
+      await page.goto(BASE + '#/lesson/' + id + '/visualize');
+      await page.waitForSelector('figure.viz', { timeout: 15000 });
+      await page.waitForTimeout(120);
+      const rows = await page.evaluate(auditJs);
+      for (const row of rows) {
+        ok(`${vp.name} ${id} no horizontal overflow: ${row.title}`, row.overflow.length === 0, row.overflow.join('; '));
+        ok(`${vp.name} ${id} visual text >=14px: ${row.title}`, row.fonts.length === 0, row.fonts.join('; '));
+      }
+      const figs = page.locator('figure.viz');
+      const n = await figs.count();
+      for (let i = 0; i < n; i++) {
+        const fig = figs.nth(i);
+        const title = (await fig.locator('.viz-title').innerText()).slice(0, 72);
+        if (await page.locator('dialog.viz-dialog[open]').count()) await page.keyboard.press('Escape');
+        await fig.locator('.viz-expand').click();
+        const opened = await page.locator('dialog.viz-dialog[open]').count() === 1;
+        if (i === 0) await page.keyboard.press('Escape');
+        else await page.locator('dialog.viz-dialog[open] .viz-close').click();
+        await page.waitForTimeout(40);
+        const closed = await page.locator('dialog.viz-dialog[open]').count() === 0;
+        ok(`${vp.name} ${id} expand opens and closes: ${title}`, opened && closed);
+        const step = await fig.evaluate(node => {
+          const steps = [...node.querySelectorAll('[data-step]')];
+          const detail = node.querySelector('.detail');
+          if (!steps.length || !detail) return { ok: false, detail: 'missing step or panel' };
+          const fire = el => el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          fire(steps[0]);
+          const t1 = detail.innerText.trim();
+          if (steps.length === 1) return { ok: t1.length > 8 && !/Select a step to read/.test(t1), detail: t1.slice(0, 90) };
+          fire(steps[1]);
+          const t2 = detail.innerText.trim();
+          return { ok: t1.length > 8 && t2.length > 8 && t1 !== t2, detail: (t1.slice(0, 40) + ' || ' + t2.slice(0, 40)) };
+        });
+        ok(`${vp.name} ${id} step updates explanation: ${title}`, step.ok, step.detail);
+      }
+      const dirs = await page.evaluate(() => {
+        const flows = [...document.querySelectorAll('svg.flow')].map(s => s.getAttribute('data-dir'));
+        let down = 0, right = 0;
+        document.querySelectorAll('figure.viz .arrow').forEach(a => {
+          const d = a.querySelector('.dir-down'), r = a.querySelector('.dir-right');
+          if (d && getComputedStyle(d).display !== 'none') down++;
+          if (r && getComputedStyle(r).display !== 'none') right++;
+        });
+        return { flows, down, right };
+      });
+      if (dirs.flows.length) ok(`${vp.name} ${id} flow layout ${vp.mobile ? 'stacks down' : 'runs across'}`, dirs.flows.every(d => vp.mobile ? d === 'down' : d === 'right'), dirs.flows.join(','));
+      if (dirs.down + dirs.right) ok(`${vp.name} ${id} connectors point ${vp.mobile ? 'down' : 'across'}`, vp.mobile ? dirs.down > 0 && dirs.right === 0 : dirs.right > 0 && dirs.down === 0, JSON.stringify(dirs));
+    }
+    ok(`${vp.name}: visual QA no JS errors`, errs.length === 0, errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+}
 await browser.close();
 results.forEach(r => console.log(r.join('  ')));
 const fails = results.filter(r => r[0] === 'FAIL').length; console.log(`\n${results.length - fails}/${results.length} passed`); process.exit(fails ? 1 : 0);

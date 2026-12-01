@@ -1,0 +1,433 @@
+{
+ "schemaVersion": 1,
+ "id": "w05-d2",
+ "legacyId": 26,
+ "week": 5,
+ "day": 2,
+ "title": "Entra ID",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Microsoft Entra ID is the cloud identity service that authenticates users and can apply conditional access. A conditional access policy looks at signals such as user risk and then requires a control such as multifactor authentication or blocks the sign-in. This lesson designs that policy on paper for fictional risky sign-ins. It does not create a tenant.",
+ "prerequisites": [
+  "w05-d1 distinction between an account and a permission",
+  "The idea of a second factor"
+ ],
+ "objectives": [
+  "Say what Entra ID is for",
+  "Define conditional access as a policy on signals",
+  "Design a policy that requires MFA when sign-in risk is high",
+  "Name one signal the sample does not contain"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Microsoft Entra ID</b> is Microsoft's cloud identity and access service. People still meet the older name Azure Active Directory. It authenticates users for Microsoft 365 and for other apps you connect. It is not the same product as on-premises Active Directory, though the two are often connected.</p><p><b>Conditional access</b> is a policy engine. If the sign-in matches conditions, Entra requires a control or blocks it. A simple teaching policy: if the user is in the lab workforce and the sign-in risk is high, require multifactor authentication. Do not block everyone, and do not require MFA only for one person you dislike. The policy is written, not clicked in a tenant.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Signals Microsoft documents include user and group, target app, location, device state, and risk. Controls include require MFA, require a compliant device, or block. A policy with no exclude for break-glass accounts can lock out the only administrator. The sample names an emergency account <code>breakglass</code> that is excluded and has no standing mailbox access. That exclusion is part of the design, not an invitation to share the account.</p><p>The fictional event is <code>sam.lee</code> signing in from <code>203.0.113.80</code> with a high risk flag in the JSON. The policy you write should require MFA for that case and allow a low-risk sign-in from <code>198.51.100.40</code> without adding a new block. Risk flags in the file are labels for the exercise, not a live Identity Protection tenant.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Conditional access is not a firewall and it is not a substitute for removing access when someone leaves. It decides the sign-in. A stolen session that already exists may still need revocation. Report-only mode, documented by Microsoft, lets you see what a policy would have done before you enforce it. This lab is report-only by being on paper.</p><p>Creating an Entra trial can sit on a tenant that bills or that you must clean up. Do not create one for this lesson. Microsoft's conditional access overview and the MFA overview are the pages to cite. The catalog URL for \"what is Entra\" may redirect to the current \"what is Microsoft Entra\" article. Use the title of the page you opened.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Entra ID",
+   "definition": "Microsoft's cloud identity service for authentication and access policies."
+  },
+  {
+   "term": "Conditional access",
+   "definition": "Policies that allow, limit, or block a sign-in based on signals."
+  },
+  {
+   "term": "MFA",
+   "definition": "Multifactor authentication: more than a password."
+  },
+  {
+   "term": "Sign-in risk",
+   "definition": "A signal that the sign-in looks unusual. In this lab it is a field in the sample, not a live score."
+  },
+  {
+   "term": "Break-glass account",
+   "definition": "An emergency admin excluded from a policy that could lock everyone out."
+  }
+ ],
+ "useCases": [
+  "A workforce policy requires MFA when Entra labels the sign-in high risk, and excludes one emergency account.",
+  "A low-risk office sign-in is allowed by the same policy without a block."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Policy shape",
+   "teaches": "Signals go in. A grant control or a block comes out.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "s",
+      "label": "Signals",
+      "x": 80,
+      "y": 110,
+      "detail": "User, app, location, device, risk."
+     },
+     {
+      "id": "p",
+      "label": "Policy",
+      "x": 280,
+      "y": 110,
+      "detail": "If risk is high, require MFA."
+     },
+     {
+      "id": "m",
+      "label": "Require MFA",
+      "x": 480,
+      "y": 70,
+      "detail": "The control for the high-risk sample."
+     },
+     {
+      "id": "a",
+      "label": "Allow",
+      "x": 480,
+      "y": 160,
+      "detail": "The low-risk sample does not hit the block."
+     }
+    ],
+    "edges": [
+     {
+      "source": "s",
+      "target": "p",
+      "animate": true
+     },
+     {
+      "source": "p",
+      "target": "m",
+      "label": "high risk"
+     },
+     {
+      "source": "p",
+      "target": "a",
+      "label": "low risk"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Two sample sign-ins",
+   "teaches": "Same user, different signals, different control.",
+   "config": {
+    "columns": [
+     {
+      "title": "High risk",
+      "points": [
+       "203.0.113.80",
+       "Risk flag high",
+       "Require MFA"
+      ],
+      "example": "sam.lee"
+     },
+     {
+      "title": "Low risk",
+      "points": [
+       "198.51.100.40",
+       "Risk flag low",
+       "No extra block"
+      ],
+      "example": "sam.lee"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Controls in the design",
+   "teaches": "One policy, two outcomes. Not a tenant report.",
+   "caption": "The high-risk row requires MFA. The design does not block the low-risk row.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Require MFA",
+     "Block"
+    ],
+    "series": [
+     {
+      "name": "Sample sign-ins",
+      "values": [
+       1,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "sequence",
+   "title": "Report-only thinking",
+   "teaches": "Decide what the policy would do before you enforce it.",
+   "caption": "Press Next. Illustrative protocol, not a live domain.",
+   "config": {
+    "actors": [
+     "Sign-in",
+     "Policy",
+     "Result"
+    ],
+    "steps": [
+     {
+      "from": "Sign-in",
+      "to": "Policy",
+      "label": "signals",
+      "note": "User, IP, and the risk flag from the sample."
+     },
+     {
+      "from": "Policy",
+      "to": "Result",
+      "label": "would require MFA",
+      "note": "Paper result for the high-risk row."
+     },
+     {
+      "from": "Policy",
+      "to": "Result",
+      "label": "exclude breakglass",
+      "note": "The emergency account is out of scope so you cannot lock out the only admin."
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "0qZzcK1mHwA",
+   "role": "intro"
+  },
+  {
+   "ref": "UP2kzp14WA0",
+   "role": "deep"
+  },
+  {
+   "ref": "ffMAw2IVO7A",
+   "role": "demo"
+  },
+  {
+   "ref": "li-introduction-to-identity-and-access-management",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "entra",
+  "entra-ca",
+  "entra-mfa"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w05-d2",
+   "title": "Design MFA for high-risk sign-ins",
+   "environment": "A note and identity-week5.json. No Entra tenant.",
+   "cost": "Free. Do not create an Entra or Microsoft 365 tenant for this policy.",
+   "steps": [
+    "Read <code>signIns</code> in the JSON. Copy user, IP, and risk for each row.",
+    "Write a policy in sentences: who it includes, which signal triggers it, and the control.",
+    "Apply it to the high-risk row and the low-risk row. Write the paper result for each.",
+    "Name the break-glass account and why it is excluded.",
+    "State one signal the file does not contain, such as device compliance.",
+    "Label the policy synthetic. Do not claim you enforced it."
+   ],
+   "expected": "High-risk sam.lee from 203.0.113.80 would be required to use MFA. The low-risk row is not blocked. breakglass is excluded. The policy is not enforced in a tenant.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The policy blocks every sign-in, including the low-risk one.",
+   "cause": "The condition was 'any sign-in' instead of high risk.",
+   "fix": "Tie the MFA requirement to the high-risk signal. Leave the low-risk row without that block."
+  },
+  {
+   "problem": "There is no tenant to click through.",
+   "cause": "The lab is a design.",
+   "fix": "Finish the sentences. Do not start a trial."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is conditional access?",
+   "a": "Conditional access is policy that decides a sign-in from signals and then applies a control. Signals include the user, the app, location, device state, and risk. Controls include requiring multifactor authentication or blocking. It is not a network firewall.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Why exclude a break-glass account from an MFA policy?",
+   "a": "A policy that covers every admin can lock the organization out when MFA or the directory is unavailable. An emergency account is excluded, tightly held, and not used for daily mail. The exclusion is a safety valve, not a shared password.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does a paper conditional access policy not prove?",
+   "a": "It does not prove the tenant would evaluate risk the same way, that report-only matches enforce mode, or that an existing session was revoked. It proves you can name the signal, the control, and the exclusion.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Entra ID",
+   "back": "Microsoft cloud identity. The older name is Azure Active Directory."
+  },
+  {
+   "front": "Conditional access",
+   "back": "If signals match, require a control or block the sign-in."
+  },
+  {
+   "front": "High-risk sample",
+   "back": "sam.lee from 203.0.113.80 would be required to use MFA."
+  },
+  {
+   "front": "Low-risk sample",
+   "back": "Same user from 198.51.100.40 is not blocked by that rule."
+  },
+  {
+   "front": "Break-glass",
+   "back": "Emergency admin excluded so the policy cannot lock out everyone."
+  },
+  {
+   "front": "Not a firewall",
+   "back": "Conditional access decides the sign-in, not packet filtering."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the policy diagram, a high-risk signal leads to which box?",
+   "options": [
+    "Require MFA",
+    "Delete the user",
+    "Grant roles/owner",
+    "Skip the directory"
+   ],
+   "answer": 0,
+   "explain": "The teaching policy requires MFA. It does not delete the user.",
+   "topic": "Conditional access",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart's Block bar is zero. Why?",
+   "options": [
+    "The design blocks nobody in the two sample rows",
+    "MFA is the same as a block",
+    "Break-glass is the only user",
+    "Risk is ignored"
+   ],
+   "answer": 0,
+   "explain": "The high-risk row gets MFA. The low-risk row is not blocked. Block is not used for these two rows.",
+   "topic": "Conditional access",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Conditional access",
+   "q": "Order the design steps.",
+   "items": [
+    "Name who is included",
+    "Name the risk signal",
+    "Require MFA when that signal is high",
+    "Exclude the emergency account"
+   ],
+   "explain": "Scope, signal, control, then the lockout exception."
+  },
+  {
+   "type": "label",
+   "topic": "Conditional access",
+   "q": "Label the decision.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Signals",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 460,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Policy",
+    "c": "Require MFA"
+   },
+   "choices": [
+    "Policy",
+    "Require MFA",
+    "KDC",
+    "Share"
+   ],
+   "explain": "Signals feed the policy. The control in this lesson is MFA."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Scope",
+   "q": "Tap the step this paper policy does not do.",
+   "steps": [
+    "Name the high-risk IP",
+    "Require MFA on paper",
+    "Enforce the policy in a tenant",
+    "Exclude breakglass"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Nothing is enforced. The lab stays on paper."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 5 day 2: conditional access design requiring MFA for high-risk sign-ins, with a break-glass exclusion."
+  }
+ ],
+ "completion": [
+  "Policy names signal, control, and exclusion",
+  "Both sample sign-ins have a paper result",
+  "No Entra tenant was created"
+ ],
+ "certObjectives": [
+  "Entra conditional access concepts",
+  "Security+ multifactor authentication"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

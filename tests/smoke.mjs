@@ -51,7 +51,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     page.on('dialog', d => d.accept()); await page.locator('#rst').click(); await page.waitForTimeout(200); ok('reset clears', (await page.evaluate(() => Object.keys(CAStore.get().completed).length)) === 0);
     await page.locator('#imp').setInputFiles(p); await page.waitForTimeout(400); ok('import restores', (await page.evaluate(() => !!CAStore.get().completed['w01-d1'])));
     // outline lesson labeled
-    await go('#/lesson/w05-d2'); ok('outline lesson labeled incomplete', /Outline - full lesson pending/.test(await page.locator('main').innerText()));
+    await go('#/lesson/w06-d1'); ok('outline lesson labeled incomplete', /Outline - full lesson pending/.test(await page.locator('main').innerText()));
     // service worker + offline
     await page.goto(BASE); await page.waitForSelector('body.ready'); const swOk = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; }); ok('service worker active', swOk);
     await page.waitForTimeout(1500); await ctx.setOffline(true); await page.goto(BASE + '#/lesson/w01-d3/learn').catch(() => {}); await page.waitForSelector('body.ready', { timeout: 8000 }).catch(() => {}); ok('offline: lesson loads from cache', (await page.locator('#tab').innerText().catch(() => '')).length > 50); await ctx.setOffline(false);

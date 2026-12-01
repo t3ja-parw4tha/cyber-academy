@@ -786,8 +786,8 @@
      "legacyId": 25,
      "day": 1,
      "title": "Active Directory",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d1.json",
      "outline": {
       "concept": "AD uses domains, groups, Kerberos and directory services to manage identities.",
       "lab": "Draw a domain with users, groups and a file share; assign access.",
@@ -816,8 +816,8 @@
      "legacyId": 26,
      "day": 2,
      "title": "Entra ID",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d2.json",
      "outline": {
       "concept": "Entra ID provides cloud identity, authentication and conditional access.",
       "lab": "Design a conditional access policy requiring MFA for risky sign-ins.",

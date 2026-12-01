@@ -1368,6 +1368,33 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-11-28."
+  },
+  {
+   "id": "kerberos-ms",
+   "title": "Kerberos authentication overview",
+   "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "entra-ca",
+   "title": "Conditional access overview",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "entra-mfa",
+   "title": "Microsoft Entra multifactor authentication",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

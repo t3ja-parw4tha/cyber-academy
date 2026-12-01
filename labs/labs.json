@@ -553,19 +553,43 @@
    "id": "lab-w05-d1",
    "lesson": "w05-d1",
    "week": 5,
-   "title": "Draw a domain with users, groups and a file share; assign access.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw a domain, a group, and a share",
+   "status": "complete",
+   "steps": [
+    "Open <code>labs/datasets/identity-week5.json</code> and copy the domain name, users, group, and share.",
+    "Draw the domain. Put both users in it. Put only <code>sam.lee</code> inside <code>lab-finance-read</code>.",
+    "Draw the share and an allow-read arrow from the group, not from the user.",
+    "Answer, in one sentence, whether jordan.patel can read the share and why.",
+    "Write one sentence on what Kerberos shows the file server instead of a password.",
+    "Label the page synthetic. Do not include a real password or a real employer domain."
+   ],
+   "expected": "sam.lee can read because of the group. jordan.patel cannot. The share ACL names the group. Kerberos is described as tickets, not as sending the password to the file server.",
+   "environment": "Paper and identity-week5.json. No domain controller.",
+   "cost": "Free. Do not promote a domain controller or join an employer domain.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d2",
    "lesson": "w05-d2",
    "week": 5,
-   "title": "Design a conditional access policy requiring MFA for risky sign-ins.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Design MFA for high-risk sign-ins",
+   "status": "complete",
+   "steps": [
+    "Read <code>signIns</code> in the JSON. Copy user, IP, and risk for each row.",
+    "Write a policy in sentences: who it includes, which signal triggers it, and the control.",
+    "Apply it to the high-risk row and the low-risk row. Write the paper result for each.",
+    "Name the break-glass account and why it is excluded.",
+    "State one signal the file does not contain, such as device compliance.",
+    "Label the policy synthetic. Do not claim you enforced it."
+   ],
+   "expected": "High-risk sam.lee from 203.0.113.80 would be required to use MFA. The low-risk row is not blocked. breakglass is excluded. The policy is not enforced in a tenant.",
+   "environment": "A note and identity-week5.json. No Entra tenant.",
+   "cost": "Free. Do not create an Entra or Microsoft 365 tenant for this policy.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d3",

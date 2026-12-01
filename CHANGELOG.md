@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 (wrapped flow rows)
+
+### Fixed
+
+- Wrapped desktop chains (including the SPL pipeline and the Week 6 diagrams) keep a 16px row gap, the same as the column gap. A connector is hidden when the next card wraps to the next row, and cards on one row share a height.
+- Service worker cache name `ca-2026-11-28-11`, above Week 6's `ca-2026-11-28-10`. Week 6 lessons and `pam-week6.json` stay in the precache.
+
 ## 2026-12-01 (Week 6)
 
 ### Added

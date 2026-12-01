@@ -26,6 +26,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await go('#/lesson/w05-d1/learn'); ok('w05-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
     await go('#/lesson/w05-d6/practice'); ok('w05-d6 practice has assessment', await page.locator('#quiz .qwrap').count() >= 5);
     await go('#/lesson/w06-d1/learn'); ok('w06-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
+    await go('#/lesson/w06-d6/practice'); ok('w06-d6 practice has assessment', await page.locator('#quiz .qwrap').count() >= 5);
     await go('#/lesson/w07-b1/visualize'); await page.waitForTimeout(600); ok('DDoS canvas sim rendered', await page.locator('canvas.sim').count() === 1);
     await page.locator('[data-g=mode] .chip', { hasText: 'Volumetric' }).click(); await page.waitForTimeout(800); const over = await page.locator('.viz .detail').first().innerText(); 
     await page.locator('[data-g=mit] .chip', { hasText: 'Scrubbing' }).click(); await page.waitForTimeout(800); const after = await page.locator('.viz .detail').first().innerText();

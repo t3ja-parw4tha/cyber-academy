@@ -1,0 +1,431 @@
+{
+ "schemaVersion": 1,
+ "id": "w06-d5",
+ "legacyId": 35,
+ "week": 6,
+ "day": 5,
+ "title": "PAM incident",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "A privileged session that stays open after its approved window needs a named response: keep the record, end the session, and rotate the credential. The sample is sam.lee on lab-db-admin from 203.0.113.80 after 17:00 UTC. This lesson writes that plan. It does not include steps to obtain a password or to hide a session.",
+ "prerequisites": [
+  "w06-d2 session record and rotation",
+  "The checkout window that ends at 17:00 UTC"
+ ],
+ "objectives": [
+  "State the facts of the sample: who, which account, which IP, and that the window ended",
+  "Preserve the session record before any cleanup",
+  "End the session and rotate the credential",
+  "Keep the password out of the ticket"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>Privileged activity has to be attributable. The file labels one suspicious row: <code>sam.lee</code> still has a session on <code>lab-db-admin</code> after 17:00 UTC, from <code>203.0.113.80</code>. That address is a documentation address, and the row is a label, not a live alert. A response plan answers four questions. <b>What happened:</b> the approved window ended and the session did not. <b>What is kept:</b> the session record. <b>What stops:</b> the session. <b>What changes:</b> the credential, so a copy should fail.</p><p>Do not put a password in the plan. Do not describe how to keep a session open or how to pull a secret from a vault.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Order matters. If you rotate first and delete the record, you have changed the secret and thrown away the evidence of what the session did. Preserve the record, then end the session, then rotate. Open a ticket that names the account, the person, the IP, and the end of the approved window. The ticket does not contain the credential. Morgan Chen is the approver from the original checkout, so the ticket can note that the use was approved only until 17:00 UTC.</p><p>Ending a session and rotating a credential are the response. This page does not give product commands. CyberArk's docs are the reference for the idea of monitored privileged activity. You are not in a console.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>The label does not prove Sam acted wrongly. It proves the session outlived the approval. A later reader uses the session record to see what happened. Without that record you have a clock and an IP, and little else. That is why the record is preserved.</p><p>Do not widen this into a hunt procedure, a list of commands, or a way to disable recording. The finished plan is one page: facts, preserve, end, rotate, ticket with no secret, and a sentence that this was a tabletop on fictional data.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Attribution",
+   "definition": "Being able to say who used the privileged account, from the record."
+  },
+  {
+   "term": "Session record",
+   "definition": "Evidence of the privileged session. Preserve it. Do not delete it as cleanup."
+  },
+  {
+   "term": "Rotation in response",
+   "definition": "Change the credential after the session ends so a copy should fail."
+  },
+  {
+   "term": "Tabletop",
+   "definition": "A written plan on sample data. Not a live incident and not a product action."
+  }
+ ],
+ "useCases": [
+  "The sample session is still open after 17:00 UTC. The plan preserves the record, ends the session, and rotates lab-db-admin.",
+  "The ticket names sam.lee, 203.0.113.80, and the account, and it does not include a password."
+ ],
+ "visuals": [
+  {
+   "component": "timeline",
+   "title": "Sample clock",
+   "teaches": "The approval ended. The session label says it did not.",
+   "caption": "Synthetic label in pam-week6.json. Not a live alert.",
+   "config": {
+    "events": [
+     {
+      "t": "15:00",
+      "label": "Approved start",
+      "detail": "sam.lee, lab-db-admin, schema check.",
+      "severity": "info",
+      "tag": "ok"
+     },
+     {
+      "t": "17:00",
+      "label": "Window ends",
+      "detail": "The grant should be over.",
+      "severity": "medium",
+      "tag": "end"
+     },
+     {
+      "t": "17:20",
+      "label": "Still open",
+      "detail": "Label: session from 203.0.113.80. Not a live alert.",
+      "severity": "high",
+      "tag": "late"
+     }
+    ]
+   }
+  },
+  {
+   "component": "sequence",
+   "title": "Response order",
+   "teaches": "Keep the record first. The password stays out of the ticket.",
+   "caption": "Press Next. A response order, not a product console.",
+   "config": {
+    "actors": [
+     "Analyst",
+     "Record",
+     "Vault"
+    ],
+    "steps": [
+     {
+      "from": "Analyst",
+      "to": "Record",
+      "label": "preserve",
+      "note": "Do not delete the session record as a first step."
+     },
+     {
+      "from": "Analyst",
+      "to": "Vault",
+      "label": "end session",
+      "note": "Stop the use that outlived the approval."
+     },
+     {
+      "from": "Analyst",
+      "to": "Vault",
+      "label": "rotate",
+      "note": "Change lab-db-admin so a copied secret should fail."
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "What the ticket contains",
+   "teaches": "Facts only. No secret.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "w",
+      "label": "Who",
+      "x": 60,
+      "y": 110,
+      "detail": "sam.lee"
+     },
+     {
+      "id": "a",
+      "label": "Account",
+      "x": 220,
+      "y": 110,
+      "detail": "lab-db-admin"
+     },
+     {
+      "id": "i",
+      "label": "IP",
+      "x": 380,
+      "y": 110,
+      "detail": "203.0.113.80"
+     },
+     {
+      "id": "t",
+      "label": "Ticket",
+      "x": 540,
+      "y": 110,
+      "detail": "Those facts and the 17:00 end. No password."
+     }
+    ],
+    "edges": [
+     {
+      "source": "w",
+      "target": "t"
+     },
+     {
+      "source": "a",
+      "target": "t",
+      "animate": true
+     },
+     {
+      "source": "i",
+      "target": "t"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Keep and delete",
+   "teaches": "Cleanup is not the same as destroying evidence.",
+   "config": {
+    "columns": [
+     {
+      "title": "Preserve",
+      "points": [
+       "Record stays",
+       "Later reader can attribute",
+       "Then end and rotate"
+      ],
+      "example": "this plan"
+     },
+     {
+      "title": "Delete first",
+      "points": [
+       "Record is gone",
+       "Only the clock remains",
+       "The plan forbids this"
+      ],
+      "example": "lost evidence"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "7jU9XXX71p0",
+   "role": "intro"
+  },
+  {
+   "ref": "c0751ITCi5g",
+   "role": "deep"
+  },
+  {
+   "ref": "ZfapPBwteBE",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "cyberark-docs",
+  "entra-pim"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w06-d5",
+   "title": "Write a response plan for a late privileged session",
+   "environment": "One page and pam-week6.json. No live session and no vault.",
+   "cost": "Free. Do not connect to a PAM product or a real database.",
+   "steps": [
+    "Copy the suspicious row: account, actor, and IP. Note that the approved window ended at 17:00 UTC.",
+    "Write \"preserve the session record\" as the first action. Say you will not delete it.",
+    "Write \"end the session\" and then \"rotate lab-db-admin.\"",
+    "List the ticket fields: person, account, IP, and the window end. State that the password is not one of them.",
+    "Add one sentence: this is a tabletop on fictional data, not a live incident.",
+    "Do not add commands, a password, or steps that describe how to hide a session."
+   ],
+   "expected": "The plan names sam.lee, lab-db-admin, 203.0.113.80, and the 17:00 end. The order is preserve, end, rotate. The ticket has no password. The page says tabletop.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The first step deletes the recording to clean up.",
+   "cause": "Cleanup was confused with evidence.",
+   "fix": "Preserve the record. End the session and rotate after that."
+  },
+  {
+   "problem": "The ticket includes a password you invented.",
+   "cause": "The response was treated as a handoff of the secret.",
+   "fix": "Name the account. Leave the secret in the vault, off the page."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why preserve session records?",
+   "a": "A session record is how a later reader attributes privileged activity: who used the account and what the session did. The sample only tells you that a session outlived 17:00 UTC from 203.0.113.80. Without the record, rotation still changes the secret, but the investigation loses the activity. The plan preserves the record before ending the session.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What is the order of this response?",
+   "a": "Preserve the session record, end the session, then rotate lab-db-admin. The ticket names the person, the account, the IP, and the end of the approved window. It does not contain the password. Deleting the record first would destroy the evidence the rest of the plan depends on.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does this tabletop not prove?",
+   "a": "It does not prove Sam did anything beyond the label in the file, that a product actually ended a session, or that a credential was rotated in a vault. It proves you can order preservation, containment of the session, and rotation without writing a secret or a command.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Sample late session",
+   "back": "sam.lee, lab-db-admin, 203.0.113.80, after 17:00 UTC."
+  },
+  {
+   "front": "First action",
+   "back": "Preserve the session record. Do not delete it."
+  },
+  {
+   "front": "Then",
+   "back": "End the session, then rotate the credential."
+  },
+  {
+   "front": "Ticket contents",
+   "back": "Person, account, IP, window end. No password."
+  },
+  {
+   "front": "Why keep the record",
+   "back": "Attribution. Rotation does not describe what the session did."
+  },
+  {
+   "front": "Tabletop",
+   "back": "A written plan on fictional data. Not a live incident."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "What is the first response action?",
+   "options": [
+    "Delete the session record",
+    "Preserve the session record",
+    "Email the password",
+    "Disable the documentation IP range"
+   ],
+   "answer": 1,
+   "explain": "The record is evidence. Ending and rotating come after it is kept.",
+   "topic": "Response",
+   "visualRef": 1
+  },
+  {
+   "type": "mcq",
+   "q": "Which fact is on the ticket?",
+   "options": [
+    "The vault password",
+    "203.0.113.80",
+    "A command to hide the session",
+    "A real customer name"
+   ],
+   "answer": 1,
+   "explain": "The ticket carries the sample IP and the other facts, not a secret.",
+   "topic": "Response",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Response",
+   "q": "Order the plan.",
+   "items": [
+    "Preserve the session record",
+    "End the session",
+    "Rotate lab-db-admin",
+    "Open a ticket with no password"
+   ],
+   "explain": "Evidence, stop the session, change the secret, then the record of the response."
+  },
+  {
+   "type": "label",
+   "topic": "Response",
+   "q": "Label the late session.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "sam.lee",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "lab-db-admin",
+    "c": "203.0.113.80"
+   },
+   "choices": [
+    "lab-db-admin",
+    "203.0.113.80",
+    "finance-reader",
+    "Approve"
+   ],
+   "explain": "The person, the privileged account, and the sample IP."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Evidence",
+   "q": "Tap the step that destroys evidence.",
+   "steps": [
+    "Preserve the record",
+    "End the session",
+    "Delete the record before anyone reads it",
+    "Rotate the credential"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Deleting the record removes attribution. The plan forbids that order."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 6 day 5: tabletop plan for the late lab-db-admin session. Preserve, end, rotate. No password."
+  }
+ ],
+ "completion": [
+  "Facts match the JSON",
+  "Record is preserved first",
+  "Ticket has no password",
+  "No product was connected"
+ ],
+ "certObjectives": [
+  "Privileged-session evidence",
+  "Response order for a late checkout"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

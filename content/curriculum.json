@@ -1095,8 +1095,8 @@
      "legacyId": 35,
      "day": 5,
      "title": "PAM incident",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w06/w06-d5.json",
      "outline": {
       "concept": "Privileged activity needs attribution, evidence and controlled response.",
       "lab": "Write a response plan for suspicious admin access.",
@@ -1124,8 +1124,8 @@
      "legacyId": 36,
      "day": 6,
      "title": "Identity governance milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w06/w06-d6.json",
      "outline": {
       "concept": "IAM, IGA and PAM address different parts of access risk.",
       "lab": "Publish an identity architecture, role matrix and access review evidence.",
@@ -1152,7 +1152,7 @@
    "review": {
     "id": "w06-r",
     "title": "Week 6 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2667,6 +2667,37 @@
     "Why is OAuth alone not an authentication protocol?",
     "Why review access after a role change?",
     "What is RBAC?"
+   ]
+  },
+  "w06-r": {
+   "id": "w6d7",
+   "week": 6,
+   "day": 7,
+   "title": "Week 6 review and assessment",
+   "review": true,
+   "summary": "Retake the privileged-access flashcards, finish the Week 6 assessment, and check the milestone page against pam-week6.json. The full Project 3 guide is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 6 flashcards",
+    "Score at least 80% on the Week 6 assessment",
+    "Redraw the two-hour checkout with morgan.chen as approver",
+    "Name vault, rotation, and the session record without a password",
+    "Confirm approve, revoke, and exception are three different decisions",
+    "Confirm riley.okonkwo loses one side of the SoD pair",
+    "Read the late-session plan and check that preserve comes first",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "What is just-in-time access?",
+    "Why rotate privileged credentials?",
+    "What is access certification?",
+    "What is segregation of duties?",
+    "Why preserve session records?",
+    "How does IGA differ from PAM?"
    ]
   }
  }

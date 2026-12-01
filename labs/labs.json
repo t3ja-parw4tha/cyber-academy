@@ -763,19 +763,43 @@
    "id": "lab-w06-d5",
    "lesson": "w06-d5",
    "week": 6,
-   "title": "Write a response plan for suspicious admin access.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a response plan for a late privileged session",
+   "status": "complete",
+   "steps": [
+    "Copy the suspicious row: account, actor, and IP. Note that the approved window ended at 17:00 UTC.",
+    "Write \"preserve the session record\" as the first action. Say you will not delete it.",
+    "Write \"end the session\" and then \"rotate lab-db-admin.\"",
+    "List the ticket fields: person, account, IP, and the window end. State that the password is not one of them.",
+    "Add one sentence: this is a tabletop on fictional data, not a live incident.",
+    "Do not add commands, a password, or steps that describe how to hide a session."
+   ],
+   "expected": "The plan names sam.lee, lab-db-admin, 203.0.113.80, and the 17:00 end. The order is preserve, end, rotate. The ticket has no password. The page says tabletop.",
+   "environment": "One page and pam-week6.json. No live session and no vault.",
+   "cost": "Free. Do not connect to a PAM product or a real database.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d6",
    "lesson": "w06-d6",
    "week": 6,
-   "title": "Publish an identity architecture, role matrix and access review evidence.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Publish the architecture, the roles, and the review evidence",
+   "status": "complete",
+   "steps": [
+    "Draw three layers: IAM, IGA, and PAM. Put the IdP, the catalog, and the vault in the matching layer.",
+    "Write the role notes: sam.lee finance-reader, help desk for jordan.patel and casey.ortiz, lab-db-admin not standing.",
+    "Add the SoD line: riley.okonkwo loses one side of vendor-create and payment-approve.",
+    "Copy the three certification decisions, including the exception owner.",
+    "Add one line for the late session: preserve, end, rotate.",
+    "End with what the page does not prove. Say the full project guide is not this page."
+   ],
+   "expected": "IAM, IGA, and PAM are separate. The roles, the SoD pair, the three decisions, and the late-session line are on the page. The limit sentence is present.",
+   "environment": "One page, pam-week6.json, and your Week 5 role notes. No tenant.",
+   "cost": "Free. Do not start an IGA or PAM trial to finish the page.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w07-d1",

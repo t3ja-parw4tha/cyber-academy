@@ -1575,8 +1575,8 @@
      "legacyId": 49,
      "day": 1,
      "title": "ISO 27001",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d1.json",
      "outline": {
       "concept": "ISO 27001 specifies ISMS requirements; risk treatment determines applicable controls.",
       "lab": "Create a risk register and sample statement of applicability.",

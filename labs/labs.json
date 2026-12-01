@@ -1052,10 +1052,21 @@
    "id": "lab-w09-d1",
    "lesson": "w09-d1",
    "week": 9,
-   "title": "Create a risk register and sample statement of applicability.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write one risk and one applicability sentence",
+   "status": "complete",
+   "steps": [
+    "Copy risk R1, its owner, and the treatment.",
+    "Write one applicability sentence for AC-2 using the reason in the file.",
+    "State that you did not open the ISO clause text because iso.org returned 403 to the checker.",
+    "State that the page is not a certification.",
+    "Do not paste Annex A."
+   ],
+   "expected": "R1 is owned by sam.lee and marked mitigate. AC-2 applies because accounts are created and removed. The page disclaims certification and the unread standard text.",
+   "environment": "Paper and grc-week9.json. The ISO standard text is not required.",
+   "cost": "Free. Do not buy the ISO standard for this page.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d2",

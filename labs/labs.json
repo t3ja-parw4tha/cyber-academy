@@ -990,10 +990,22 @@
    "id": "lab-w08-d4",
    "lesson": "w08-d4",
    "week": 8,
-   "title": "Compare three public CVEs using EPSS and CISA KEV; record dates.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Compare three public CVEs with dated EPSS and KEV",
+   "status": "complete",
+   "steps": [
+    "Copy the three CVEs and the asset each one is attached to.",
+    "Copy each EPSS value and write 2026-12-01 beside it.",
+    "Copy each KEV dateAdded from the file, and note the catalog date 2026-11-30.",
+    "Write one sentence: KEV is not evidence the CVE was used on lab.example.",
+    "If you open the API and the number differs, write the new date instead of editing the old one silently.",
+    "Do not add steps that describe how to trigger the weakness."
+   ],
+   "expected": "Three rows with CVE, dated EPSS, and KEV dateAdded. The limitation sentence is present. No exploit text.",
+   "environment": "A table, vuln-week8.json, and the public pages if you re-read them. No exploit write-up.",
+   "cost": "Free. The FIRST API and the CISA catalog are public. Do not pay for a score.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d5",

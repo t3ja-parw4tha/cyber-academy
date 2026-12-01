@@ -1469,8 +1469,8 @@
      "legacyId": 46,
      "day": 4,
      "title": "EPSS and KEV",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d4.json",
      "outline": {
       "concept": "EPSS estimates exploitation probability; KEV identifies known exploited vulnerabilities.",
       "lab": "Compare three public CVEs using EPSS and CISA KEV; record dates.",

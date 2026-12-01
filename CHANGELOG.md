@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-01 (Week 8)
+
+### Added
+
+- Week 8 lessons `w08-d1`..`w08-d6` (Tenable and CVSS, Rapid7, Qualys, EPSS and KEV, remediation and validation, vulnerability milestone), review `w08-r`, labs, and synthetic `labs/datasets/vuln-week8.json`.
+- Project 4 Week 8 milestones. Week 7 milestones were left in place. The full guide was not written. Week 9 was not started.
+- EPSS values read from the FIRST API on 2026-12-01, and KEV `dateAdded` values from the CISA catalog dated 2026-11-30. The lessons say those figures move. No exploit steps.
+
+### Changed
+
+- Service worker `ca-2026-11-28-14`. `main` was `ca-2026-11-28-12`. `ca-2026-11-28-13` is left for the concurrent visual fix. Precache adds the six Week 8 lessons and `vuln-week8.json`. `visuals.js` and CSS were not edited.
+
 ## 2026-12-01 (Week 7)
 
 ### Added

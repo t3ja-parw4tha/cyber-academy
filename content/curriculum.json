@@ -1561,7 +1561,7 @@
    "review": {
     "id": "w08-r",
     "title": "Week 8 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2729,6 +2729,37 @@
     "What is CASB?",
     "Why check DNS before firewall rules?",
     "What is default deny?"
+   ]
+  },
+  "w08-r": {
+   "id": "w8d7",
+   "week": 8,
+   "day": 7,
+   "title": "Week 8 review and assessment",
+   "review": true,
+   "summary": "Retake the vulnerability flashcards, finish the Week 8 assessment, and check the report against vuln-week8.json. EPSS values are dated 2026-12-01. The full Project 4 guide is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 8 flashcards",
+    "Score at least 80% on the Week 8 assessment",
+    "Restate why CVSS is not a complete risk score",
+    "Redraw the rank: lab-web, lab-file, check lab-print",
+    "Confirm the lab-web ticket closes only after a check",
+    "Confirm the lab-file exception has an expiry",
+    "Confirm EPSS cells include 2026-12-01",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "Is CVSS a complete risk score?",
+    "What is a remediation SLA?",
+    "Why reconcile an asset inventory?",
+    "What does KEV indicate?",
+    "Why retest after patching?",
+    "What is a false positive?"
    ]
   }
  }

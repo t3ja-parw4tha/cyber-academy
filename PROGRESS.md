@@ -4,19 +4,19 @@ Read this with [TASK_QUEUE.md](TASK_QUEUE.md), [DECISIONS.md](DECISIONS.md), [BL
 
 ## Lesson counts
 
-Counted from `content/curriculum.json` and `content/lessons/` after Week 7.
+Counted from `content/curriculum.json` and `content/lessons/` after Week 8.
 
-| | After Week 6 | After Week 7 |
+| | After Week 7 | After Week 8 |
 |---|---|---|
 | Curriculum lesson entries | 79 | 79 |
 | Daily lessons `w01-d1`..`w13-d6` | 78, no gaps, no duplicates | 78, unchanged |
-| Bonus | `w07-b1` | `w07-b1`, now with three depth sections |
-| Complete lessons | 37 | 43 |
-| Outline lessons | 42 | 36 |
-| Lesson files | 37 | 43 |
-| Review objects | through `w06-r` | those plus `w07-r` |
+| Bonus | `w07-b1` | `w07-b1`, unchanged this week |
+| Complete lessons | 43 | 49 |
+| Outline lessons | 36 | 30 |
+| Lesson files | 43 | 49 |
+| Review objects | through `w07-r` | those plus `w08-r` |
 
-Complete after Week 7 adds `w07-d1` through `w07-d6`. The 43 complete lessons are the 42 daily lessons in weeks 1-7 plus bonus `w07-b1`.
+Complete after Week 8 adds `w08-d1` through `w08-d6`. The 49 complete lessons are the 48 daily lessons in weeks 1-8 plus bonus `w07-b1`.
 
 Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) and 72 outlines. 7 + 72 = 79 because the bonus is not one of the 78 daily slots. See [DECISIONS.md](DECISIONS.md).
 
@@ -54,7 +54,9 @@ Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) an
 
 ## Current work
 
-Week 7 (network security) is implemented on this branch: six daily lessons, the review, labs, synthetic `network-week7.json`, Project 4 Week 7 milestones, and a three-level rewrite of the DDoS bonus. `app/js/visuals.js` and `app/css/app.css` were not edited. The full Project 2, Project 3, and Project 4 guides, and Week 8, were not started.
+Week 8 (vulnerability management) is implemented on this branch: six daily lessons, the review, labs, synthetic `vuln-week8.json`, and Project 4 Week 8 milestones. Week 7 milestones on that outline were left in place. `app/js/visuals.js` and `app/css/app.css` were not edited. The full project guides and Week 9 were not started.
+
+EPSS values in the dataset were read from `https://api.first.org/data/v1/epss` on 2026-12-01. KEV `dateAdded` values were read from the CISA catalog dated 2026-11-30. The lessons tell the reader those figures move.
 
 ## Offline load errors
 
@@ -151,6 +153,18 @@ Docs that returned HTTP 200: Entra Privileged Identity Management ("What is Priv
 
 New docs returned HTTP 200 on 2026-12-01: App-ID overview (title "App-ID Overview"), Fortinet "What Is a Stateful Firewall?", Zscaler "What Is Zero-Trust Network Access (ZTNA)?", Netskope CASB and SASE pages, and RFC 1035. LinkedIn Learning "Firewall Administration Essential Training" returned HTTP 200 and that title. Re-checked catalog videos: `jVGRHuxHZx0` (Zscaler Inc.), `z503nLsfe5s` (IBM Technology), `5sFu3JUMwvA` and `kjs3KZtFeTM` (Cloudflare). Unofficial firewall tutorials already in the catalog were not cited. No Palo Alto Networks channel video was found that oEmbed confirmed, so the Palo Alto lesson cites the App-ID page and the verified firewall course.
 
+## Validation (Week 8, 2026-12-01)
+
+- `node tools/validate.mjs`: passed. 49 complete, 30 outline. 136 YouTube videos, 28 LinkedIn Learning courses, 173 resources, 79 labs.
+- `node tools/check_links.mjs`: 363 ok, 4 blocked with HTTP 403, 0 dead, of 367 URLs. The 403s are pre-existing (`splunk-free-courses`, `qradar-docs`, `iso27001`, `cmmc`).
+- `node tests/smoke.mjs` on iPhone 390×844 and desktop 1280×900: **1419/1419**, including search, perf, the Week 8 learn check, and visual QA for Weeks 1-8 plus `w07-b1`. Service worker is `ca-2026-11-28-14` because `main` was `ca-2026-11-28-12` and the concurrent visual work was expected to use `ca-2026-11-28-13`.
+
+## Week 8 link verification
+
+Docs that returned HTTP 200 on 2026-12-01: FIRST CVSS, FIRST EPSS, the CISA KEV catalog, Tenable Nessus getting started (title included Nessus 10.12), Nessus Essentials, Rapid7 InsightVM docs, and the Qualys docs host. LinkedIn Learning returned HTTP 200 and the course titles for "Vulnerability Management in Cybersecurity: The Basics" and "Vulnerability Management with Nessus". The CVSS video `2zIQSzf7hQk` re-checked with oEmbed as Mike Chapple, "CertMike Explains CVSS". Unofficial Nessus tutorials already in the catalog were not cited. No Tenable-channel video id was confirmed.
+
+EPSS on 2026-12-01 from the FIRST API: CVE-2021-44228 0.99999, CVE-2017-0144 0.99230, CVE-2014-0160 0.99999. All three were in the KEV catalog dated 2026-11-30, with dateAdded 2021-12-10, 2022-02-10, and 2022-05-04.
+
 ## Next executable assignment
 
-The full Project 2 guide (T402) remains the next open item. Week 8 is the following curriculum week. Do not start either in the Week 7 pull request.
+The full Project 2 guide (T402) remains the next open item. Week 9 is the following curriculum week. Do not start either in the Week 8 pull request.

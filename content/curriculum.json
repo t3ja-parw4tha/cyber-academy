@@ -1754,7 +1754,7 @@
    "review": {
     "id": "w09-r",
     "title": "Week 9 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2760,6 +2760,37 @@
     "What does KEV indicate?",
     "Why retest after patching?",
     "What is a false positive?"
+   ]
+  },
+  "w09-r": {
+   "id": "w9d7",
+   "week": 9,
+   "day": 7,
+   "title": "Week 9 review and assessment",
+   "review": true,
+   "summary": "Retake the GRC flashcards, finish the Week 9 assessment, and check the folder against grc-week9.json. Policy and evidence stay on different lines. The full Project 4 guide is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 9 flashcards",
+    "Score at least 80% on the Week 9 assessment",
+    "Define an ISMS without claiming a certification",
+    "Separate the sign-in note from the POA&M",
+    "Confirm no CMMC level is listed",
+    "Confirm AC-2's account list is marked not shown",
+    "Confirm the risk owner and the control owner are different people",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "What is an ISMS?",
+    "What is a POA&M?",
+    "What is CUI?",
+    "What is a control assessment?",
+    "What is a control owner?",
+    "How is evidence different from a policy?"
    ]
   }
  }

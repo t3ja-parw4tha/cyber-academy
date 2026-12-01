@@ -332,7 +332,7 @@
    ],
    "status": "outline",
    "objective": "Network security designs, vulnerability assessments, remediation reports, risk registers, compliance mappings and data protection policies.",
-   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1). Week 7 adds network-week7.json and six milestones. Week 8 adds vuln-week8.json and six milestones. The full guide is not written yet.",
+   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1). Week 7 adds network-week7.json and six milestones. Week 8 adds vuln-week8.json and six milestones. Week 9 adds grc-week9.json and six milestones. The full guide is not written yet.",
    "success": "Risk-based remediation report, audit evidence and six synthetic DLP tests.",
    "costWarning": "Nessus Essentials is free for up to 16 IPs; scan only your own lab hosts.",
    "milestones": [
@@ -395,6 +395,36 @@
      "week": 8,
      "day": 6,
      "text": "Reproducible rank and a false-positive candidate. Full guide still later."
+    },
+    {
+     "week": 9,
+     "day": 1,
+     "text": "One risk and one applicability sentence. Not a certification."
+    },
+    {
+     "week": 9,
+     "day": 2,
+     "text": "One evidence note and one POA&M. Not an authorization."
+    },
+    {
+     "week": 9,
+     "day": 3,
+     "text": "CUI defined. Checklist written. No CMMC level."
+    },
+    {
+     "week": 9,
+     "day": 4,
+     "text": "AC-2 and AU-2 mapped. Gaps marked not shown."
+    },
+    {
+     "week": 9,
+     "day": 5,
+     "text": "Risk, control, and issue linked. No ServiceNow tenant."
+    },
+    {
+     "week": 9,
+     "day": 6,
+     "text": "Four-piece folder. Policy and evidence stay separate. Full guide still later."
     }
    ]
   },

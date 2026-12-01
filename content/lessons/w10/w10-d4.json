@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "w10-d4",
+ "legacyId": 58,
+ "week": 10,
+ "day": 4,
+ "title": "Insider risk",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "Insider risk work looks for malicious and inadvertent activity, and one signal is not a verdict. The Learn page says Purview Insider Risk Management correlates various signals, and that users are pseudonymized by default. sam.lee copied lab-notes.txt 40 times in one hour. The triage note asks why. It does not say theft.",
+ "prerequisites": ["w10-d1 contents of lab-notes.txt", "The habit of writing what a record does not prove"],
+ "objectives": [
+  "Define insider risk from the page that returned 200",
+  "Record the 40-copy signal without a motive",
+  "Add two other questions a reviewer would ask",
+  "Keep file contents out of the note"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>The Learn page \"Learn about Insider Risk Management\" returned HTTP 200. It says the solution correlates various signals to identify potential malicious or inadvertent insider risks, such as intellectual-property theft, data leakage, and security violations. It also says the product is built with privacy by design: users are pseudonymized by default, and role-based access and audit logs are there to protect user-level privacy.</p><p>The lab signal is smaller than that product. <b>sam.lee</b> made 40 copies of <code>lab-notes.txt</code> in one hour. That is one signal. The file is internal team notes. The note does not conclude that the copies were theft.</p>"},
+  {"heading": "Intermediate", "html": "<p>A triage policy needs questions, not a label. Ask whether the copies were a backup, a deadline, or a shared account. Those are examples of legitimate activity that can look busy. Leave the answers blank unless the JSON states them. It does not.</p><p>Privacy in this worksheet means the ticket stores the count, the filename, the window, and the open questions. It does not paste the notes. Pseudonymization on the product page is a product control. This paper still uses the fictional name because the dataset does. Do not add a real person's name.</p>"},
+  {"heading": "Advanced", "html": "<p>The Microsoft Mechanics video linked from that Learn page is the official clip in this catalog. A third-party DLP tutorial is not the procedure for this signal. Do not invent a risk score, a severity, or a case escalation. The page says policies can define which risks to detect and that cases can be escalated to eDiscovery when needed. This exercise stops at the questions.</p><p>If a second signal appeared, you would still write it beside the first, not replace the questions with a verdict. One hour of copies is not, by itself, data theft.</p>"}
+ ],
+ "terms": [
+  {"term": "Insider risk", "definition": "Malicious or inadvertent activity by someone inside the organization."},
+  {"term": "Signal", "definition": "One observation. Here, 40 copies of lab-notes.txt in one hour."},
+  {"term": "Correlate", "definition": "The Learn page's word for using more than one signal before you judge."},
+  {"term": "Pseudonymized", "definition": "The product page says users are pseudonymized by default."},
+  {"term": "Not theft", "definition": "The conclusion this note refuses from a single signal."}
+ ],
+ "useCases": [
+  "The ticket records 40 copies and three questions. The motive line stays blank.",
+  "The note names the file and does not paste the team notes."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "One signal is not a verdict", "teaches": "Record the copies, ask why, and stop before the word theft.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "s", "label": "40 copies", "x": 30, "y": 80, "sub": "one hour", "detail": "sam.lee copied lab-notes.txt. That is the only signal."},
+    {"id": "q", "label": "Questions", "x": 220, "y": 80, "sub": "ask", "detail": "Backup, deadline, or shared account? The answers are not in the file."},
+    {"id": "v", "label": "Verdict", "x": 420, "y": 80, "sub": "not yet", "detail": "Do not write theft from this signal alone."}
+  ], "edges": [{"source": "s", "target": "q", "label": "then"}, {"source": "q", "target": "v", "label": "not yet"}]}},
+  {"component": "compare", "title": "What the note stores", "teaches": "Counts and questions belong in the ticket. The file body does not.", "config": {"columns": [
+    {"title": "Store", "points": ["40 copies", "lab-notes.txt", "One hour", "Open questions"], "example": "ticket"},
+    {"title": "Leave out", "points": ["The note text", "The word theft", "A risk score", "A real person's name"], "example": "out"}
+  ]}},
+  {"component": "sequence", "title": "Triage order", "teaches": "Write the signal, write the questions, and leave the motive blank.", "caption": "Press Next.", "config": {"actors": ["Signal", "Questions", "Motive"], "steps": [
+    {"from": "Signal", "to": "Questions", "label": "40 copies", "note": "sam.lee, lab-notes.txt, one hour."},
+    {"from": "Questions", "to": "Motive", "label": "why", "note": "Backup, deadline, or shared account?"},
+    {"from": "Motive", "to": "Motive", "label": "blank", "note": "The dataset does not answer. Do not invent it."}
+  ]}},
+  {"component": "chart", "title": "Signals in the file", "teaches": "There is one recorded signal. A verdict needs more than that.", "caption": "Count of items in the JSON, not a product score.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["signals", "verdicts"], "series": [{"name": "Worksheet", "values": [1, 0]}]}}
+ ],
+ "videos": [
+  {"ref": "Ynkfu8OF0wQ", "role": "intro"},
+  {"ref": "li-complete-guide-to-microsoft-purview", "role": "course"},
+  {"ref": "ZbJQBD3cwwk", "role": "demo"}
+ ],
+ "docs": ["purview-irm", "purview-edisc"],
+ "exercises": [{
+  "id": "lab-w10-d4",
+  "title": "Triage one download signal",
+  "environment": "A short note and data-week10.json. No insider-risk tenant.",
+  "cost": "Free. Do not put a real person's activity into a worksheet or a trial tenant.",
+  "steps": [
+   "Write the signal: sam.lee, 40 copies, lab-notes.txt, one hour.",
+   "Add three questions: backup, deadline, shared account.",
+   "Leave the answers blank.",
+   "Write that the note does not say theft.",
+   "Do not paste the contents of lab-notes.txt."
+  ],
+  "expected": "One signal, three unanswered questions, no verdict, and no file body.",
+  "datasets": ["labs/datasets/data-week10.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The note says data theft.", "cause": "One busy hour was treated as intent.", "fix": "Delete the verdict. Keep the questions. The file does not answer them."},
+  {"problem": "The team notes were pasted into the ticket.", "cause": "The filename was not enough for the writer.", "fix": "Remove the body. The ticket needs the count and the name of the file."}
+ ],
+ "interview": [
+  {"q": "Why avoid a conclusion from a single signal?", "a": "The Insider Risk Management page says the product correlates various signals, and that the activity may be malicious or inadvertent. Forty copies of lab-notes.txt in one hour can be a backup, a deadline, or a shared account. Those answers are not in the dataset. Calling it theft invents a motive the file does not contain.", "difficulty": "fundamental"},
+  {"q": "What does privacy by design mean on the page you opened?", "a": "The Learn page says users are pseudonymized by default, with role-based access and audit logs to help protect user-level privacy. This worksheet still uses the fictional name sam.lee because that is the dataset. It does not add a real person, and it does not paste the contents of the copied file.", "difficulty": "intermediate"},
+  {"q": "When would eDiscovery enter this story?", "a": "The same Learn page says insider-risk cases can be escalated to eDiscovery when needed. This exercise does not escalate. It stops at the questions. Escalation would be a later decision after more than one signal, and it is not claimed here.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "One signal", "back": "40 copies of lab-notes.txt in one hour. Not a verdict."},
+  {"front": "Inadvertent", "back": "The page includes accidental activity, not only malice."},
+  {"front": "Questions", "back": "Backup, deadline, or shared account? Answers blank."},
+  {"front": "Not theft", "back": "Do not write that word from this signal."},
+  {"front": "Privacy", "back": "Do not paste the file body. The page says users are pseudonymized by default."},
+  {"front": "No score", "back": "This note does not invent a risk score."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What may the note conclude?", "options": ["Theft", "Nothing yet", "A risk score of 90", "A legal hold"], "answer": 1, "explain": "One signal does not carry a verdict.", "topic": "Triage", "visualRef": 0},
+  {"type": "mcq", "q": "What stays out of the ticket?", "options": ["The copy count", "The filename", "The body of the notes", "The open questions"], "answer": 2, "explain": "Record the count and the name. Do not paste the notes.", "topic": "Privacy", "visualRef": 1},
+  {"type": "order", "topic": "Triage", "q": "Order the note.", "items": ["Write the 40 copies", "Ask backup, deadline, or shared account", "Leave the answers blank", "Refuse the word theft"], "explain": "Signal, questions, blanks, limit."},
+  {"type": "label", "topic": "Signal", "q": "Label the facts. The middle blank is the person. The right blank is the count.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "signal", "x": 50, "y": 90}, {"id": "b", "label": "?", "x": 240, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "sam.lee", "c": "40"}, "choices": ["sam.lee", "40", "theft", "hold"], "explain": "sam.lee made the copies. The count is 40."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap the step to skip.", "steps": ["Record 40 copies", "Ask why", "Assign a theft verdict", "Leave answers blank"], "answer": [2], "explain": "No verdict from one signal."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 10 day 4: one signal, questions, no theft verdict."}],
+ "completion": ["The signal is recorded", "The questions are unanswered", "The note does not say theft"],
+ "certObjectives": ["Insider-risk vocabulary", "Single-signal limits"],
+ "authors": ["lead-dev"]
+}

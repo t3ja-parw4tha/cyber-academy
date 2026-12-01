@@ -1175,55 +1175,123 @@
    "id": "lab-w10-d1",
    "lesson": "w10-d1",
    "week": 10,
-   "title": "Design a classification taxonomy with public, internal and confidential examples.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Name three fictional files",
+   "status": "complete",
+   "steps": [
+    "Copy the three filenames from the JSON.",
+    "Assign public, internal, or confidential to each one.",
+    "Write one reason that mentions the contents.",
+    "Mark encryption and sharing blocks as not configured.",
+    "Write that LAB-TEST-0000 is not a real card number."
+   ],
+   "expected": "Three names, three reasons, and an explicit not-configured line. No tenant and no real personal data.",
+   "environment": "Paper and data-week10.json. No Microsoft 365 tenant.",
+   "cost": "Free. Do not start a Microsoft 365 trial or a Purview tenant.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d2",
    "lesson": "w10-d2",
    "week": 10,
-   "title": "Write a policy for test credit-card-like data; avoid real personal data.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a simulation policy for the marker",
+   "status": "complete",
+   "steps": [
+    "Write the intent: alert when the whole marker appears.",
+    "Set the mode to simulation.",
+    "Name morgan.chen as the owner.",
+    "Write that the file is not blocked.",
+    "Write that this paper rule is not Purview's matcher."
+   ],
+   "expected": "Intent, simulation mode, and owner are separate. Nothing is blocked. No real card number appears.",
+   "environment": "Three lines and data-week10.json. No tenant.",
+   "cost": "Free. Do not start a Microsoft 365 trial or send real personal data through a DLP product.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d3",
    "lesson": "w10-d3",
    "week": 10,
-   "title": "Build a fictional retention schedule and exception workflow.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a retention schedule and one hold",
+   "status": "complete",
+   "steps": [
+    "Write the 1-year row for lab-notes.txt and the 7-year row for lab-payroll.txt.",
+    "Label both periods as fictional.",
+    "Add LAB-HOLD-1 on lab-payroll.txt, owner jordan.patel.",
+    "State that the hold stops permanent deletion while it is open.",
+    "State that you did not follow the 21Vianet holds article."
+   ],
+   "expected": "Two retention rows and one open hold. The hold and the schedule are separate. No real case.",
+   "environment": "A short table and data-week10.json. No eDiscovery case.",
+   "cost": "Free. Do not open a legal matter or a Purview case for this lab.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d4",
    "lesson": "w10-d4",
    "week": 10,
-   "title": "Write a triage policy for unusual downloads without assuming malicious intent.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Triage one download signal",
+   "status": "complete",
+   "steps": [
+    "Write the signal: sam.lee, 40 copies, lab-notes.txt, one hour.",
+    "Add three questions: backup, deadline, shared account.",
+    "Leave the answers blank.",
+    "Write that the note does not say theft.",
+    "Do not paste the contents of lab-notes.txt."
+   ],
+   "expected": "One signal, three unanswered questions, no verdict, and no file body.",
+   "environment": "A short note and data-week10.json. No insider-risk tenant.",
+   "cost": "Free. Do not put a real person's activity into a worksheet or a trial tenant.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d5",
    "lesson": "w10-d5",
    "week": 10,
-   "title": "Create six synthetic documents and predicted outcomes.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Predict six synthetic files",
+   "status": "complete",
+   "steps": [
+    "Make six rows, T1 through T6, using the filenames in the JSON.",
+    "Mark menu, notes, and blank as no match.",
+    "Mark payroll and the public marked file as simulation alerts.",
+    "Mark the split file as a paper-rule miss and call that a false negative of the worksheet.",
+    "Write that none of the alerts is a block.",
+    "Write that the split result is not a claim about Purview."
+   ],
+   "expected": "Six predictions. Two alerts, one paper-rule miss, three non-matches. No blocks and no real personal data.",
+   "environment": "A six-row table and data-week10.json. No DLP product.",
+   "cost": "Free. Do not upload these files, or any real personal data, to a tenant.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d6",
    "lesson": "w10-d6",
    "week": 10,
-   "title": "Add DLP policy and tests to the enterprise assessment repository.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Assemble the data-protection package",
+   "status": "complete",
+   "steps": [
+    "Copy the three labels, the simulation policy, and the two retention rows.",
+    "Add the open hold and the triage note that does not say theft.",
+    "Add the six predictions.",
+    "Write the exception: training copy, riley.okonkwo, lab-menu-marked.txt only, 2026-12-31.",
+    "State that alerts are not blocks.",
+    "State that the package is not a tenant and that the full Project 4 guide is still later."
+   ],
+   "expected": "Seven pieces are present. The exception has a reason, a scope, and a date. No tenant is claimed.",
+   "environment": "One page and data-week10.json. No tenant.",
+   "cost": "Free. Do not buy a Purview license or start a trial to finish this page.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w11-d1",

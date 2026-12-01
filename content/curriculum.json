@@ -1768,8 +1768,8 @@
      "legacyId": 55,
      "day": 1,
      "title": "Purview classification",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d1.json",
      "outline": {
       "concept": "Classification identifies sensitive information; labels can apply protection.",
       "lab": "Design a classification taxonomy with public, internal and confidential examples.",
@@ -1795,8 +1795,8 @@
      "legacyId": 56,
      "day": 2,
      "title": "DLP",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d2.json",
      "outline": {
       "concept": "DLP policies identify sensitive content and apply restrictions or alerts.",
       "lab": "Write a policy for test credit-card-like data; avoid real personal data.",
@@ -1822,8 +1822,8 @@
      "legacyId": 57,
      "day": 3,
      "title": "Data lifecycle",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d3.json",
      "outline": {
       "concept": "Retention and deletion requirements must be balanced with legal holds.",
       "lab": "Build a fictional retention schedule and exception workflow.",
@@ -1849,8 +1849,8 @@
      "legacyId": 58,
      "day": 4,
      "title": "Insider risk",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d4.json",
      "outline": {
       "concept": "Behavioral signals need context, privacy safeguards and human review.",
       "lab": "Write a triage policy for unusual downloads without assuming malicious intent.",
@@ -1876,8 +1876,8 @@
      "legacyId": 59,
      "day": 5,
      "title": "DLP testing",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d5.json",
      "outline": {
       "concept": "Policy testing requires benign and expected-match examples.",
       "lab": "Create six synthetic documents and predicted outcomes.",
@@ -1903,8 +1903,8 @@
      "legacyId": 60,
      "day": 6,
      "title": "Data protection milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d6.json",
      "outline": {
       "concept": "Data security design links classification, control, ownership and evidence.",
       "lab": "Add DLP policy and tests to the enterprise assessment repository.",
@@ -1929,7 +1929,7 @@
    "review": {
     "id": "w10-r",
     "title": "Week 10 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2791,6 +2791,37 @@
     "What is a control assessment?",
     "What is a control owner?",
     "How is evidence different from a policy?"
+   ]
+  },
+  "w10-r": {
+   "id": "w10d7",
+   "week": 10,
+   "day": 7,
+   "title": "Week 10 review and assessment",
+   "review": true,
+   "summary": "Retake the data-protection flashcards, finish the Week 10 assessment, and check the package against data-week10.json. Simulation alerts are not blocks. The full Project 4 guide is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 10 flashcards",
+    "Score at least 80% on the Week 10 assessment",
+    "Define a sensitivity label without claiming protection is on",
+    "Confirm the policy mode is simulation",
+    "Confirm LAB-HOLD-1 is open and fictional",
+    "Confirm the 40 copies are not called theft",
+    "Confirm all six predictions are present",
+    "Confirm the exception has a reason, a scope, and 2026-12-31"
+   ],
+   "mock": [
+    "What is a sensitivity label?",
+    "Why use simulation mode first?",
+    "What is a legal hold?",
+    "Why avoid a conclusion from a single signal?",
+    "What is a policy false negative?",
+    "Why document an exception?"
    ]
   }
  }

@@ -22,14 +22,6 @@ Status values: `done`, `next`, `queued`, `blocked`, `superseded`.
 - **Depends on:** T105, T106.
 - **Status:** queued
 
-### T110-lessons-w10 — queued
-
-- **Scope:** Week 10 data protection (`w10-d1`..`w10-d6`), `w10-r`, labs, verified links.
-- **Inputs:** Week 10 outlines, `lab-w10-*`.
-- **Acceptance:** Same bar as T103. DLP labs use synthetic documents only.
-- **Depends on:** T109.
-- **Status:** queued
-
 ### T404-p4-guide — queued
 
 - **Scope:** Full Project 4 enterprise assessment guide, including the existing DDoS section pointer.
@@ -119,3 +111,4 @@ These archive tasks are covered by the week items above. Their YAML files stay i
 | T107-lessons-w07 | `w07-d1`..`w07-d6`, `w07-r`, Week 7 labs, `network-week7.json`, Project 4 Week 7 milestones, and a three-level `w07-b1` | done |
 | T108-lessons-w08 | `w08-d1`..`w08-d6`, `w08-r`, Week 8 labs, `vuln-week8.json`, Project 4 Week 8 milestones. EPSS and KEV dates were read, not invented | done |
 | T109-lessons-w09 | `w09-d1`..`w09-d6`, `w09-r`, Week 9 labs, `grc-week9.json`, Project 4 Week 9 milestones. ISO and CMMC pages that returned 403 were not quoted | done |
+| T110-lessons-w10 | `w10-d1`..`w10-d6`, `w10-r`, Week 10 labs, `data-week10.json`, Project 4 Week 10 milestones. Synthetic marker only. Installed apps now pick up a new service worker | done |

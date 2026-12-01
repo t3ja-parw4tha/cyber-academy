@@ -30,6 +30,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await go('#/lesson/w07-d1/learn'); ok('w07-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
     await go('#/lesson/w08-d1/learn'); ok('w08-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
     await go('#/lesson/w09-d1/learn'); ok('w09-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
+    await go('#/lesson/w10-d1/learn'); ok('w10-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
     await go('#/lesson/w07-b1/visualize'); await page.waitForTimeout(600); ok('DDoS canvas sim rendered', await page.locator('canvas.sim').count() === 1);
     await page.locator('[data-g=mode] .chip', { hasText: 'Volumetric' }).click(); await page.waitForTimeout(800); const over = await page.locator('.viz .detail').first().innerText(); 
     await page.locator('[data-g=mit] .chip', { hasText: 'Scrubbing' }).click(); await page.waitForTimeout(800); const after = await page.locator('.viz .detail').first().innerText();
@@ -55,6 +56,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await go('#/search/App-ID'); ok('search index includes week 7 Palo Alto lesson', await page.evaluate(() => CAApp.query('App-ID').some(r => String(r.route).indexOf('#/lesson/w07-d1') === 0)));
     await go('#/search/CVSS'); ok('search index includes week 8 vulnerability lesson', await page.evaluate(() => CAApp.query('CVSS').some(r => String(r.route).indexOf('#/lesson/w08-d1') === 0)));
     await go('#/search/ISMS'); ok('search index includes week 9 ISO lesson', await page.evaluate(() => CAApp.query('ISMS').some(r => String(r.route).indexOf('#/lesson/w09-d1') === 0)));
+    await go('#/search/sensitivity%20label'); ok('search index includes week 10 classification lesson', await page.evaluate(() => CAApp.query('sensitivity label').some(r => String(r.route).indexOf('#/lesson/w10-d1') === 0)));
     // theme
     await go('#/settings'); await page.locator('[data-theme=dark]').click(); ok('dark mode applies', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
     // export / import
@@ -63,7 +65,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     page.on('dialog', d => d.accept()); await page.locator('#rst').click(); await page.waitForTimeout(200); ok('reset clears', (await page.evaluate(() => Object.keys(CAStore.get().completed).length)) === 0);
     await page.locator('#imp').setInputFiles(p); await page.waitForTimeout(400); ok('import restores', (await page.evaluate(() => !!CAStore.get().completed['w01-d1'])));
     // outline lesson labeled
-    await go('#/lesson/w10-d1'); ok('outline lesson labeled incomplete', /Outline - full lesson pending/.test(await page.locator('main').innerText()));
+    await go('#/lesson/w11-d1'); ok('outline lesson labeled incomplete', /Outline - full lesson pending/.test(await page.locator('main').innerText()));
     // service worker + offline
     await page.goto(BASE); await page.waitForSelector('body.ready'); const swOk = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; }); ok('service worker active', swOk);
     await page.waitForTimeout(1500); await ctx.setOffline(true); await page.goto(BASE + '#/lesson/w01-d3/learn').catch(() => {}); await page.waitForSelector('body.ready', { timeout: 8000 }).catch(() => {}); ok('offline: lesson loads from cache', (await page.locator('#tab').innerText().catch(() => '')).length > 50); await ctx.setOffline(false);
@@ -152,7 +154,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
 }
 // ============================================================================
 // Visual readability QA (append-only section)
-// Weeks 1-9 and w07-b1, iPhone 390x844 and desktop 1280x900.
+// Weeks 1-10 and w07-b1, iPhone 390x844 and desktop 1280x900.
 // Kept separate from the search/perf checks above.
 // ============================================================================
 {
@@ -160,7 +162,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
   const path = await import('node:path');
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
   const lessonIds = [];
-  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05', 'w06', 'w07', 'w08', 'w09']) {
+  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05', 'w06', 'w07', 'w08', 'w09', 'w10']) {
     for (const f of readdirSync(path.join(root, 'content/lessons', week)).sort()) {
       if (/^w\d\d-d\d\.json$/.test(f)) lessonIds.push(f.replace(/\.json$/, ''));
     }
@@ -365,6 +367,53 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await page.waitForTimeout(350);
     const result = await page.evaluate(splAudit);
     ok(`${vp.name} SPL grid rows, gap, and same-row arrows`, result.ok, result.detail);
+    await ctx.close();
+  }
+}
+// A newer service worker takes control and the page reloads onto that VERSION once.
+// The update check fetches sw.js from the server, so the test swaps the cache name on disk and restores it.
+{
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const swPath = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'sw.js');
+  const original = fs.readFileSync(swPath, 'utf8');
+  const withVersion = v => original.replace(/const VERSION = '[^']+';/, `const VERSION = '${v}';`);
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const swVersion = async () => {
+    try {
+      return await page.evaluate(() => new Promise(resolve => {
+        const c = navigator.serviceWorker && navigator.serviceWorker.controller;
+        if (!c) return resolve('');
+        const channel = new MessageChannel();
+        const timer = setTimeout(() => resolve(''), 2000);
+        channel.port1.onmessage = e => { clearTimeout(timer); resolve(e.data); };
+        c.postMessage('version', [channel.port2]);
+      }));
+    } catch (err) { return ''; }
+  };
+  let loads = 0;
+  page.on('load', () => { loads += 1; });
+  try {
+    fs.writeFileSync(swPath, withVersion('ca-test-old'));
+    await page.goto(BASE);
+    await page.waitForSelector('body.ready', { timeout: 15000 });
+    let first = '';
+    for (let i = 0; i < 40 && first !== 'ca-test-old'; i++) { first = await swVersion(); if (first !== 'ca-test-old') await page.waitForTimeout(250); }
+    const loadsAfterInstall = loads;
+    await page.waitForTimeout(1000);
+    ok('first service worker stays on its version', first === 'ca-test-old' && loads === loadsAfterInstall, first + ' loads ' + loads);
+    fs.writeFileSync(swPath, withVersion('ca-test-new'));
+    const loadsBefore = loads;
+    await page.reload().catch(() => {});
+    let settled = '';
+    for (let i = 0; i < 60 && settled !== 'ca-test-new'; i++) { settled = await swVersion(); if (settled !== 'ca-test-new') await page.waitForTimeout(250); }
+    await page.waitForTimeout(1000);
+    settled = await swVersion();
+    const extra = loads - loadsBefore;
+    ok('new sw version takes control and the page reloads onto it', settled === 'ca-test-new' && extra === 2, settled + ' extra loads ' + extra);
+  } finally {
+    fs.writeFileSync(swPath, original);
     await ctx.close();
   }
 }

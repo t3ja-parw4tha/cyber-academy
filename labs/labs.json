@@ -1113,10 +1113,22 @@
    "id": "lab-w09-d4",
    "lesson": "w09-d4",
    "week": 9,
-   "title": "Map AC-2 and AU-2 to sample policies and evidence.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Map AC-2 and AU-2 to policy and evidence",
+   "status": "complete",
+   "steps": [
+    "Make two rows: AC-2 and AU-2.",
+    "Write a policy sentence for each, using the file's wording for logging.",
+    "For AC-2 evidence, write not shown.",
+    "For AU-2 evidence, copy the single synthetic sign-in.",
+    "Add one sentence defining a control assessment, and say this table is not one.",
+    "Do not paste the NIST control statements."
+   ],
+   "expected": "AC-2 has an owner and no account list. AU-2 has one sign-in. The page says this is not a completed assessment.",
+   "environment": "A four-cell table and grc-week9.json. Do not paste the control catalog.",
+   "cost": "Free. The NIST publication page is public.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w09-d5",

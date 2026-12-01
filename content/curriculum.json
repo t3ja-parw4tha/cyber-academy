@@ -1665,8 +1665,8 @@
      "legacyId": 52,
      "day": 4,
      "title": "NIST 800-53",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d4.json",
      "outline": {
       "concept": "The catalog organizes security and privacy controls into families.",
       "lab": "Map AC-2 and AU-2 to sample policies and evidence.",

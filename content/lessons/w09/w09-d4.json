@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w09-d4",
+ "legacyId": 52,
+ "week": 9,
+ "day": 4,
+ "title": "NIST 800-53",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "NIST SP 800-53 Rev. 5 is a catalog of security and privacy controls. This lesson maps two public identifiers, AC-2 account management and AU-2 event logging, to one policy sentence and one evidence sentence each. A control assessment asks whether the control is implemented and working. The control text is not copied.",
+ "prerequisites": ["w09-d1 use of AC-2 as a name with a reason", "The difference between a policy sentence and a log line"],
+ "objectives": [
+  "Name AC-2 and AU-2 without quoting the catalog text",
+  "Pair each with a policy sentence and an evidence sentence",
+  "Define a control assessment",
+  "Leave gaps marked as not shown"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p><b>NIST SP 800-53 Rev. 5</b> organizes security and privacy controls into families. The publication page on csrc.nist.gov returned HTTP 200. This lesson uses two identifiers only. <b>AC-2</b> is account management. <b>AU-2</b> is event logging. Those short names are the public titles used in the exercise file. The full control statements are not pasted.</p><p>A <b>control assessment</b> is an evaluation of whether a control is implemented and whether it works as required. A written policy is not that evaluation.</p>"},
+  {"heading": "Intermediate", "html": "<p>For AC-2, the policy sentence is: accounts are created and removed by a named owner. The evidence sentence is only what you have. morgan.chen is named as the owner in the file. You do not have a joiner and leaver log, so write \"account list not shown\" beside the policy. Do not invent the list.</p><p>For AU-2, the policy sentence is the file's line: log administrative sign-ins. The evidence sentence is the synthetic record: 2026-12-01 09:10 morgan.chen signed in to lab-web. One line does not show that logging is complete. Say it is one record, not a program.</p>"},
+  {"heading": "Advanced", "html": "<p>Families matter only so you know AC is access control and AU is audit and accountability. You are not assessing the whole family. Two controls, two policy lines, two evidence lines, with gaps marked.</p><p>An assessor would ask for more than one sign-in. This page stops at the sample. Do not upgrade \"one record\" into \"control effective.\"</p>"}
+ ],
+ "terms": [
+  {"term": "Control catalog", "definition": "SP 800-53 Rev. 5. This lesson uses two identifiers, not the full text."},
+  {"term": "AC-2", "definition": "Account management."},
+  {"term": "AU-2", "definition": "Event logging."},
+  {"term": "Control assessment", "definition": "An evaluation of whether a control is implemented and effective."},
+  {"term": "Not shown", "definition": "Evidence the file does not contain. Leave it blank rather than inventing it."}
+ ],
+ "useCases": [
+  "AU-2 has a policy sentence and one synthetic sign-in. That is not a finished assessment.",
+  "AC-2 has an owner and no account list. The list is marked not shown."
+ ],
+ "visuals": [
+  {"component": "compare", "title": "Policy and evidence", "teaches": "A requirement sentence and a record are different columns.", "config": {"columns": [
+    {"title": "AC-2", "points": ["Policy: owner manages accounts", "Evidence: account list not shown", "Owner morgan.chen"], "example": "gap"},
+    {"title": "AU-2", "points": ["Policy: log admin sign-ins", "Evidence: one synthetic sign-in", "Not a full program"], "example": "one row"}
+  ]}},
+  {"component": "flow", "title": "Assessment question", "teaches": "Implemented and effective are both questions. One sign-in answers neither fully.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "p", "label": "Policy", "x": 40, "y": 80, "sub": "expects", "detail": "What the organization says it will do."},
+    {"id": "e", "label": "Evidence", "x": 220, "y": 80, "sub": "shows", "detail": "A record, or the words not shown."},
+    {"id": "a", "label": "Assess", "x": 400, "y": 80, "sub": "judge", "detail": "Is it implemented, and does it work? One line is not enough."}
+  ], "edges": [{"source": "p", "target": "e", "label": "compare"}, {"source": "e", "target": "a", "label": "then"}]}},
+  {"component": "chart", "title": "Evidence lines you have", "teaches": "AC-2 has no account list. AU-2 has one sign-in.", "caption": "Counts of records in the file, not a maturity score.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["AC-2 list", "AU-2 sign-in"], "series": [{"name": "Records", "values": [0, 1]}]}},
+  {"component": "sequence", "title": "Map one control", "teaches": "Name it, write the policy, then write only the evidence you have.", "caption": "Press Next.", "config": {"actors": ["Catalog", "Policy", "File"], "steps": [
+    {"from": "Catalog", "to": "Policy", "label": "AU-2", "note": "Event logging. Text not pasted."},
+    {"from": "Policy", "to": "File", "label": "log sign-ins", "note": "The expectation."},
+    {"from": "File", "to": "Policy", "label": "one row", "note": "2026-12-01 09:10 morgan.chen on lab-web."}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "d8Z1RyhmRXg", "role": "intro"},
+  {"ref": "jPA6gbsT2IQ", "role": "deep"},
+  {"ref": "li-cybersecurity-foundations-governance-risk-and-co", "role": "course"}
+ ],
+ "docs": ["nist-53", "nist-800-37"],
+ "exercises": [{
+  "id": "lab-w09-d4",
+  "title": "Map AC-2 and AU-2 to policy and evidence",
+  "environment": "A four-cell table and grc-week9.json. Do not paste the control catalog.",
+  "cost": "Free. The NIST publication page is public.",
+  "steps": [
+   "Make two rows: AC-2 and AU-2.",
+   "Write a policy sentence for each, using the file's wording for logging.",
+   "For AC-2 evidence, write not shown.",
+   "For AU-2 evidence, copy the single synthetic sign-in.",
+   "Add one sentence defining a control assessment, and say this table is not one.",
+   "Do not paste the NIST control statements."
+  ],
+  "expected": "AC-2 has an owner and no account list. AU-2 has one sign-in. The page says this is not a completed assessment.",
+  "datasets": ["labs/datasets/grc-week9.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "Both evidence cells say effective.", "cause": "A policy was graded as if it were a test.", "fix": "AC-2 is not shown. AU-2 is one record, not a program."},
+  {"problem": "The control paragraphs were pasted.", "cause": "The catalog was copied instead of mapped.", "fix": "Keep your two sentences. Cite the publication. Do not paste it."}
+ ],
+ "interview": [
+  {"q": "What is a control assessment?", "a": "A control assessment evaluates whether a control is implemented and whether it is effective as required. A policy sentence states the expectation. Evidence is what you can show. In the sample, AU-2 has one synthetic sign-in, which is not a finished assessment, and AC-2's account list is not shown.", "difficulty": "fundamental"},
+  {"q": "How do AC-2 and AU-2 differ here?", "a": "AC-2 is account management. The sample names morgan.chen as owner and does not include an account list. AU-2 is event logging. The sample policy is to log administrative sign-ins, and the only record is one sign-in by morgan.chen to lab-web. The full NIST statements are not copied.", "difficulty": "intermediate"},
+  {"q": "Why not paste the control text?", "a": "The publication page was opened to identify the catalog. The exercise is a mapping of names to your own policy and evidence sentences. Pasting the catalog does not show that the lab implements anything, and it copies more than this lesson needs.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "SP 800-53", "back": "NIST control catalog. Rev. 5 page returned 200."},
+  {"front": "AC-2", "back": "Account management. Account list not shown."},
+  {"front": "AU-2", "back": "Event logging. One synthetic sign-in."},
+  {"front": "Control assessment", "back": "Is it implemented, and does it work?"},
+  {"front": "Policy", "back": "What you say you will do."},
+  {"front": "Not a paste", "back": "Do not copy the control statements into the lab."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What evidence does AC-2 have in the file?", "options": ["A full account list", "Not shown", "A FedRAMP authorization", "Annex A"], "answer": 1, "explain": "There is an owner and no account list.", "topic": "AC-2", "visualRef": 2},
+  {"type": "mcq", "q": "The AU-2 sign-in proves what?", "options": ["Logging is complete", "One synthetic record exists", "The control is effective", "The lab is authorized"], "answer": 1, "explain": "One row is not a program.", "topic": "AU-2", "visualRef": 0},
+  {"type": "order", "topic": "Mapping", "q": "Order a mapping.", "items": ["Name the control", "Write the policy sentence", "Write only the evidence you have", "Say this is not a finished assessment"], "explain": "Name, expectation, record, limit."},
+  {"type": "label", "topic": "Controls", "q": "Label the identifiers. The middle blank is account management. The right blank is event logging.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "800-53", "x": 60, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "AC-2", "c": "AU-2"}, "choices": ["AC-2", "AU-2", "R1", "POA&M"], "explain": "AC-2 is account management. AU-2 is event logging."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what you should not paste.", "steps": ["The control identifier", "Your policy sentence", "The full NIST control statement", "The words not shown"], "answer": [2], "explain": "Map the name. Do not copy the catalog."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 9 day 4: AC-2 and AU-2 mapped. Gaps marked not shown."}],
+ "completion": ["Both controls have a policy sentence", "Missing evidence is marked", "The catalog text was not pasted"],
+ "certObjectives": ["SP 800-53 identifiers", "Control assessment vocabulary"],
+ "authors": ["lead-dev"]
+}

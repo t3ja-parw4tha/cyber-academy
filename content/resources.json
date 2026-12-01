@@ -881,7 +881,7 @@
    "provider": "Microsoft Learn",
    "access": "free",
    "kind": "docs",
-   "note": ""
+   "note": "GET 200 on 2026-12-01."
   },
   {
    "id": "purview-dlp",
@@ -890,7 +890,7 @@
    "provider": "Microsoft Learn",
    "access": "free",
    "kind": "docs",
-   "note": ""
+   "note": "GET 200 on 2026-12-01."
   },
   {
    "id": "purview-labels",
@@ -899,7 +899,7 @@
    "provider": "Microsoft Learn",
    "access": "free",
    "kind": "docs",
-   "note": ""
+   "note": "GET 200 on 2026-12-01."
   },
   {
    "id": "docker-sec",
@@ -1593,6 +1593,42 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01. Title Docs | ServiceNow. Product marketing page timed out, so lessons cite this host only."
+  },
+  {
+   "id": "purview-retention",
+   "title": "Learn about retention policies and labels",
+   "url": "https://learn.microsoft.com/en-us/purview/retention",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "purview-edisc",
+   "title": "Learn about eDiscovery",
+   "url": "https://learn.microsoft.com/en-us/purview/edisc",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "purview-irm",
+   "title": "Learn about Insider Risk Management",
+   "url": "https://learn.microsoft.com/en-us/purview/insider-risk-management",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "purview-dlp-design",
+   "title": "Design a data loss prevention policy",
+   "url": "https://learn.microsoft.com/en-us/purview/dlp-policy-design",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

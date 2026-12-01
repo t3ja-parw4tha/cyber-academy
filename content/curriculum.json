@@ -1768,8 +1768,8 @@
      "legacyId": 55,
      "day": 1,
      "title": "Purview classification",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d1.json",
      "outline": {
       "concept": "Classification identifies sensitive information; labels can apply protection.",
       "lab": "Design a classification taxonomy with public, internal and confidential examples.",

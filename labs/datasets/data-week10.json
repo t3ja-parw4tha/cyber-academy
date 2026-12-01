@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "note": "Fictional lab.example files. LAB-TEST-0000 is a made-up marker. It is not a card number and not a government identifier. This file is not a Purview tenant and not a legal case.",
+ "labels": [
+  {"id": "public", "file": "lab-menu.txt", "why": "Cafeteria hours. Nothing in it is restricted."},
+  {"id": "internal", "file": "lab-notes.txt", "why": "Team notes that stay inside the lab."},
+  {"id": "confidential", "file": "lab-payroll.txt", "why": "Contains the marker LAB-TEST-0000."}
+ ],
+ "marker": "LAB-TEST-0000",
+ "policy": {"intent": "Alert when the whole marker appears.", "mode": "simulation", "owner": "morgan.chen"},
+ "retention": [
+  {"file": "lab-notes.txt", "keep": "1 year", "then": "delete"},
+  {"file": "lab-payroll.txt", "keep": "7 years", "then": "delete"}
+ ],
+ "hold": {"id": "LAB-HOLD-1", "file": "lab-payroll.txt", "owner": "jordan.patel", "effect": "Do not permanently delete this file while the hold is open."},
+ "signal": {"person": "sam.lee", "count": 40, "file": "lab-notes.txt", "window": "one hour", "conclusion": "One signal. Do not call it theft."},
+ "tests": [
+  {"id": "T1", "file": "lab-menu.txt", "label": "public", "marker": "absent", "predict": "no match"},
+  {"id": "T2", "file": "lab-notes.txt", "label": "internal", "marker": "absent", "predict": "no match"},
+  {"id": "T3", "file": "lab-payroll.txt", "label": "confidential", "marker": "whole", "predict": "match, simulation only"},
+  {"id": "T4", "file": "lab-split.txt", "label": "confidential", "marker": "split into LAB-TEST and 0000", "predict": "paper rule misses the split"},
+  {"id": "T5", "file": "lab-blank.txt", "label": "confidential", "marker": "absent", "predict": "no match"},
+  {"id": "T6", "file": "lab-menu-marked.txt", "label": "public", "marker": "whole", "predict": "match, then ask why a public file has the marker"}
+ ],
+ "exception": {"file": "lab-menu-marked.txt", "why": "Training copy for this lab only", "owner": "riley.okonkwo", "scope": "this file", "expires": "2026-12-31"}
+}

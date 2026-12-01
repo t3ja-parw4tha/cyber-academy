@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w10-d1",
+ "legacyId": 55,
+ "week": 10,
+ "day": 1,
+ "title": "Purview classification",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "A sensitivity label classifies data and can carry protection while people still collaborate. Microsoft's Learn page on sensitivity labels says Purview labels classify and protect organizational data. This lesson names three fictional files: public, internal, and confidential. It does not open a Purview tenant or turn on protection settings.",
+ "prerequisites": ["The difference between a name for data and a control that has actually run", "w09-d3 rule that a fictional filename is not real sensitive data"],
+ "objectives": [
+  "Define a sensitivity label from the page that returned 200",
+  "Assign public, internal, or confidential to three fictional files",
+  "Write why each name was chosen",
+  "Leave protection settings marked not configured"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>A <b>sensitivity label</b> is a name you attach to content so people and tools can tell how it should be handled. The Microsoft Learn page \"Learn about sensitivity labels\" returned HTTP 200. It says sensitivity labels from Microsoft Purview Information Protection let you classify and protect organizational data while collaboration continues. The page is written for administrators who create those labels. This lesson does not sign in.</p><p>Classification here means choosing the name. The lab uses three names only. <b>Public</b> is <code>lab-menu.txt</code>, cafeteria hours. <b>Internal</b> is <code>lab-notes.txt</code>, team notes that stay in the lab. <b>Confidential</b> is <code>lab-payroll.txt</code>, because it contains the made-up marker <code>LAB-TEST-0000</code>.</p>"},
+  {"heading": "Intermediate", "html": "<p>Write one reason beside each file. The reason is about the contents, not the filename alone. Payroll is confidential because of the marker, not because the word payroll is magic. The marker is not a card number and not a government identifier. The DLP overview lists credit card numbers as an example of sensitive data. This worksheet does not include one.</p><p>A label is not proof that protection ran. Encryption, watermarks, and sharing blocks are <b>not configured</b> in this file. Leave that phrase on the page. Do not describe portal clicks, and do not start a Microsoft 365 trial to finish the table.</p>"},
+  {"heading": "Advanced", "html": "<p>The Purview overview, which also returned HTTP 200, calls Purview a set of solutions that help an organization govern, protect, and manage data. Naming a file is the classification step. Protection is a later configuration. Mixing those two steps makes a paper label look like an enforced control.</p><p>A third-party YouTube demo in the catalog shows label screens. That channel is not Microsoft. This lab does not follow those clicks. If you cannot say why a file got its name, the taxonomy is not done, even if the three words are spelled correctly.</p>"}
+ ],
+ "terms": [
+  {"term": "Sensitivity label", "definition": "A Purview name that classifies data and can carry protection. This lab only assigns the name."},
+  {"term": "Classification", "definition": "Choosing that name from the contents, not from the filename alone."},
+  {"term": "Public", "definition": "lab-menu.txt. Cafeteria hours. Nothing restricted."},
+  {"term": "Confidential", "definition": "lab-payroll.txt, because it contains the marker LAB-TEST-0000."},
+  {"term": "Not configured", "definition": "Protection settings this worksheet does not turn on."}
+ ],
+ "useCases": [
+  "lab-menu.txt stays public because the file is cafeteria hours.",
+  "lab-payroll.txt is confidential because of the marker, and protection stays not configured."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "Name, then stop", "teaches": "Choose a label from the contents. Do not pretend protection was turned on.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "f", "label": "File", "x": 40, "y": 80, "sub": "read it", "detail": "Look at the contents, not only the filename."},
+    {"id": "n", "label": "Label", "x": 220, "y": 80, "sub": "three names", "detail": "Public, internal, or confidential."},
+    {"id": "p", "label": "Protect", "x": 420, "y": 80, "sub": "not configured", "detail": "Encryption and sharing blocks are not turned on here."}
+  ], "edges": [{"source": "f", "target": "n", "label": "classify"}, {"source": "n", "target": "p", "label": "later"}]}},
+  {"component": "compare", "title": "Three names", "teaches": "Each file has one reason. The reasons are not interchangeable.", "config": {"columns": [
+    {"title": "Public", "points": ["lab-menu.txt", "Cafeteria hours", "Nothing restricted"], "example": "public"},
+    {"title": "Internal", "points": ["lab-notes.txt", "Team notes", "Stays in the lab"], "example": "internal"},
+    {"title": "Confidential", "points": ["lab-payroll.txt", "Marker LAB-TEST-0000", "Protection not configured"], "example": "confidential"}
+  ]}},
+  {"component": "chart", "title": "Files in the taxonomy", "teaches": "One fictional file sits under each name. The count is not a risk score.", "caption": "Count of sample files.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["public", "internal", "confidential"], "series": [{"name": "Files", "values": [1, 1, 1]}]}},
+  {"component": "sequence", "title": "How to label one file", "teaches": "Read, name, write the reason, and mark protection as not configured.", "caption": "Press Next.", "config": {"actors": ["File", "You", "Page"], "steps": [
+    {"from": "You", "to": "File", "label": "read", "note": "lab-payroll.txt contains LAB-TEST-0000."},
+    {"from": "You", "to": "Page", "label": "confidential", "note": "The name follows the marker, not the word payroll."},
+    {"from": "Page", "to": "Page", "label": "stop", "note": "Write not configured. Do not open a tenant."}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "Ynkfu8OF0wQ", "role": "intro"},
+  {"ref": "li-complete-guide-to-microsoft-purview", "role": "course"},
+  {"ref": "aOpGbr11Uz0", "role": "demo"}
+ ],
+ "docs": ["purview", "purview-labels"],
+ "exercises": [{
+  "id": "lab-w10-d1",
+  "title": "Name three fictional files",
+  "environment": "Paper and data-week10.json. No Microsoft 365 tenant.",
+  "cost": "Free. Do not start a Microsoft 365 trial or a Purview tenant.",
+  "steps": [
+   "Copy the three filenames from the JSON.",
+   "Assign public, internal, or confidential to each one.",
+   "Write one reason that mentions the contents.",
+   "Mark encryption and sharing blocks as not configured.",
+   "Write that LAB-TEST-0000 is not a real card number."
+  ],
+  "expected": "Three names, three reasons, and an explicit not-configured line. No tenant and no real personal data.",
+  "datasets": ["labs/datasets/data-week10.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "Every file is confidential.", "cause": "The names were not tied to the contents.", "fix": "lab-menu.txt is public. Only the file with the marker is confidential."},
+  {"problem": "The page says encryption is on.", "cause": "A label was treated as a finished control.", "fix": "Write not configured. This worksheet only assigns names."}
+ ],
+ "interview": [
+  {"q": "What is a sensitivity label?", "a": "A sensitivity label is the Purview name used to classify organizational data and, when an administrator configures it, to protect that data while people still collaborate. The Learn page returned HTTP 200 with that description. In this lab the three names are public, internal, and confidential, and protection settings stay not configured.", "difficulty": "fundamental"},
+  {"q": "Why is lab-payroll.txt confidential when lab-menu.txt is public?", "a": "lab-payroll.txt contains the made-up marker LAB-TEST-0000. lab-menu.txt is cafeteria hours and has nothing restricted. The filename alone is not the reason. The marker is not a real card number, and the worksheet does not claim that encryption was turned on.", "difficulty": "intermediate"},
+  {"q": "What does this taxonomy fail to prove?", "a": "It does not prove a Purview policy exists, that a label was published to anyone, or that sharing is blocked. It proves you can pick a name from fictional contents and say what you did not configure. Portal clicks are not part of the lab.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Sensitivity label", "back": "Classifies data and can carry protection. This lab only names files."},
+  {"front": "Public file", "back": "lab-menu.txt. Cafeteria hours."},
+  {"front": "Internal file", "back": "lab-notes.txt. Stays in the lab."},
+  {"front": "Confidential file", "back": "lab-payroll.txt because of LAB-TEST-0000."},
+  {"front": "Marker", "back": "LAB-TEST-0000 is made up. Not a card number."},
+  {"front": "Not configured", "back": "Encryption and sharing blocks are not turned on."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What does this lab assign?", "options": ["A Purview tenant", "A label name and a reason", "An encryption setting", "A legal hold"], "answer": 1, "explain": "The name and the reason are the work. Protection stays not configured.", "topic": "Label", "visualRef": 0},
+  {"type": "mcq", "q": "Which file is confidential?", "options": ["lab-menu.txt", "lab-notes.txt", "lab-payroll.txt", "All three"], "answer": 2, "explain": "Only the file with the marker is confidential.", "topic": "Taxonomy", "visualRef": 1},
+  {"type": "order", "topic": "Taxonomy", "q": "Order the lab.", "items": ["Read the file", "Choose public, internal, or confidential", "Write the reason", "Mark protection not configured"], "explain": "Contents, name, reason, limit."},
+  {"type": "label", "topic": "Names", "q": "Label the files. The middle blank is cafeteria hours. The right blank contains the marker.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "files", "x": 50, "y": 90}, {"id": "b", "label": "?", "x": 240, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "public", "c": "confidential"}, "choices": ["public", "confidential", "hold", "simulation"], "explain": "lab-menu.txt is public. lab-payroll.txt is confidential."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap the step this lesson skips.", "steps": ["Name the file", "Write the reason", "Turn on encryption in a tenant", "Mark protection not configured"], "answer": [2], "explain": "No tenant and no encryption setting."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 10 day 1: three labels with reasons. Protection not configured."}],
+ "completion": ["Each file has one name and one reason", "The marker is labeled fictional", "Protection is marked not configured"],
+ "certObjectives": ["Sensitivity label vocabulary", "Classification before protection"],
+ "authors": ["lead-dev"]
+}

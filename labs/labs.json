@@ -1175,10 +1175,21 @@
    "id": "lab-w10-d1",
    "lesson": "w10-d1",
    "week": 10,
-   "title": "Design a classification taxonomy with public, internal and confidential examples.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Name three fictional files",
+   "status": "complete",
+   "steps": [
+    "Copy the three filenames from the JSON.",
+    "Assign public, internal, or confidential to each one.",
+    "Write one reason that mentions the contents.",
+    "Mark encryption and sharing blocks as not configured.",
+    "Write that LAB-TEST-0000 is not a real card number."
+   ],
+   "expected": "Three names, three reasons, and an explicit not-configured line. No tenant and no real personal data.",
+   "environment": "Paper and data-week10.json. No Microsoft 365 tenant.",
+   "cost": "Free. Do not start a Microsoft 365 trial or a Purview tenant.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d2",

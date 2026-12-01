@@ -4638,6 +4638,21 @@
    "platform": "YouTube",
    "access": "free",
    "chapters": []
+  },
+  {
+   "id": "Ynkfu8OF0wQ",
+   "week": 10,
+   "kind": "intro",
+   "topic": "Insider risk",
+   "reason": "Microsoft Mechanics video linked from the Insider Risk Management Learn page.",
+   "title": "Manage Data Risks from Employee Insiders with Microsoft Purview",
+   "creator": "Microsoft Mechanics",
+   "duration": "unknown",
+   "published": "unknown",
+   "url": "https://www.youtube.com/watch?v=Ynkfu8OF0wQ",
+   "platform": "YouTube",
+   "access": "free",
+   "note": "oEmbed on 2026-12-01: author_name Microsoft Mechanics. Duration not stated on the Learn page."
   }
  ],
  "courses": [

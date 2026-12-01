@@ -332,7 +332,7 @@
    ],
    "status": "outline",
    "objective": "Network security designs, vulnerability assessments, remediation reports, risk registers, compliance mappings and data protection policies.",
-   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1). Week 7 adds network-week7.json and six milestones. The full guide is not written yet.",
+   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1). Week 7 adds network-week7.json and six milestones. Week 8 adds vuln-week8.json and six milestones. The full guide is not written yet.",
    "success": "Risk-based remediation report, audit evidence and six synthetic DLP tests.",
    "costWarning": "Nessus Essentials is free for up to 16 IPs; scan only your own lab hosts.",
    "milestones": [
@@ -365,6 +365,36 @@
      "week": 7,
      "day": 6,
      "text": "Zones, four rules, three tests. Full Project 4 guide is still later."
+    },
+    {
+     "week": 8,
+     "day": 1,
+     "text": "Rank lab-web, lab-file, then check lab-print. CVSS is not the sort key."
+    },
+    {
+     "week": 8,
+     "day": 2,
+     "text": "7-day ticket for lab-web. Close only after a check."
+    },
+    {
+     "week": 8,
+     "day": 3,
+     "text": "Inventory rows. Printer status is not confirmed."
+    },
+    {
+     "week": 8,
+     "day": 4,
+     "text": "Three CVEs with dated EPSS and KEV dateAdded. KEV is not local proof."
+    },
+    {
+     "week": 8,
+     "day": 5,
+     "text": "lab-web is retested. lab-file's exception has an expiry."
+    },
+    {
+     "week": 8,
+     "day": 6,
+     "text": "Reproducible rank and a false-positive candidate. Full guide still later."
     }
    ]
   },

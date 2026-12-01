@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "note": "Fictional assets on lab.example. CVE identifiers, KEV dates, and EPSS figures are public values read on 2026-12-01. EPSS came from https://api.first.org/data/v1/epss. KEV dates came from the CISA catalog dated 2026-11-30. Scores change. No exploit instructions.",
+ "epssReadOn": "2026-12-01",
+ "kevCatalogDate": "2026-11-30",
+ "assets": [
+  {
+   "id": "lab-web",
+   "owner": "morgan.chen",
+   "criticality": "high",
+   "exposure": "internet",
+   "service": "log library"
+  },
+  {
+   "id": "lab-file",
+   "owner": "sam.lee",
+   "criticality": "medium",
+   "exposure": "internal",
+   "service": "file share"
+  },
+  {
+   "id": "lab-print",
+   "owner": "jordan.patel",
+   "criticality": "low",
+   "exposure": "guest",
+   "service": "printer",
+   "runsTls": false
+  }
+ ],
+ "findings": [
+  {
+   "asset": "lab-web",
+   "cve": "CVE-2021-44228",
+   "kev": true,
+   "kevAdded": "2021-12-10",
+   "epss": "0.99999",
+   "epssDate": "2026-12-01"
+  },
+  {
+   "asset": "lab-file",
+   "cve": "CVE-2017-0144",
+   "kev": true,
+   "kevAdded": "2022-02-10",
+   "epss": "0.99230",
+   "epssDate": "2026-12-01"
+  },
+  {
+   "asset": "lab-print",
+   "cve": "CVE-2014-0160",
+   "kev": true,
+   "kevAdded": "2022-05-04",
+   "epss": "0.99999",
+   "epssDate": "2026-12-01",
+   "note": "Printer has no TLS service. Treat as a possible false positive until someone checks."
+  }
+ ],
+ "slaDays": {
+  "internet-kev": 7,
+  "internal-kev": 30,
+  "false-positive": 0
+ }
+}

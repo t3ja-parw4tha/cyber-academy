@@ -929,55 +929,124 @@
    "id": "lab-w08-d1",
    "lesson": "w08-d1",
    "week": 8,
-   "title": "Use a sample vulnerability list and rank findings by context.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Rank three sample findings by context",
+   "status": "complete",
+   "steps": [
+    "Copy each asset, its exposure, and its CVE from the JSON.",
+    "Copy the EPSS value and the date 2026-12-01. Write that the number will change.",
+    "Note that all three CVEs were in the KEV catalog dated 2026-11-30.",
+    "Rank lab-web first, lab-file second, and lab-print as check-the-service.",
+    "Write one sentence: CVSS is not a complete risk score.",
+    "Do not add exploit steps or a scan command."
+   ],
+   "expected": "The order is internet-facing, then internal, then the printer that may not run the service. Each EPSS number has the read date. No scan was run.",
+   "environment": "Paper and vuln-week8.json. No scanner.",
+   "cost": "Free. Do not start a Nessus scan. Essentials is free only inside its host limit, and this lab does not use it.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d2",
    "lesson": "w08-d2",
    "week": 8,
-   "title": "Design a remediation ticket and verification workflow using fictional findings.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a seven-day ticket for lab-web",
+   "status": "complete",
+   "steps": [
+    "Copy asset, owner, and CVE for lab-web.",
+    "Set the due date to 7 days, and cite the internet-facing KEV line in the file.",
+    "Write the action as apply the vendor update. Stop there.",
+    "Write the done test: a later check no longer reports that CVE on lab-web.",
+    "State that lab-file is a different SLA and is not this ticket."
+   ],
+   "expected": "One ticket. morgan.chen, lab-web, CVE-2021-44228, 7 days, and a rescan as the close. No exploit text and no product login.",
+   "environment": "Paper and vuln-week8.json. No InsightVM login.",
+   "cost": "Free. Do not create a Rapid7 account.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d3",
    "lesson": "w08-d3",
    "week": 8,
-   "title": "Create an inventory with owner, criticality and patch status.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write an inventory with owner, criticality, and status",
+   "status": "complete",
+   "steps": [
+    "Copy id, owner, criticality, and exposure for each asset.",
+    "Set lab-web and lab-file to update due.",
+    "Set lab-print to not confirmed, and cite runsTls false.",
+    "Add one sentence: a host with no owner is a coverage gap.",
+    "Label the table fictional."
+   ],
+   "expected": "Three rows with owners. The printer is not confirmed. The other two are update due. No subscription was opened.",
+   "environment": "A three-row table and vuln-week8.json. No Qualys login.",
+   "cost": "Free. Do not start a Qualys trial or upload a network range.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d4",
    "lesson": "w08-d4",
    "week": 8,
-   "title": "Compare three public CVEs using EPSS and CISA KEV; record dates.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Compare three public CVEs with dated EPSS and KEV",
+   "status": "complete",
+   "steps": [
+    "Copy the three CVEs and the asset each one is attached to.",
+    "Copy each EPSS value and write 2026-12-01 beside it.",
+    "Copy each KEV dateAdded from the file, and note the catalog date 2026-11-30.",
+    "Write one sentence: KEV is not evidence the CVE was used on lab.example.",
+    "If you open the API and the number differs, write the new date instead of editing the old one silently.",
+    "Do not add steps that describe how to trigger the weakness."
+   ],
+   "expected": "Three rows with CVE, dated EPSS, and KEV dateAdded. The limitation sentence is present. No exploit text.",
+   "environment": "A table, vuln-week8.json, and the public pages if you re-read them. No exploit write-up.",
+   "cost": "Free. The FIRST API and the CISA catalog are public. Do not pay for a score.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d5",
    "lesson": "w08-d5",
    "week": 8,
-   "title": "Build a risk acceptance form with owner and expiry.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a rescan line and an exception that expires",
+   "status": "complete",
+   "steps": [
+    "For lab-web, write the action and the check: vendor update, then confirm CVE-2021-44228 is not reported.",
+    "State that lab-web is not an exception.",
+    "For lab-file, name sam.lee, the reason (internal, maintenance window), and a calendar expiry 30 days out.",
+    "Write what happens on that date: the ticket is open again.",
+    "Do not add commands."
+   ],
+   "expected": "lab-web has a retest. lab-file has an owner, a reason, and an expiry that reopens the ticket. No command lines.",
+   "environment": "Two short forms and vuln-week8.json. No patch is applied.",
+   "cost": "Free. Do not buy a scanner or open a vendor console.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d6",
    "lesson": "w08-d6",
    "week": 8,
-   "title": "Publish a remediation report and risk-based ranking worksheet.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Publish the ranking worksheet and the report",
+   "status": "complete",
+   "steps": [
+    "Write the order: lab-web, lab-file, check lab-print.",
+    "Write the inputs: exposure, KEV catalog date 2026-11-30, EPSS date 2026-12-01.",
+    "Define false positive in one sentence and apply it to the printer.",
+    "Point at the lab-web ticket and the lab-file exception.",
+    "State that you did not scan, and that EPSS may already have moved.",
+    "Say the full Project 4 guide is not this page."
+   ],
+   "expected": "A reader can rebuild the order from the written inputs. The printer is a candidate false positive. The ticket and the exception are referenced. No scan is claimed.",
+   "environment": "One page and vuln-week8.json. No scanner.",
+   "cost": "Free. Do not start a paid vulnerability-management trial.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w09-d1",

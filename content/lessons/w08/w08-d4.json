@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "w08-d4",
+ "legacyId": 46,
+ "week": 8,
+ "day": 4,
+ "title": "EPSS and KEV",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 105},
+ "summary": "EPSS is a changing probability from FIRST. KEV is CISA's list of vulnerabilities with evidence they have been exploited somewhere. Neither number is your exposure. This lesson copies three public CVEs with the EPSS values read on 2026-12-01 and the KEV dates from the catalog dated 2026-11-30.",
+ "prerequisites": ["w08-d1 warning that scores move", "The three CVEs already on the sample assets"],
+ "objectives": [
+  "Record EPSS with the date 2026-12-01 for three CVEs",
+  "Record each KEV dateAdded from the catalog",
+  "Say what KEV does not prove about lab.example",
+  "Avoid turning the catalog text into instructions"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p><b>EPSS</b> is FIRST's Exploit Prediction Scoring System. The public API returns a probability and a date. On 2026-12-01 the API returned 0.99999 for CVE-2021-44228, 0.99230 for CVE-2017-0144, and 0.99999 for CVE-2014-0160. Copy those figures only with that date. Read the API again if you quote them later.</p><p><b>KEV</b> is CISA's Known Exploited Vulnerabilities catalog. The copy used here was dated 2026-11-30 and contained all three CVEs. KEV means there is evidence of exploitation somewhere. It does not mean the finding was exploited on your host.</p>"},
+  {"heading": "Intermediate", "html": "<p>Make a three-row table. Columns: CVE, EPSS and its date, KEV date added, and whether the sample asset is internet-facing. CVE-2021-44228 was added to KEV on 2021-12-10 and sits on lab-web. CVE-2017-0144 was added on 2022-02-10 and sits on lab-file. CVE-2014-0160 was added on 2022-05-04 and sits on lab-print. The catalog also names the products. You may write those product names. Do not copy instructions for triggering the weakness.</p><p>A high EPSS and a KEV row still leave the day 1 question: is the service there, and who can reach it? The printer row remains not confirmed.</p>"},
+  {"heading": "Advanced", "html": "<p>The catalog's required action for these entries is to apply the vendor's updates. That is the remediation sentence. Temporary workarounds described on vendor or CISA pages are not part of this exercise, and this course does not expand them into steps.</p><p>If the API date is no longer 2026-12-01 when you open it, your table is stale. Say so. Do not smooth the new number into the old one.</p>"}
+ ],
+ "terms": [
+  {"term": "EPSS", "definition": "A probability from FIRST that a CVE will be exploited. It has a date."},
+  {"term": "KEV", "definition": "CISA's catalog of vulnerabilities with evidence of known exploitation."},
+  {"term": "dateAdded", "definition": "The day CISA added the CVE to KEV. Not the day you found it."},
+  {"term": "Not your exposure", "definition": "KEV and EPSS describe the world. They do not describe lab-print's missing TLS service."}
+ ],
+ "useCases": [
+  "The table records 0.99999 for CVE-2021-44228 with the date 2026-12-01, and KEV dateAdded 2021-12-10.",
+  "The same KEV flag on the printer does not prove the printer runs the affected TLS implementation."
+ ],
+ "visuals": [
+  {"component": "chart", "title": "EPSS on one day", "teaches": "These three probabilities were close on 2026-12-01. The date is part of the chart.", "caption": "Values from the FIRST API on 2026-12-01. They move.", "config": {"type": "bar", "yLabel": "EPSS", "xLabels": ["44228", "0144", "0160"], "series": [{"name": "2026-12-01", "values": [0.99999, 0.9923, 0.99999]}]}},
+  {"component": "timeline", "title": "When KEV added them", "teaches": "dateAdded is a catalog date, not the day of your scan.", "caption": "From the CISA catalog dated 2026-11-30.", "config": {"events": [
+    {"t": "2021-12-10", "label": "CVE-2021-44228", "detail": "Added to KEV. Sample asset lab-web.", "severity": "high", "tag": "KEV"},
+    {"t": "2022-02-10", "label": "CVE-2017-0144", "detail": "Added to KEV. Sample asset lab-file.", "severity": "high", "tag": "KEV"},
+    {"t": "2022-05-04", "label": "CVE-2014-0160", "detail": "Added to KEV. Sample asset lab-print. Service not confirmed.", "severity": "medium", "tag": "KEV"}
+  ]}},
+  {"component": "compare", "title": "Two different claims", "teaches": "A catalog row and a host finding are not the same sentence.", "config": {"columns": [
+    {"title": "KEV", "points": ["Exploited somewhere", "Has a dateAdded", "Not your packet log"], "example": "CISA"},
+    {"title": "Your asset", "points": ["May or may not run it", "Has an exposure", "Printer is not confirmed"], "example": "lab.example"}
+  ]}},
+  {"component": "flow", "title": "What to copy", "teaches": "CVE, dated EPSS, and KEV dateAdded. Then stop.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "c", "label": "CVE", "x": 40, "y": 80, "sub": "id", "detail": "The public identifier."},
+    {"id": "e", "label": "EPSS", "x": 200, "y": 80, "sub": "dated", "detail": "Probability plus 2026-12-01."},
+    {"id": "k", "label": "KEV date", "x": 380, "y": 80, "sub": "added", "detail": "dateAdded from the 2026-11-30 catalog."}
+  ], "edges": [{"source": "c", "target": "e", "label": "then"}, {"source": "e", "target": "k", "label": "then"}]}}
+ ],
+ "videos": [
+  {"ref": "2zIQSzf7hQk", "role": "intro"},
+  {"ref": "li-vulnerability-management-in-cybersecurity-the-ba", "role": "course"},
+  {"ref": "li-vulnerability-management-with-nessus", "role": "deep"}
+ ],
+ "docs": ["epss", "kev"],
+ "exercises": [{
+  "id": "lab-w08-d4",
+  "title": "Compare three public CVEs with dated EPSS and KEV",
+  "environment": "A table, vuln-week8.json, and the public pages if you re-read them. No exploit write-up.",
+  "cost": "Free. The FIRST API and the CISA catalog are public. Do not pay for a score.",
+  "steps": [
+   "Copy the three CVEs and the asset each one is attached to.",
+   "Copy each EPSS value and write 2026-12-01 beside it.",
+   "Copy each KEV dateAdded from the file, and note the catalog date 2026-11-30.",
+   "Write one sentence: KEV is not evidence the CVE was used on lab.example.",
+   "If you open the API and the number differs, write the new date instead of editing the old one silently.",
+   "Do not add steps that describe how to trigger the weakness."
+  ],
+  "expected": "Three rows with CVE, dated EPSS, and KEV dateAdded. The limitation sentence is present. No exploit text.",
+  "datasets": ["labs/datasets/vuln-week8.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The table has EPSS values and no date.", "cause": "The API response was treated as permanent.", "fix": "Put 2026-12-01 on every EPSS cell, or the date you actually read."},
+  {"problem": "You wrote that lab-print was attacked because it is in KEV.", "cause": "Catalog evidence was read as local evidence.", "fix": "KEV means exploited somewhere. The printer row is still not confirmed."}
+ ],
+ "interview": [
+  {"q": "What does KEV indicate?", "a": "KEV indicates that CISA has evidence the vulnerability has been exploited somewhere. It is not proof of exposure on a host you own, and it is not a scan result. The catalog used here was dated 2026-11-30 and listed CVE-2021-44228, CVE-2017-0144, and CVE-2014-0160, each with its own dateAdded.", "difficulty": "fundamental"},
+  {"q": "Why date an EPSS value?", "a": "FIRST returns a probability for a day. On 2026-12-01 those three CVEs were 0.99999, 0.99230, and 0.99999. A later call can differ. A table without the date pretends the number is a property of the CVE rather than a reading.", "difficulty": "intermediate"},
+  {"q": "What should the comparison table leave out?", "a": "Instructions for triggering the weakness, payloads, and any claim that lab.example was attacked. The catalog's remediation line, apply the vendor update, is enough. Product names from the catalog may be written. Attack steps may not.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "EPSS", "back": "A dated probability from FIRST. Not your exposure."},
+  {"front": "Read date", "back": "2026-12-01 for the three values in the file."},
+  {"front": "KEV", "back": "Known exploitation somewhere. Not proof about your host."},
+  {"front": "Catalog date", "back": "2026-11-30 for the copy used here."},
+  {"front": "44228 added", "back": "KEV dateAdded 2021-12-10. Asset lab-web."},
+  {"front": "0160 added", "back": "KEV dateAdded 2022-05-04. Asset lab-print, service not confirmed."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What does a KEV row prove about lab-print?", "options": ["The printer was attacked", "CISA listed the CVE as exploited somewhere", "EPSS is zero", "TLS is installed"], "answer": 1, "explain": "KEV is not a local incident report.", "topic": "KEV", "visualRef": 2},
+  {"type": "mcq", "q": "Why are the chart values all near 1?", "options": ["They are CVSS scores", "Those were the EPSS readings on 2026-12-01", "The catalog counts hosts", "They are SLA days"], "answer": 1, "explain": "The axis is EPSS on that date, not severity and not your rank.", "topic": "EPSS", "visualRef": 0},
+  {"type": "order", "topic": "Table", "q": "Order a row.", "items": ["Write the CVE", "Write EPSS and 2026-12-01", "Write KEV dateAdded", "Write that this is not local proof"], "explain": "Identifier, dated probability, catalog date, limitation."},
+  {"type": "label", "topic": "Dates", "q": "Label the dates. The middle blank is the EPSS read date. The right blank is the KEV catalog date.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "sources", "x": 60, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "2026-12-01", "c": "2026-11-30"}, "choices": ["2026-12-01", "2026-11-30", "2021-12-10", "7 days"], "explain": "EPSS was read on 2026-12-01. The catalog copy was dated 2026-11-30."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what the table must not add.", "steps": ["Dated EPSS", "dateAdded", "Steps to trigger the weakness", "The asset name"], "answer": [2], "explain": "The comparison is scores and dates, not a procedure."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 8 day 4: three CVEs with dated EPSS and KEV dateAdded. KEV is not local proof."}],
+ "completion": ["Three rows have dates", "The limitation sentence is present", "No exploit steps were added"],
+ "certObjectives": ["EPSS versus KEV", "Dating a score"],
+ "authors": ["lead-dev"]
+}

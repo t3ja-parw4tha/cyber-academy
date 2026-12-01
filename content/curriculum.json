@@ -1376,8 +1376,8 @@
      "legacyId": 43,
      "day": 1,
      "title": "Tenable and CVSS",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d1.json",
      "outline": {
       "concept": "Vulnerability scanners identify potential weaknesses; CVSS describes severity.",
       "lab": "Use a sample vulnerability list and rank findings by context.",
@@ -1407,8 +1407,8 @@
      "legacyId": 44,
      "day": 2,
      "title": "Rapid7",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d2.json",
      "outline": {
       "concept": "Vulnerability platforms support asset discovery, assessment and remediation tracking.",
       "lab": "Design a remediation ticket and verification workflow using fictional findings.",
@@ -1438,8 +1438,8 @@
      "legacyId": 45,
      "day": 3,
      "title": "Qualys",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d3.json",
      "outline": {
       "concept": "Asset inventory and assessment support vulnerability and compliance programs.",
       "lab": "Create an inventory with owner, criticality and patch status.",
@@ -1469,8 +1469,8 @@
      "legacyId": 46,
      "day": 4,
      "title": "EPSS and KEV",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d4.json",
      "outline": {
       "concept": "EPSS estimates exploitation probability; KEV identifies known exploited vulnerabilities.",
       "lab": "Compare three public CVEs using EPSS and CISA KEV; record dates.",
@@ -1500,8 +1500,8 @@
      "legacyId": 47,
      "day": 5,
      "title": "Remediation and validation",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d5.json",
      "outline": {
       "concept": "Fixes require retesting and documented exceptions.",
       "lab": "Build a risk acceptance form with owner and expiry.",
@@ -1531,8 +1531,8 @@
      "legacyId": 48,
      "day": 6,
      "title": "Vulnerability milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d6.json",
      "outline": {
       "concept": "Prioritization should be transparent and reproducible.",
       "lab": "Publish a remediation report and risk-based ranking worksheet.",
@@ -1561,7 +1561,7 @@
    "review": {
     "id": "w08-r",
     "title": "Week 8 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2729,6 +2729,37 @@
     "What is CASB?",
     "Why check DNS before firewall rules?",
     "What is default deny?"
+   ]
+  },
+  "w08-r": {
+   "id": "w8d7",
+   "week": 8,
+   "day": 7,
+   "title": "Week 8 review and assessment",
+   "review": true,
+   "summary": "Retake the vulnerability flashcards, finish the Week 8 assessment, and check the report against vuln-week8.json. EPSS values are dated 2026-12-01. The full Project 4 guide is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 8 flashcards",
+    "Score at least 80% on the Week 8 assessment",
+    "Restate why CVSS is not a complete risk score",
+    "Redraw the rank: lab-web, lab-file, check lab-print",
+    "Confirm the lab-web ticket closes only after a check",
+    "Confirm the lab-file exception has an expiry",
+    "Confirm EPSS cells include 2026-12-01",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "Is CVSS a complete risk score?",
+    "What is a remediation SLA?",
+    "Why reconcile an asset inventory?",
+    "What does KEV indicate?",
+    "Why retest after patching?",
+    "What is a false positive?"
    ]
   }
  }

@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w08-d1",
+ "legacyId": 43,
+ "week": 8,
+ "day": 1,
+ "title": "Tenable and CVSS",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "CVSS describes severity. It is not a complete risk score. A scanner such as Tenable Nessus reports possible weaknesses. This lesson ranks three fictional assets that all sit in the CISA KEV catalog, using exposure and whether the service exists. It does not run a scan.",
+ "prerequisites": ["The idea that a finding is a claim until someone checks it", "Comfort reading a short table"],
+ "objectives": [
+  "Say what a vulnerability scanner reports and what it does not prove",
+  "Say why CVSS is not a full risk score",
+  "Rank lab-web, lab-file, and lab-print using the sample context",
+  "Record the date of any score you copy"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>A <b>vulnerability scanner</b> checks hosts for signs of known weaknesses. Tenable Nessus is one such scanner. Its getting-started page is the product reference. A finding is a claim: the scanner saw a signature. It is not proof the weakness can be used on that host.</p><p><b>CVSS</b> (FIRST's Common Vulnerability Scoring System) describes severity with a formula. A high number is not the same as \"fix this first on our network.\" Exposure, whether the vulnerable service is actually there, and evidence of exploitation also matter. The interview answer is no: CVSS is not a complete risk score.</p>"},
+  {"heading": "Intermediate", "html": "<p>Open <code>vuln-week8.json</code>. Three fictional assets each have a public CVE that was in the CISA Known Exploited Vulnerabilities catalog dated 2026-11-30. EPSS figures were read from the FIRST API on 2026-12-01: CVE-2021-44228 at 0.99999, CVE-2017-0144 at 0.99230, and CVE-2014-0160 at 0.99999. Those probabilities move. Write the date next to any number you copy, and open the API again before you quote it later.</p><p><code>lab-web</code> is internet-facing and the scanner reports CVE-2021-44228. <code>lab-file</code> is internal and the scanner reports CVE-2017-0144. <code>lab-print</code> is a guest printer with no TLS service, and the scanner reports CVE-2014-0160. All three are in KEV, so KEV alone does not order them. Rank the internet-facing host first, the internal host second, and the printer as \"check before you patch\" because the service may not exist.</p>"},
+  {"heading": "Advanced", "html": "<p>Do not paste exploit steps, payloads, or scanner commands. The public catalog says these CVEs are known to have been exploited somewhere. That is not evidence they were exploited on lab.example. Nessus Essentials is a free tier with a host limit. This lab does not ask you to scan anything, including your own machines. If you later scan, scan only hosts you own, and stay inside the free tier's limit.</p><p>A ranking that sorts only by EPSS would put the printer next to the web host, because both scores were about 1 on that date. The missing TLS service is the context EPSS does not know. Write that sentence on the page.</p>"}
+ ],
+ "terms": [
+  {"term": "Scanner finding", "definition": "A claim that a signature matched. Not proof the weakness applies."},
+  {"term": "CVSS", "definition": "A severity description from FIRST. Not a full risk score for your network."},
+  {"term": "EPSS", "definition": "A probability, from FIRST, that a CVE will be exploited in the wild. It changes."},
+  {"term": "KEV", "definition": "CISA's list of vulnerabilities with evidence of known exploitation. Not proof of your exposure."},
+  {"term": "Exposure", "definition": "Who can reach the asset. Internet-facing is not the same as a guest printer."}
+ ],
+ "useCases": [
+  "lab-web is ranked first because it is internet-facing and the finding is CVE-2021-44228.",
+  "lab-print stays last until someone checks that a TLS service exists. The CVE is in KEV anyway."
+ ],
+ "visuals": [
+  {"component": "chart", "title": "KEV does not break the tie", "teaches": "All three sample CVEs were in the catalog. Context has to rank them.", "caption": "1 means listed in the 2026-11-30 KEV catalog. Not a severity.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["lab-web", "lab-file", "lab-print"], "series": [{"name": "In KEV", "values": [1, 1, 1]}]}},
+  {"component": "flow", "title": "Rank with context", "teaches": "Internet exposure comes before an internal host, which comes before a service that may not exist.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "w", "label": "lab-web", "x": 40, "y": 80, "sub": "first", "detail": "Internet-facing. CVE-2021-44228."},
+    {"id": "f", "label": "lab-file", "x": 220, "y": 80, "sub": "second", "detail": "Internal only. CVE-2017-0144."},
+    {"id": "p", "label": "lab-print", "x": 420, "y": 80, "sub": "check", "detail": "No TLS service. CVE-2014-0160 may not apply."}
+  ], "edges": [{"source": "w", "target": "f", "label": "then"}, {"source": "f", "target": "p", "label": "then"}]}},
+  {"component": "compare", "title": "Score and context", "teaches": "EPSS can tie two assets that should not be fixed in the same order.", "config": {"columns": [
+    {"title": "EPSS alone", "points": ["lab-web about 1", "lab-print about 1", "Same bucket on that date"], "example": "2026-12-01"},
+    {"title": "With context", "points": ["Internet host first", "Printer may be a false match", "Service existence matters"], "example": "lab.example"}
+  ]}},
+  {"component": "sequence", "title": "What you write down", "teaches": "A copied score needs its date. A finding needs the asset's exposure.", "caption": "Press Next.", "config": {"actors": ["Scanner", "You", "Catalog"], "steps": [
+    {"from": "Scanner", "to": "You", "label": "finding", "note": "A CVE on a named fictional asset."},
+    {"from": "Catalog", "to": "You", "label": "KEV and EPSS", "note": "Write the catalog date and the EPSS date."},
+    {"from": "You", "to": "You", "label": "rank", "note": "Use exposure and whether the service exists."}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "2zIQSzf7hQk", "role": "intro"},
+  {"ref": "li-vulnerability-management-in-cybersecurity-the-ba", "role": "course"},
+  {"ref": "li-vulnerability-management-with-nessus", "role": "course"}
+ ],
+ "docs": ["cvss", "nessus-start", "kev", "epss"],
+ "exercises": [{
+  "id": "lab-w08-d1",
+  "title": "Rank three sample findings by context",
+  "environment": "Paper and vuln-week8.json. No scanner.",
+  "cost": "Free. Do not start a Nessus scan. Essentials is free only inside its host limit, and this lab does not use it.",
+  "steps": [
+   "Copy each asset, its exposure, and its CVE from the JSON.",
+   "Copy the EPSS value and the date 2026-12-01. Write that the number will change.",
+   "Note that all three CVEs were in the KEV catalog dated 2026-11-30.",
+   "Rank lab-web first, lab-file second, and lab-print as check-the-service.",
+   "Write one sentence: CVSS is not a complete risk score.",
+   "Do not add exploit steps or a scan command."
+  ],
+  "expected": "The order is internet-facing, then internal, then the printer that may not run the service. Each EPSS number has the read date. No scan was run.",
+  "datasets": ["labs/datasets/vuln-week8.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "You sorted the printer next to the web host because both EPSS values were about 1.", "cause": "The score was used without the asset.", "fix": "The printer has no TLS service. Check that before you treat CVE-2014-0160 as real on it."},
+  {"problem": "You quoted EPSS with no date.", "cause": "The API value was treated as permanent.", "fix": "Write 2026-12-01, and say the figure moves."}
+ ],
+ "interview": [
+  {"q": "Is CVSS a complete risk score?", "a": "No. CVSS describes severity. It does not know whether your host is on the internet, whether the vulnerable service is installed, or whether you already mitigated it. Exposure, exploit evidence such as the KEV catalog, and a changing probability such as EPSS also matter. A scanner finding is still a claim until someone checks the host.", "difficulty": "fundamental"},
+  {"q": "Why can three KEV entries still need different ranks?", "a": "The 2026-11-30 catalog listed CVE-2021-44228, CVE-2017-0144, and CVE-2014-0160. In the sample, the first is on an internet-facing host, the second is internal, and the third is on a printer with no TLS service. KEV says known exploitation exists somewhere. It does not say the three assets are equal.", "difficulty": "intermediate"},
+  {"q": "What must you not claim after this ranking?", "a": "You must not claim you scanned a network, that the CVEs were exploited on lab.example, or that an EPSS value from 2026-12-01 is still current. You can claim you separated a scanner finding from exposure and from a service that may not exist.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "CVSS", "back": "A severity description. Not a complete risk score."},
+  {"front": "Scanner finding", "back": "A signature match. Check whether it applies."},
+  {"front": "lab-web", "back": "Internet-facing. CVE-2021-44228. Rank first."},
+  {"front": "lab-file", "back": "Internal. CVE-2017-0144. Rank second."},
+  {"front": "lab-print", "back": "No TLS. CVE-2014-0160 may not apply."},
+  {"front": "EPSS date", "back": "Values in the file were read on 2026-12-01 and will change."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "The chart shows all three assets in KEV. What does that mean for rank?", "options": ["They must be fixed in CVE-number order", "KEV alone does not order them", "The printer is the highest risk", "CVSS is the only input"], "answer": 1, "explain": "All three were listed. Exposure and service existence still rank them.", "topic": "CVSS", "visualRef": 0},
+  {"type": "mcq", "q": "Which asset is ranked first?", "options": ["lab-print", "lab-file", "lab-web", "Whichever EPSS is lower"], "answer": 2, "explain": "The internet-facing host comes first.", "topic": "Ranking", "visualRef": 1},
+  {"type": "order", "topic": "Ranking", "q": "Order the sample.", "items": ["lab-web", "lab-file", "Check whether lab-print runs TLS"], "explain": "Internet, then internal, then a possible false match."},
+  {"type": "label", "topic": "Context", "q": "Label the rank. The middle blank is the internal asset. The right blank is the printer.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "lab-web", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "lab-file", "c": "lab-print"}, "choices": ["lab-file", "lab-print", "untrust", "CVSS"], "explain": "After the internet host comes the internal host, then the printer."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what this ranking does not do.", "steps": ["Name exposure", "Record the EPSS date", "Run a Nessus scan", "Ask if the printer has TLS"], "answer": [2], "explain": "No scan is part of the lab."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 8 day 1: rank lab-web, lab-file, then check lab-print. CVSS is not the sort key."}],
+ "completion": ["The three assets are ranked with a reason", "EPSS values have the read date", "No scan was run"],
+ "certObjectives": ["CVSS limits", "Vulnerability prioritization"],
+ "authors": ["lead-dev"]
+}

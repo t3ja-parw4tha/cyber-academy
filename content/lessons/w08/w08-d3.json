@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "w08-d3",
+ "legacyId": 45,
+ "week": 8,
+ "day": 3,
+ "title": "Qualys",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "An asset inventory names the owner, how important the host is, and whether it is patched. Unknown hosts are holes in that list. Qualys is one vendor that ties inventory to assessment. This lesson fills three rows from vuln-week8.json. It does not connect a Qualys subscription.",
+ "prerequisites": ["w08-d1 the three fictional assets", "The idea that a finding needs an owner"],
+ "objectives": [
+  "List owner, criticality, and patch status for each sample asset",
+  "Explain why an inventory that misses a host cannot rank it",
+  "Mark lab-print as not confirmed",
+  "Keep the list labeled fictional"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>You cannot rank a host you do not know you have. An <b>asset inventory</b> is the list of hosts with an owner, a criticality, and a patch or status note. Qualys publishes documentation for products that assess assets. The docs host is the reference. This lab is three rows, not a subscription.</p><p>From the file: <code>lab-web</code> is high criticality, owner morgan.chen, internet-facing. <code>lab-file</code> is medium, owner sam.lee, internal. <code>lab-print</code> is low, owner jordan.patel, on the guest network.</p>"},
+  {"heading": "Intermediate", "html": "<p>Patch status is not \"vulnerable\" just because a CVE was pasted onto the row. For lab-web and lab-file, write \"update due\" and point at the ticket or the SLA from day 2. For lab-print, write \"not confirmed\" because <code>runsTls</code> is false and CVE-2014-0160 is about a TLS implementation. An inventory that says \"patched\" without that check hides a question.</p><p>Reconciling the inventory means comparing the scanner's host list to the list an owner recognizes. A host on neither list is a gap. A host on the scanner list with no owner is also a gap. The three sample rows all have owners. The lesson is to notice when the next host does not.</p>"},
+  {"heading": "Advanced", "html": "<p>Criticality in the file is a label the exercise assigned. It is not a Qualys score you measured. If you later use a product, its criticality field may not match these three words. Say which list you mean.</p><p>Do not upload a real network range to a trial. Do not add employer host names. lab.example and the three ids are the whole inventory for this page.</p>"}
+ ],
+ "terms": [
+  {"term": "Asset inventory", "definition": "Hosts with an owner, a criticality, and a status."},
+  {"term": "Coverage gap", "definition": "A host the scanner or the owners do not both know about."},
+  {"term": "Not confirmed", "definition": "The finding is on the row, and the service it needs was not seen."},
+  {"term": "Reconcile", "definition": "Compare the scanner list to the list owners recognize."}
+ ],
+ "useCases": [
+  "lab-print stays not confirmed because the printer row says it does not run TLS.",
+  "A fourth host with no owner would be a gap even if no CVE was attached."
+ ],
+ "visuals": [
+  {"component": "compare", "title": "Three inventory rows", "teaches": "Owner and criticality are on every row. Patch status is not the same word three times.", "config": {"columns": [
+    {"title": "lab-web", "points": ["morgan.chen", "High", "Update due"], "example": "internet"},
+    {"title": "lab-print", "points": ["jordan.patel", "Low", "Not confirmed"], "example": "no TLS"}
+  ]}},
+  {"component": "flow", "title": "Reconcile", "teaches": "A scanner host with no owner is still a gap.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "s", "label": "Scanner", "x": 40, "y": 80, "sub": "saw it", "detail": "The host appeared in a scan."},
+    {"id": "o", "label": "Owner", "x": 220, "y": 80, "sub": "knows it", "detail": "Someone recognizes the host."},
+    {"id": "g", "label": "Gap", "x": 400, "y": 80, "sub": "missing", "detail": "Either side is blank. You cannot rank it yet."}
+  ], "edges": [{"source": "s", "target": "o", "label": "both"}, {"source": "s", "target": "g", "label": "no owner"}]}},
+  {"component": "chart", "title": "Rows with an owner", "teaches": "The three sample assets have owners. A gap would be a fourth bar at zero.", "caption": "1 means an owner is named.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["lab-web", "lab-file", "lab-print"], "series": [{"name": "Has an owner", "values": [1, 1, 1]}]}},
+  {"component": "sequence", "title": "Status words", "teaches": "Update due and not confirmed are different sentences.", "caption": "Press Next.", "config": {"actors": ["Row", "Status"], "steps": [
+    {"from": "Row", "to": "Status", "label": "lab-web", "note": "Update due. Owner morgan.chen."},
+    {"from": "Row", "to": "Status", "label": "lab-file", "note": "Update due. Owner sam.lee. Internal."},
+    {"from": "Row", "to": "Status", "label": "lab-print", "note": "Not confirmed. No TLS service in the file."}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "li-vulnerability-management-in-cybersecurity-the-ba", "role": "course"},
+  {"ref": "li-vulnerability-management-with-nessus", "role": "course"},
+  {"ref": "2zIQSzf7hQk", "role": "intro"}
+ ],
+ "docs": ["qualys-docs", "nessus-start"],
+ "exercises": [{
+  "id": "lab-w08-d3",
+  "title": "Write an inventory with owner, criticality, and status",
+  "environment": "A three-row table and vuln-week8.json. No Qualys login.",
+  "cost": "Free. Do not start a Qualys trial or upload a network range.",
+  "steps": [
+   "Copy id, owner, criticality, and exposure for each asset.",
+   "Set lab-web and lab-file to update due.",
+   "Set lab-print to not confirmed, and cite runsTls false.",
+   "Add one sentence: a host with no owner is a coverage gap.",
+   "Label the table fictional."
+  ],
+  "expected": "Three rows with owners. The printer is not confirmed. The other two are update due. No subscription was opened.",
+  "datasets": ["labs/datasets/vuln-week8.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "All three rows say patched.", "cause": "Status was filled in without the file.", "fix": "Web and file are update due. The printer is not confirmed."},
+  {"problem": "You added a cloud account to discover more hosts.", "cause": "The inventory was treated as a product demo.", "fix": "Three fictional rows are the assignment."}
+ ],
+ "interview": [
+  {"q": "Why reconcile an asset inventory?", "a": "Unknown assets are coverage gaps. A scanner cannot rank a host it never saw, and an owner cannot fix a host that has no name on the list. Reconciling means both lists name the same hosts. A scanner row with no owner is still a gap.", "difficulty": "fundamental"},
+  {"q": "What patch status does lab-print get?", "a": "Not confirmed. The file says the printer does not run TLS, and CVE-2014-0160 is about a TLS implementation. Writing patched, or writing vulnerable, skips that check. The owner is jordan.patel and the criticality label is low.", "difficulty": "intermediate"},
+  {"q": "What does the three-row inventory fail to prove?", "a": "It does not prove Qualys would assign the same criticality, that the scanner's host list is complete, or that the printer was inspected. It proves you can attach an owner and refuse a status the file does not support.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Why reconcile", "back": "Unknown assets are gaps. You cannot rank what you do not list."},
+  {"front": "lab-web status", "back": "Update due. Owner morgan.chen."},
+  {"front": "lab-file status", "back": "Update due. Owner sam.lee."},
+  {"front": "lab-print status", "back": "Not confirmed. No TLS in the file."},
+  {"front": "Gap", "back": "A host on one list only, or a scanner host with no owner."},
+  {"front": "Not a trial", "back": "No Qualys subscription for this table."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which row is not confirmed?", "options": ["lab-web", "lab-file", "lab-print", "All three"], "answer": 2, "explain": "The printer has no TLS service in the file.", "topic": "Inventory", "visualRef": 0},
+  {"type": "mcq", "q": "A scanner host with no owner is what?", "options": ["Patched", "A coverage gap", "Automatically critical", "Out of KEV"], "answer": 1, "explain": "Reconciling means both sides can name the host.", "topic": "Inventory", "visualRef": 1},
+  {"type": "order", "topic": "Inventory", "q": "Order a row.", "items": ["Name the asset", "Name the owner", "Name the criticality", "Choose update due or not confirmed"], "explain": "Identity, owner, importance, then status."},
+  {"type": "label", "topic": "Owners", "q": "Label the owners. The middle blank owns lab-web. The right blank owns the printer.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "assets", "x": 60, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "morgan.chen", "c": "jordan.patel"}, "choices": ["morgan.chen", "jordan.patel", "sam.lee", "guest"], "explain": "morgan.chen owns lab-web. jordan.patel owns the printer."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what this inventory does not do.", "steps": ["Name three owners", "Mark the printer not confirmed", "Upload a real network to Qualys", "Call a missing owner a gap"], "answer": [2], "explain": "No subscription and no real range."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 8 day 3: inventory rows. Printer status is not confirmed."}],
+ "completion": ["Each asset has an owner", "Printer is not confirmed", "No Qualys login"],
+ "certObjectives": ["Asset inventory", "Coverage gaps"],
+ "authors": ["lead-dev"]
+}

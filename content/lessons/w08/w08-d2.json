@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "w08-d2",
+ "legacyId": 44,
+ "week": 8,
+ "day": 2,
+ "title": "Rapid7",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "A remediation SLA is the target time to fix or formally accept a finding. Rapid7's vulnerability-management docs describe tracking work after a scan. This lesson writes one ticket for lab-web: owner morgan.chen, seven days, and a rescan as the check. It does not open InsightVM.",
+ "prerequisites": ["w08-d1 rank that puts lab-web first", "The idea of an owner and a due date"],
+ "objectives": [
+  "Define a remediation SLA",
+  "Write a ticket for the internet-facing finding",
+  "Name the check that closes the ticket",
+  "Keep the ticket free of exploit steps"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>A scanner finding that nobody owns does not get fixed. A <b>remediation SLA</b> is the target time to remediate, or to record a decision not to. Rapid7 InsightVM is one platform that tracks assets, assessment, and that follow-up. The docs home is the reference. You will not sign in.</p><p>The sample SLA in the JSON is 7 days for an internet-facing KEV finding and 30 days for an internal KEV finding. lab-web is the 7-day case. The owner is <code>morgan.chen</code>.</p>"},
+  {"heading": "Intermediate", "html": "<p>The ticket has five fields. Asset: lab-web. CVE: CVE-2021-44228. Owner: morgan.chen. Due: 7 days from the day you write it. Done when: a later check no longer reports that finding on that asset. The action line is \"apply the vendor update,\" which is the kind of instruction CISA prints on KEV entries. Do not add how the weakness is used.</p><p>lab-file is not this ticket. It is internal and would use the 30-day line if you open a second ticket later. Mixing them hides the SLA. One ticket, one asset.</p>"},
+  {"heading": "Advanced", "html": "<p>An SLA without a verification step closes when someone says \"patched.\" That is a claim. The ticket's done line is a rescan or an equivalent check, named in advance. This page does not run that check.</p><p>Do not create a Rapid7 account for the form. Do not scan lab.example. The platform docs explain tracking. Your deliverable is the five fields.</p>"}
+ ],
+ "terms": [
+  {"term": "Remediation SLA", "definition": "The target time to fix a finding or to record another decision."},
+  {"term": "Owner", "definition": "The person accountable for the ticket. Here, morgan.chen for lab-web."},
+  {"term": "Verification", "definition": "The later check that the finding is gone. Named before the work starts."},
+  {"term": "Vendor update", "definition": "The remediation line used here. Not a description of the weakness."}
+ ],
+ "useCases": [
+  "lab-web gets a 7-day ticket because it is internet-facing and the CVE is in KEV.",
+  "The ticket is done only when a later check no longer reports CVE-2021-44228 on that host."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "Ticket fields", "teaches": "Owner, clock, and the check that closes the work.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "a", "label": "lab-web", "x": 40, "y": 80, "sub": "asset", "detail": "Internet-facing. CVE-2021-44228."},
+    {"id": "o", "label": "morgan.chen", "x": 220, "y": 80, "sub": "owner", "detail": "Accountable for this ticket."},
+    {"id": "s", "label": "7 days", "x": 400, "y": 40, "sub": "SLA", "detail": "Internet-facing KEV target in the file."},
+    {"id": "v", "label": "Rescan", "x": 400, "y": 150, "sub": "done", "detail": "The finding must be gone. Saying patched is not enough."}
+  ], "edges": [{"source": "a", "target": "o", "label": "owns"}, {"source": "o", "target": "s", "label": "due"}, {"source": "s", "target": "v", "label": "then"}]}},
+  {"component": "compare", "title": "Two SLAs", "teaches": "The internet-facing finding and the internal finding do not share a clock.", "config": {"columns": [
+    {"title": "lab-web", "points": ["Internet", "KEV CVE", "7 days"], "example": "this ticket"},
+    {"title": "lab-file", "points": ["Internal", "Different CVE", "30 days if ticketed"], "example": "not this ticket"}
+  ]}},
+  {"component": "sequence", "title": "Open then prove", "teaches": "The verification step is part of the ticket, not an afterthought.", "caption": "Press Next.", "config": {"actors": ["Owner", "Ticket", "Check"], "steps": [
+    {"from": "Owner", "to": "Ticket", "label": "accept", "note": "morgan.chen owns lab-web."},
+    {"from": "Ticket", "to": "Owner", "label": "7 days", "note": "Apply the vendor update. No exploit notes."},
+    {"from": "Check", "to": "Ticket", "label": "rescan", "note": "Close only if CVE-2021-44228 is no longer reported."}
+  ]}},
+  {"component": "chart", "title": "SLA days in the file", "teaches": "Seven and thirty are different targets. Zero is not an SLA for a real finding.", "caption": "Days from the JSON. Not a vendor default you measured.", "config": {"type": "bar", "yLabel": "days", "xLabels": ["internet KEV", "internal KEV"], "series": [{"name": "Target", "values": [7, 30]}]}}
+ ],
+ "videos": [
+  {"ref": "li-vulnerability-management-with-nessus", "role": "course"},
+  {"ref": "li-vulnerability-management-in-cybersecurity-the-ba", "role": "course"},
+  {"ref": "2zIQSzf7hQk", "role": "intro"}
+ ],
+ "docs": ["insightvm", "kev"],
+ "exercises": [{
+  "id": "lab-w08-d2",
+  "title": "Write a seven-day ticket for lab-web",
+  "environment": "Paper and vuln-week8.json. No InsightVM login.",
+  "cost": "Free. Do not create a Rapid7 account.",
+  "steps": [
+   "Copy asset, owner, and CVE for lab-web.",
+   "Set the due date to 7 days, and cite the internet-facing KEV line in the file.",
+   "Write the action as apply the vendor update. Stop there.",
+   "Write the done test: a later check no longer reports that CVE on lab-web.",
+   "State that lab-file is a different SLA and is not this ticket."
+  ],
+  "expected": "One ticket. morgan.chen, lab-web, CVE-2021-44228, 7 days, and a rescan as the close. No exploit text and no product login.",
+  "datasets": ["labs/datasets/vuln-week8.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The ticket says fixed when the owner replies patched.", "cause": "Verification was skipped.", "fix": "The close condition is a later check that the finding is gone."},
+  {"problem": "lab-file was given the 7-day clock.", "cause": "Every KEV was treated as internet-facing.", "fix": "Only lab-web is internet-facing. The file's internal line is 30 days."}
+ ],
+ "interview": [
+  {"q": "What is a remediation SLA?", "a": "A remediation SLA is the target time to remediate a finding, or to record a different decision such as a time-boxed exception. It needs an owner. In the sample, an internet-facing KEV finding on lab-web is 7 days and an internal one is 30 days. The ticket is not done until a named check shows the finding is gone.", "difficulty": "fundamental"},
+  {"q": "What belongs on the lab-web ticket?", "a": "The asset, CVE-2021-44228, owner morgan.chen, a 7-day due date, the action \"apply the vendor update,\" and a rescan as the close. It does not include steps for using the weakness, and it does not cover lab-file.", "difficulty": "intermediate"},
+  {"q": "What does the paper ticket fail to prove?", "a": "It does not prove a patch was applied, that InsightVM would show the same due date, or that a rescan was run. It proves you separated the clock from the claim of being done.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Remediation SLA", "back": "Target time to fix a finding or record another decision."},
+  {"front": "lab-web clock", "back": "7 days. Internet-facing KEV."},
+  {"front": "Owner", "back": "morgan.chen."},
+  {"front": "Done when", "back": "A later check no longer reports CVE-2021-44228."},
+  {"front": "Action line", "back": "Apply the vendor update. No exploit notes."},
+  {"front": "Not this ticket", "back": "lab-file would be 30 days."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What closes the lab-web ticket?", "options": ["The owner says patched", "A later check no longer reports the CVE", "Seven days pass", "EPSS drops"], "answer": 1, "explain": "Time passing is not verification.", "topic": "SLA", "visualRef": 2},
+  {"type": "mcq", "q": "The chart's internet bar is 7. That number is what?", "options": ["A CVSS score", "The sample SLA in days", "An EPSS percentile", "A KEV due date from 2021"], "answer": 1, "explain": "The file sets 7 days for an internet-facing KEV finding.", "topic": "SLA", "visualRef": 3},
+  {"type": "order", "topic": "Ticket", "q": "Order the ticket.", "items": ["Name lab-web and the CVE", "Name morgan.chen", "Set 7 days", "Name the rescan that closes it"], "explain": "Asset, owner, clock, proof."},
+  {"type": "label", "topic": "Ticket", "q": "Label the ticket. The middle blank is the owner. The right blank is the SLA.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "lab-web", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "morgan.chen", "c": "7 days"}, "choices": ["morgan.chen", "7 days", "sam.lee", "30 days"], "explain": "morgan.chen owns the 7-day ticket."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what the ticket must not include.", "steps": ["The CVE identifier", "The owner", "Steps for using the weakness", "The rescan"], "answer": [2], "explain": "Remediation is the vendor update, not an exploit write-up."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 8 day 2: 7-day ticket for lab-web. Close only after a check."}],
+ "completion": ["Owner, CVE, and 7 days are on the ticket", "The close is a later check", "No product was opened"],
+ "certObjectives": ["Remediation SLA", "Verification versus a claim of patched"],
+ "authors": ["lead-dev"]
+}

@@ -1226,8 +1226,8 @@
      "legacyId": 39,
      "day": 3,
      "title": "Zscaler",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d3.json",
      "outline": {
       "concept": "SSE can provide secure web access and private application access through policy.",
       "lab": "Diagram user-to-private-app access without a broad network tunnel.",

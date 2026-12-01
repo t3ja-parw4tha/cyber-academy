@@ -846,10 +846,22 @@
    "id": "lab-w07-d3",
    "lesson": "w07-d3",
    "week": 7,
-   "title": "Diagram user-to-private-app access without a broad network tunnel.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw access to one private application",
+   "status": "complete",
+   "steps": [
+    "Copy user, application, and connector name from <code>ztna</code> in the JSON.",
+    "Draw sam.lee, the broker, the connector, and lab-files.",
+    "Write that there is no route to the trust zone.",
+    "Add one sentence contrasting this with a VPN tunnel into the zone.",
+    "Note that the day 1 guest deny is a different path and still stands.",
+    "Label the page a design."
+   ],
+   "expected": "The path is sam.lee to lab-files through lab-connector. The trust zone is not a destination. No tenant was created.",
+   "environment": "Paper and network-week7.json. No Zscaler tenant.",
+   "cost": "Free. Do not create a Zscaler account or a private-access tenant.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d4",

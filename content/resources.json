@@ -1530,6 +1530,15 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "zscaler-ztna",
+   "title": "What Is Zero-Trust Network Access (ZTNA)?",
+   "url": "https://www.zscaler.com/resources/security-terms-glossary/what-is-zero-trust-network-access",
+   "provider": "Zscaler",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01. Title: What Is Zero-Trust Network Access (ZTNA)?"
   }
  ]
 }

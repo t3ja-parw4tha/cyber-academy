@@ -34,6 +34,12 @@ The single "Week 2 day 6, content pending" milestone was replaced by six Week 2 
 
 Learners use https://cyber-academy-4t1.pages.dev/, a Cloudflare Pages `pages.dev` hostname that deploys from `main`. That URL returned HTTP 200 and the app title on 2026-11-28. The GitHub Pages custom domain and DNS were not changed. The old `github.io` redirect can stay. It is not the learner URL.
 
+## Week 5 project is Project 3
+
+Week 5's curriculum project is `p3` (identity and privileged access), not Project 1 or Project 2. Six Week 5 milestones were added to the Project 3 outline. Status stays `outline` because the full guide also needs Week 6. Project 1 and Project 2 milestones were not edited. `visuals.js` and CSS were not edited; a concurrent visual polish was already using those files and service worker `ca-2026-11-28-6`. This branch rebased onto `main` at `ace2bca` (`ca-2026-11-28-5`) and set the cache name to `ca-2026-11-28-7`.
+
+Week 5 links were checked on 2026-12-01. YouTube titles come from oEmbed. New docs that returned HTTP 200 include Microsoft Kerberos, conditional access, MFA, Entra ID Governance, Entra roles, Keycloak guides, PingFederate, RFC 6749, and RFC 7636. The Entra catalog URL may redirect to the current "what is Microsoft Entra" article. The Ping product site redirects to a regional page; lessons cite the PingFederate docs page that returned 200. Durations stay `unknown` when oEmbed does not provide a runtime. No client secrets, tenant steps, or exploit procedures are in the lessons.
+
 ## Week 4 project is still Project 2
 
 Week 4's curriculum project is `p2`, the same track as Week 3. Week 4 milestones were appended. Week 3 milestones were left in place. The full guide was not written, because that task also asks for architecture, setup, and tests at the depth of Project 1.

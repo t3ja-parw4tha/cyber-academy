@@ -14,14 +14,6 @@ Status values: `done`, `next`, `queued`, `blocked`, `superseded`.
 - **Depends on:** T103, T104.
 - **Status:** next
 
-### T105-lessons-w05 — queued
-
-- **Scope:** Week 5 identity and access (`w05-d1`..`w05-d6`), `w05-r`, labs, verified links.
-- **Inputs:** Week 5 outlines, `lab-w05-*`.
-- **Acceptance:** Same bar as T103.
-- **Depends on:** T104.
-- **Status:** queued
-
 ### T106-lessons-w06 — queued
 
 - **Scope:** Week 6 PAM and governance (`w06-d1`..`w06-d6`), `w06-r`, labs, verified links.
@@ -154,3 +146,4 @@ These archive tasks are covered by the week items above. Their YAML files stay i
 | T401-p1-week2 | Project 1 Week 2 milestones, Week 2 labs, `endpoint-week2.csv` | done |
 | T103-lessons-w03 | `w03-d1`..`w03-d6`, `w03-r`, Week 3 labs, `aws-week3.json`, Project 2 Week 3 milestones only | done |
 | T104-lessons-w04 | `w04-d1`..`w04-d6`, `w04-r`, Week 4 labs, `gcp-week4.json`, Project 2 Week 4 milestones only | done |
+| T105-lessons-w05 | `w05-d1`..`w05-d6`, `w05-r`, Week 5 labs, `identity-week5.json`, Project 3 Week 5 milestones only | done |

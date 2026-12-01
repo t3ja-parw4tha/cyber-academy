@@ -4,19 +4,19 @@ Read this with [TASK_QUEUE.md](TASK_QUEUE.md), [DECISIONS.md](DECISIONS.md), [BL
 
 ## Lesson counts
 
-Counted from `content/curriculum.json` and `content/lessons/` after Week 3.
+Counted from `content/curriculum.json` and `content/lessons/` after Week 5.
 
-| | After Week 3 (`41c9d27`) | After Week 4 |
+| | After Week 4 | After Week 5 |
 |---|---|---|
 | Curriculum lesson entries | 79 | 79 |
 | Daily lessons `w01-d1`..`w13-d6` | 78, no gaps, no duplicates | 78, unchanged |
 | Bonus | `w07-b1` | `w07-b1` |
-| Complete lessons | 19 | 25 |
-| Outline lessons | 60 | 54 |
-| Lesson files | 19 | 25 |
-| Review objects | through `w03-r` | those plus `w04-r` |
+| Complete lessons | 25 | 31 |
+| Outline lessons | 54 | 48 |
+| Lesson files | 25 | 31 |
+| Review objects | through `w04-r` | those plus `w05-r` |
 
-Complete after Week 4 adds `w04-d1`, `w04-d2`, `w04-d3`, `w04-d4`, `w04-d5`, `w04-d6`.
+Complete after Week 5 adds `w05-d1`, `w05-d2`, `w05-d3`, `w05-d4`, `w05-d5`, `w05-d6`. The 31 complete lessons are the 30 daily lessons in weeks 1-5 plus bonus `w07-b1`.
 
 Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) and 72 outlines. 7 + 72 = 79 because the bonus is not one of the 78 daily slots. See [DECISIONS.md](DECISIONS.md).
 
@@ -39,20 +39,30 @@ Earlier snapshot, before Week 2: 7 complete (`w01-d1`..`w01-d6` and `w07-b1`) an
   - Labs `lab-w03-d1`..`lab-w03-d6` and synthetic `labs/datasets/aws-week3.json`.
   - Project 2 Week 3 milestones only. Project 1 was not edited. Curriculum week 3 points at `p2`, not `p1`.
   - Service worker `ca-2026-11-28-3`.
-- Week 4 change (this branch):
+- Week 4 change:
   - Lessons `w04-d1`..`w04-d6` and review `w04-r`.
   - Labs `lab-w04-d1`..`lab-w04-d6` and synthetic `labs/datasets/gcp-week4.json`.
   - Project 2 Week 4 milestones. The full guide was not written. `visuals.js`, CSS, and `app.js` were not edited.
+- Week 5 change (this branch):
+  - Lessons `w05-d1`..`w05-d6` and review `w05-r`.
+  - Labs `lab-w05-d1`..`lab-w05-d6` and synthetic `labs/datasets/identity-week5.json`.
+  - Project 3 Week 5 milestones only. The full guide was not written. `visuals.js`, CSS, and `app.js` were not edited.
 
 ## Current work
 
-Week 4 (GCP and SIEM) is implemented on this branch: lessons, review, labs, synthetic `gcp-week4.json`, and Project 2 Week 4 milestones. `app/js/visuals.js`, `app/css/app.css`, and the search code in `app.js` were not edited. No visual-design-standards entry was in `DECISIONS.md` on `main` at `41c9d27`, and none had landed when this branch was last fetched. The full Project 2 guide and Week 5 were not started.
+Week 5 (identity and access) is implemented on this branch: lessons, review, labs, synthetic `identity-week5.json`, and Project 3 Week 5 milestones. `app/js/visuals.js` and `app/css/app.css` were not edited. The full Project 2 guide, the full Project 3 guide, and Week 6 were not started.
 
 ## Dependencies
 
 - The full Project 2 guide can start from the Week 3 and Week 4 milestones already on the outline. It should not invent a live cloud tenant.
-- Week 5 can start after that, from the Week 5 outlines and `lab-w05-*`.
+- Week 6 can start from the Week 6 outlines and `lab-w06-*`. The full Project 3 guide waits until Week 6 lessons exist.
 - Do not change DNS or the GitHub Pages custom domain. Learners use https://cyber-academy-4t1.pages.dev/.
+
+## Validation (Week 5, 2026-12-01)
+
+- `node tools/validate.mjs`: passed. 31 complete, 48 outline. 130 YouTube videos, 28 LinkedIn Learning courses, 161 resources, 79 labs.
+- `node tools/check_links.mjs`: 345 ok, 4 blocked with HTTP 403, 0 dead, of 349 URLs. The 403s are pre-existing (`splunk-free-courses`, `qradar-docs`, `iso27001`, `cmmc`). New Week 5 docs returned 200.
+- `node tests/smoke.mjs` at iPhone 390×844 and desktop 1280×900: **92/92 passed**. That is the 89 checks from Week 4's rebased suite, two Week 5 lesson checks (`w05-d1` sections, `w05-d6` assessment), and one check that `Kerberos` hits `w05-d1`. The outline check now opens `w06-d1`. Perf checks still pass. Service worker is `ca-2026-11-28-7`.
 
 ## Validation (Week 4, 2026-11-28)
 
@@ -102,6 +112,12 @@ Docs that returned HTTP 200, often after a redirect onto `docs.cloud.google.com`
 
 LinkedIn Learning course "Google Cloud Security for Beginners: Tools and Services" returned HTTP 200 and that title.
 
+## Week 5 link verification
+
+YouTube titles and channels for new Week 5 ids were confirmed with oEmbed on 2026-12-01 (`otxp_KIqU4Y` Microsoft Mechanics, `ffMAw2IVO7A` Microsoft Azure, `iBF7yIz3jck` and `ke5PVxrag0Q` Ping Identity TV). Runtime is `unknown` because oEmbed does not return it. Re-checked catalog videos used by the lessons: `OfXJlmuoc20` (Connected Cookie), `UP2kzp14WA0` (John Savill), `0qZzcK1mHwA` (Microsoft Mechanics), `t18YB3xDfXI` (OktaDev), `5KChrGWFcpk` (ByteMonk), `c0r1Rlv3E2Q` (Okta).
+
+Docs that returned HTTP 200: Active Directory overview (existing `adds`), Kerberos authentication overview, Entra ID (catalog URL may redirect), conditional access, MFA, Entra ID Governance, Entra roles, Okta developer and OAuth/OIDC docs, oauth.net, OpenID Connect how-it-works, Keycloak guides, PingFederate, RFC 6749, RFC 7636. LinkedIn Learning, HTTP 200 and course title: IAM Fundamentals with Okta; Introduction to Identity and Access Management.
+
 ## Next executable assignment
 
-The full Project 2 guide (T402), using the Week 3 and Week 4 milestones already recorded. Week 5 is the following curriculum week. Do not start either in the Week 4 pull request.
+The full Project 2 guide (T402), using the Week 3 and Week 4 milestones already recorded. Week 6 is the following curriculum week. Do not start either in the Week 5 pull request.

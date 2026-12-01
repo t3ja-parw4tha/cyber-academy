@@ -5,9 +5,9 @@ A free, offline-capable cybersecurity learning app (PWA) - 13-week, 12-module cu
 **Live:** https://cyber-academy-4t1.pages.dev/ (Cloudflare Pages on a `pages.dev` subdomain). Do not change DNS or the GitHub Pages custom domain from this repo. The old `github.io` path still redirects because of that existing domain.
 
 ## Status (Phase 1)
-- All 13 weeks / 78 lessons navigable (stable IDs `w01-d1`..`w13-d6`), plus bonus `w07-b1`. **Weeks 1-8 (48 lessons) and the bonus DDoS lesson are complete**; the other 30 daily lessons are outlines labeled "Outline - full lesson pending". Counts are in PROGRESS.md.
+- All 13 weeks / 78 lessons navigable (stable IDs `w01-d1`..`w13-d6`), plus bonus `w07-b1`. **Weeks 1-9 (54 lessons) and the bonus DDoS lesson are complete**; the other 24 daily lessons are outlines labeled "Outline - full lesson pending". Counts are in PROGRESS.md.
 - Every complete lesson has 5 tabs: Learn, Visualize, Watch, Practice, Interview, plus Quick / Standard / Deep modes.
-- Project 1 (SOC lab) is specified through Week 2. Project 2 has Week 3 and Week 4 milestones. Project 3 has Week 5 and Week 6 milestones. Project 4 has Week 7 and Week 8 milestones. The full P2, P3, and P4 guides, and P5, are still outlines.
+- Project 1 (SOC lab) is specified through Week 2. Project 2 has Week 3 and Week 4 milestones. Project 3 has Week 5 and Week 6 milestones. Project 4 has Week 7, Week 8, and Week 9 milestones. The full P2, P3, and P4 guides, and P5, are still outlines.
 - Verified catalog: checked with `tools/check_links.mjs`. Current totals are in PROGRESS.md.
 - Progress, notes, bookmarks, spaced-repetition flashcards, quiz history and weak-topic tracking are stored **only in your browser** (localStorage). Export/import JSON from Settings.
 

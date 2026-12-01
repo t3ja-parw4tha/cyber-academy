@@ -243,6 +243,33 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
       });
       if (dirs.flows.length) ok(`${vp.name} ${id} flow layout ${vp.mobile ? 'stacks down' : 'runs across'}`, dirs.flows.every(d => vp.mobile ? d === 'down' : d === 'right'), dirs.flows.join(','));
       if (dirs.down + dirs.right) ok(`${vp.name} ${id} connectors point ${vp.mobile ? 'down' : 'across'}`, vp.mobile ? dirs.down > 0 && dirs.right === 0 : dirs.right > 0 && dirs.down === 0, JSON.stringify(dirs));
+      const wrapped = await page.evaluate(() => {
+        const gaps = [];
+        let dangling = 0;
+        document.querySelectorAll('.chain').forEach(chain => {
+          const steps = [...chain.querySelectorAll(':scope > .step')];
+          if (steps.length < 2) return;
+          const rects = steps.map(s => s.getBoundingClientRect());
+          const rows = [];
+          rects.forEach(r => {
+            let row = rows.find(g => Math.abs(g.top - r.top) < 3);
+            if (!row) rows.push(row = { top: r.top, bottom: r.bottom });
+            else { row.top = Math.min(row.top, r.top); row.bottom = Math.max(row.bottom, r.bottom); }
+          });
+          if (rows.length < 2) return;
+          rows.sort((a, b) => a.top - b.top);
+          for (let i = 1; i < rows.length; i++) gaps.push(rows[i].top - rows[i - 1].bottom);
+          steps.forEach((s, i) => {
+            if (!i || rects[i].top <= rects[i - 1].top + 3) return;
+            const arrow = s.previousElementSibling;
+            if (!arrow || !arrow.classList.contains('arrow')) return;
+            const ar = arrow.getBoundingClientRect();
+            if (getComputedStyle(arrow).display !== 'none' && ar.width > 1 && ar.height > 1 && ar.left + 2 >= rects[i - 1].right && ar.bottom <= rects[i].top + 1) dangling++;
+          });
+        });
+        return { wrapped: gaps.length > 0, minGap: gaps.length ? Math.min(...gaps) : null, dangling };
+      });
+      if (wrapped.wrapped) ok(`${vp.name} ${id} wrapped rows do not touch`, wrapped.minGap >= 12 && wrapped.dangling === 0, JSON.stringify(wrapped));
     }
     ok(`${vp.name}: visual QA no JS errors`, errs.length === 0, errs.slice(0, 3).join(' | '));
     await ctx.close();

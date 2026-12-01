@@ -178,6 +178,46 @@
     ro.observe(el);
     fn();
   }
+  // Wrapped chains: same gap between rows as between columns, hide a connector
+  // that would dangle at the end of a row, and give cards on one row one height.
+  function fitChain(chain) {
+    if (!chain || chain.dataset.fitting === '1') return;
+    const steps = [...chain.querySelectorAll(':scope > .step')];
+    const arrowBefore = i => { const a = steps[i] && steps[i].previousElementSibling; return a && a.classList.contains('arrow') ? a : null; };
+    const wide = window.matchMedia('(min-width:720px)').matches;
+    const w = String(Math.round(chain.clientWidth));
+    if (!wide || steps.length < 2) {
+      if (chain.dataset.fw !== w) steps.forEach(s => { s.style.minHeight = ''; });
+      chain.dataset.fw = w;
+      for (let i = 1; i < steps.length; i++) { const a = arrowBefore(i); if (a) a.classList.remove('is-wrap'); }
+      return;
+    }
+    chain.dataset.fitting = '1';
+    if (chain.dataset.fw !== w) {
+      chain.dataset.fw = w;
+      steps.forEach(s => { s.style.minHeight = ''; });
+      for (let i = 1; i < steps.length; i++) { const a = arrowBefore(i); if (a) a.classList.remove('is-wrap'); }
+    }
+    const row = el => Math.round(el.getBoundingClientRect().top);
+    let tops = steps.map(row);
+    for (let i = 1; i < steps.length; i++) {
+      const a = arrowBefore(i);
+      if (a) a.classList.toggle('is-wrap', tops[i] !== tops[i - 1]);
+    }
+    tops = steps.map(row);
+    const groups = new Map();
+    steps.forEach((s, i) => { const t = tops[i]; if (!groups.has(t)) groups.set(t, []); groups.get(t).push(s); });
+    groups.forEach(list => {
+      if (list.length < 2) return;
+      const h = Math.ceil(Math.max(...list.map(s => s.getBoundingClientRect().height)));
+      list.forEach(s => { if (s.style.minHeight !== h + 'px') s.style.minHeight = h + 'px'; });
+    });
+    chain.dataset.fitting = '';
+  }
+  function watchChain(chain) {
+    if (!chain) return;
+    watchSize(chain, () => fitChain(chain));
+  }
 
   // Assessment diagrams still use author x,y. Interactive lessons use layoutFlow.
   function flowSVG(cfg, opts = {}) {
@@ -230,21 +270,31 @@
       });
       return { boxes, joins, width, height: y + 12, vertical: true };
     }
+    const gutter = 48;
     const avail = Math.max(200, width - 8);
     let colW = 210;
-    let per = Math.max(1, Math.floor((avail + 48) / (colW + 48)));
-    colW = Math.max(168, Math.min(240, Math.floor((avail - 48 * (per - 1)) / per)));
-    per = Math.max(1, Math.floor((avail + 48) / (colW + 48)));
+    let per = Math.max(1, Math.floor((avail + gutter) / (colW + gutter)));
+    colW = Math.max(168, Math.min(240, Math.floor((avail - gutter * (per - 1)) / per)));
+    per = Math.max(1, Math.floor((avail + gutter) / (colW + gutter)));
     let y = 8, rowMax = 0;
     const geom = [];
     layers.forEach((layer, li) => {
       const col = li % per;
-      if (col === 0 && li) { y += rowMax + 28; rowMax = 0; }
-      const x = 4 + col * (colW + 48);
+      if (col === 0 && li) { y += rowMax + gutter - 8; rowMax = 0; }
+      const x = 4 + col * (colW + gutter);
       let ly = 0;
-      layer.forEach(n => { const b = boxOf(n, x, y + ly, colW); boxes.push(b); ly += b.h + 8; });
+      const mine = [];
+      layer.forEach(n => { const b = boxOf(n, x, y + ly, colW); boxes.push(b); mine.push(b); ly += b.h + 8; });
       rowMax = Math.max(rowMax, ly);
-      geom.push({ li, col, x, y, w: colW, h: ly });
+      geom.push({ li, col, x, y, w: colW, h: ly, mine });
+    });
+    const byRow = new Map();
+    geom.forEach(g => { if (!byRow.has(g.y)) byRow.set(g.y, []); byRow.get(g.y).push(g); });
+    byRow.forEach(group => {
+      const singles = group.filter(g => g.mine.length === 1);
+      if (singles.length < 2) return;
+      const h = Math.max(...singles.map(g => g.mine[0].h));
+      singles.forEach(g => { g.mine[0].h = h; g.h = h + 8; });
     });
     for (let li = 0; li < geom.length - 1; li++) {
       const a = geom[li], b = geom[li + 1], meta = joinMeta(layers[li], layers[li + 1], edges);
@@ -282,6 +332,7 @@
     const ui = frame(el, v);
     const nodes = orderedNodes(v.config.nodes || [], v.config.edges || []);
     ui.body.innerHTML = `<div class="chain pipe spl" role="list">${nodes.map((n, i) => `${i ? arrow('pipe') : ''}<button type="button" class="step spl-step" data-step="${i}" data-id="${esc(n.id)}"><span class="step-no">${i + 1}</span><code class="code-chip">${esc(n.label)}</code>${n.sub ? `<span class="step-plain">${esc(n.sub)}</span>` : ''}</button>`).join('')}</div>`;
+    watchChain(ui.body.querySelector('.chain'));
     bindSteps(ui.body, ui.detail, elx => {
       const n = nodes[+elx.dataset.step];
       if (!n) return '';
@@ -328,6 +379,7 @@
     ui.body.querySelector('[data-a=next]').onclick = () => show(Math.min(steps.length - 1, cur + 1));
     ui.body.querySelector('[data-a=prev]').onclick = () => show(Math.max(-1, cur - 1));
     ui.body.querySelector('[data-a=all]').onclick = () => show(steps.length - 1);
+    watchChain(ui.body.querySelector('.chain'));
     show(-1);
   }
 
@@ -601,6 +653,7 @@
         if (blocked) broken = true;
         return `${i ? arrow() : ''}<button type="button" class="step ${cls}" data-step="${i}" data-id="${esc(s.id)}"><span class="step-no">${i + 1}</span><b>${esc(s.label)}</b><small>${esc(s.tactic || '')}${s.technique ? ' · ' + esc(s.technique) : ''}</small>${k ? `<em>${k.detectOnly ? 'Detected' : 'Blocked'}: ${esc(k.label)}</em>` : ''}</button>`;
       }).join('');
+      fitChain(chain);
     };
     bindSteps(chain, ui.detail, elx => {
       const s = (c.steps || [])[+elx.dataset.step];
@@ -618,6 +671,7 @@
       const k = (c.controls || []).find(x => x.id === id);
       if (k && on.has(id)) ui.setDetail(`<p><b>${esc(k.label)}</b></p><p>${esc(k.note || (k.detectOnly ? 'This control detects the step. It does not remove it.' : 'This control breaks the listed step.'))}</p>`);
     }));
+    watchChain(chain);
     draw();
   }
 
@@ -626,6 +680,7 @@
     const stages = (v.config || {}).stages || [];
     let timers = [];
     ui.body.innerHTML = `<div class="chain pipe">${stages.map((s, i) => `${i ? arrow() : ''}<button type="button" class="step" data-step="${i}"><span class="step-no">${i + 1}</span><b>${esc(s.label)}</b>${s.tools ? `<span class="step-plain">${esc(s.tools)}</span>` : ''}${s.gate ? '<em>Gate</em>' : ''}</button>`).join('')}</div><div class="row"><button type="button" class="btn" data-a="good">Run clean commit</button><button type="button" class="btn" data-a="bad">Run vulnerable commit</button></div>`;
+    watchChain(ui.body.querySelector('.chain'));
     bindSteps(ui.body, ui.detail, elx => {
       const s = stages[+elx.dataset.step];
       if (!s) return '';

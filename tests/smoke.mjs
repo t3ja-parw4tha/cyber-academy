@@ -43,6 +43,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     // search
     await go('#/search/password%20spraying'); ok('search finds results', (await page.locator('main .lesson-row').count()) > 3);
     await go('#/search/service%20account'); ok('search index includes week 4 GCP lesson', await page.evaluate(() => CAApp.query('service account').some(r => String(r.route).indexOf('#/lesson/w04-d1') === 0)));
+    await go('#/search/Kerberos'); ok('search index includes week 5 Active Directory lesson', await page.evaluate(() => CAApp.query('Kerberos').some(r => String(r.route).indexOf('#/lesson/w05-d1') === 0)));
     // theme
     await go('#/settings'); await page.locator('[data-theme=dark]').click(); ok('dark mode applies', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
     // export / import

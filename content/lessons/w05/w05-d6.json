@@ -1,0 +1,422 @@
+{
+ "schemaVersion": 1,
+ "id": "w05-d6",
+ "legacyId": 30,
+ "week": 5,
+ "day": 6,
+ "title": "IAM milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "The Week 5 milestone pulls federation and lifecycle into one design. One identity provider signs sam.lee in. A role matrix says finance-reader can read lab-files and helpdesk can reset passwords. Three access tests check that a member can read, a non-member cannot, and a leaver cannot. RBAC means access comes from the role, not from a one-off grant to a person.",
+ "prerequisites": [
+  "w05-d3 SSO diagram",
+  "w05-d4 token roles",
+  "w05-d5 joiner, mover, and leaver lists"
+ ],
+ "objectives": [
+  "Assemble an SSO design that names the IdP and two apps",
+  "Write a role matrix with two roles and their members",
+  "Define three access tests: member, non-member, and leaver",
+  "Define RBAC as access through roles"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Role-based access control (RBAC)</b> grants a role, and the role grants the permission. People change. The role definition stays. In the sample, role <code>finance-reader</code> allows read on <code>lab-files</code> and lists <code>sam.lee</code>. Role <code>helpdesk</code> allows password resets and lists <code>jordan.patel</code>. Jordan is not a finance reader, so Jordan does not read the finance share.</p><p>The milestone is one page: the SSO sketch from day 3, this matrix, and three tests. It is still a simulation. Week 6 will add privileged access. Do not expand this page into a PAM product design.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>The three tests are the success criteria for the week. <b>Member:</b> sam.lee is in lab-finance-read and can read the share. <b>Non-member:</b> jordan.patel is not in that group and cannot read it. <b>Leaver:</b> alex.nguyen is disabled and removed from the group, so Alex cannot read it. Write the expected result next to each test. A test without an expected result is a hope.</p><p>SSO sits beside the matrix. The IdP authenticates. The role decides what the app allows after the session exists. An ID token does not replace the role. An access token does not replace the group. You already labeled those artifacts. Reuse them. Do not register a new client.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>A direct grant to sam.lee on the share, plus the role, means you no longer know which decision is in force. The milestone uses the role and the group only. If you cannot point to the role for a permission, the matrix is incomplete.</p><p>State the limits in one line: no tenant was built, no signature was checked, no session was revoked in a product, and the people are fictional. That line keeps the page honest. Entra's role overview is the reference for how Microsoft describes directory roles. Your matrix is a teaching table, not an Entra role assignment.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "RBAC",
+   "definition": "Access is granted by assigning a role. The role holds the permissions."
+  },
+  {
+   "term": "Role matrix",
+   "definition": "A table of roles, what each role allows, and who is in it."
+  },
+  {
+   "term": "Access test",
+   "definition": "A check with an expected result: allowed or denied, and why."
+  },
+  {
+   "term": "Member test",
+   "definition": "A person in the role can do what the role allows."
+  },
+  {
+   "term": "Leaver test",
+   "definition": "A disabled person removed from the role can no longer do it."
+  }
+ ],
+ "useCases": [
+  "finance-reader can read lab-files. helpdesk cannot, because that role is not on the share.",
+  "After alex.nguyen is removed, the leaver test expects a deny even if the share ACL is unchanged."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Milestone page",
+   "teaches": "SSO, the matrix, and the tests are one design.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "sso",
+      "label": "SSO",
+      "x": 70,
+      "y": 110,
+      "detail": "One IdP. lab-mail and lab-files trust it."
+     },
+     {
+      "id": "mx",
+      "label": "Role matrix",
+      "x": 280,
+      "y": 110,
+      "detail": "finance-reader and helpdesk."
+     },
+     {
+      "id": "t",
+      "label": "Three tests",
+      "x": 500,
+      "y": 110,
+      "detail": "Member, non-member, leaver."
+     }
+    ],
+    "edges": [
+     {
+      "source": "sso",
+      "target": "mx",
+      "label": "who signed in"
+     },
+     {
+      "source": "mx",
+      "target": "t",
+      "label": "expected",
+      "animate": true
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Two roles",
+   "teaches": "Permissions live on the role.",
+   "config": {
+    "columns": [
+     {
+      "title": "finance-reader",
+      "points": [
+       "Read lab-files",
+       "Member sam.lee",
+       "Not a password reset"
+      ],
+      "example": "share"
+     },
+     {
+      "title": "helpdesk",
+      "points": [
+       "Reset passwords",
+       "Member jordan.patel",
+       "Not finance read"
+      ],
+      "example": "support"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Expected test results",
+   "teaches": "One means allowed. Zero means denied.",
+   "caption": "Only the member is allowed. The other two tests expect a deny.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "sam member",
+     "jordan non-member",
+     "alex leaver"
+    ],
+    "series": [
+     {
+      "name": "Can read finance share",
+      "values": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "How a test is written",
+   "teaches": "Name the person, the action, and the expected result.",
+   "caption": "Synthetic identities on lab.example. Not a real directory.",
+   "config": {
+    "events": [
+     {
+      "t": "1",
+      "label": "Member",
+      "detail": "sam.lee reads the share. Expect allow, because of finance-reader.",
+      "severity": "info",
+      "tag": "allow"
+     },
+     {
+      "t": "2",
+      "label": "Non-member",
+      "detail": "jordan.patel reads the share. Expect deny.",
+      "severity": "medium",
+      "tag": "deny"
+     },
+     {
+      "t": "3",
+      "label": "Leaver",
+      "detail": "alex.nguyen reads the share. Expect deny. Account disabled.",
+      "severity": "high",
+      "tag": "deny"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "5KChrGWFcpk",
+   "role": "intro"
+  },
+  {
+   "ref": "t18YB3xDfXI",
+   "role": "deep"
+  },
+  {
+   "ref": "0qZzcK1mHwA",
+   "role": "demo"
+  },
+  {
+   "ref": "li-iam-fundamentals-with-okta",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "entra-rbac",
+  "oidc",
+  "entra-gov"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w05-d6",
+   "title": "SSO design, role matrix, and three access tests",
+   "environment": "One page plus identity-week5.json. No tenant.",
+   "cost": "Free. Do not create an IdP tenant or a paid role product.",
+   "steps": [
+    "Copy the SSO sketch: one IdP, lab-mail, and lab-files. Label it a simulation.",
+    "Copy the role matrix from <code>roles</code> in the JSON. Two roles, what each allows, and the member.",
+    "Write test 1: sam.lee reads the finance share. Expected: allow.",
+    "Write test 2: jordan.patel reads the finance share. Expected: deny.",
+    "Write test 3: alex.nguyen, disabled and removed, reads the finance share. Expected: deny.",
+    "Add one sentence that defines RBAC, and one sentence listing what you did not prove."
+   ],
+   "expected": "One page with the SSO sketch, two roles, and three tests. Only sam.lee is allowed to read. The page says the work is a simulation.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "All three tests say allow.",
+   "cause": "The expected result was copied from the member.",
+   "fix": "Only finance-reader reads the share. Jordan is helpdesk. Alex is a leaver."
+  },
+  {
+   "problem": "The matrix grants the share to sam.lee by name and also to the role.",
+   "cause": "Two decisions hide which one matters.",
+   "fix": "Leave the permission on the role. Membership is how Sam is included."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is RBAC?",
+   "a": "Role-based access control grants permissions to a role, then assigns people to that role. You review and change the role instead of editing a one-off permission for each person. In the sample, finance-reader can read the finance share and helpdesk cannot.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What are the three access tests for this milestone?",
+   "a": "A member of finance-reader can read the share. A person who is only in helpdesk cannot. A leaver who was removed and disabled cannot. Each line needs an expected result. The share ACL can stay pointed at the role.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does this milestone not prove?",
+   "a": "It does not prove a live IdP signature, that a token audience was checked, or that a product revoked a session. It shows a paper SSO path, a role matrix, and three expected results for fictional users.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "RBAC",
+   "back": "Permissions sit on a role. People are assigned to the role."
+  },
+  {
+   "front": "finance-reader",
+   "back": "Can read lab-files. Member: sam.lee."
+  },
+  {
+   "front": "helpdesk",
+   "back": "Can reset passwords. Member: jordan.patel. Not finance read."
+  },
+  {
+   "front": "Member test",
+   "back": "sam.lee reads the share. Expect allow."
+  },
+  {
+   "front": "Non-member test",
+   "back": "jordan.patel reads the share. Expect deny."
+  },
+  {
+   "front": "Leaver test",
+   "back": "alex.nguyen is disabled and removed. Expect deny."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the chart, who is allowed to read the finance share?",
+   "options": [
+    "sam.lee",
+    "jordan.patel",
+    "alex.nguyen",
+    "All three"
+   ],
+   "answer": 0,
+   "explain": "Only the finance-reader member is allowed. The other two tests expect a deny.",
+   "topic": "RBAC",
+   "visualRef": 2
+  },
+  {
+   "type": "mcq",
+   "q": "RBAC means which decision?",
+   "options": [
+    "A one-off grant on the user object",
+    "A permission on a role, and people assigned to the role",
+    "A password stored in each app",
+    "A firewall rule"
+   ],
+   "answer": 1,
+   "explain": "The role holds the permission. Membership puts a person under it.",
+   "topic": "RBAC",
+   "visualRef": 1
+  },
+  {
+   "type": "order",
+   "topic": "Milestone",
+   "q": "Order the page.",
+   "items": [
+    "Name the IdP and the two apps",
+    "Write the two roles and their members",
+    "Write member, non-member, and leaver tests",
+    "State what the page does not prove"
+   ],
+   "explain": "SSO, matrix, tests, then the limit."
+  },
+  {
+   "type": "label",
+   "topic": "RBAC",
+   "q": "Label the roles.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "sam.lee",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 270,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "read share",
+      "x": 470,
+      "y": 90
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "finance-reader"
+   },
+   "choices": [
+    "finance-reader",
+    "helpdesk",
+    "leaver",
+    "KDC"
+   ],
+   "explain": "Sam is in finance-reader. That role is what allows the read."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Tests",
+   "q": "Tap the test result that is wrong.",
+   "steps": [
+    "sam.lee allow",
+    "jordan.patel deny",
+    "alex.nguyen allow",
+    "Page labeled a simulation"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The leaver was removed and disabled. The expected result is deny."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 5 day 6: SSO sketch, role matrix, and three access tests. Full Project 3 guide is still later."
+  }
+ ],
+ "completion": [
+  "SSO sketch and role matrix are on one page",
+  "Three tests have expected results",
+  "Only the member is allowed",
+  "No tenant was created"
+ ],
+ "certObjectives": [
+  "RBAC vocabulary",
+  "Access test design"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

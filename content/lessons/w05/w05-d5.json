@@ -1,0 +1,429 @@
+{
+ "schemaVersion": 1,
+ "id": "w05-d5",
+ "legacyId": 29,
+ "week": 5,
+ "day": 5,
+ "title": "Identity lifecycle",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Joiner, mover, and leaver are the three moments when access must change. A joiner gets only the access the job needs. A mover loses access the new job does not need. A leaver is disabled and removed from groups the same day. This lesson writes those checklists for fictional people in identity-week5.json. It does not connect to a real HR system.",
+ "prerequisites": [
+  "w05-d1 group membership as the share decision",
+  "w05-d2 idea that a policy does not replace removing access"
+ ],
+ "objectives": [
+  "Write a joiner checklist that grants one role",
+  "Write a mover checklist that removes access the new role does not need",
+  "Write a leaver checklist that disables the account and removes the group",
+  "Explain why a role change needs an access review"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>Identity lifecycle is the set of changes that happen when a person joins, changes jobs, or leaves. <b>Joiner:</b> create the account and add only the group the job needs. In the sample, <code>sam.lee</code> joins finance and is added to <code>lab-finance-read</code>. <b>Mover:</b> the job changes, so the old group should come off. If Sam moves to help desk, finance read is no longer required. <b>Leaver:</b> disable the account, remove groups, and revoke sessions. <code>alex.nguyen</code> is the sample leaver and is no longer in the read group.</p><p>Do this on paper from the JSON. Do not export a real directory or type a real person's name into the checklist.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>The failure mode is a mover who gains the new role and keeps the old one. Sam would then be in <code>lab-finance-read</code> and in help desk. The share would still allow Sam. A review after the role change asks: which groups does this job need, and which ones are leftovers? Microsoft documents access reviews as part of Entra ID Governance. This lab is the checklist, not a configured review campaign.</p><p>Time order matters. Disable the leaver before you debate the group list, so a still-valid password cannot be used while you edit membership. Then remove the group so a re-enabled account does not silently regain the share. The sample does not include a password. Do not invent one.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>HR is often the source of the joiner and leaver event, and the directory is where the change must land. If those systems disagree, write down which one you treated as the source for the exercise. Here the JSON is the source. A checklist that says \"remove access\" without naming the group is not testable. Name <code>lab-finance-read</code>.</p><p>This is not a privileged-access design. Vaulting, just-in-time admin, and vendor PAM products are Week 6. Do not start a CyberArk or SailPoint trial to finish these three lists.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Joiner",
+   "definition": "A new person. Create the account and grant only the access the job needs."
+  },
+  {
+   "term": "Mover",
+   "definition": "A person who changes roles. Remove access the new role does not need."
+  },
+  {
+   "term": "Leaver",
+   "definition": "A person who leaves. Disable the account and remove groups."
+  },
+  {
+   "term": "Access review",
+   "definition": "A check that current access still matches the job."
+  },
+  {
+   "term": "Orphaned access",
+   "definition": "A group or role that stayed after the job changed or the person left."
+  }
+ ],
+ "useCases": [
+  "sam.lee joins finance and is added only to lab-finance-read.",
+  "alex.nguyen leaves, the account is disabled, and the read group membership is removed."
+ ],
+ "visuals": [
+  {
+   "component": "timeline",
+   "title": "Three lifecycle events",
+   "teaches": "Each event has a different access change. Do not use one checklist for all three.",
+   "caption": "Synthetic identities on lab.example. Not a real directory.",
+   "config": {
+    "events": [
+     {
+      "t": "Day 0",
+      "label": "Joiner",
+      "detail": "sam.lee is created and added to lab-finance-read.",
+      "severity": "info",
+      "tag": "join"
+     },
+     {
+      "t": "Day 40",
+      "label": "Mover",
+      "detail": "sam.lee moves to help desk. Remove lab-finance-read.",
+      "severity": "medium",
+      "tag": "move"
+     },
+     {
+      "t": "Day 90",
+      "label": "Leaver",
+      "detail": "alex.nguyen is disabled and removed from the read group.",
+      "severity": "high",
+      "tag": "leave"
+     }
+    ]
+   }
+  },
+  {
+   "component": "attackpath",
+   "title": "Leftover group",
+   "teaches": "Removing the group breaks the share path. A review only detects the leftover.",
+   "caption": "Toggle a control. Green breaks the step. Amber is detect-only.",
+   "config": {
+    "steps": [
+     {
+      "id": "acct",
+      "label": "Account still on",
+      "tactic": "Persistence"
+     },
+     {
+      "id": "grp",
+      "label": "Still in group",
+      "tactic": "Privilege"
+     },
+     {
+      "id": "share",
+      "label": "Share allows group",
+      "tactic": "Collection"
+     }
+    ],
+    "controls": [
+     {
+      "id": "off",
+      "label": "Disable account",
+      "breaks": [
+       "acct"
+      ],
+      "note": "A disabled account should not sign in. Do this first for a leaver."
+     },
+     {
+      "id": "rm",
+      "label": "Remove group",
+      "breaks": [
+       "grp",
+       "share"
+      ],
+      "note": "Without membership, the share allow does not apply."
+     },
+     {
+      "id": "rev",
+      "label": "Review only",
+      "breaks": [
+       "share"
+      ],
+      "detectOnly": true,
+      "note": "A review finds the leftover. It does not remove it until someone acts."
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Mover done and mover skipped",
+   "teaches": "Adding the new role is not enough.",
+   "config": {
+    "columns": [
+     {
+      "title": "Remove the old group",
+      "points": [
+       "Help desk role added",
+       "lab-finance-read removed",
+       "Share access ends"
+      ],
+      "example": "sam.lee"
+     },
+     {
+      "title": "Keep both",
+      "points": [
+       "Help desk role added",
+       "Finance read remains",
+       "Share access continues"
+      ],
+      "example": "leftover"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Groups after each event",
+   "teaches": "One means still in lab-finance-read.",
+   "caption": "After the move and after the leaver, the read group membership is gone.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Joiner sam",
+     "Mover sam",
+     "Leaver alex"
+    ],
+    "series": [
+     {
+      "name": "In lab-finance-read",
+      "values": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "UP2kzp14WA0",
+   "role": "intro"
+  },
+  {
+   "ref": "otxp_KIqU4Y",
+   "role": "deep"
+  },
+  {
+   "ref": "ffMAw2IVO7A",
+   "role": "demo"
+  },
+  {
+   "ref": "li-introduction-to-identity-and-access-management",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "entra-gov",
+  "adds"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w05-d5",
+   "title": "Write joiner, mover, and leaver checklists",
+   "environment": "Paper and identity-week5.json. No HR or directory connection.",
+   "cost": "Free. Do not connect an HR system or start a governance trial.",
+   "steps": [
+    "Read <code>lifecycle</code> in the JSON. Copy the user for each stage.",
+    "Write a joiner list for sam.lee: create the account, add lab-finance-read, assign finance-reader. Stop there.",
+    "Write a mover list: remove lab-finance-read. Add help desk only if that is the new job.",
+    "Write a leaver list for alex.nguyen: disable the account, remove the group, note that sessions should be revoked.",
+    "Answer why the mover needs a review even though a new role was added.",
+    "Label the page synthetic. Do not add a password."
+   ],
+   "expected": "Three lists. The mover removes lab-finance-read. The leaver is disabled and removed from the group. The review reason is leftover access, not a new grant.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The mover checklist only adds the help-desk role.",
+   "cause": "The old group was treated as harmless.",
+   "fix": "Name the removal of lab-finance-read. Adding access does not remove access."
+  },
+  {
+   "problem": "The leaver list deletes the user and stops.",
+   "cause": "Group membership and sessions were skipped.",
+   "fix": "Disable first, remove the group, and note session revocation. Do not invent a password reset procedure."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why review access after a role change?",
+   "a": "A mover often receives the new role and keeps the old groups. Those leftovers are still effective access. A review compares the groups to the new job and removes what is no longer required. Adding access does not remove access.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What belongs on a leaver checklist?",
+   "a": "Disable the account so a password cannot be used, remove group memberships such as lab-finance-read, and revoke existing sessions. The share permission can stay on the group. The person must not remain in the group.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does a paper lifecycle checklist fail to prove?",
+   "a": "It does not prove an HR feed updated the directory, that every nested group was found, or that a session was actually revoked. It proves you named the grant, the removal, and the disable step for the sample people.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Joiner",
+   "back": "Create the account and grant only the job's group."
+  },
+  {
+   "front": "Mover",
+   "back": "Remove access the new job does not need."
+  },
+  {
+   "front": "Leaver",
+   "back": "Disable the account and remove groups."
+  },
+  {
+   "front": "Leftover access",
+   "back": "Old group still attached after a role change."
+  },
+  {
+   "front": "Sample leaver",
+   "back": "alex.nguyen is disabled and out of lab-finance-read."
+  },
+  {
+   "front": "Review after a move",
+   "back": "Check that old groups came off, not only that the new role was added."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the timeline, what should the mover step do to lab-finance-read?",
+   "options": [
+    "Add a second copy",
+    "Remove it if the new job does not need it",
+    "Email the password",
+    "Promote a domain controller"
+   ],
+   "answer": 1,
+   "explain": "A move removes access the new role does not need.",
+   "topic": "Lifecycle",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows the leaver at zero. That means what?",
+   "options": [
+    "alex.nguyen remains in the read group",
+    "alex.nguyen is not left in lab-finance-read",
+    "The share ACL was deleted",
+    "The domain was removed"
+   ],
+   "answer": 1,
+   "explain": "Zero means the leaver is not a member. The share allow can stay on the group.",
+   "topic": "Lifecycle",
+   "visualRef": 3
+  },
+  {
+   "type": "order",
+   "topic": "Leaver",
+   "q": "Order the leaver actions.",
+   "items": [
+    "Disable the account",
+    "Remove lab-finance-read",
+    "Note that sessions should be revoked"
+   ],
+   "explain": "Stop sign-in, then remove the group, then sessions."
+  },
+  {
+   "type": "label",
+   "topic": "Lifecycle",
+   "q": "Label the stages.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "?",
+      "x": 80,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "a": "Joiner",
+    "b": "Mover",
+    "c": "Leaver"
+   },
+   "choices": [
+    "Joiner",
+    "Mover",
+    "Leaver",
+    "KDC"
+   ],
+   "explain": "Join, then a role change, then departure."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Mover",
+   "q": "Tap the incomplete mover step.",
+   "steps": [
+    "Add the help-desk role",
+    "Leave lab-finance-read in place",
+    "Record who reviewed the change"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Leaving the old group is the leftover. The review should remove it."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 5 day 5: joiner, mover, and leaver checklists. The mover removes lab-finance-read."
+  }
+ ],
+ "completion": [
+  "Three checklists name the group",
+  "Mover removes access",
+  "Leaver is disabled",
+  "No HR system was connected"
+ ],
+ "certObjectives": [
+  "Identity lifecycle vocabulary",
+  "Access review after a role change"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

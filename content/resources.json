@@ -1431,6 +1431,24 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "entra-gov",
+   "title": "Microsoft Entra ID Governance",
+   "url": "https://learn.microsoft.com/en-us/entra/id-governance/identity-governance-overview",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "entra-rbac",
+   "title": "Understand Microsoft Entra roles",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/concept-understand-roles",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

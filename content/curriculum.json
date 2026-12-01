@@ -1286,8 +1286,8 @@
      "legacyId": 41,
      "day": 5,
      "title": "Network troubleshooting",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d5.json",
      "outline": {
       "concept": "Routing, DNS, TLS and firewall logs help isolate connectivity issues.",
       "lab": "Create a diagnostic decision tree for a blocked application.",

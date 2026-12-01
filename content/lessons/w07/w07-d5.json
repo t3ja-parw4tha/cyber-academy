@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w07-d5",
+ "legacyId": 41,
+ "week": 7,
+ "day": 5,
+ "title": "Network troubleshooting",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "A name that does not resolve looks like a block, so check DNS before you blame the firewall. The sample name files.lab.example answers 198.51.100.20. This lesson is a short decision tree for a blocked application. It does not capture packets.",
+ "prerequisites": ["w07-d1 allow and deny rules", "w07-d2 idea that a deny creates no connection"],
+ "objectives": [
+  "Check the name before the firewall rule",
+  "Use the sample answer 198.51.100.20 when the name works",
+  "Only then pick the matching rule",
+  "Say what a paper tree does not prove"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>When an application \"does not load,\" the failure can be the name, the address, or the policy. <b>DNS</b> turns <code>files.lab.example</code> into an address. In the file, that answer is <code>198.51.100.20</code>. If the name has no answer, the client never sends the session the firewall would see. Checking the firewall rule first, and calling it a deny, is a guess.</p><p>RFC 1035 is the DNS specification reference. You do not need to implement a resolver. You need the order: name, then address, then rule.</p>"},
+  {"heading": "Intermediate", "html": "<p>Write three questions. <b>Name:</b> does files.lab.example answer 198.51.100.20? <b>Path:</b> is the client in trust or guest? <b>Rule:</b> trust web-browsing to untrust is allow. Guest lab-files to trust is deny. A guest who resolved the name and then tried lab-files is the deny from day 1. A client with no DNS answer is not that deny yet.</p><p>The 09:01 log is a dns allow. That shows the trust client could ask. It does not show that every name works. Use the dns object for the files name, and the log only as the separate allow row.</p>"},
+  {"heading": "Advanced", "html": "<p>TLS and routing can also fail after a name works. This tree stops at name, path, and rule. Do not add a packet-capture procedure. Do not describe how to spoof a DNS answer. If you later read a firewall log, match it to a row you already have instead of inventing bytes.</p><p>The tree is wrong if the first box is \"firewall blocked it.\" Put the name first. That is the whole lesson.</p>"}
+ ],
+ "terms": [
+  {"term": "DNS", "definition": "The lookup that turns a name into an address. Here, files.lab.example to 198.51.100.20."},
+  {"term": "Name failure", "definition": "No answer. The firewall has not seen a session yet."},
+  {"term": "Path", "definition": "Which zone the client is in. Trust and guest are not the same rule."},
+  {"term": "Decision tree", "definition": "Name, then path, then rule. Not a packet capture."}
+ ],
+ "useCases": [
+  "No answer for files.lab.example means you stop before calling it a firewall deny.",
+  "A guest who got 198.51.100.20 and then tried lab-files matches the day 1 deny."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "Name, then rule", "teaches": "A missing name is not yet a firewall deny.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "n", "label": "Name", "x": 40, "y": 80, "sub": "DNS", "detail": "Does files.lab.example answer 198.51.100.20?"},
+    {"id": "p", "label": "Path", "x": 220, "y": 80, "sub": "zone", "detail": "Trust or guest. The rules differ."},
+    {"id": "r", "label": "Rule", "x": 400, "y": 80, "sub": "policy", "detail": "Allow web from trust, or deny lab-files from guest."},
+    {"id": "s", "label": "Stop", "x": 220, "y": 170, "sub": "no answer", "detail": "If the name failed, do not call it a deny yet."}
+  ], "edges": [{"source": "n", "target": "p", "label": "answered"}, {"source": "n", "target": "s", "label": "no name"}, {"source": "p", "target": "r", "label": "then"}]}},
+  {"component": "compare", "title": "Two different failures", "teaches": "A missing answer and a policy deny are different stops.", "config": {"columns": [
+    {"title": "No DNS answer", "points": ["Name did not resolve", "No session yet", "Not the deny rule"], "example": "stop"},
+    {"title": "Policy deny", "points": ["Name answered", "Guest tried lab-files", "Rule 3"], "example": "deny"}
+  ]}},
+  {"component": "sequence", "title": "Order of checks", "teaches": "Ask the name before you open the rule table.", "caption": "Press Next.", "config": {"actors": ["Client", "DNS", "Policy"], "steps": [
+    {"from": "Client", "to": "DNS", "label": "files.lab.example", "note": "The sample answer is 198.51.100.20."},
+    {"from": "DNS", "to": "Client", "label": "answer or not", "note": "No answer means stop. Do not blame the firewall yet."},
+    {"from": "Client", "to": "Policy", "label": "only if named", "note": "Then pick trust allow or guest deny."}
+  ]}},
+  {"component": "chart", "title": "Where the sample stops", "teaches": "Count the two stops as different. Not a packet rate.", "caption": "Illustrative.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["no name", "rule deny"], "series": [{"name": "Teaching cases", "values": [1, 1]}]}}
+ ],
+ "videos": [
+  {"ref": "li-firewall-administration-essential-training-24372", "role": "course"},
+  {"ref": "z503nLsfe5s", "role": "intro"},
+  {"ref": "kjs3KZtFeTM", "role": "deep"}
+ ],
+ "docs": ["rfc1035", "panw-docs"],
+ "exercises": [{
+  "id": "lab-w07-d5",
+  "title": "Write a name-then-rule decision tree",
+  "environment": "Paper and network-week7.json. No packet capture.",
+  "cost": "Free. Do not run scans or captures.",
+  "steps": [
+   "Copy the dns object: name and answer.",
+   "Write the first question: did the name answer 198.51.100.20?",
+   "Write what you do if it did not: stop, and do not call it a firewall deny.",
+   "Write what you do if it did: name the zone, then the matching rule.",
+   "Use the guest lab-files sample as the policy-deny case.",
+   "Label the page a tree. Do not add a capture procedure."
+  ],
+  "expected": "The name comes first. A missing answer is not called a deny. A resolved guest lab-files attempt uses rule 3. No capture was taken.",
+  "datasets": ["labs/datasets/network-week7.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The first box says the firewall blocked it.", "cause": "The name was skipped.", "fix": "Put files.lab.example first. Only a successful answer reaches the rule."},
+  {"problem": "You added a packet capture because the tree felt thin.", "cause": "The lab was widened.", "fix": "Stop at name, path, and rule. The file has no packets."}
+ ],
+ "interview": [
+  {"q": "Why check DNS before firewall rules?", "a": "A name that does not resolve never becomes the session a firewall would allow or deny. Calling that a policy block is a guess. In the sample, files.lab.example should answer 198.51.100.20. If it does not, stop. If it does, then choose the trust allow or the guest deny.", "difficulty": "fundamental"},
+  {"q": "When is the guest deny the right explanation?", "a": "After the name answered and the client is in the guest zone trying lab-files toward trust. That is rule 3 from day 1. A client with no DNS answer is not in that case yet.", "difficulty": "intermediate"},
+  {"q": "What does the tree leave out on purpose?", "a": "Routing problems and TLS failures that can still happen after a name works. The tree also leaves out packet captures and any way to forge a DNS answer. It is a paper order of checks.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "First check", "back": "Does files.lab.example answer 198.51.100.20?"},
+  {"front": "No answer", "back": "Stop. Do not call it a firewall deny yet."},
+  {"front": "Then", "back": "Zone, then the matching rule."},
+  {"front": "Policy deny case", "back": "Guest, name worked, lab-files. Rule 3."},
+  {"front": "DNS spec", "back": "RFC 1035 is the reference for the name lookup, not a firewall console."},
+  {"front": "Not in the lab", "back": "No packet capture."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What is the first question in the tree?", "options": ["Which firewall rule blocked it?", "Did the name answer?", "Was TLS broken?", "Which byte was captured?"], "answer": 1, "explain": "The name comes before the rule.", "topic": "DNS", "visualRef": 0},
+  {"type": "mcq", "q": "A missing DNS answer means what?", "options": ["Rule 3 matched", "You should not call it a deny yet", "The connector is down", "Default deny logged a session"], "answer": 1, "explain": "No session has been seen yet.", "topic": "DNS", "visualRef": 1},
+  {"type": "order", "topic": "Troubleshooting", "q": "Order the checks.", "items": ["Ask if the name answered", "If not, stop", "If yes, name the zone", "Then pick the rule"], "explain": "Name first. The rule is last."},
+  {"type": "label", "topic": "DNS", "q": "Label the sample name. The middle blank is the name. The right blank is the answer.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "DNS", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "files.lab.example", "c": "198.51.100.20"}, "choices": ["files.lab.example", "198.51.100.20", "203.0.113.10", "deny"], "explain": "The dns object maps that name to that address."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what the tree does not include.", "steps": ["A DNS question", "A zone check", "A packet capture", "A rule check"], "answer": [2], "explain": "No capture is part of the lab."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 7 day 5: name, then path, then rule. A missing DNS answer is not a deny."}],
+ "completion": ["The name is the first check", "The guest deny is only after a successful answer", "No capture was taken"],
+ "certObjectives": ["DNS before policy", "Separating name failure from a deny"],
+ "authors": ["lead-dev"]
+}

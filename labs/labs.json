@@ -887,10 +887,22 @@
    "id": "lab-w07-d5",
    "lesson": "w07-d5",
    "week": 7,
-   "title": "Create a diagnostic decision tree for a blocked application.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a name-then-rule decision tree",
+   "status": "complete",
+   "steps": [
+    "Copy the dns object: name and answer.",
+    "Write the first question: did the name answer 198.51.100.20?",
+    "Write what you do if it did not: stop, and do not call it a firewall deny.",
+    "Write what you do if it did: name the zone, then the matching rule.",
+    "Use the guest lab-files sample as the policy-deny case.",
+    "Label the page a tree. Do not add a capture procedure."
+   ],
+   "expected": "The name comes first. A missing answer is not called a deny. A resolved guest lab-files attempt uses rule 3. No capture was taken.",
+   "environment": "Paper and network-week7.json. No packet capture.",
+   "cost": "Free. Do not run scans or captures.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d6",

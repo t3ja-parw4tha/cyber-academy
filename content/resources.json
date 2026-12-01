@@ -1548,6 +1548,15 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01. Title: What is a Cloud Access Security Broker (CASB)?"
+  },
+  {
+   "id": "rfc1035",
+   "title": "RFC 1035 Domain names - implementation and specification",
+   "url": "https://datatracker.ietf.org/doc/html/rfc1035",
+   "provider": "IETF",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

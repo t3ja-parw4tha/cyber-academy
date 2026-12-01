@@ -146,7 +146,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
 }
 // ============================================================================
 // Visual readability QA (append-only section)
-// Weeks 1-5 and w07-b1, iPhone 390x844 and desktop 1280x900.
+// Weeks 1-6 and w07-b1, iPhone 390x844 and desktop 1280x900.
 // Kept separate from the search/perf checks above.
 // ============================================================================
 {
@@ -154,7 +154,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
   const path = await import('node:path');
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
   const lessonIds = [];
-  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05']) {
+  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05', 'w06']) {
     for (const f of readdirSync(path.join(root, 'content/lessons', week)).sort()) {
       if (/^w\d\d-d\d\.json$/.test(f)) lessonIds.push(f.replace(/\.json$/, ''));
     }

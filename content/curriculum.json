@@ -1037,8 +1037,8 @@
      "legacyId": 33,
      "day": 3,
      "title": "SailPoint",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w06/w06-d3.json",
      "outline": {
       "concept": "Identity governance supports access certification, lifecycle and policy enforcement.",
       "lab": "Build a sample access review with approve, revoke and exception decisions.",
@@ -1066,8 +1066,8 @@
      "legacyId": 34,
      "day": 4,
      "title": "Saviynt",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w06/w06-d4.json",
      "outline": {
       "concept": "IGA connects entitlement governance and provisioning across applications.",
       "lab": "Create a sample entitlement catalog and segregation-of-duties rule.",

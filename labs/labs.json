@@ -721,19 +721,43 @@
    "id": "lab-w06-d3",
    "lesson": "w06-d3",
    "week": 6,
-   "title": "Build a sample access review with approve, revoke and exception decisions.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Record approve, revoke, and exception",
+   "status": "complete",
+   "steps": [
+    "Copy the three <code>reviews</code> rows: user, entitlement, and the decision already in the file.",
+    "Write the reason for the approve row and for the revoke row.",
+    "On the exception row, name morgan.chen as the owner and copy the next-quarter note.",
+    "State what revoke removes, and what it leaves (help desk).",
+    "Add one sentence that separates this table from the lab-db-admin checkout.",
+    "Label the table a sample. Do not claim a campaign was launched."
+   ],
+   "expected": "sam.lee is approved, casey.ortiz is revoked for leftover finance-reader, and breakglass is an exception with an owner and a next review. The page says it is not a live campaign.",
+   "environment": "A three-row table and pam-week6.json. No SailPoint tenant.",
+   "cost": "Free. Do not start a SailPoint or identity-security-cloud trial.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d4",
    "lesson": "w06-d4",
    "week": 6,
-   "title": "Create a sample entitlement catalog and segregation-of-duties rule.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write an entitlement catalog and one SoD rule",
+   "status": "complete",
+   "steps": [
+    "Copy each entitlement id and what it allows.",
+    "Mark <code>lab-db-admin</code> as not standing.",
+    "Write the rule: one person cannot hold both lab-vendor-create and lab-payment-approve.",
+    "Name the person who violates it and choose which entitlement to remove.",
+    "Write one preventive sentence and one detective sentence.",
+    "Label the page a sample catalog. Do not claim a connector ran."
+   ],
+   "expected": "Five entitlements are listed. The rule names the conflicting pair. riley.okonkwo is the violation, and one of the two entitlements is chosen for removal. Preventive and detective are both stated.",
+   "environment": "Paper and pam-week6.json. No Saviynt connection.",
+   "cost": "Free. Do not start a Saviynt trial or connect an application.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d5",

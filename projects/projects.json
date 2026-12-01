@@ -332,7 +332,7 @@
    ],
    "status": "outline",
    "objective": "Network security designs, vulnerability assessments, remediation reports, risk registers, compliance mappings and data protection policies.",
-   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1). Week 7 adds network-week7.json and six milestones. Week 8 adds vuln-week8.json and six milestones. Week 9 adds grc-week9.json and six milestones. The full guide is not written yet.",
+   "deliverables": "Firewall matrix; vulnerability register; ISO/FedRAMP/CMMC control mapping; DLP tests; DDoS section (see w07-b1). Week 7 adds network-week7.json and six milestones. Week 8 adds vuln-week8.json and six milestones. Week 9 adds grc-week9.json and six milestones. Week 10 adds data-week10.json and six milestones. The full guide is not written yet.",
    "success": "Risk-based remediation report, audit evidence and six synthetic DLP tests.",
    "costWarning": "Nessus Essentials is free for up to 16 IPs; scan only your own lab hosts.",
    "milestones": [
@@ -425,6 +425,36 @@
      "week": 9,
      "day": 6,
      "text": "Four-piece folder. Policy and evidence stay separate. Full guide still later."
+    },
+    {
+     "week": 10,
+     "day": 1,
+     "text": "Three labels with reasons. Protection not configured."
+    },
+    {
+     "week": 10,
+     "day": 2,
+     "text": "One simulation policy. No block."
+    },
+    {
+     "week": 10,
+     "day": 3,
+     "text": "Fictional retention rows and one open hold."
+    },
+    {
+     "week": 10,
+     "day": 4,
+     "text": "One signal, questions, no theft verdict."
+    },
+    {
+     "week": 10,
+     "day": 5,
+     "text": "Six predictions. The split is a paper-rule miss."
+    },
+    {
+     "week": 10,
+     "day": 6,
+     "text": "Seven-piece package and one expiring exception. Full guide still later."
     }
    ]
   },

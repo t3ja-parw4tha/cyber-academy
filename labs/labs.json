@@ -1276,10 +1276,22 @@
    "id": "lab-w10-d6",
    "lesson": "w10-d6",
    "week": 10,
-   "title": "Add DLP policy and tests to the enterprise assessment repository.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Assemble the data-protection package",
+   "status": "complete",
+   "steps": [
+    "Copy the three labels, the simulation policy, and the two retention rows.",
+    "Add the open hold and the triage note that does not say theft.",
+    "Add the six predictions.",
+    "Write the exception: training copy, riley.okonkwo, lab-menu-marked.txt only, 2026-12-31.",
+    "State that alerts are not blocks.",
+    "State that the package is not a tenant and that the full Project 4 guide is still later."
+   ],
+   "expected": "Seven pieces are present. The exception has a reason, a scope, and a date. No tenant is claimed.",
+   "environment": "One page and data-week10.json. No tenant.",
+   "cost": "Free. Do not buy a Purview license or start a trial to finish this page.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w11-d1",

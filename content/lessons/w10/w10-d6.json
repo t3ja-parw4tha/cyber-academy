@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "w10-d6",
+ "legacyId": 60,
+ "week": 10,
+ "day": 6,
+ "title": "Data protection milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 110},
+ "summary": "The Week 10 package ties classification, a simulation policy, retention, one hold, one triage note, six predictions, and one expiring exception. An exception needs a reason, a scope, and a date. riley.okonkwo owns the training-copy exception through 2026-12-31. The package is not a Purview tenant, and the full Project 4 guide is still later.",
+ "prerequisites": ["w10-d1 through w10-d5", "The rule that unread product screens are not described"],
+ "objectives": [
+  "Assemble the seven pieces of the package",
+  "Write the exception with a reason, a scope, and an end date",
+  "Keep simulation alerts from being called blocks",
+  "State what the package does not claim"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>The package is one page with seven pieces. The taxonomy names public, internal, and confidential. The policy alerts on the whole marker in simulation, owner morgan.chen. The schedule keeps notes for 1 year and the payroll file for 7 years, both fictional. <code>LAB-HOLD-1</code>, owner jordan.patel, stays open on the payroll file. The triage note records sam.lee's 40 copies and does not say theft. The six predictions stay as written. The exception covers <code>lab-menu-marked.txt</code> only.</p><p>An <b>exception</b> is a written permission to leave a match in place for a while. This one exists because the file is a training copy. The owner is riley.okonkwo. The scope is that file. It expires on 2026-12-31.</p>"},
+  {"heading": "Intermediate", "html": "<p>Why write the exception down: without a reason, a scope, and an end date, the match on the public file looks like a forgotten mistake. With those three fields, a reader can see who allowed it and when the allowance ends. The policy-design page says a written design helps later review. The exception is part of that writing.</p><p>Do not turn the six simulation alerts into blocks on this page. Do not call the package a deployed Purview program. Do not add a real card number to make the exception feel serious. The marker remains <code>LAB-TEST-0000</code>.</p>"},
+  {"heading": "Advanced", "html": "<p>Project 4's outline asked for data-protection policies and six synthetic DLP tests. Week 10 adds those pieces beside the Week 7, Week 8, and Week 9 milestones. It does not replace them, and it does not write the full guide. Week 11 is a different project and is not started.</p><p>If the exception date passes, the training copy is no longer excused. This exercise does not delete the file. It only records the date so a later reader can tell that the excuse was temporary.</p>"}
+ ],
+ "terms": [
+  {"term": "Exception", "definition": "A written allowance with a reason, a scope, and an end date."},
+  {"term": "Scope", "definition": "Which file the allowance covers. Here, lab-menu-marked.txt only."},
+  {"term": "Expiration", "definition": "2026-12-31. After that, the training-copy reason no longer applies."},
+  {"term": "Package", "definition": "Taxonomy, policy, schedule, hold, triage, six predictions, and the exception."},
+  {"term": "Not a tenant", "definition": "Nothing in the package was configured in Purview."}
+ ],
+ "useCases": [
+  "The training-copy exception names one file, one owner, and one end date.",
+  "The payroll hold and the training exception are different rows with different owners."
+ ],
+ "visuals": [
+  {"component": "layers", "title": "The package", "teaches": "Four groups cover the package. None of them is a tenant.", "caption": "Tap a layer.", "config": {"topLabel": "Package", "bottomLabel": "Not a tenant", "layers": [
+    {"label": "Labels", "note": "Public, internal, and confidential, each with a reason."},
+    {"label": "Policy", "note": "Simulation alert on the whole marker. morgan.chen. No block."},
+    {"label": "Lifecycle", "note": "Fictional retention, plus LAB-HOLD-1 still open."},
+    {"label": "Tests", "note": "Six predictions and one expiring exception for the marked menu."}
+  ]}},
+  {"component": "compare", "title": "Hold and exception", "teaches": "A hold preserves a file. An exception explains a match you are allowing for a while.", "config": {"columns": [
+    {"title": "Hold", "points": ["LAB-HOLD-1", "jordan.patel", "Payroll file", "Stops permanent delete"], "example": "preserve"},
+    {"title": "Exception", "points": ["Training copy", "riley.okonkwo", "Marked menu only", "Ends 2026-12-31"], "example": "allow"}
+  ]}},
+  {"component": "flow", "title": "What an exception must say", "teaches": "Reason, scope, and end date are all required. A date alone is not enough.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "w", "label": "Why", "x": 40, "y": 80, "sub": "training", "detail": "The file is a training copy for this lab only."},
+    {"id": "s", "label": "Scope", "x": 220, "y": 80, "sub": "one file", "detail": "lab-menu-marked.txt. Not every public file."},
+    {"id": "e", "label": "Ends", "x": 410, "y": 80, "sub": "2026-12-31", "detail": "After this date the reason no longer applies."}
+  ], "edges": [{"source": "w", "target": "s", "label": "and"}, {"source": "s", "target": "e", "label": "and"}]}},
+  {"component": "chart", "title": "Pieces on the page", "teaches": "Count the pieces. Do not turn the count into a deployment.", "caption": "One package. Seven pieces.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["labels", "policy", "schedule", "hold", "triage", "tests", "exception"], "series": [{"name": "Pieces", "values": [1, 1, 1, 1, 1, 1, 1]}]}}
+ ],
+ "videos": [
+  {"ref": "Ynkfu8OF0wQ", "role": "intro"},
+  {"ref": "li-complete-guide-to-microsoft-purview", "role": "course"},
+  {"ref": "aOpGbr11Uz0", "role": "demo"}
+ ],
+ "docs": ["purview-dlp-design", "purview-labels"],
+ "exercises": [{
+  "id": "lab-w10-d6",
+  "title": "Assemble the data-protection package",
+  "environment": "One page and data-week10.json. No tenant.",
+  "cost": "Free. Do not buy a Purview license or start a trial to finish this page.",
+  "steps": [
+   "Copy the three labels, the simulation policy, and the two retention rows.",
+   "Add the open hold and the triage note that does not say theft.",
+   "Add the six predictions.",
+   "Write the exception: training copy, riley.okonkwo, lab-menu-marked.txt only, 2026-12-31.",
+   "State that alerts are not blocks.",
+   "State that the package is not a tenant and that the full Project 4 guide is still later."
+  ],
+  "expected": "Seven pieces are present. The exception has a reason, a scope, and a date. No tenant is claimed.",
+  "datasets": ["labs/datasets/data-week10.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The exception has a date and no reason.", "cause": "Expiration was treated as the whole record.", "fix": "Add the training-copy reason and the single filename."},
+  {"problem": "The page says the policy is deployed.", "cause": "The package was described as a tenant.", "fix": "Write not a tenant. Simulation alerts stay alerts."}
+ ],
+ "interview": [
+  {"q": "Why document an exception?", "a": "An exception is a temporary allowance. It needs a reason, a scope, and an end date so a later reader can see who allowed the match and when the allowance ends. Here the reason is a training copy, the scope is lab-menu-marked.txt only, the owner is riley.okonkwo, and the date is 2026-12-31. A date without the other fields does not explain the match.", "difficulty": "fundamental"},
+  {"q": "What is in the Week 10 package?", "a": "Three labels with reasons, a simulation policy owned by morgan.chen, a fictional retention schedule, the open hold LAB-HOLD-1, a triage note that does not say theft, six predictions, and one expiring exception. Alerts are not blocks. The package was not configured in a Purview tenant.", "difficulty": "intermediate"},
+  {"q": "What does this milestone leave for later?", "a": "The full Project 4 guide is still later. Week 7, Week 8, and Week 9 milestones stay on the outline. Week 11 is a different project and is not started. This page is the data-protection practice package only.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "Exception", "back": "Reason, scope, and end date. Training copy until 2026-12-31."},
+  {"front": "Exception owner", "back": "riley.okonkwo. One file: lab-menu-marked.txt."},
+  {"front": "Seven pieces", "back": "Labels, policy, schedule, hold, triage, tests, exception."},
+  {"front": "Not a block", "back": "Simulation alerts stay alerts on this page."},
+  {"front": "Not a tenant", "back": "Nothing was configured in Purview."},
+  {"front": "Full guide", "back": "Project 4's full guide is still later."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which three fields does the exception need?", "options": ["A score, a tenant, and a block", "A reason, a scope, and an end date", "A statute, a case, and a verdict", "A label, a hold, and a delete"], "answer": 1, "explain": "Reason, scope, and date. The training copy expires 2026-12-31.", "topic": "Exception", "visualRef": 2},
+  {"type": "mcq", "q": "Who owns the exception?", "options": ["sam.lee", "morgan.chen", "jordan.patel", "riley.okonkwo"], "answer": 3, "explain": "riley.okonkwo owns the training-copy exception. The other names own other rows.", "topic": "Owner", "visualRef": 1},
+  {"type": "order", "topic": "Package", "q": "Order the last part of the page.", "items": ["List the six predictions", "Write the exception reason and scope", "Add the end date", "Say this is not a tenant"], "explain": "Tests, allowance, date, limit."},
+  {"type": "label", "topic": "Owners", "q": "Label the owners. The middle blank owns the hold. The right blank owns the exception.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "package", "x": 40, "y": 90}, {"id": "b", "label": "?", "x": 240, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 460, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "jordan.patel", "c": "riley.okonkwo"}, "choices": ["jordan.patel", "riley.okonkwo", "sam.lee", "Purview"], "explain": "jordan.patel owns the hold. riley.okonkwo owns the exception."},
+  {"type": "spotpath", "topic": "Limit", "q": "Tap the claim to refuse.", "steps": ["Write the exception", "Keep alerts in simulation", "Call the package a deployed tenant", "Name the end date"], "answer": [2], "explain": "The package was not configured in Purview."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 10 day 6: seven-piece package and one expiring exception. Full guide still later."}],
+ "completion": ["The exception has a reason, a scope, and a date", "Alerts are not blocks", "The package is not called a tenant"],
+ "certObjectives": ["Exception records", "Scope of a practice package"],
+ "authors": ["lead-dev"]
+}

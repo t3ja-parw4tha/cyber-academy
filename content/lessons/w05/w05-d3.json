@@ -1,0 +1,443 @@
+{
+ "schemaVersion": 1,
+ "id": "w05-d3",
+ "legacyId": 27,
+ "week": 5,
+ "day": 3,
+ "title": "Okta and Ping Identity",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "An identity provider authenticates a person and then tells an app that the person is who they claim to be. Okta and Ping are commercial identity providers. They federate with apps using SAML or OpenID Connect. This lesson diagrams a single sign-on exchange for fictional apps and labels it a simulation. A local Keycloak server is optional and is not required.",
+ "prerequisites": [
+  "w05-d2 idea of a cloud identity service",
+  "The difference between an app and the directory that signs people in"
+ ],
+ "objectives": [
+  "Define an identity provider",
+  "Name SAML and OpenID Connect as federation protocols",
+  "Draw an SSO exchange among a user, an IdP, and an app",
+  "Keep the drawing labeled as a simulation"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p>An <b>identity provider (IdP)</b> is the service that checks the person and issues a sign-in result other apps trust. The app is a <b>service provider</b> or relying party. <b>Single sign-on</b> means the person signs in once at the IdP and the apps accept that result instead of each keeping a separate password.</p><p><b>SAML</b> carries an assertion. <b>OpenID Connect</b> carries an ID token on top of OAuth. You do not need to pick a winner today. You need to label which party authenticates and which party receives the result. Okta and Ping Identity are examples of products that do the IdP job. Keycloak is a free server you can run later if you want a local demo. This lab is the diagram.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>In the sample, <code>sam.lee</code> opens <code>lab-mail</code>. The app has no password for Sam. It redirects to the IdP. The IdP already knows Sam from the directory. It sends a signed result back to the app. The app creates a session. A second app, <code>lab-files</code>, can trust the same IdP so Sam is not asked for a second password. The diagram has three boxes: user, IdP, app. Arrows are the redirect and the assertion or token. Do not draw the password traveling to the app.</p><p>Commercial tenants are optional and can become paid. Do not sign up for Okta, Ping, or a cloud Keycloak host for this lesson. Okta's developer docs and PingFederate's documentation are the references. The Ping product site redirects to a regional page. Cite the docs page you opened.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Federation trusts a signing key. If you do not know which certificate the app trusts, you do not know which IdP it will accept. The drawing names one IdP. It does not inventory every app that might still have a local password.</p><p>A simulation does not prove the signature validates, that the audience matches the app, or that logout reaches every session. Say that on the page. Do not paste real tenant URLs, client secrets, or a signing certificate from an employer.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "IdP",
+   "definition": "Identity provider. The service that authenticates the person."
+  },
+  {
+   "term": "SSO",
+   "definition": "Single sign-on. Apps trust one IdP instead of each storing a password."
+  },
+  {
+   "term": "SAML",
+   "definition": "A federation protocol that carries an XML assertion."
+  },
+  {
+   "term": "OIDC",
+   "definition": "OpenID Connect. An identity layer on OAuth that adds an ID token."
+  },
+  {
+   "term": "Relying party",
+   "definition": "The app that trusts the IdP's result."
+  }
+ ],
+ "useCases": [
+  "lab-mail and lab-files both trust one IdP, so sam.lee is not given a second password.",
+  "A diagram shows the password stopping at the IdP and only an assertion reaching the app."
+ ],
+ "visuals": [
+  {
+   "component": "sequence",
+   "title": "SSO exchange",
+   "teaches": "The app never receives the password. It receives a result from the IdP.",
+   "caption": "Press Next. Illustrative exchange, not a live tenant.",
+   "config": {
+    "actors": [
+     "User",
+     "App",
+     "IdP"
+    ],
+    "steps": [
+     {
+      "from": "User",
+      "to": "App",
+      "label": "open lab-mail",
+      "note": "The app has no password for this user."
+     },
+     {
+      "from": "App",
+      "to": "IdP",
+      "label": "redirect",
+      "note": "The app sends the browser to the identity provider."
+     },
+     {
+      "from": "IdP",
+      "to": "App",
+      "label": "assertion",
+      "note": "SAML assertion or OIDC ID token. Not the password."
+     },
+     {
+      "from": "App",
+      "to": "User",
+      "label": "session",
+      "note": "The app creates its own session after it trusts the result."
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Who is who",
+   "teaches": "The IdP authenticates. The apps rely on it.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "u",
+      "label": "sam.lee",
+      "x": 70,
+      "y": 110,
+      "detail": "Fictional user."
+     },
+     {
+      "id": "i",
+      "label": "IdP",
+      "x": 280,
+      "y": 110,
+      "detail": "Okta, Ping, or a local Keycloak. This drawing picks one."
+     },
+     {
+      "id": "m",
+      "label": "lab-mail",
+      "x": 500,
+      "y": 60,
+      "detail": "Relying party."
+     },
+     {
+      "id": "f",
+      "label": "lab-files",
+      "x": 500,
+      "y": 160,
+      "detail": "Second relying party."
+     }
+    ],
+    "edges": [
+     {
+      "source": "u",
+      "target": "i",
+      "label": "sign in",
+      "animate": true
+     },
+     {
+      "source": "i",
+      "target": "m",
+      "label": "result"
+     },
+     {
+      "source": "i",
+      "target": "f",
+      "label": "result"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "SAML and OIDC",
+   "teaches": "Both federate. The artifact differs.",
+   "config": {
+    "columns": [
+     {
+      "title": "SAML",
+      "points": [
+       "XML assertion",
+       "Common with older enterprise apps",
+       "App is a service provider"
+      ],
+      "example": "lab-mail"
+     },
+     {
+      "title": "OIDC",
+      "points": [
+       "ID token",
+       "Built on OAuth",
+       "App is a relying party"
+      ],
+      "example": "lab-files"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Passwords stored in the sample",
+   "teaches": "One place, not one per app.",
+   "caption": "Illustrative. The apps in this design do not keep a password for sam.lee.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "IdP",
+     "lab-mail",
+     "lab-files"
+    ],
+    "series": [
+     {
+      "name": "Password stores",
+      "values": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "c0r1Rlv3E2Q",
+   "role": "intro"
+  },
+  {
+   "ref": "5KChrGWFcpk",
+   "role": "deep"
+  },
+  {
+   "ref": "iBF7yIz3jck",
+   "role": "demo"
+  },
+  {
+   "ref": "li-iam-fundamentals-with-okta",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "okta-oauth",
+  "okta-dev",
+  "keycloak-guides",
+  "pingfederate"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w05-d3",
+   "title": "Diagram an SSO exchange",
+   "environment": "Paper. Optional local Keycloak only if you already have it. No signup.",
+   "cost": "Free. Do not create an Okta, Ping, or hosted Keycloak tenant.",
+   "steps": [
+    "Draw three parties: user, IdP, and lab-mail.",
+    "Add a redirect from the app to the IdP and a result coming back. Name the result assertion or ID token.",
+    "Add lab-files as a second app that trusts the same IdP.",
+    "Write one sentence: the password does not go to the app.",
+    "Label the page a simulation. Note that you did not check a signature.",
+    "If you mention Keycloak, say it was not required and you did not put real users in it."
+   ],
+   "expected": "The diagram shows the user, one IdP, and two apps. The result is an assertion or token, not a password. The page is labeled a simulation.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The arrow from the user to the app is labeled with the password.",
+   "cause": "That is local login, not federation.",
+   "fix": "Stop the password at the IdP. The app receives an assertion or an ID token."
+  },
+  {
+   "problem": "You started a vendor trial to finish the drawing.",
+   "cause": "The lab does not need a tenant.",
+   "fix": "Close the signup. Finish the paper exchange."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is an IdP?",
+   "a": "An identity provider authenticates a person and gives other apps a result they can trust. The app does not have to store that person's password. Okta, Ping, Entra ID, and Keycloak can all play this role. The app is the relying party or service provider.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "How do SAML and OpenID Connect differ at a glance?",
+   "a": "Both let an app trust an identity provider. SAML carries an XML assertion. OpenID Connect adds an ID token on top of OAuth. The lab only needs you to name which artifact you drew, not to implement either protocol.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does an SSO diagram fail to prove?",
+   "a": "It does not prove the signature is valid, that the audience matches the app, or that signing out of one app ends the session everywhere. It shows you can place the password at the IdP and the result at the app.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "IdP",
+   "back": "Authenticates the person. Apps trust its result."
+  },
+  {
+   "front": "SSO",
+   "back": "One sign-in at the IdP. Apps do not each store a password."
+  },
+  {
+   "front": "SAML",
+   "back": "Federation with an XML assertion."
+  },
+  {
+   "front": "OIDC",
+   "back": "Identity layer on OAuth. Adds an ID token."
+  },
+  {
+   "front": "Relying party",
+   "back": "The app that accepts the IdP result."
+  },
+  {
+   "front": "Simulation",
+   "back": "The drawing does not prove a signature or a live tenant."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the SSO sequence, what returns from the IdP to the app?",
+   "options": [
+    "The password",
+    "An assertion or ID token",
+    "The domain database",
+    "A Kerberos TGT for every app"
+   ],
+   "answer": 1,
+   "explain": "The app trusts a result. It does not receive the password.",
+   "topic": "SSO",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows password stores only at the IdP. Why?",
+   "options": [
+    "The design keeps the password out of the apps",
+    "Apps cannot use SSO",
+    "SAML stores the password in the assertion",
+    "Ping cannot be an IdP"
+   ],
+   "answer": 0,
+   "explain": "In this sample the apps do not keep a password for the user.",
+   "topic": "SSO",
+   "visualRef": 3
+  },
+  {
+   "type": "order",
+   "topic": "SSO",
+   "q": "Order the exchange.",
+   "items": [
+    "User opens the app",
+    "App redirects to the IdP",
+    "IdP returns an assertion or token",
+    "App creates a session"
+   ],
+   "explain": "Open, redirect, result, session."
+  },
+  {
+   "type": "label",
+   "topic": "SSO",
+   "q": "Label the parties.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "sam.lee",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 460,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "IdP",
+    "c": "lab-mail"
+   },
+   "choices": [
+    "IdP",
+    "lab-mail",
+    "KDC",
+    "Share"
+   ],
+   "explain": "The user signs in at the IdP. The app receives the result."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Simulation",
+   "q": "Tap the claim this drawing does not support.",
+   "steps": [
+    "Name the IdP",
+    "Name the two apps",
+    "Prove the signature validates",
+    "Keep the password off the app"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A paper exchange does not validate a signature."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 5 day 3: SSO diagram with one IdP and two apps, labeled a simulation."
+  }
+ ],
+ "completion": [
+  "Diagram names user, IdP, and apps",
+  "Password stays at the IdP",
+  "Page is labeled a simulation"
+ ],
+ "certObjectives": [
+  "Identity provider and SSO vocabulary",
+  "SAML and OIDC at a glance"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

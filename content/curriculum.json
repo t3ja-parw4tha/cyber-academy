@@ -786,8 +786,8 @@
      "legacyId": 25,
      "day": 1,
      "title": "Active Directory",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d1.json",
      "outline": {
       "concept": "AD uses domains, groups, Kerberos and directory services to manage identities.",
       "lab": "Draw a domain with users, groups and a file share; assign access.",
@@ -816,8 +816,8 @@
      "legacyId": 26,
      "day": 2,
      "title": "Entra ID",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d2.json",
      "outline": {
       "concept": "Entra ID provides cloud identity, authentication and conditional access.",
       "lab": "Design a conditional access policy requiring MFA for risky sign-ins.",
@@ -846,8 +846,8 @@
      "legacyId": 27,
      "day": 3,
      "title": "Okta and Ping Identity",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d3.json",
      "outline": {
       "concept": "Identity providers federate authentication via standards such as SAML and OIDC.",
       "lab": "Use a local Keycloak demo or diagram an SSO exchange; label it a simulation.",
@@ -876,8 +876,8 @@
      "legacyId": 28,
      "day": 4,
      "title": "OAuth and OIDC",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d4.json",
      "outline": {
       "concept": "OAuth delegates authorization; OIDC adds an identity layer.",
       "lab": "Draw authorization-code flow with PKCE and label token roles.",
@@ -906,8 +906,8 @@
      "legacyId": 29,
      "day": 5,
      "title": "Identity lifecycle",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d5.json",
      "outline": {
       "concept": "Joiner, mover and leaver processes manage access over time.",
       "lab": "Create onboarding and termination access checklists.",
@@ -936,8 +936,8 @@
      "legacyId": 30,
      "day": 6,
      "title": "IAM milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d6.json",
      "outline": {
       "concept": "Federation and lifecycle controls reduce access risk when properly validated.",
       "lab": "Document an SSO design, role matrix and three access tests.",
@@ -965,7 +965,7 @@
    "review": {
     "id": "w05-r",
     "title": "Week 5 review and assessment",
-    "status": "outline"
+    "status": "complete"
    }
   },
   {
@@ -2636,6 +2636,37 @@
     "What is an Elasticsearch index?",
     "What is a QRadar offense?",
     "Why retain source fields in a multi-cloud schema?"
+   ]
+  },
+  "w05-r": {
+   "id": "w5d7",
+   "week": 5,
+   "day": 7,
+   "title": "Week 5 review and assessment",
+   "review": true,
+   "summary": "Retake the identity flashcards, finish the Week 5 assessment, and check the milestone page against identity-week5.json. The full Project 3 guide, including privileged access, is still later.",
+   "time": {
+    "quick": 15,
+    "standard": 45,
+    "deep": 90
+   },
+   "checklist": [
+    "Review due Week 5 flashcards",
+    "Score at least 80% on the Week 5 assessment",
+    "Redraw the domain with lab-finance-read on the share",
+    "Restate the high-risk sign-in as require MFA, with breakglass excluded",
+    "Redraw the code flow and label the access token and the ID token",
+    "Confirm the mover checklist removes lab-finance-read",
+    "Confirm only sam.lee is allowed on the three access tests",
+    "Write three weak topics in Notes"
+   ],
+   "mock": [
+    "What is Kerberos, and what does the file server not receive?",
+    "What is conditional access?",
+    "What is an identity provider?",
+    "Why is OAuth alone not an authentication protocol?",
+    "Why review access after a role change?",
+    "What is RBAC?"
    ]
   }
  }

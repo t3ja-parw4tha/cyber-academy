@@ -1,0 +1,432 @@
+{
+ "schemaVersion": 1,
+ "id": "w05-d1",
+ "legacyId": 25,
+ "week": 5,
+ "day": 1,
+ "title": "Active Directory",
+ "status": "complete",
+ "difficulty": "Foundations",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Active Directory Domain Services stores users, computers, and groups for a Windows domain and uses Kerberos tickets so a password is not sent to every file server. Access to a share is usually granted to a group, not to each person. This lesson draws a fictional domain, two users, one group, and one share. It does not build a domain controller.",
+ "prerequisites": [
+  "The idea that identity and permission are different",
+  "Comfort with a simple group membership list"
+ ],
+ "objectives": [
+  "Name what a domain, a security group, and a user are",
+  "Explain Kerberos as a ticket protocol at a high level",
+  "Assign a file share to a group instead of to individual users",
+  "Say what this paper domain does not prove"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Active Directory Domain Services (AD DS)</b> is the directory many organizations still use for Windows sign-in. A <b>domain</b> is the administrative boundary and the name people log on with, such as <code>lab.example</code>. <b>Users</b> and <b>computers</b> are objects in that directory. A <b>security group</b> is a list of those objects. You grant the file share to the group. When someone joins or leaves the group, the share permission does not have to be edited one person at a time.</p><p>The lab domain is fictional. <code>example</code> is a reserved name. Do not promote a domain controller on a network you do not own, and do not use an employer domain for practice.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p><b>Kerberos</b> is the ticket protocol Windows domains use. The person authenticates to a <b>Key Distribution Center</b> and receives a ticket-granting ticket. To open a file server, the client asks for a service ticket and presents that ticket to the server. The file server checks the ticket. It does not receive the password. Microsoft's Kerberos overview is the reference for the Windows details. This lesson does not ask you to capture or forge tickets.</p><p>In the sample, <code>sam.lee</code> is in <code>lab-finance-read</code> and <code>jordan.patel</code> is not. The share <code>\\\\lab-fs\\finance</code> allows that group to read. Sam can read. Jordan cannot, until someone adds Jordan to the group. That is the whole access decision for the drawing.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Groups nest, and a person's effective access is the union of every group they belong to, including nested ones. A diagram that shows only the one group you intend can miss another group that also has rights. Write the group you granted, and note that you did not inventory every other group.</p><p>Domain controllers are high-value. This course does not include steps to attack them or to extract credential material. If you later build a lab domain, keep it on an isolated virtual machine, use fictional names, and shut it down when you are done. The drawing is the assignment.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Domain",
+   "definition": "The Active Directory boundary that holds users, computers, and groups."
+  },
+  {
+   "term": "Security group",
+   "definition": "A directory object used to grant access to a set of principals."
+  },
+  {
+   "term": "Kerberos",
+   "definition": "A ticket-based authentication protocol. The service sees a ticket, not the password."
+  },
+  {
+   "term": "KDC",
+   "definition": "Key Distribution Center, the service that issues Kerberos tickets."
+  },
+  {
+   "term": "Share permission",
+   "definition": "The access granted on a file share, preferably to a group."
+  }
+ ],
+ "useCases": [
+  "A file server allows read on a finance share only for lab-finance-read, so adding a person is a group change.",
+  "A help-desk account is not placed in that group, so it cannot read the share even though it can reset passwords."
+ ],
+ "visuals": [
+  {
+   "component": "sequence",
+   "title": "Kerberos at a glance",
+   "teaches": "The password stays with the authentication exchange. The file server sees a ticket.",
+   "caption": "Press Next. Illustrative protocol, not a live domain.",
+   "config": {
+    "actors": [
+     "Client",
+     "KDC",
+     "File server"
+    ],
+    "steps": [
+     {
+      "from": "Client",
+      "to": "KDC",
+      "label": "authenticate",
+      "note": "The client proves identity to the domain and receives a ticket-granting ticket."
+     },
+     {
+      "from": "KDC",
+      "to": "Client",
+      "label": "TGT",
+      "note": "A ticket-granting ticket, not a copy of the password for the file server."
+     },
+     {
+      "from": "Client",
+      "to": "KDC",
+      "label": "request ticket",
+      "note": "The client asks for a ticket for the file service."
+     },
+     {
+      "from": "Client",
+      "to": "File server",
+      "label": "service ticket",
+      "note": "The server accepts the ticket. It does not learn the password."
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Domain objects",
+   "teaches": "Users go in a group. The group is what the share allows.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "u",
+      "label": "sam.lee",
+      "x": 80,
+      "y": 80,
+      "detail": "Fictional user in the read group."
+     },
+     {
+      "id": "j",
+      "label": "jordan",
+      "x": 80,
+      "y": 160,
+      "detail": "Fictional user not in the read group."
+     },
+     {
+      "id": "g",
+      "label": "finance-read",
+      "x": 300,
+      "y": 110,
+      "detail": "Security group lab-finance-read."
+     },
+     {
+      "id": "s",
+      "label": "finance share",
+      "x": 520,
+      "y": 110,
+      "detail": "The share allows the group to read."
+     }
+    ],
+    "edges": [
+     {
+      "source": "u",
+      "target": "g",
+      "label": "member",
+      "animate": true
+     },
+     {
+      "source": "g",
+      "target": "s",
+      "label": "allow read"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Who can read the share",
+   "teaches": "Membership is the decision in this drawing.",
+   "caption": "One means in the group. Zero means not. Illustrative of the sample, not a directory export.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "sam.lee",
+     "jordan.patel"
+    ],
+    "series": [
+     {
+      "name": "In lab-finance-read",
+      "values": [
+       1,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "User grant and group grant",
+   "teaches": "Prefer the group.",
+   "config": {
+    "columns": [
+     {
+      "title": "Grant the user",
+      "points": [
+       "Works for one person",
+       "Every leaver needs an edit",
+       "Easy to forget"
+      ],
+      "example": "sam.lee on the share"
+     },
+     {
+      "title": "Grant the group",
+      "points": [
+       "One ACL",
+       "Joiners and leavers change the group",
+       "Easier to review"
+      ],
+      "example": "lab-finance-read"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "OfXJlmuoc20",
+   "role": "intro"
+  },
+  {
+   "ref": "otxp_KIqU4Y",
+   "role": "deep"
+  },
+  {
+   "ref": "0qZzcK1mHwA",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "adds",
+  "kerberos-ms"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w05-d1",
+   "title": "Draw a domain, a group, and a share",
+   "environment": "Paper and identity-week5.json. No domain controller.",
+   "cost": "Free. Do not promote a domain controller or join an employer domain.",
+   "steps": [
+    "Open <code>labs/datasets/identity-week5.json</code> and copy the domain name, users, group, and share.",
+    "Draw the domain. Put both users in it. Put only <code>sam.lee</code> inside <code>lab-finance-read</code>.",
+    "Draw the share and an allow-read arrow from the group, not from the user.",
+    "Answer, in one sentence, whether jordan.patel can read the share and why.",
+    "Write one sentence on what Kerberos shows the file server instead of a password.",
+    "Label the page synthetic. Do not include a real password or a real employer domain."
+   ],
+   "expected": "sam.lee can read because of the group. jordan.patel cannot. The share ACL names the group. Kerberos is described as tickets, not as sending the password to the file server.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "You granted the share to both users and the group.",
+   "cause": "The point of the group was lost.",
+   "fix": "Leave the allow on the group only. Membership is how sam is included and jordan is not."
+  },
+  {
+   "problem": "You cannot find a domain to join.",
+   "cause": "This lab is a drawing.",
+   "fix": "Finish the drawing from the JSON. Do not build a domain controller."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is Kerberos?",
+   "a": "Kerberos is a ticket-based authentication protocol. In a Windows domain the client authenticates to a key distribution center and then presents service tickets to resources such as file servers. The resource checks the ticket. It does not receive the account password.",
+   "followups": [
+    "What does the file server not see?"
+   ],
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Why put a file-share permission on a group?",
+   "a": "A group is one access decision for many people. Joiners are added to the group and leavers are removed. Editing the share ACL for every person is easy to get wrong and hard to review. The sample share allows lab-finance-read, not each user.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does a paper domain diagram fail to show?",
+   "a": "Nested groups, other ACLs, and local groups on the server can still grant access. The diagram shows the one group you designed. It is not a full effective-access report, and it is not a production directory.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "AD DS",
+   "back": "Directory of users, computers, and groups for a Windows domain."
+  },
+  {
+   "front": "Kerberos",
+   "back": "Ticket-based authentication. The service does not get the password."
+  },
+  {
+   "front": "KDC",
+   "back": "Key Distribution Center. Issues Kerberos tickets."
+  },
+  {
+   "front": "Security group",
+   "back": "A list of principals used to grant access."
+  },
+  {
+   "front": "Sample share",
+   "back": "finance share allows lab-finance-read, not each user."
+  },
+  {
+   "front": "Who can read",
+   "back": "sam.lee is in the group. jordan.patel is not."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the Kerberos sequence, what does the file server receive?",
+   "options": [
+    "The account password",
+    "A service ticket",
+    "The domain database",
+    "An OAuth access token"
+   ],
+   "answer": 1,
+   "explain": "The server checks a ticket. The password is not sent to it.",
+   "topic": "Kerberos",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows jordan.patel at zero. That means what?",
+   "options": [
+    "Jordan is in the read group",
+    "Jordan is not in lab-finance-read",
+    "Jordan is a domain controller",
+    "Jordan owns the share"
+   ],
+   "answer": 1,
+   "explain": "Zero means not a member, so the group-based share does not allow Jordan.",
+   "topic": "AD groups",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Kerberos",
+   "q": "Order the exchanges in the teaching sequence.",
+   "items": [
+    "Client authenticates to the KDC",
+    "Client receives a ticket-granting ticket",
+    "Client requests a service ticket",
+    "Client presents the service ticket to the file server"
+   ],
+   "explain": "Authenticate, TGT, service ticket, then the server."
+  },
+  {
+   "type": "label",
+   "topic": "AD groups",
+   "q": "Label the access path.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "sam.lee",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 460,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "finance-read",
+    "c": "finance share"
+   },
+   "choices": [
+    "finance-read",
+    "finance share",
+    "KDC",
+    "IdP"
+   ],
+   "explain": "The user is in the group. The group is allowed on the share."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Least privilege",
+   "q": "Tap the grant that is harder to review.",
+   "steps": [
+    "Allow the group on the share",
+    "Allow every user on the share",
+    "Keep jordan out of the group"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Per-user ACLs multiply edits. The group is the one decision."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 5 day 1: domain drawing with lab-finance-read on the share."
+  }
+ ],
+ "completion": [
+  "Drawing shows domain, group, and share",
+  "Kerberos is described as tickets",
+  "No domain controller was built"
+ ],
+ "certObjectives": [
+  "Security+ identity concepts",
+  "Active Directory and Kerberos vocabulary"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

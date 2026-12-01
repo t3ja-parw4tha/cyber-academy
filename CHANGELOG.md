@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-01 (Week 5)
+
+### Added
+
+- Week 5 lessons `w05-d1`..`w05-d6` (Active Directory, Entra ID, Okta and Ping, OAuth and OIDC, identity lifecycle, IAM milestone), review `w05-r`, labs, and synthetic `labs/datasets/identity-week5.json`.
+- Project 3 Week 5 milestones. The full Project 3 guide, including privileged access, is still unwritten. Week 6 was not started.
+- YouTube entries confirmed with oEmbed on 2026-12-01, and documentation pages that returned HTTP 200. Durations stay `unknown` where oEmbed does not return a runtime.
+- Smoke checks for `w05-d1` sections and `w05-d6` assessment, plus a search check that `Kerberos` hits `w05-d1`. The outline check now opens `w06-d1`. Full suite: 92/92.
+
+### Changed
+
+- Service worker cache name `ca-2026-11-28-7`. `main` was still `ca-2026-11-28-5` at rebase. `ca-2026-11-28-6` is left for the concurrent visual polish. Precache adds the six Week 5 lessons and `identity-week5.json`. `visuals.js` and CSS were not edited.
+
 ## 2026-11-28 (search)
 
 ### Fixed

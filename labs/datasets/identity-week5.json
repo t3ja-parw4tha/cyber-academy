@@ -1,0 +1,81 @@
+{
+ "schemaVersion": 1,
+ "note": "Synthetic identities. example is a reserved domain. IP addresses are RFC 5737 documentation ranges. No passwords or directory exports.",
+ "domain": "lab.example",
+ "users": [
+  "sam.lee",
+  "jordan.patel"
+ ],
+ "group": "lab-finance-read",
+ "members": [
+  "sam.lee"
+ ],
+ "share": "\\\\lab-fs\\finance",
+ "shareAllows": "lab-finance-read",
+ "breakglass": "breakglass",
+ "signIns": [
+  {
+   "user": "sam.lee",
+   "ip": "203.0.113.80",
+   "risk": "high"
+  },
+  {
+   "user": "sam.lee",
+   "ip": "198.51.100.40",
+   "risk": "low"
+  }
+ ],
+ "apps": [
+  "lab-mail",
+  "lab-files"
+ ],
+ "roles": [
+  {
+   "role": "finance-reader",
+   "allows": "read lab-files",
+   "members": [
+    "sam.lee"
+   ]
+  },
+  {
+   "role": "helpdesk",
+   "allows": "reset passwords",
+   "members": [
+    "jordan.patel"
+   ]
+  }
+ ],
+ "leaver": {
+  "user": "alex.nguyen",
+  "wasIn": "lab-finance-read",
+  "account": "disabled"
+ },
+ "lifecycle": [
+  {
+   "stage": "joiner",
+   "user": "sam.lee",
+   "actions": [
+    "create account",
+    "add lab-finance-read",
+    "assign finance-reader"
+   ]
+  },
+  {
+   "stage": "mover",
+   "user": "sam.lee",
+   "actions": [
+    "remove lab-finance-read",
+    "add helpdesk only if that is the new job"
+   ]
+  },
+  {
+   "stage": "leaver",
+   "user": "alex.nguyen",
+   "actions": [
+    "disable account",
+    "remove lab-finance-read",
+    "revoke sessions"
+   ]
+  }
+ ]
+}

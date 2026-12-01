@@ -1,0 +1,450 @@
+{
+ "schemaVersion": 1,
+ "id": "w05-d4",
+ "legacyId": 28,
+ "week": 5,
+ "day": 4,
+ "title": "OAuth and OIDC",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 105
+ },
+ "summary": "OAuth 2.0 lets an app act with a limited authorization. It is not by itself a sign-in protocol. OpenID Connect adds an ID token so the app learns who signed in. The authorization-code flow with PKCE binds the code to a secret the public client created, so the app does not rely on a client secret in the browser. This lesson draws that flow and labels each token. It does not register a client.",
+ "prerequisites": [
+  "w05-d3 idea of an IdP and a relying party",
+  "Comfort with the words code and token"
+ ],
+ "objectives": [
+  "Separate authorization (OAuth) from authentication (OIDC)",
+  "Draw the authorization-code flow with PKCE",
+  "Label the code, the access token, and the ID token",
+  "Say why a public client uses a code verifier"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>OAuth 2.0</b> is how a person lets an app call an API with limited scope. The app receives an <b>access token</b>. That token is not a proof of who the person is. <b>OpenID Connect</b> adds an <b>ID token</b> that the app can read to learn the subject. If a product says \"we sign in with OAuth,\" ask whether it is actually OpenID Connect. OAuth alone is not an authentication protocol.</p><p>The flow you draw is the <b>authorization code</b> flow. The browser comes back with a short-lived code. The app trades the code for tokens at the token endpoint. The code is not the token.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p><b>PKCE</b> (RFC 7636) is for public clients such as a browser or a mobile app that cannot keep a client secret. The app creates a <b>code verifier</b> and sends a <b>code challenge</b> with the authorization request. When it redeems the code, it sends the verifier. The authorization server checks that the verifier matches the challenge. A stolen code is not enough without the verifier.</p><p>Label three artifacts. The <b>code</b> is one-time and goes back to the app's redirect. The <b>access token</b> calls an API. The <b>ID token</b> identifies the user. Do not put a client secret in the drawing of a public client. RFC 6749 is the OAuth core. The OpenID Connect site describes how the ID token fits.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>Scopes limit the access token. An ID token with a huge scope is a confused design: the ID token is for the client, the access token is for the API. Write which audience each token is for. This lesson does not include steps to steal a code, to bypass PKCE, or to forge a token. The defense you name is PKCE plus a registered redirect.</p><p>Do not register an OAuth client in a vendor portal for the drawing. If a free developer org exists, it is optional and out of scope. No real client id, secret, or token belongs in the notes.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "OAuth 2.0",
+   "definition": "A delegation protocol. The app gets limited authorization, not a password."
+  },
+  {
+   "term": "OIDC",
+   "definition": "OpenID Connect. Adds an ID token so the client knows who signed in."
+  },
+  {
+   "term": "Authorization code",
+   "definition": "A short-lived code the client exchanges for tokens."
+  },
+  {
+   "term": "PKCE",
+   "definition": "Proof Key for Code Exchange. Binds the code to a verifier the client made."
+  },
+  {
+   "term": "Access token",
+   "definition": "What the client presents to an API."
+  },
+  {
+   "term": "ID token",
+   "definition": "What tells the client who the user is."
+  }
+ ],
+ "useCases": [
+  "A browser app uses authorization code with PKCE so it does not embed a client secret.",
+  "An API accepts the access token. The app reads the ID token to show the user's name."
+ ],
+ "visuals": [
+  {
+   "component": "sequence",
+   "title": "Code flow with PKCE",
+   "teaches": "The code is exchanged with the verifier. The browser does not hold a client secret.",
+   "caption": "Press Next. Illustrative exchange, not a live tenant.",
+   "config": {
+    "actors": [
+     "App",
+     "Browser",
+     "Auth server"
+    ],
+    "steps": [
+     {
+      "from": "App",
+      "to": "Browser",
+      "label": "challenge",
+      "note": "The app made a verifier and sends only the challenge."
+     },
+     {
+      "from": "Browser",
+      "to": "Auth server",
+      "label": "authorize",
+      "note": "The user approves. The server redirects with a code."
+     },
+     {
+      "from": "App",
+      "to": "Auth server",
+      "label": "code + verifier",
+      "note": "The token endpoint checks the verifier against the challenge."
+     },
+     {
+      "from": "Auth server",
+      "to": "App",
+      "label": "tokens",
+      "note": "Access token for the API. ID token for the app, when OIDC is in use."
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Three artifacts",
+   "teaches": "Do not treat them as the same string.",
+   "config": {
+    "columns": [
+     {
+      "title": "Code",
+      "points": [
+       "Short-lived",
+       "Redeemed once",
+       "Not sent to the API"
+      ],
+      "example": "redirect"
+     },
+     {
+      "title": "Access token",
+      "points": [
+       "Calls the API",
+       "Limited by scope",
+       "Not proof of login by itself"
+      ],
+      "example": "API"
+     },
+     {
+      "title": "ID token",
+      "points": [
+       "For the client",
+       "Says who signed in",
+       "Comes from OIDC"
+      ],
+      "example": "app UI"
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Who consumes what",
+   "teaches": "The API does not need the ID token. The UI does not call the API with the code.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "c",
+      "label": "Code",
+      "x": 70,
+      "y": 110,
+      "detail": "Exchanged at the token endpoint."
+     },
+     {
+      "id": "a",
+      "label": "Access token",
+      "x": 300,
+      "y": 60,
+      "detail": "Presented to the API."
+     },
+     {
+      "id": "i",
+      "label": "ID token",
+      "x": 300,
+      "y": 160,
+      "detail": "Read by the client."
+     },
+     {
+      "id": "api",
+      "label": "API",
+      "x": 520,
+      "y": 60,
+      "detail": "Checks the access token."
+     }
+    ],
+    "edges": [
+     {
+      "source": "c",
+      "target": "a",
+      "label": "exchange"
+     },
+     {
+      "source": "c",
+      "target": "i",
+      "label": "exchange"
+     },
+     {
+      "source": "a",
+      "target": "api",
+      "label": "call",
+      "animate": true
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Secrets in a public client",
+   "teaches": "The verifier stays on the client. There is no embedded client secret.",
+   "caption": "Illustrative of the PKCE design, not a scan of a real app.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Code verifier",
+     "Client secret"
+    ],
+    "series": [
+     {
+      "name": "Present in the browser app",
+      "values": [
+       1,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "t18YB3xDfXI",
+   "role": "intro"
+  },
+  {
+   "ref": "5KChrGWFcpk",
+   "role": "deep"
+  },
+  {
+   "ref": "c0r1Rlv3E2Q",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "oauth",
+  "oidc",
+  "rfc6749",
+  "rfc7636"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w05-d4",
+   "title": "Draw the code flow with PKCE",
+   "environment": "Paper. No OAuth client registration.",
+   "cost": "Free. Do not register a client or paste a real token.",
+   "steps": [
+    "Draw the app, the browser, and the authorization server.",
+    "Mark where the code challenge is sent and where the code comes back.",
+    "Mark the token request that includes the code verifier.",
+    "Label the access token's audience as the API and the ID token's audience as the app.",
+    "Write one sentence: OAuth alone does not authenticate the user.",
+    "Write one sentence: PKCE means a stolen code still needs the verifier."
+   ],
+   "expected": "The drawing shows code, then an exchange with the verifier, then an access token and an ID token with different audiences. OAuth is not called an authentication protocol.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The API is shown consuming the ID token, and the app is shown calling the API with the code.",
+   "cause": "The three artifacts were collapsed into one.",
+   "fix": "Code is exchanged. Access token calls the API. ID token stays with the client."
+  },
+  {
+   "problem": "You added a client secret to the browser box.",
+   "cause": "That is a confidential client pattern, and the secret would be public.",
+   "fix": "Use PKCE. Leave the client secret off the public client."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why is OAuth alone not an authentication protocol?",
+   "a": "OAuth 2.0 delegates authorization. An access token lets a client call an API. It does not, by itself, tell the client who the user is. OpenID Connect adds an ID token for that. Saying a product signs users in with OAuth usually means it is using OpenID Connect and leaving the name out.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What does PKCE change for a public client?",
+   "a": "The client creates a code verifier and sends a challenge with the authorization request. It must present the verifier to redeem the code. Someone who only steals the code from the redirect does not have the verifier. The browser app does not embed a client secret.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "Which token should an API accept?",
+   "a": "The access token, limited by scope and audience. The ID token is for the client that requested authentication. The authorization code is redeemed once at the token endpoint and is not an API credential.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "OAuth 2.0",
+   "back": "Delegates authorization. Not authentication by itself."
+  },
+  {
+   "front": "OIDC",
+   "back": "Adds an ID token so the client knows who signed in."
+  },
+  {
+   "front": "Authorization code",
+   "back": "Exchanged once for tokens. Not sent to the API."
+  },
+  {
+   "front": "PKCE",
+   "back": "Binds the code to a verifier. No client secret in the browser."
+  },
+  {
+   "front": "Access token",
+   "back": "Presented to the API."
+  },
+  {
+   "front": "ID token",
+   "back": "Read by the client. Says who the user is."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which artifact tells the client who signed in?",
+   "options": [
+    "Access token",
+    "ID token",
+    "Authorization code",
+    "Code challenge"
+   ],
+   "answer": 1,
+   "explain": "The ID token is the OIDC identity result. The access token calls an API.",
+   "topic": "OIDC",
+   "visualRef": 1
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows a client secret count of zero in the browser app. Why?",
+   "options": [
+    "Public clients use PKCE instead of an embedded secret",
+    "OAuth forbids tokens",
+    "The code is the secret",
+    "PKCE sends the password"
+   ],
+   "answer": 0,
+   "explain": "A browser app cannot keep a client secret. PKCE uses a verifier.",
+   "topic": "PKCE",
+   "visualRef": 3
+  },
+  {
+   "type": "order",
+   "topic": "PKCE",
+   "q": "Order the code flow.",
+   "items": [
+    "App creates a verifier and sends a challenge",
+    "Authorization server redirects with a code",
+    "App sends the code and the verifier",
+    "App receives an access token and an ID token"
+   ],
+   "explain": "Challenge, code, redeem with verifier, tokens."
+  },
+  {
+   "type": "label",
+   "topic": "OAuth",
+   "q": "Label the token roles.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Code",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "a",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Access token",
+    "c": "ID token"
+   },
+   "choices": [
+    "Access token",
+    "ID token",
+    "Password",
+    "TGT"
+   ],
+   "explain": "The code is exchanged for an access token and an ID token."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Audiences",
+   "q": "Tap the misuse.",
+   "steps": [
+    "Send the access token to the API",
+    "Read the ID token in the app",
+    "Call the API with the authorization code",
+    "Redeem the code with the verifier"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The code is not an API credential."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 5 day 4: authorization-code flow with PKCE, tokens labeled by audience."
+  }
+ ],
+ "completion": [
+  "Code, access token, and ID token are distinct",
+  "PKCE verifier is on the drawing",
+  "No client was registered"
+ ],
+ "certObjectives": [
+  "OAuth and OpenID Connect vocabulary",
+  "PKCE for public clients"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

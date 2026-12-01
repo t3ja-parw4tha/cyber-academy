@@ -255,9 +255,41 @@
    ],
    "status": "outline",
    "objective": "Identity security lab covering authentication, access control, federation, RBAC and privileged access.",
-   "deliverables": "SSO diagram; local Keycloak optional; role matrix; access reviews; privileged workflow.",
+   "deliverables": "SSO diagram; local Keycloak optional; role matrix; access reviews. Week 5 adds labs/datasets/identity-week5.json and six milestones. Privileged access and the full guide are not written yet.",
    "success": "Document three access tests and an exception process.",
-   "costWarning": "Okta Integrator (developer) accounts and Keycloak are free; enterprise PAM products are simulated and must be labeled."
+   "costWarning": "Okta Integrator (developer) accounts and Keycloak are free; enterprise PAM products are simulated and must be labeled.",
+   "milestones": [
+    {
+     "week": 5,
+     "day": 1,
+     "text": "Domain drawing with lab-finance-read on the share. Kerberos described as tickets."
+    },
+    {
+     "week": 5,
+     "day": 2,
+     "text": "Conditional access design requiring MFA for high-risk sign-ins, with a break-glass exclusion."
+    },
+    {
+     "week": 5,
+     "day": 3,
+     "text": "SSO diagram with one IdP and two apps, labeled a simulation."
+    },
+    {
+     "week": 5,
+     "day": 4,
+     "text": "Authorization-code flow with PKCE, tokens labeled by audience."
+    },
+    {
+     "week": 5,
+     "day": 5,
+     "text": "Joiner, mover, and leaver checklists. The mover removes lab-finance-read."
+    },
+    {
+     "week": 5,
+     "day": 6,
+     "text": "SSO sketch, role matrix, and three access tests. Only the member is allowed."
+    }
+   ]
   },
   {
    "id": "p4",

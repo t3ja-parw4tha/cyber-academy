@@ -553,55 +553,127 @@
    "id": "lab-w05-d1",
    "lesson": "w05-d1",
    "week": 5,
-   "title": "Draw a domain with users, groups and a file share; assign access.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw a domain, a group, and a share",
+   "status": "complete",
+   "steps": [
+    "Open <code>labs/datasets/identity-week5.json</code> and copy the domain name, users, group, and share.",
+    "Draw the domain. Put both users in it. Put only <code>sam.lee</code> inside <code>lab-finance-read</code>.",
+    "Draw the share and an allow-read arrow from the group, not from the user.",
+    "Answer, in one sentence, whether jordan.patel can read the share and why.",
+    "Write one sentence on what Kerberos shows the file server instead of a password.",
+    "Label the page synthetic. Do not include a real password or a real employer domain."
+   ],
+   "expected": "sam.lee can read because of the group. jordan.patel cannot. The share ACL names the group. Kerberos is described as tickets, not as sending the password to the file server.",
+   "environment": "Paper and identity-week5.json. No domain controller.",
+   "cost": "Free. Do not promote a domain controller or join an employer domain.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d2",
    "lesson": "w05-d2",
    "week": 5,
-   "title": "Design a conditional access policy requiring MFA for risky sign-ins.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Design MFA for high-risk sign-ins",
+   "status": "complete",
+   "steps": [
+    "Read <code>signIns</code> in the JSON. Copy user, IP, and risk for each row.",
+    "Write a policy in sentences: who it includes, which signal triggers it, and the control.",
+    "Apply it to the high-risk row and the low-risk row. Write the paper result for each.",
+    "Name the break-glass account and why it is excluded.",
+    "State one signal the file does not contain, such as device compliance.",
+    "Label the policy synthetic. Do not claim you enforced it."
+   ],
+   "expected": "High-risk sam.lee from 203.0.113.80 would be required to use MFA. The low-risk row is not blocked. breakglass is excluded. The policy is not enforced in a tenant.",
+   "environment": "A note and identity-week5.json. No Entra tenant.",
+   "cost": "Free. Do not create an Entra or Microsoft 365 tenant for this policy.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d3",
    "lesson": "w05-d3",
    "week": 5,
-   "title": "Use a local Keycloak demo or diagram an SSO exchange; label it a simulation.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Diagram an SSO exchange",
+   "status": "complete",
+   "steps": [
+    "Draw three parties: user, IdP, and lab-mail.",
+    "Add a redirect from the app to the IdP and a result coming back. Name the result assertion or ID token.",
+    "Add lab-files as a second app that trusts the same IdP.",
+    "Write one sentence: the password does not go to the app.",
+    "Label the page a simulation. Note that you did not check a signature.",
+    "If you mention Keycloak, say it was not required and you did not put real users in it."
+   ],
+   "expected": "The diagram shows the user, one IdP, and two apps. The result is an assertion or token, not a password. The page is labeled a simulation.",
+   "environment": "Paper. Optional local Keycloak only if you already have it. No signup.",
+   "cost": "Free. Do not create an Okta, Ping, or hosted Keycloak tenant.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d4",
    "lesson": "w05-d4",
    "week": 5,
-   "title": "Draw authorization-code flow with PKCE and label token roles.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw the code flow with PKCE",
+   "status": "complete",
+   "steps": [
+    "Draw the app, the browser, and the authorization server.",
+    "Mark where the code challenge is sent and where the code comes back.",
+    "Mark the token request that includes the code verifier.",
+    "Label the access token's audience as the API and the ID token's audience as the app.",
+    "Write one sentence: OAuth alone does not authenticate the user.",
+    "Write one sentence: PKCE means a stolen code still needs the verifier."
+   ],
+   "expected": "The drawing shows code, then an exchange with the verifier, then an access token and an ID token with different audiences. OAuth is not called an authentication protocol.",
+   "environment": "Paper. No OAuth client registration.",
+   "cost": "Free. Do not register a client or paste a real token.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d5",
    "lesson": "w05-d5",
    "week": 5,
-   "title": "Create onboarding and termination access checklists.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write joiner, mover, and leaver checklists",
+   "status": "complete",
+   "steps": [
+    "Read <code>lifecycle</code> in the JSON. Copy the user for each stage.",
+    "Write a joiner list for sam.lee: create the account, add lab-finance-read, assign finance-reader. Stop there.",
+    "Write a mover list: remove lab-finance-read. Add help desk only if that is the new job.",
+    "Write a leaver list for alex.nguyen: disable the account, remove the group, note that sessions should be revoked.",
+    "Answer why the mover needs a review even though a new role was added.",
+    "Label the page synthetic. Do not add a password."
+   ],
+   "expected": "Three lists. The mover removes lab-finance-read. The leaver is disabled and removed from the group. The review reason is leftover access, not a new grant.",
+   "environment": "Paper and identity-week5.json. No HR or directory connection.",
+   "cost": "Free. Do not connect an HR system or start a governance trial.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d6",
    "lesson": "w05-d6",
    "week": 5,
-   "title": "Document an SSO design, role matrix and three access tests.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "SSO design, role matrix, and three access tests",
+   "status": "complete",
+   "steps": [
+    "Copy the SSO sketch: one IdP, lab-mail, and lab-files. Label it a simulation.",
+    "Copy the role matrix from <code>roles</code> in the JSON. Two roles, what each allows, and the member.",
+    "Write test 1: sam.lee reads the finance share. Expected: allow.",
+    "Write test 2: jordan.patel reads the finance share. Expected: deny.",
+    "Write test 3: alex.nguyen, disabled and removed, reads the finance share. Expected: deny.",
+    "Add one sentence that defines RBAC, and one sentence listing what you did not prove."
+   ],
+   "expected": "One page with the SSO sketch, two roles, and three tests. Only sam.lee is allowed to read. The page says the work is a simulation.",
+   "environment": "One page plus identity-week5.json. No tenant.",
+   "cost": "Free. Do not create an IdP tenant or a paid role product.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w06-d1",

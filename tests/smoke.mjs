@@ -279,6 +279,64 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await ctx.close();
   }
 }
+// Desktop SPL grid. Fails on the flex-wrap layout: a hidden full-width
+// connector still sits between rows, and the visible joins are dashes.
+{
+  const splAudit = () => {
+    const chain = document.querySelector('.chain.spl');
+    if (!chain) return { ok: false, detail: 'missing spl chain' };
+    const steps = [...chain.querySelectorAll(':scope > .step')].map(s => {
+      const r = s.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height, width: r.width };
+    });
+    const rows = [];
+    steps.forEach(r => {
+      let row = rows.find(g => Math.abs(g.top - r.top) < 3);
+      if (!row) rows.push(row = { top: r.top, bottom: r.bottom, heights: [], widths: [] });
+      row.top = Math.min(row.top, r.top);
+      row.bottom = Math.max(row.bottom, r.bottom);
+      row.heights.push(r.height);
+      row.widths.push(r.width);
+    });
+    rows.sort((a, b) => a.top - b.top);
+    const problems = [];
+    if (rows.length < 2) problems.push('expected at least 2 rows, got ' + rows.length);
+    for (let i = 1; i < rows.length; i++) {
+      const gap = rows[i].top - rows[i - 1].bottom;
+      if (gap < 12) problems.push('row gap ' + gap.toFixed(1));
+      if (rows[i].top < rows[i - 1].bottom - 0.5) problems.push('rows overlap');
+    }
+    rows.forEach((row, i) => {
+      if (Math.max(...row.heights) - Math.min(...row.heights) > 2) problems.push('height row ' + i);
+      if (Math.max(...row.widths) - Math.min(...row.widths) > 2) problems.push('width row ' + i);
+    });
+    const arrows = [...chain.querySelectorAll(':scope > .arrow')];
+    arrows.forEach((a, n) => {
+      const cs = getComputedStyle(a);
+      if (cs.display === 'none') return;
+      const ar = a.getBoundingClientRect();
+      const next = steps.filter(s => s.left >= ar.right - 8).sort((p, q) => p.left - q.left)[0];
+      const prev = steps.filter(s => s.right <= ar.left + 8).sort((p, q) => q.right - p.right)[0];
+      const glyph = (a.querySelector('.dir-right') || a).textContent || '';
+      if (!next) problems.push('connector ' + n + ' missing right neighbour');
+      else if (!prev || Math.abs(prev.top - next.top) > 3) problems.push('connector ' + n + ' reaches another row');
+      else if (!glyph.includes('→')) problems.push('connector ' + n + ' is not a directional arrow');
+    });
+    const visible = arrows.filter(a => getComputedStyle(a).display !== 'none' && (a.textContent || '').includes('→')).length;
+    if (!visible) problems.push('no directional arrow between cards');
+    return { ok: problems.length === 0, detail: problems.join('; ') || ('rows ' + rows.length + ' arrows ' + visible) };
+  };
+  for (const vp of [{ name: 'desktop-1280', width: 1280, height: 900 }, { name: 'desktop-1024', width: 1024, height: 768 }]) {
+    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '#/lesson/w01-d2/visualize');
+    await page.waitForSelector('.chain.spl');
+    await page.waitForTimeout(350);
+    const result = await page.evaluate(splAudit);
+    ok(`${vp.name} SPL grid rows, gap, and same-row arrows`, result.ok, result.detail);
+    await ctx.close();
+  }
+}
 await browser.close();
 results.forEach(r => console.log(r.join('  ')));
 const fails = results.filter(r => r[0] === 'FAIL').length; console.log(`\n${results.length - fails}/${results.length} passed`); process.exit(fails ? 1 : 0);

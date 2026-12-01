@@ -33,9 +33,8 @@
     if (cur) lines.push(cur);
     return (lines.length ? lines : ['']).slice(0, 5);
   }
-  function arrow(kind) {
-    const right = kind === 'pipe' ? '<span class="dir-right pipe-bar"></span>' : '<span class="dir-right">→</span>';
-    return `<span class="arrow" aria-hidden="true">${right}<span class="dir-down">↓</span></span>`;
+  function arrow() {
+    return `<span class="arrow" data-connector aria-hidden="true"><span class="dir-right">→</span><span class="dir-down">↓</span></span>`;
   }
   function orderedNodes(nodes, edges) {
     const by = Object.fromEntries((nodes || []).map(n => [n.id, n]));
@@ -185,28 +184,57 @@
     const steps = [...chain.querySelectorAll(':scope > .step')];
     const arrowBefore = i => { const a = steps[i] && steps[i].previousElementSibling; return a && a.classList.contains('arrow') ? a : null; };
     const wide = window.matchMedia('(min-width:720px)').matches;
-    const w = String(Math.round(chain.clientWidth));
+    const resetArrows = () => {
+      for (let i = 1; i < steps.length; i++) {
+        const a = arrowBefore(i);
+        if (!a) continue;
+        a.classList.remove('is-wrap', 'is-ready');
+        a.style.cssText = '';
+      }
+    };
     if (!wide || steps.length < 2) {
-      if (chain.dataset.fw !== w) steps.forEach(s => { s.style.minHeight = ''; });
-      chain.dataset.fw = w;
-      for (let i = 1; i < steps.length; i++) { const a = arrowBefore(i); if (a) a.classList.remove('is-wrap'); }
+      chain.classList.remove('is-grid');
+      chain.style.removeProperty('--chain-cols');
+      steps.forEach(s => { s.classList.remove('row-end'); s.style.minHeight = ''; });
+      resetArrows();
       return;
     }
     chain.dataset.fitting = '1';
-    if (chain.dataset.fw !== w) {
-      chain.dataset.fw = w;
+    const gap = 40;
+    const cols = Math.max(1, Math.min(steps.length, Math.floor((chain.clientWidth + gap) / (240 + gap)) || 1));
+    chain.style.setProperty('--chain-cols', String(cols));
+    chain.classList.add('is-grid');
+    if (chain.dataset.cols !== String(cols)) {
+      chain.dataset.cols = String(cols);
       steps.forEach(s => { s.style.minHeight = ''; });
-      for (let i = 1; i < steps.length; i++) { const a = arrowBefore(i); if (a) a.classList.remove('is-wrap'); }
     }
-    const row = el => Math.round(el.getBoundingClientRect().top);
-    let tops = steps.map(row);
+    steps.forEach((s, i) => s.classList.toggle('row-end', i % cols === cols - 1 && i !== steps.length - 1));
+    resetArrows();
+    const host = chain.getBoundingClientRect();
+    const place = [];
     for (let i = 1; i < steps.length; i++) {
       const a = arrowBefore(i);
-      if (a) a.classList.toggle('is-wrap', tops[i] !== tops[i - 1]);
+      if (!a) continue;
+      const prev = steps[i - 1].getBoundingClientRect();
+      const cur = steps[i].getBoundingClientRect();
+      if (Math.abs(prev.top - cur.top) > 3) { a.classList.add('is-wrap'); continue; }
+      const top = prev.top - host.top + prev.height / 2 - 12;
+      const left = prev.right - host.left;
+      const width = Math.max(24, cur.left - prev.right);
+      place.push({ a, top, left, width });
     }
-    tops = steps.map(row);
+    place.forEach(({ a, top, left, width }) => {
+      a.classList.add('is-ready');
+      a.style.left = left + 'px';
+      a.style.top = top + 'px';
+      a.style.width = width + 'px';
+    });
     const groups = new Map();
-    steps.forEach((s, i) => { const t = tops[i]; if (!groups.has(t)) groups.set(t, []); groups.get(t).push(s); });
+    steps.forEach(s => {
+      const t = Math.round(s.getBoundingClientRect().top);
+      if (!groups.has(t)) groups.set(t, []);
+      groups.get(t).push(s);
+    });
     groups.forEach(list => {
       if (list.length < 2) return;
       const h = Math.ceil(Math.max(...list.map(s => s.getBoundingClientRect().height)));

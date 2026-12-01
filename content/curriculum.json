@@ -979,8 +979,8 @@
      "legacyId": 31,
      "day": 1,
      "title": "PAM fundamentals",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w06/w06-d1.json",
      "outline": {
       "concept": "PAM controls privileged accounts through vaulting, rotation and audited access.",
       "lab": "Design a privileged-access workflow with approvals and time limits.",
@@ -1008,8 +1008,8 @@
      "legacyId": 32,
      "day": 2,
      "title": "CyberArk",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w06/w06-d2.json",
      "outline": {
       "concept": "CyberArk provides privileged credential management and session controls.",
       "lab": "Map a fictional admin workflow to vault, rotation and session monitoring; no product access assumed.",

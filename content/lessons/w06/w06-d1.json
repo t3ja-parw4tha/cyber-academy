@@ -1,0 +1,426 @@
+{
+ "schemaVersion": 1,
+ "id": "w06-d1",
+ "legacyId": 31,
+ "week": 6,
+ "day": 1,
+ "title": "PAM fundamentals",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Privileged access management gives a powerful account out just-in-time: a different person approves it, and the grant expires. The account stays in a vault instead of a shared note. This lesson designs that workflow for fictional lab-db-admin. It does not open a PAM product or reveal a password.",
+ "prerequisites": [
+  "w05-d6 role matrix, where finance-reader is not an admin",
+  "The idea that a password should not be reused from a spreadsheet"
+ ],
+ "objectives": [
+  "Define just-in-time access as a temporary grant",
+  "Separate the requester from the approver",
+  "Put a time limit on lab-db-admin",
+  "Say what a paper workflow does not prove"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Privileged access management (PAM)</b> is the control around accounts that can change systems, not just read them. <code>lab-db-admin</code> is that kind of account. A <b>standing</b> privilege means the person holds it all day. <b>Just-in-time</b> access means the person is eligible, asks when the work starts, and loses the privilege when the window ends. Microsoft documents this pattern in Privileged Identity Management: an eligible role is activated for a limited time. This lab copies the idea onto paper.</p><p>NIST's glossary has entries for a privileged account and for least privilege. Use those pages for the terms. Do not paste a password into the drawing, and do not start a CyberArk, SailPoint, or Saviynt trial.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>The sample checkout has four parts. <b>Who asks:</b> <code>sam.lee</code>. <b>Who approves:</b> <code>morgan.chen</code>, a different person. <b>What:</b> <code>lab-db-admin</code> on <code>lab-db</code>, for a read-only schema check. <b>How long:</b> two hours, from 15:00 to 17:00 UTC on the date in the JSON. When the window ends, the privilege is gone even if the work is unfinished. Sam asks again. Sam does not keep the account overnight.</p><p>The password stays in the vault. The workflow names the account. It does not show the secret, and it does not tell you how to extract one. A shared note with the admin password is the failure this design replaces. The emergency account <code>breakglass</code> is not the daily path. It stays out of this checkout.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>An approver who is the same person as the requester is not a control. Write the two names. A window with no end time is standing access under another label. Write the end. A reason that says \"admin work\" does not tell a later reader what was allowed. The sample reason is a schema check, not a blank admin grant.</p><p>This page does not prove a product enforced the expiry, that a session was recorded, or that the credential rotated. Those controls show up in the next lessons as drawings. Today you only have to make the request, the approver, and the clock explicit.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "PAM",
+   "definition": "Controls around privileged accounts: vaulting, time limits, and approval."
+  },
+  {
+   "term": "Just-in-time",
+   "definition": "A privilege that starts when it is approved and ends when the window ends."
+  },
+  {
+   "term": "Standing privilege",
+   "definition": "An admin right that is on all the time, with no expiry."
+  },
+  {
+   "term": "Vault",
+   "definition": "The store for the privileged credential. The lesson does not open it."
+  },
+  {
+   "term": "Eligible",
+   "definition": "Allowed to request a role. Not the same as holding it right now."
+  }
+ ],
+ "useCases": [
+  "sam.lee requests lab-db-admin for two hours. morgan.chen approves. The grant ends at 17:00 UTC.",
+  "A shared note with the database password is replaced by a named checkout that expires."
+ ],
+ "visuals": [
+  {
+   "component": "sequence",
+   "title": "Just-in-time checkout",
+   "teaches": "The approver is not the requester. The grant has an end.",
+   "caption": "Press Next. Illustrative workflow, not a live vault.",
+   "config": {
+    "actors": [
+     "sam.lee",
+     "Approver",
+     "Vault"
+    ],
+    "steps": [
+     {
+      "from": "sam.lee",
+      "to": "Approver",
+      "label": "request",
+      "note": "Reason: read-only schema check on lab-db."
+     },
+     {
+      "from": "Approver",
+      "to": "Vault",
+      "label": "approve",
+      "note": "morgan.chen approves. Sam does not approve Sam."
+     },
+     {
+      "from": "Vault",
+      "to": "sam.lee",
+      "label": "2 hours",
+      "note": "The account is usable until 17:00 UTC, then the grant ends."
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "What the vault holds",
+   "teaches": "The account is named. The secret is not drawn.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "lab-db-admin",
+      "x": 80,
+      "y": 110,
+      "detail": "Privileged account for lab-db. No password on this page."
+     },
+     {
+      "id": "v",
+      "label": "Vault",
+      "x": 280,
+      "y": 110,
+      "detail": "Where the credential stays."
+     },
+     {
+      "id": "t",
+      "label": "lab-db",
+      "x": 500,
+      "y": 110,
+      "detail": "The target. Not a standing login for sam.lee."
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "v",
+      "label": "stored",
+      "animate": true
+     },
+     {
+      "source": "v",
+      "target": "t",
+      "label": "checkout"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Standing and just-in-time",
+   "teaches": "Expiry is the difference.",
+   "config": {
+    "columns": [
+     {
+      "title": "Standing",
+      "points": [
+       "On all day",
+       "No approver for each use",
+       "A copied password keeps working"
+      ],
+      "example": "shared note"
+     },
+     {
+      "title": "Just-in-time",
+      "points": [
+       "Eligible, then activated",
+       "A different person approves",
+       "Ends at 17:00 UTC"
+      ],
+      "example": "lab-db-admin"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Approved window",
+   "teaches": "Two hours, then zero. Not a product report.",
+   "caption": "Illustrative of the sample checkout.",
+   "config": {
+    "type": "bar",
+    "yLabel": "hours",
+    "xLabels": [
+     "Before 15:00",
+     "15:00-17:00",
+     "After 17:00"
+    ],
+    "series": [
+     {
+      "name": "Hours lab-db-admin is granted",
+      "values": [
+       0,
+       2,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "c0751ITCi5g",
+   "role": "intro"
+  },
+  {
+   "ref": "f-0K7mRUPpQ",
+   "role": "deep"
+  },
+  {
+   "ref": "ZfapPBwteBE",
+   "role": "demo"
+  },
+  {
+   "ref": "li-learning-identity-governance",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "entra-pim",
+  "nist-priv-acct",
+  "nist-least",
+  "cyberark-docs"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w06-d1",
+   "title": "Design a privileged checkout with an approval and a time limit",
+   "environment": "Paper and pam-week6.json. No PAM tenant.",
+   "cost": "Free. Do not start a CyberArk, SailPoint, Saviynt, or other paid PAM trial.",
+   "steps": [
+    "Open <code>labs/datasets/pam-week6.json</code> and copy the account, target, requester, approver, and window.",
+    "Draw the request from sam.lee. Write the reason from the file.",
+    "Name morgan.chen as the approver. State that the requester is not the approver.",
+    "Mark the start and the end. Write what is true after 17:00 UTC.",
+    "Leave the password off the page. Write where the credential stays.",
+    "Label the page a design. Do not claim a product enforced it."
+   ],
+   "expected": "The page shows sam.lee, morgan.chen, lab-db-admin, a two-hour window, and no password. After 17:00 UTC the grant is over.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The approver box says sam.lee.",
+   "cause": "The requester approved the request.",
+   "fix": "Use morgan.chen. A control needs a second person."
+  },
+  {
+   "problem": "The window says \"until the work is done.\"",
+   "cause": "There is no clock, so the grant is standing.",
+   "fix": "Copy the start and end from the JSON. Unfinished work means a new request."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is just-in-time access?",
+   "a": "Just-in-time access is a privilege that is turned on when someone needs it and turned off when the window ends. The person may be eligible beforehand. Eligibility is not the same as holding the admin right all day. In the sample, lab-db-admin lasts two hours after morgan.chen approves sam.lee.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "Why must the approver be a different person?",
+   "a": "If the requester approves the request, the approval step does not check anything. A second person sees the reason and the window. The sample splits sam.lee and morgan.chen for that reason. It is still only a paper control until a product enforces it.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does this workflow fail to prove?",
+   "a": "It does not prove a vault stored the credential, that the session was recorded, or that the secret rotated at 17:00 UTC. It proves you can name the account, the two people, the reason, and the end time without writing down a password.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Just-in-time access",
+   "back": "A privilege that starts on approval and ends when the window ends."
+  },
+  {
+   "front": "Standing privilege",
+   "back": "An admin right that stays on, with no expiry."
+  },
+  {
+   "front": "Sample account",
+   "back": "lab-db-admin, checked out by sam.lee, approved by morgan.chen."
+  },
+  {
+   "front": "Sample window",
+   "back": "Two hours, ending 17:00 UTC. Then the grant is over."
+  },
+  {
+   "front": "Vault",
+   "back": "Holds the credential. The lesson does not reveal it."
+  },
+  {
+   "front": "Not the approver",
+   "back": "sam.lee does not approve sam.lee."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "On the checkout sequence, who approves lab-db-admin?",
+   "options": [
+    "sam.lee",
+    "morgan.chen",
+    "The file server",
+    "breakglass"
+   ],
+   "answer": 1,
+   "explain": "The approver is a different person from the requester.",
+   "topic": "Just-in-time",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart is zero after 17:00 UTC. That means what?",
+   "options": [
+    "The grant continues until someone notices",
+    "The approved window is over",
+    "The vault was deleted",
+    "sam.lee is now a standing admin"
+   ],
+   "answer": 1,
+   "explain": "Just-in-time ends with the clock. A new request is required.",
+   "topic": "Just-in-time",
+   "visualRef": 3
+  },
+  {
+   "type": "order",
+   "topic": "Checkout",
+   "q": "Order the workflow.",
+   "items": [
+    "sam.lee requests lab-db-admin with a reason",
+    "morgan.chen approves",
+    "The grant lasts until 17:00 UTC",
+    "The privilege ends"
+   ],
+   "explain": "Request, a different approver, a clock, then the end."
+  },
+  {
+   "type": "label",
+   "topic": "PAM",
+   "q": "Label the checkout.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "sam.lee",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 260,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 460,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "morgan.chen",
+    "c": "lab-db-admin"
+   },
+   "choices": [
+    "morgan.chen",
+    "lab-db-admin",
+    "finance-reader",
+    "IdP"
+   ],
+   "explain": "The requester reaches an approver, then the privileged account."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Scope",
+   "q": "Tap the step this paper design does not do.",
+   "steps": [
+    "Name the two-hour window",
+    "Keep the password off the page",
+    "Open a PAM product and check out the account",
+    "Name a different approver"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Nothing is enforced in a product. The lab stays on paper."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 6 day 1: just-in-time checkout of lab-db-admin with a different approver and a two-hour end."
+  }
+ ],
+ "completion": [
+  "Requester and approver are different people",
+  "The window has an end",
+  "No password is written down",
+  "No PAM trial was started"
+ ],
+ "certObjectives": [
+  "Privileged access vocabulary",
+  "Just-in-time versus standing access"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

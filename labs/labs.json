@@ -679,19 +679,43 @@
    "id": "lab-w06-d1",
    "lesson": "w06-d1",
    "week": 6,
-   "title": "Design a privileged-access workflow with approvals and time limits.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Design a privileged checkout with an approval and a time limit",
+   "status": "complete",
+   "steps": [
+    "Open <code>labs/datasets/pam-week6.json</code> and copy the account, target, requester, approver, and window.",
+    "Draw the request from sam.lee. Write the reason from the file.",
+    "Name morgan.chen as the approver. State that the requester is not the approver.",
+    "Mark the start and the end. Write what is true after 17:00 UTC.",
+    "Leave the password off the page. Write where the credential stays.",
+    "Label the page a design. Do not claim a product enforced it."
+   ],
+   "expected": "The page shows sam.lee, morgan.chen, lab-db-admin, a two-hour window, and no password. After 17:00 UTC the grant is over.",
+   "environment": "Paper and pam-week6.json. No PAM tenant.",
+   "cost": "Free. Do not start a CyberArk, SailPoint, Saviynt, or other paid PAM trial.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d2",
    "lesson": "w06-d2",
    "week": 6,
-   "title": "Map a fictional admin workflow to vault, rotation and session monitoring; no product access assumed.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Map the checkout to vault, rotation, and a session record",
+   "status": "complete",
+   "steps": [
+    "Copy the checkout from day 1: account, people, and the two-hour window.",
+    "Add a vault box that stores lab-db-admin. Do not write a password.",
+    "Add a rotation sentence: at 17:00 UTC the credential changes so a copy should fail.",
+    "Add a session-record sentence: the record of the lab-db session is kept.",
+    "Write one sentence on why rotation limits a copied secret.",
+    "Label the page a simulation. State that you did not sign in to CyberArk."
+   ],
+   "expected": "The map names vault, rotation, and a session record for lab-db-admin. No password appears. The page says it is a simulation.",
+   "environment": "Paper and pam-week6.json. No CyberArk login.",
+   "cost": "Free. Do not create a CyberArk tenant or a privilege-cloud trial.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d3",

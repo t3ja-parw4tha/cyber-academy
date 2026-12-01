@@ -1,0 +1,428 @@
+{
+ "schemaVersion": 1,
+ "id": "w06-d2",
+ "legacyId": 32,
+ "week": 6,
+ "day": 2,
+ "title": "CyberArk",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "CyberArk is a privileged access product that vaults credentials, can rotate them, and can record the session that uses them. This lesson maps the fictional lab-db-admin checkout onto those three ideas. It does not sign in to CyberArk, and it does not invent console steps. Rotation matters because a copied secret should stop working.",
+ "prerequisites": [
+  "w06-d1 checkout with an approver and an end time",
+  "Comfort saying a product name without claiming you used it"
+ ],
+ "objectives": [
+  "Map vault, rotation, and session record onto the sample checkout",
+  "Explain why a privileged credential is rotated",
+  "Keep the password out of the map",
+  "Label the map a simulation"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>CyberArk</b> is one product that implements privileged access management. The public docs describe securing privileged accounts and monitoring the activity that uses them. You do not need a tenant to learn the three boxes in this lesson. <b>Vault:</b> <code>lab-db-admin</code> is stored there, not in a spreadsheet. <b>Rotation:</b> after the checkout, the credential changes so a copy taken during the window stops working. <b>Session record:</b> the connection to <code>lab-db</code> is kept so a later reader can see what the session did.</p><p>The CyberArk documentation home is the reference. Do not click through a trial, and do not type a real admin password into the map.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Put the day 1 checkout on the three boxes. Sam requests. Morgan approves. The vault releases use of <code>lab-db-admin</code> until 17:00 UTC. At the end, rotation runs. The session record remains even after the password changes. The record is evidence. It is not a how-to, and this course does not include steps to disable recording or to pull a secret out of a vault.</p><p>Why rotate? A privileged password that never changes is a standing secret. Anyone who copied it during an old checkout can try it again. Rotation limits that window. It does not by itself prove who typed the commands. That is what the session record is for. You will use the record in the incident lesson. Today you only name it.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>A product diagram that says \"CyberArk\" on every box is still a simulation if you never connected it. Write that sentence on the page. Vendor docs move, and the marketing site for CyberArk may redirect. Cite the docs host you opened, <code>docs.cyberark.com</code>, which resolves to the docs portal.</p><p>Do not add console clicks you did not perform. If a control is only a label on your drawing, say so. The map is finished when each of vault, rotation, and session record has one sentence tied to <code>lab-db-admin</code>.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Rotation",
+   "definition": "The vault changes the privileged credential so an old copy stops working."
+  },
+  {
+   "term": "Session record",
+   "definition": "A kept record of the privileged session, used later for attribution."
+  },
+  {
+   "term": "Checkout",
+   "definition": "Approved use of a vaulted account for a limited time."
+  },
+  {
+   "term": "Simulation",
+   "definition": "A labeled drawing. It is not evidence that you used the product."
+  }
+ ],
+ "useCases": [
+  "lab-db-admin is vaulted, used for two hours, then rotated. The session record stays.",
+  "A copied password from last month's checkout fails because rotation already ran."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Three CyberArk ideas",
+   "teaches": "Vault, rotate, and keep the record. No password on the diagram.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "v",
+      "label": "Vault",
+      "x": 70,
+      "y": 110,
+      "detail": "Stores lab-db-admin."
+     },
+     {
+      "id": "u",
+      "label": "2-hour use",
+      "x": 270,
+      "y": 110,
+      "detail": "sam.lee, approved by morgan.chen."
+     },
+     {
+      "id": "r",
+      "label": "Rotate",
+      "x": 470,
+      "y": 60,
+      "detail": "After 17:00 UTC the old secret should fail."
+     },
+     {
+      "id": "s",
+      "label": "Session record",
+      "x": 470,
+      "y": 160,
+      "detail": "Kept for attribution. Not deleted when the window ends."
+     }
+    ],
+    "edges": [
+     {
+      "source": "v",
+      "target": "u",
+      "label": "checkout",
+      "animate": true
+     },
+     {
+      "source": "u",
+      "target": "r",
+      "label": "end"
+     },
+     {
+      "source": "u",
+      "target": "s",
+      "label": "record"
+     }
+    ]
+   }
+  },
+  {
+   "component": "timeline",
+   "title": "One checkout",
+   "teaches": "Use, then rotation. The record outlives the password.",
+   "caption": "Synthetic checkout on lab.example. Not a product log.",
+   "config": {
+    "events": [
+     {
+      "t": "15:00",
+      "label": "Checkout",
+      "detail": "Approved use of lab-db-admin begins.",
+      "severity": "info",
+      "tag": "use"
+     },
+     {
+      "t": "17:00",
+      "label": "Rotate",
+      "detail": "The credential changes. A copied secret should stop working.",
+      "severity": "medium",
+      "tag": "rotate"
+     },
+     {
+      "t": "17:05",
+      "label": "Record remains",
+      "detail": "The session record is still there for a later reader.",
+      "severity": "info",
+      "tag": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Copy and rotation",
+   "teaches": "Rotation is what makes the copy expire.",
+   "config": {
+    "columns": [
+     {
+      "title": "No rotation",
+      "points": [
+       "Same password next week",
+       "A copy still works",
+       "The note is a standing secret"
+      ],
+      "example": "spreadsheet"
+     },
+     {
+      "title": "Rotate at the end",
+      "points": [
+       "Credential changes at 17:00",
+       "An old copy should fail",
+       "The record is separate"
+      ],
+      "example": "lab-db-admin"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "What the map claims",
+   "teaches": "One means the drawing includes it. Not a scan of a tenant.",
+   "caption": "The live login stays at zero. You did not sign in.",
+   "config": {
+    "type": "bar",
+    "yLabel": "hours",
+    "xLabels": [
+     "Vault",
+     "Rotation",
+     "Session record",
+     "Live login"
+    ],
+    "series": [
+     {
+      "name": "On the paper map",
+      "values": [
+       1,
+       1,
+       1,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "c0751ITCi5g",
+   "role": "intro"
+  },
+  {
+   "ref": "7jU9XXX71p0",
+   "role": "deep"
+  },
+  {
+   "ref": "ZfapPBwteBE",
+   "role": "demo"
+  }
+ ],
+ "docs": [
+  "cyberark-docs",
+  "entra-pim"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w06-d2",
+   "title": "Map the checkout to vault, rotation, and a session record",
+   "environment": "Paper and pam-week6.json. No CyberArk login.",
+   "cost": "Free. Do not create a CyberArk tenant or a privilege-cloud trial.",
+   "steps": [
+    "Copy the checkout from day 1: account, people, and the two-hour window.",
+    "Add a vault box that stores lab-db-admin. Do not write a password.",
+    "Add a rotation sentence: at 17:00 UTC the credential changes so a copy should fail.",
+    "Add a session-record sentence: the record of the lab-db session is kept.",
+    "Write one sentence on why rotation limits a copied secret.",
+    "Label the page a simulation. State that you did not sign in to CyberArk."
+   ],
+   "expected": "The map names vault, rotation, and a session record for lab-db-admin. No password appears. The page says it is a simulation.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The map includes a password you made up.",
+   "cause": "The vault box was treated as a place to display the secret.",
+   "fix": "Name the account only. Rotation and the record do not need the secret on the page."
+  },
+  {
+   "problem": "You started a trial to see the real screens.",
+   "cause": "The lab does not need a tenant.",
+   "fix": "Close the signup. Finish the three sentences from the JSON."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why rotate privileged credentials?",
+   "a": "A privileged credential that never changes is a standing secret. Someone who copied it during an old checkout can try it later. Rotation changes the credential, so that copy should stop working. In the sample, rotation is tied to the end of the two-hour window for lab-db-admin. The session record is a separate control and is kept.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What is the difference between rotation and a session record?",
+   "a": "Rotation changes the secret so an old copy fails. A session record is evidence of what the session did. Changing the password does not explain the commands. Deleting the record would throw away the evidence. The map keeps both, and it does not describe how to turn recording off.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What must you not claim after drawing a CyberArk-style map?",
+   "a": "You must not claim you configured a vault, watched a live recording, or rotated a real password. The page is a simulation tied to fictional lab-db-admin. The docs home is the reference. Console steps you did not perform stay off the page.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "CyberArk in this lesson",
+   "back": "A PAM product. The lab maps ideas. It does not sign in."
+  },
+  {
+   "front": "Vault",
+   "back": "Stores lab-db-admin. The password stays off the page."
+  },
+  {
+   "front": "Rotation",
+   "back": "Changes the credential so a copied secret should fail."
+  },
+  {
+   "front": "Session record",
+   "back": "Kept so a later reader can attribute the session."
+  },
+  {
+   "front": "When rotation runs",
+   "back": "At the end of the checkout, 17:00 UTC in the sample."
+  },
+  {
+   "front": "Simulation",
+   "back": "The drawing is not a claim that you used CyberArk."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Why does the map rotate lab-db-admin at 17:00 UTC?",
+   "options": [
+    "So the session record is deleted",
+    "So a copied secret should stop working",
+    "So sam.lee becomes the approver",
+    "So the vault is turned off"
+   ],
+   "answer": 1,
+   "explain": "Rotation limits the life of a copied credential. The record stays.",
+   "topic": "Rotation",
+   "visualRef": 1
+  },
+  {
+   "type": "mcq",
+   "q": "The chart's live-login bar is zero. Why?",
+   "options": [
+    "The lab is a drawing and nobody signed in",
+    "CyberArk cannot record sessions",
+    "Rotation requires a password on the page",
+    "The approver is the vault"
+   ],
+   "answer": 0,
+   "explain": "The map includes the three ideas and excludes a live login.",
+   "topic": "Simulation",
+   "visualRef": 3
+  },
+  {
+   "type": "order",
+   "topic": "Checkout",
+   "q": "Order the sample.",
+   "items": [
+    "Vault holds lab-db-admin",
+    "Approved use lasts until 17:00 UTC",
+    "Rotation changes the credential",
+    "The session record is still available"
+   ],
+   "explain": "Store, use, rotate, keep the record."
+  },
+  {
+   "type": "label",
+   "topic": "CyberArk",
+   "q": "Label the controls.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Vault",
+      "x": 70,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 450,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "b": "Rotate",
+    "c": "Session record"
+   },
+   "choices": [
+    "Rotate",
+    "Session record",
+    "Password",
+    "Standing admin"
+   ],
+   "explain": "Use ends in rotation. The record is the other control."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Evidence",
+   "q": "Tap the action that throws away evidence.",
+   "steps": [
+    "Keep the session record",
+    "Rotate the credential",
+    "Delete the session record",
+    "Leave the password off the map"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The record is how a later reader attributes the session. Rotation does not replace it."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 6 day 2: vault, rotation, and session record mapped to lab-db-admin. Labeled a simulation."
+  }
+ ],
+ "completion": [
+  "Three controls are named",
+  "Rotation is tied to the window end",
+  "No CyberArk login",
+  "No password on the page"
+ ],
+ "certObjectives": [
+  "Privileged credential rotation",
+  "Session evidence versus the secret"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

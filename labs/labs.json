@@ -805,10 +805,22 @@
    "id": "lab-w07-d1",
    "lesson": "w07-d1",
    "week": 7,
-   "title": "Design a least-privilege rule table for a fictional network.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw a least-privilege rule table",
+   "status": "complete",
+   "steps": [
+    "Copy the four rules from <code>rules</code> in the JSON. Keep default deny last.",
+    "Mark the trust web sample as allow and name the rule.",
+    "Mark the guest lab-files sample as deny and name the rule.",
+    "Write one sentence: port 443 is not the application name.",
+    "Write one sentence on what you did not configure, including decryption.",
+    "Label the page a paper policy."
+   ],
+   "expected": "Four rules in order, default deny last. Trust web is allow. Guest lab-files is deny. The page says it is not a live firewall.",
+   "environment": "Paper and network-week7.json. No firewall.",
+   "cost": "Free. Do not start a Palo Alto Networks trial or connect a firewall.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d2",

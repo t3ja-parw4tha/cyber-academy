@@ -1166,8 +1166,8 @@
      "legacyId": 37,
      "day": 1,
      "title": "Palo Alto",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d1.json",
      "outline": {
       "concept": "Next-generation firewalls use application, identity and network context in policy.",
       "lab": "Design a least-privilege rule table for a fictional network.",

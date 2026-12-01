@@ -1512,6 +1512,15 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "panw-app-id",
+   "title": "App-ID overview",
+   "url": "https://docs.paloaltonetworks.com/ngfw/administration/app-id/app-id-overview",
+   "provider": "Palo Alto Networks",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01. Title: App-ID Overview."
   }
  ]
 }

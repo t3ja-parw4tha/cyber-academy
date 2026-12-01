@@ -255,7 +255,7 @@
    ],
    "status": "outline",
    "objective": "Identity security lab covering authentication, access control, federation, RBAC and privileged access.",
-   "deliverables": "SSO diagram; local Keycloak optional; role matrix; access reviews. Week 5 adds labs/datasets/identity-week5.json and six milestones. Privileged access and the full guide are not written yet.",
+   "deliverables": "SSO diagram; local Keycloak optional; role matrix; access reviews. Week 5 adds identity-week5.json and six milestones. Week 6 adds pam-week6.json and six privileged-access milestones. The full guide is not written yet.",
    "success": "Document three access tests and an exception process.",
    "costWarning": "Okta Integrator (developer) accounts and Keycloak are free; enterprise PAM products are simulated and must be labeled.",
    "milestones": [
@@ -288,6 +288,36 @@
      "week": 5,
      "day": 6,
      "text": "SSO sketch, role matrix, and three access tests. Only the member is allowed."
+    },
+    {
+     "week": 6,
+     "day": 1,
+     "text": "Just-in-time checkout of lab-db-admin. morgan.chen approves sam.lee. The grant ends at 17:00 UTC."
+    },
+    {
+     "week": 6,
+     "day": 2,
+     "text": "Vault, rotation, and session record mapped to lab-db-admin. Labeled a simulation."
+    },
+    {
+     "week": 6,
+     "day": 3,
+     "text": "Approve, revoke, and exception. The exception names morgan.chen and a next-quarter review."
+    },
+    {
+     "week": 6,
+     "day": 4,
+     "text": "Entitlement catalog and one SoD rule. riley.okonkwo loses one side of the pair."
+    },
+    {
+     "week": 6,
+     "day": 5,
+     "text": "Tabletop for the late session: preserve the record, end the session, rotate. No password."
+    },
+    {
+     "week": 6,
+     "day": 6,
+     "text": "IAM, IGA, and PAM on one page. Full Project 3 guide is still later."
     }
    ]
   },

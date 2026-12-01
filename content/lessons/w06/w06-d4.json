@@ -1,0 +1,424 @@
+{
+ "schemaVersion": 1,
+ "id": "w06-d4",
+ "legacyId": 34,
+ "week": 6,
+ "day": 4,
+ "title": "Saviynt",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 105
+ },
+ "summary": "Identity governance and administration connects entitlements across applications and can flag segregation-of-duties conflicts. Saviynt's pages describe that IGA and SoD job. This lesson builds a small entitlement catalog and one rule: the same person cannot both create a vendor and approve a payment. It does not provision a live application.",
+ "prerequisites": [
+  "w06-d3 approve, revoke, and exception",
+  "w05-d6 idea that a permission sits on a role"
+ ],
+ "objectives": [
+  "List the sample entitlements and what each allows",
+  "State a segregation-of-duties rule in one sentence",
+  "Identify the one person who currently violates it",
+  "Separate a preventive block from a detective review"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Identity governance and administration (IGA)</b> is the catalog of who can do what in each application, plus the process that grants and reviews it. Saviynt's IGA page is one vendor description of that job. An <b>entitlement</b> is one of those grants, such as <code>finance-reader</code> or <code>lab-payment-approve</code>. <b>Segregation of duties</b> means one person should not hold two entitlements that conflict. NIST's glossary lists separation of duty. The classic pair in this file is creating a vendor and approving a payment to a vendor.</p><p>The catalog is five rows from the JSON. You are not connecting Saviynt to an application.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Write the rule in one sentence: nobody holds both <code>lab-vendor-create</code> and <code>lab-payment-approve</code>. <code>riley.okonkwo</code> currently holds both. That row is a violation, not a suggestion. A <b>preventive</b> control stops the second entitlement at request time. A <b>detective</b> control is the review that finds Riley after the fact. You want the preventive control. The detective control is how you notice the file is already wrong.</p><p>Pick which entitlement Riley loses. Either one fixes this pair. Write the choice and the reason. Do not describe how someone would misuse the pair. The lesson stops at the conflict and the removal.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>SoD across two applications is harder than SoD inside one screen, because each app looks fine alone. The catalog is what makes the pair visible. A rule that is not written down cannot be tested. Your sentence is the rule. The JSON is the only evidence. Do not claim a connector ran.</p><p>Saviynt's SoD page discusses product analysis you are not turning on. Do not invent rulesets for SAP or a cloud console. Five entitlements and one conflict are the assignment. <code>lab-db-admin</code> stays non-standing. It is in the catalog so the privileged account is visible. It is not part of this SoD pair.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "IGA",
+   "definition": "Identity governance and administration: the catalog and the lifecycle of entitlements."
+  },
+  {
+   "term": "Entitlement",
+   "definition": "A specific grant, such as finance-reader or lab-payment-approve."
+  },
+  {
+   "term": "Segregation of duties",
+   "definition": "Splitting conflicting privileges so one person cannot complete a sensitive process alone."
+  },
+  {
+   "term": "Preventive control",
+   "definition": "Stops the conflicting grant at request time."
+  },
+  {
+   "term": "Detective control",
+   "definition": "Finds a conflict that already exists."
+  }
+ ],
+ "useCases": [
+  "The catalog shows lab-vendor-create and lab-payment-approve as a conflicting pair.",
+  "riley.okonkwo holds both, so one of them is removed. New requests for the pair are blocked."
+ ],
+ "visuals": [
+  {
+   "component": "compare",
+   "title": "The conflicting pair",
+   "teaches": "Either entitlement alone can be valid. Together they are not.",
+   "config": {
+    "columns": [
+     {
+      "title": "lab-vendor-create",
+      "points": [
+       "Creates a vendor record",
+       "Fine without payment approval",
+       "Half of the rule"
+      ],
+      "example": "vendor"
+     },
+     {
+      "title": "lab-payment-approve",
+      "points": [
+       "Approves a payment",
+       "Fine without vendor create",
+       "Other half of the rule"
+      ],
+      "example": "payment"
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "Where the rule applies",
+   "teaches": "Block the second grant. Also find the person who already has both.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "q",
+      "label": "Request",
+      "x": 70,
+      "y": 110,
+      "detail": "Someone asks for the second entitlement."
+     },
+     {
+      "id": "p",
+      "label": "Prevent",
+      "x": 280,
+      "y": 60,
+      "detail": "Deny the request if the other half is already held."
+     },
+     {
+      "id": "d",
+      "label": "Detect",
+      "x": 280,
+      "y": 160,
+      "detail": "riley.okonkwo already holds both."
+     },
+     {
+      "id": "f",
+      "label": "Remove one",
+      "x": 500,
+      "y": 160,
+      "detail": "Choose which entitlement comes off."
+     }
+    ],
+    "edges": [
+     {
+      "source": "q",
+      "target": "p",
+      "label": "new",
+      "animate": true
+     },
+     {
+      "source": "d",
+      "target": "f",
+      "label": "existing"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Entitlements held by riley.okonkwo",
+   "teaches": "Two conflicting grants. The fix is to remove one.",
+   "caption": "Illustrative of the sample violation, not an export.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "vendor-create",
+     "payment-approve"
+    ],
+    "series": [
+     {
+      "name": "Held today",
+      "values": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Prevent and detect",
+   "teaches": "Use both. They answer different times.",
+   "config": {
+    "columns": [
+     {
+      "title": "Preventive",
+      "points": [
+       "At the request",
+       "Second grant is denied",
+       "The pair never forms"
+      ],
+      "example": "new request"
+     },
+     {
+      "title": "Detective",
+      "points": [
+       "After the fact",
+       "Finds riley.okonkwo",
+       "Then someone removes one"
+      ],
+      "example": "this file"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "L1XtK7U9G2o",
+   "role": "intro"
+  },
+  {
+   "ref": "Kse--c4WfdE",
+   "role": "demo"
+  },
+  {
+   "ref": "DYpQVADvdcs",
+   "role": "deep"
+  },
+  {
+   "ref": "li-learning-identity-governance",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "saviynt-iga",
+  "saviynt-sod",
+  "nist-sod"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w06-d4",
+   "title": "Write an entitlement catalog and one SoD rule",
+   "environment": "Paper and pam-week6.json. No Saviynt connection.",
+   "cost": "Free. Do not start a Saviynt trial or connect an application.",
+   "steps": [
+    "Copy each entitlement id and what it allows.",
+    "Mark <code>lab-db-admin</code> as not standing.",
+    "Write the rule: one person cannot hold both lab-vendor-create and lab-payment-approve.",
+    "Name the person who violates it and choose which entitlement to remove.",
+    "Write one preventive sentence and one detective sentence.",
+    "Label the page a sample catalog. Do not claim a connector ran."
+   ],
+   "expected": "Five entitlements are listed. The rule names the conflicting pair. riley.okonkwo is the violation, and one of the two entitlements is chosen for removal. Preventive and detective are both stated.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "The rule says nobody can approve payments.",
+   "cause": "The conflict was treated as a ban on one job.",
+   "fix": "Either entitlement is allowed alone. The rule forbids the pair."
+  },
+  {
+   "problem": "Riley keeps both because each app looks fine.",
+   "cause": "The catalog was not used to see across the pair.",
+   "fix": "The pair is the violation. Remove one."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is segregation of duties?",
+   "a": "Segregation of duties separates conflicting privileges so one person cannot complete a sensitive process alone. In this sample, creating a vendor and approving a payment are the conflicting pair. Either grant can be valid. Holding both is the violation. NIST's glossary lists separation of duty as the general term.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "How do preventive and detective SoD controls differ?",
+   "a": "A preventive control denies the second entitlement when it is requested. A detective control finds a person who already holds both, such as riley.okonkwo, and then someone removes one. The file is already in the detective case. New requests should hit the preventive case.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What does a five-row catalog fail to prove?",
+   "a": "It does not prove a connector read a real application, that Saviynt evaluated a vendor ruleset, or that the removal was provisioned. It proves you can name the entitlements, the conflicting pair, and the person who holds both.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "IGA",
+   "back": "The catalog of entitlements and the process that grants and reviews them."
+  },
+  {
+   "front": "SoD",
+   "back": "One person should not hold two conflicting privileges."
+  },
+  {
+   "front": "Conflicting pair",
+   "back": "lab-vendor-create and lab-payment-approve."
+  },
+  {
+   "front": "Sample violation",
+   "back": "riley.okonkwo holds both. Remove one."
+  },
+  {
+   "front": "Preventive",
+   "back": "Deny the second grant at request time."
+  },
+  {
+   "front": "Detective",
+   "back": "Find the pair that already exists, then remove one."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Who violates the sample SoD rule?",
+   "options": [
+    "sam.lee",
+    "morgan.chen",
+    "riley.okonkwo",
+    "breakglass"
+   ],
+   "answer": 2,
+   "explain": "Riley holds vendor-create and payment-approve.",
+   "topic": "SoD",
+   "visualRef": 2
+  },
+  {
+   "type": "mcq",
+   "q": "A preventive control does what?",
+   "options": [
+    "Finds Riley after both grants exist",
+    "Denies the second entitlement at request time",
+    "Deletes the catalog",
+    "Makes lab-db-admin standing"
+   ],
+   "answer": 1,
+   "explain": "Preventive stops the pair from forming. Detective finds an existing pair.",
+   "topic": "SoD",
+   "visualRef": 1
+  },
+  {
+   "type": "order",
+   "topic": "SoD",
+   "q": "Order the catalog exercise.",
+   "items": [
+    "List the entitlements",
+    "Write the conflicting pair",
+    "Name the person who holds both",
+    "Choose one entitlement to remove"
+   ],
+   "explain": "Catalog, rule, violation, then the fix."
+  },
+  {
+   "type": "label",
+   "topic": "SoD",
+   "q": "Label the pair. The left blank is the vendor entitlement. The right blank is the payment entitlement.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "?",
+      "x": 80,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "b",
+      "label": "conflicts",
+      "x": 250,
+      "y": 90
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 430,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "a": "vendor-create",
+    "c": "payment-approve"
+   },
+   "choices": [
+    "vendor-create",
+    "payment-approve",
+    "finance-reader",
+    "Vault"
+   ],
+   "explain": "Those two entitlements are the sample conflict."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Scope",
+   "q": "Tap the claim this catalog does not support.",
+   "steps": [
+    "Name the five entitlements",
+    "Name Riley's pair",
+    "Prove a Saviynt connector ran",
+    "State a preventive control"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "No application was connected."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 6 day 4: entitlement catalog and one SoD rule. riley.okonkwo loses one side of the pair."
+  }
+ ],
+ "completion": [
+  "Catalog lists the entitlements",
+  "The conflicting pair is one sentence",
+  "The violation names a person",
+  "No application was connected"
+ ],
+ "certObjectives": [
+  "Segregation of duties",
+  "IGA catalog vocabulary"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

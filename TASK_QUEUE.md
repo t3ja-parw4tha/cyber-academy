@@ -14,14 +14,6 @@ Status values: `done`, `next`, `queued`, `blocked`, `superseded`.
 - **Depends on:** T103, T104.
 - **Status:** next
 
-### T106-lessons-w06 — queued
-
-- **Scope:** Week 6 PAM and governance (`w06-d1`..`w06-d6`), `w06-r`, labs, verified links.
-- **Inputs:** Week 6 outlines, `lab-w06-*`.
-- **Acceptance:** Same bar as T103. Product labs that need a paid tenant stay paper designs or say so.
-- **Depends on:** T105.
-- **Status:** queued
-
 ### T403-p3-guide — queued
 
 - **Scope:** Full Project 3 identity and privileged-access guide, modeled on Project 1.
@@ -147,3 +139,4 @@ These archive tasks are covered by the week items above. Their YAML files stay i
 | T103-lessons-w03 | `w03-d1`..`w03-d6`, `w03-r`, Week 3 labs, `aws-week3.json`, Project 2 Week 3 milestones only | done |
 | T104-lessons-w04 | `w04-d1`..`w04-d6`, `w04-r`, Week 4 labs, `gcp-week4.json`, Project 2 Week 4 milestones only | done |
 | T105-lessons-w05 | `w05-d1`..`w05-d6`, `w05-r`, Week 5 labs, `identity-week5.json`, Project 3 Week 5 milestones only | done |
+| T106-lessons-w06 | `w06-d1`..`w06-d6`, `w06-r`, Week 6 labs, `pam-week6.json`, Project 3 Week 6 milestones only | done |

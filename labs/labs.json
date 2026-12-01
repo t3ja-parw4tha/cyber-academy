@@ -679,55 +679,127 @@
    "id": "lab-w06-d1",
    "lesson": "w06-d1",
    "week": 6,
-   "title": "Design a privileged-access workflow with approvals and time limits.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Design a privileged checkout with an approval and a time limit",
+   "status": "complete",
+   "steps": [
+    "Open <code>labs/datasets/pam-week6.json</code> and copy the account, target, requester, approver, and window.",
+    "Draw the request from sam.lee. Write the reason from the file.",
+    "Name morgan.chen as the approver. State that the requester is not the approver.",
+    "Mark the start and the end. Write what is true after 17:00 UTC.",
+    "Leave the password off the page. Write where the credential stays.",
+    "Label the page a design. Do not claim a product enforced it."
+   ],
+   "expected": "The page shows sam.lee, morgan.chen, lab-db-admin, a two-hour window, and no password. After 17:00 UTC the grant is over.",
+   "environment": "Paper and pam-week6.json. No PAM tenant.",
+   "cost": "Free. Do not start a CyberArk, SailPoint, Saviynt, or other paid PAM trial.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d2",
    "lesson": "w06-d2",
    "week": 6,
-   "title": "Map a fictional admin workflow to vault, rotation and session monitoring; no product access assumed.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Map the checkout to vault, rotation, and a session record",
+   "status": "complete",
+   "steps": [
+    "Copy the checkout from day 1: account, people, and the two-hour window.",
+    "Add a vault box that stores lab-db-admin. Do not write a password.",
+    "Add a rotation sentence: at 17:00 UTC the credential changes so a copy should fail.",
+    "Add a session-record sentence: the record of the lab-db session is kept.",
+    "Write one sentence on why rotation limits a copied secret.",
+    "Label the page a simulation. State that you did not sign in to CyberArk."
+   ],
+   "expected": "The map names vault, rotation, and a session record for lab-db-admin. No password appears. The page says it is a simulation.",
+   "environment": "Paper and pam-week6.json. No CyberArk login.",
+   "cost": "Free. Do not create a CyberArk tenant or a privilege-cloud trial.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d3",
    "lesson": "w06-d3",
    "week": 6,
-   "title": "Build a sample access review with approve, revoke and exception decisions.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Record approve, revoke, and exception",
+   "status": "complete",
+   "steps": [
+    "Copy the three <code>reviews</code> rows: user, entitlement, and the decision already in the file.",
+    "Write the reason for the approve row and for the revoke row.",
+    "On the exception row, name morgan.chen as the owner and copy the next-quarter note.",
+    "State what revoke removes, and what it leaves (help desk).",
+    "Add one sentence that separates this table from the lab-db-admin checkout.",
+    "Label the table a sample. Do not claim a campaign was launched."
+   ],
+   "expected": "sam.lee is approved, casey.ortiz is revoked for leftover finance-reader, and breakglass is an exception with an owner and a next review. The page says it is not a live campaign.",
+   "environment": "A three-row table and pam-week6.json. No SailPoint tenant.",
+   "cost": "Free. Do not start a SailPoint or identity-security-cloud trial.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d4",
    "lesson": "w06-d4",
    "week": 6,
-   "title": "Create a sample entitlement catalog and segregation-of-duties rule.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write an entitlement catalog and one SoD rule",
+   "status": "complete",
+   "steps": [
+    "Copy each entitlement id and what it allows.",
+    "Mark <code>lab-db-admin</code> as not standing.",
+    "Write the rule: one person cannot hold both lab-vendor-create and lab-payment-approve.",
+    "Name the person who violates it and choose which entitlement to remove.",
+    "Write one preventive sentence and one detective sentence.",
+    "Label the page a sample catalog. Do not claim a connector ran."
+   ],
+   "expected": "Five entitlements are listed. The rule names the conflicting pair. riley.okonkwo is the violation, and one of the two entitlements is chosen for removal. Preventive and detective are both stated.",
+   "environment": "Paper and pam-week6.json. No Saviynt connection.",
+   "cost": "Free. Do not start a Saviynt trial or connect an application.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d5",
    "lesson": "w06-d5",
    "week": 6,
-   "title": "Write a response plan for suspicious admin access.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a response plan for a late privileged session",
+   "status": "complete",
+   "steps": [
+    "Copy the suspicious row: account, actor, and IP. Note that the approved window ended at 17:00 UTC.",
+    "Write \"preserve the session record\" as the first action. Say you will not delete it.",
+    "Write \"end the session\" and then \"rotate lab-db-admin.\"",
+    "List the ticket fields: person, account, IP, and the window end. State that the password is not one of them.",
+    "Add one sentence: this is a tabletop on fictional data, not a live incident.",
+    "Do not add commands, a password, or steps that describe how to hide a session."
+   ],
+   "expected": "The plan names sam.lee, lab-db-admin, 203.0.113.80, and the 17:00 end. The order is preserve, end, rotate. The ticket has no password. The page says tabletop.",
+   "environment": "One page and pam-week6.json. No live session and no vault.",
+   "cost": "Free. Do not connect to a PAM product or a real database.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w06-d6",
    "lesson": "w06-d6",
    "week": 6,
-   "title": "Publish an identity architecture, role matrix and access review evidence.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Publish the architecture, the roles, and the review evidence",
+   "status": "complete",
+   "steps": [
+    "Draw three layers: IAM, IGA, and PAM. Put the IdP, the catalog, and the vault in the matching layer.",
+    "Write the role notes: sam.lee finance-reader, help desk for jordan.patel and casey.ortiz, lab-db-admin not standing.",
+    "Add the SoD line: riley.okonkwo loses one side of vendor-create and payment-approve.",
+    "Copy the three certification decisions, including the exception owner.",
+    "Add one line for the late session: preserve, end, rotate.",
+    "End with what the page does not prove. Say the full project guide is not this page."
+   ],
+   "expected": "IAM, IGA, and PAM are separate. The roles, the SoD pair, the three decisions, and the late-session line are on the page. The limit sentence is present.",
+   "environment": "One page, pam-week6.json, and your Week 5 role notes. No tenant.",
+   "cost": "Free. Do not start an IGA or PAM trial to finish the page.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
   },
   {
    "id": "lab-w07-d1",

@@ -58,6 +58,12 @@ The single "Week 2 day 6, content pending" milestone was replaced by six Week 2 
 
 Learners use https://cyber-academy-4t1.pages.dev/, a Cloudflare Pages `pages.dev` hostname that deploys from `main`. That URL returned HTTP 200 and the app title on 2026-11-28. The GitHub Pages custom domain and DNS were not changed. The old `github.io` redirect can stay. It is not the learner URL.
 
+## Week 6 stays on Project 3
+
+Week 6's curriculum project is `p3`, the same identity track as Week 5. Six Week 6 milestones were appended. Week 5 milestones were left in place. Status stays `outline` because the full guide is a separate task (T403) that also asks for setup and tests. This branch rebased onto `b91ae3d`, where the visual standards above already live in the renderer. Week 6 diagrams stay config: short labels, a `detail` or `note` on each step, and no per-lesson pixel sizes. `visuals.js` and CSS were not edited here. The cache name is `ca-2026-11-28-10`, above main's `ca-2026-11-28-8`. Precache keeps every path from both sides.
+
+Week 6 lessons are paper designs. They do not include product console steps, passwords, or ways to extract a vault secret or hide a session. The incident lesson is a tabletop: preserve the session record, end the session, then rotate. `www.cyberark.com` redirected away from a stable product page, so the lessons cite `docs.cyberark.com`, which returned 200 at the docs portal. Saviynt's cloud docs host redirected to a sign-in page and was not cited. The public SoD and IGA pages returned 200.
+
 ## Week 5 project is Project 3
 
 Week 5's curriculum project is `p3` (identity and privileged access), not Project 1 or Project 2. Six Week 5 milestones were added to the Project 3 outline. Status stays `outline` because the full guide also needs Week 6. Project 1 and Project 2 milestones were not edited. The Week 5 lesson commit did not edit `visuals.js` or CSS. It rebased onto `main` at `ace2bca` (`ca-2026-11-28-5`) and set the cache name to `ca-2026-11-28-7`. The visual readability pass, rebased after that, does edit `visuals.js` and CSS and uses `ca-2026-11-28-8`.

@@ -1449,6 +1449,69 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "entra-pim",
+   "title": "What is Privileged Identity Management?",
+   "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+   "provider": "Microsoft Learn",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nist-priv-acct",
+   "title": "NIST glossary: privileged account",
+   "url": "https://csrc.nist.gov/glossary/term/privileged_account",
+   "provider": "NIST CSRC",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nist-least",
+   "title": "NIST glossary: least privilege",
+   "url": "https://csrc.nist.gov/glossary/term/least_privilege",
+   "provider": "NIST CSRC",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "nist-sod",
+   "title": "NIST glossary: separation of duty",
+   "url": "https://csrc.nist.gov/glossary/term/separation_of_duty",
+   "provider": "NIST CSRC",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "sailpoint-certs",
+   "title": "SailPoint certifications overview",
+   "url": "https://documentation.sailpoint.com/saas/help/certs/index.html",
+   "provider": "SailPoint",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "saviynt-sod",
+   "title": "Saviynt segregation of duties",
+   "url": "https://saviynt.com/solutions/segregation-of-duties",
+   "provider": "Saviynt",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "saviynt-iga",
+   "title": "Saviynt identity governance and administration",
+   "url": "https://saviynt.com/products/identity-governance-and-administration",
+   "provider": "Saviynt",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

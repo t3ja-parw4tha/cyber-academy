@@ -1,0 +1,439 @@
+{
+ "schemaVersion": 1,
+ "id": "w06-d3",
+ "legacyId": 33,
+ "week": 6,
+ "day": 3,
+ "title": "SailPoint",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 100
+ },
+ "summary": "Access certification is a periodic review of whether access is still appropriate. SailPoint documents certifications as that review. This lesson records three decisions from pam-week6.json: approve, revoke, and exception. It does not launch a certification campaign in a tenant.",
+ "prerequisites": [
+  "w05-d5 mover must lose leftover access",
+  "w06-d1 idea that a privilege needs a named reason"
+ ],
+ "objectives": [
+  "Define access certification as a periodic decision",
+  "Record approve, revoke, and exception on the sample rows",
+  "Give the exception an owner and a next review",
+  "Keep the review labeled as a table, not a live campaign"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>Access certification</b> asks, on a schedule, whether each grant is still right. SailPoint's certifications overview is the product page for that idea. Three answers are enough for this lab. <b>Approve</b> means the job still needs it. <b>Revoke</b> means it should come off. <b>Exception</b> means it stays for a named reason, with someone accountable and a date to look again.</p><p>The rows are fictional. <code>sam.lee</code> keeps <code>finance-reader</code>. <code>casey.ortiz</code> moved to help desk and still has finance read, so that row is a revoke. <code>breakglass</code> is the emergency account, not a daily user, so it is an exception. Do not start a SailPoint tenant.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>A decision without a reason is a rubber stamp. Copy the reason from the JSON, or write a better one that still matches the facts. Sam's job still needs read. Casey's new job is help desk, and leftover read is the same failure as the Week 5 mover. The emergency account is not approved as normal access. Name <code>morgan.chen</code> as the exception owner and copy the file's note to review it next quarter.</p><p>Identity governance is broader than PAM. Certification looks at ordinary entitlements such as finance-reader, not only at <code>lab-db-admin</code>. The vault checkout from day 1 is a different control. Do not collapse them into one yes.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>An exception with no owner becomes standing access. An exception with no next review becomes standing access. Write both. Revoke does not, by itself, disable Casey's account. It removes <code>finance-reader</code>. Help desk can stay.</p><p>SailPoint's docs describe campaign features you are not configuring. Do not invent filters, reminders, or sign-off screens. The deliverable is a three-row table. Say that it was not launched in a product.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Access certification",
+   "definition": "A periodic review that decides whether current access is still appropriate."
+  },
+  {
+   "term": "Approve",
+   "definition": "The grant stays because the job still needs it."
+  },
+  {
+   "term": "Revoke",
+   "definition": "The grant should be removed."
+  },
+  {
+   "term": "Exception",
+   "definition": "The grant stays for a named reason, with an owner and a next review."
+  },
+  {
+   "term": "Rubber stamp",
+   "definition": "Approving every row without a reason. Not a review."
+  }
+ ],
+ "useCases": [
+  "sam.lee keeps finance-reader because the current job still needs read.",
+  "casey.ortiz loses finance-reader after moving to help desk. breakglass stays only as a named exception."
+ ],
+ "visuals": [
+  {
+   "component": "flow",
+   "title": "Three decisions",
+   "teaches": "Each row gets one decision and a reason.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "s",
+      "label": "sam.lee",
+      "x": 70,
+      "y": 50,
+      "detail": "finance-reader. Job still needs it."
+     },
+     {
+      "id": "c",
+      "label": "casey.ortiz",
+      "x": 70,
+      "y": 120,
+      "detail": "finance-reader leftover after a move."
+     },
+     {
+      "id": "b",
+      "label": "breakglass",
+      "x": 70,
+      "y": 190,
+      "detail": "Emergency account. Not daily access."
+     },
+     {
+      "id": "a",
+      "label": "Approve",
+      "x": 320,
+      "y": 50,
+      "detail": "Keep the grant."
+     },
+     {
+      "id": "r",
+      "label": "Revoke",
+      "x": 320,
+      "y": 120,
+      "detail": "Remove finance-reader only."
+     },
+     {
+      "id": "e",
+      "label": "Exception",
+      "x": 320,
+      "y": 190,
+      "detail": "Owner morgan.chen. Review next quarter."
+     }
+    ],
+    "edges": [
+     {
+      "source": "s",
+      "target": "a",
+      "animate": true
+     },
+     {
+      "source": "c",
+      "target": "r"
+     },
+     {
+      "source": "b",
+      "target": "e"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Decision and leftover",
+   "teaches": "Approve is not the default.",
+   "config": {
+    "columns": [
+     {
+      "title": "Approve",
+      "points": [
+       "Job still matches",
+       "Reason is written",
+       "sam.lee / finance-reader"
+      ],
+      "example": "keep"
+     },
+     {
+      "title": "Revoke",
+      "points": [
+       "Job changed",
+       "Leftover read",
+       "casey.ortiz / finance-reader"
+      ],
+      "example": "remove"
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Decisions in the sample",
+   "teaches": "One row each. Not a campaign report.",
+   "caption": "Three rows, three different answers.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "Approve",
+     "Revoke",
+     "Exception"
+    ],
+    "series": [
+     {
+      "name": "Rows",
+      "values": [
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "Review and vault",
+   "teaches": "Certification is not a checkout.",
+   "config": {
+    "columns": [
+     {
+      "title": "Certification",
+      "points": [
+       "Periodic",
+       "Ordinary entitlements",
+       "Approve, revoke, or exception"
+      ],
+      "example": "finance-reader"
+     },
+     {
+      "title": "PAM checkout",
+      "points": [
+       "Just-in-time",
+       "Privileged account",
+       "Approver and a clock"
+      ],
+      "example": "lab-db-admin"
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "DYpQVADvdcs",
+   "role": "intro"
+  },
+  {
+   "ref": "81rnazsINB4",
+   "role": "deep"
+  },
+  {
+   "ref": "f-0K7mRUPpQ",
+   "role": "demo"
+  },
+  {
+   "ref": "li-learning-identity-governance",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "sailpoint-certs",
+  "sailpoint-docs",
+  "entra-gov"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w06-d3",
+   "title": "Record approve, revoke, and exception",
+   "environment": "A three-row table and pam-week6.json. No SailPoint tenant.",
+   "cost": "Free. Do not start a SailPoint or identity-security-cloud trial.",
+   "steps": [
+    "Copy the three <code>reviews</code> rows: user, entitlement, and the decision already in the file.",
+    "Write the reason for the approve row and for the revoke row.",
+    "On the exception row, name morgan.chen as the owner and copy the next-quarter note.",
+    "State what revoke removes, and what it leaves (help desk).",
+    "Add one sentence that separates this table from the lab-db-admin checkout.",
+    "Label the table a sample. Do not claim a campaign was launched."
+   ],
+   "expected": "sam.lee is approved, casey.ortiz is revoked for leftover finance-reader, and breakglass is an exception with an owner and a next review. The page says it is not a live campaign.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "Every row says approve.",
+   "cause": "The review was a rubber stamp.",
+   "fix": "Use the three decisions in the file. Casey's move is a revoke. The emergency account is an exception."
+  },
+  {
+   "problem": "The exception has no owner.",
+   "cause": "A leftover with no person becomes standing access.",
+   "fix": "Name morgan.chen and the next quarter."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is access certification?",
+   "a": "Access certification is a periodic review of whether access is still appropriate. Each grant is approved, revoked, or kept as an exception with a reason. It is not a one-time joiner checklist, and it is not the same control as a just-in-time vault checkout. SailPoint documents this as certifications. The lab is a three-row table, not a live campaign.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "When is revoke the right decision?",
+   "a": "Revoke when the job no longer needs the entitlement. casey.ortiz moved to help desk and still has finance-reader. That leftover should come off. The help-desk entitlement can stay. Approve is for sam.lee, whose current job still needs read.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What makes an exception different from a rubber stamp?",
+   "a": "An exception names the reason, an owner, and when it will be reviewed again. A rubber stamp approves the row with no reason and no date. The emergency account stays only under those conditions. Without them it is standing privilege.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Access certification",
+   "back": "A periodic decision: is this access still appropriate?"
+  },
+  {
+   "front": "Approve",
+   "back": "sam.lee keeps finance-reader. The job still needs it."
+  },
+  {
+   "front": "Revoke",
+   "back": "casey.ortiz loses leftover finance-reader after moving to help desk."
+  },
+  {
+   "front": "Exception",
+   "back": "breakglass stays, with owner morgan.chen and a next-quarter review."
+  },
+  {
+   "front": "Not a checkout",
+   "back": "Certification reviews entitlements. PAM checks out a privileged account."
+  },
+  {
+   "front": "Rubber stamp",
+   "back": "Approving every row with no reason is not a review."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which sample row is a revoke?",
+   "options": [
+    "sam.lee / finance-reader",
+    "casey.ortiz / finance-reader",
+    "breakglass / emergency-admin",
+    "morgan.chen / approver"
+   ],
+   "answer": 1,
+   "explain": "Casey moved to help desk. The finance read is leftover.",
+   "topic": "Certification",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "The chart shows one of each decision. What does that teach?",
+   "options": [
+    "Every review should be one-third exceptions",
+    "The sample uses three different answers, not one rubber stamp",
+    "SailPoint only allows one row",
+    "Approve means delete the user"
+   ],
+   "answer": 1,
+   "explain": "The point is that the three rows are not all approved.",
+   "topic": "Certification",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Exception",
+   "q": "Order a complete exception.",
+   "items": [
+    "Name the emergency account",
+    "Write why it is not daily access",
+    "Name morgan.chen as owner",
+    "Set the next review to next quarter"
+   ],
+   "explain": "What, why, who, and when it is looked at again."
+  },
+  {
+   "type": "label",
+   "topic": "Certification",
+   "q": "Label the decisions.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "sam.lee",
+      "x": 60,
+      "y": 90
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 230,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "casey.ortiz",
+      "x": 400,
+      "y": 90
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "c",
+      "target": "b"
+     }
+    ]
+   },
+   "answers": {
+    "b": "finance-reader"
+   },
+   "choices": [
+    "finance-reader",
+    "lab-db-admin",
+    "Approve",
+    "Vault"
+   ],
+   "explain": "Both people are reviewed for the same entitlement. The decisions differ."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Scope",
+   "q": "Tap what this table does not do.",
+   "steps": [
+    "Approve sam.lee",
+    "Revoke Casey's leftover read",
+    "Launch a SailPoint campaign",
+    "Name an exception owner"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The review is a table. No campaign was launched."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 6 day 3: three certification decisions, including an exception with an owner and a next review."
+  }
+ ],
+ "completion": [
+  "Approve, revoke, and exception are all present",
+  "The exception has an owner",
+  "No SailPoint tenant was created"
+ ],
+ "certObjectives": [
+  "Access certification vocabulary",
+  "Exception handling"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

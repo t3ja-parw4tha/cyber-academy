@@ -1,0 +1,78 @@
+{
+ "schemaVersion": 1,
+ "note": "Synthetic privileged-access exercise on lab.example. IP addresses are RFC 5737 documentation ranges. No passwords, vault exports, or session recordings.",
+ "domain": "lab.example",
+ "privilegedAccount": "lab-db-admin",
+ "target": "lab-db",
+ "requester": "sam.lee",
+ "approver": "morgan.chen",
+ "checkout": {
+  "account": "lab-db-admin",
+  "requester": "sam.lee",
+  "approver": "morgan.chen",
+  "reason": "read-only schema check",
+  "start": "15:00 UTC",
+  "end": "17:00 UTC",
+  "hours": 2
+ },
+ "suspicious": {
+  "account": "lab-db-admin",
+  "actor": "sam.lee",
+  "ip": "203.0.113.80",
+  "note": "Session still open after 17:00 UTC. A label in this file, not a live alert."
+ },
+ "reviews": [
+  {
+   "user": "sam.lee",
+   "entitlement": "finance-reader",
+   "decision": "approve",
+   "reason": "current job still needs read"
+  },
+  {
+   "user": "casey.ortiz",
+   "entitlement": "finance-reader",
+   "decision": "revoke",
+   "reason": "moved to helpdesk; leftover read"
+  },
+  {
+   "user": "breakglass",
+   "entitlement": "emergency-admin",
+   "decision": "exception",
+   "reason": "not for daily use; review again next quarter",
+   "reviewAgain": "next quarter"
+  }
+ ],
+ "entitlements": [
+  {
+   "id": "finance-reader",
+   "allows": "read lab-files"
+  },
+  {
+   "id": "helpdesk",
+   "allows": "reset passwords"
+  },
+  {
+   "id": "lab-vendor-create",
+   "allows": "create a vendor record"
+  },
+  {
+   "id": "lab-payment-approve",
+   "allows": "approve a payment"
+  },
+  {
+   "id": "lab-db-admin",
+   "allows": "administer lab-db",
+   "standing": false
+  }
+ ],
+ "sod": {
+  "rule": "lab-vendor-create conflicts with lab-payment-approve",
+  "violation": {
+   "user": "riley.okonkwo",
+   "holds": [
+    "lab-vendor-create",
+    "lab-payment-approve"
+   ]
+  }
+ }
+}

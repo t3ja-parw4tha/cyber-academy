@@ -1,0 +1,412 @@
+{
+ "schemaVersion": 1,
+ "id": "w06-d6",
+ "legacyId": 36,
+ "week": 6,
+ "day": 6,
+ "title": "Identity governance milestone",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {
+  "quick": 15,
+  "standard": 45,
+  "deep": 110
+ },
+ "summary": "IAM, IGA, and PAM answer different questions. IAM says who signed in. IGA says which entitlements are still appropriate and which pairs conflict. PAM says how a privileged account is checked out, rotated, and recorded. This milestone puts those three on one page with the role notes and the review rows. The full Project 3 guide is still later.",
+ "prerequisites": [
+  "Week 5 SSO and role matrix",
+  "w06-d1 through w06-d5 checkouts, reviews, SoD, and the tabletop"
+ ],
+ "objectives": [
+  "Draw IAM, IGA, and PAM as three layers",
+  "Restate the role notes and the SoD pair",
+  "Attach the three certification decisions as evidence",
+  "Say what the page does not prove"
+ ],
+ "sections": [
+  {
+   "heading": "Beginner",
+   "html": "<p><b>IAM</b> is sign-in and the roles a person is given. Week 5 drew the identity provider and the finance-reader role. <b>IGA</b> governs those entitlements over time: the certification decisions and the segregation-of-duties rule. <b>PAM</b> is the privileged account itself: vault, just-in-time checkout, rotation, and the session record. IGA is the broad catalog. PAM is the narrow, powerful account. They are not synonyms.</p><p>The page uses <code>pam-week6.json</code> and the Week 5 names you already have. It is still a simulation. Do not write the full project guide, and do not start a product.</p>"
+  },
+  {
+   "heading": "Intermediate",
+   "html": "<p>Three blocks are enough. <b>Architecture:</b> a person signs in at the IdP, IGA holds the catalog and the reviews, and PAM holds <code>lab-db-admin</code>. <b>Roles:</b> sam.lee is finance-reader, jordan.patel and casey.ortiz are help desk, and lab-db-admin is not standing. Riley's pair is the SoD note, not a third role to grant. <b>Evidence:</b> the approve, revoke, and exception rows from day 3, plus one line that the late session plan preserves the record.</p><p>If a sentence could sit in two blocks, pick the block that owns the decision. \"Who signed in\" is IAM. \"Should Casey still have finance read\" is IGA. \"Did the checkout expire\" is PAM.</p>"
+  },
+  {
+   "heading": "Advanced",
+   "html": "<p>The full Project 3 guide would add architecture, setup, and tests at the depth of Project 1. This milestone is the Week 6 evidence only. Leave the project status as an outline. Week 5 milestones stay as they are.</p><p>State the limits in one line: no tenant, no connector, no live recording, and the people are fictional. That line is part of the page. A diagram that omits it overclaims.</p>"
+  }
+ ],
+ "terms": [
+  {
+   "term": "IAM",
+   "definition": "Identity and access management: sign-in and role assignment."
+  },
+  {
+   "term": "IGA",
+   "definition": "Identity governance: certifications, lifecycle, and segregation of duties across entitlements."
+  },
+  {
+   "term": "PAM",
+   "definition": "Privileged access management: vault, just-in-time use, rotation, and session records."
+  },
+  {
+   "term": "Evidence",
+   "definition": "The review rows and the checkout facts on the page, labeled as a sample."
+  }
+ ],
+ "useCases": [
+  "Casey's leftover finance-reader is an IGA revoke. It is not a PAM checkout.",
+  "lab-db-admin after 17:00 UTC is a PAM tabletop. It is not an SoD pair."
+ ],
+ "visuals": [
+  {
+   "component": "layers",
+   "title": "Three questions",
+   "teaches": "Each layer owns a different decision.",
+   "config": {
+    "topLabel": "Person",
+    "bottomLabel": "Account",
+    "layers": [
+     {
+      "label": "IAM",
+      "note": "Who signed in, and which role are they in?"
+     },
+     {
+      "label": "IGA",
+      "note": "Is the entitlement still right, and does a pair conflict?"
+     },
+     {
+      "label": "PAM",
+      "note": "How is lab-db-admin checked out, rotated, and recorded?"
+     }
+    ]
+   }
+  },
+  {
+   "component": "compare",
+   "title": "IGA and PAM",
+   "teaches": "Broad catalog versus the privileged account.",
+   "config": {
+    "columns": [
+     {
+      "title": "IGA",
+      "points": [
+       "finance-reader review",
+       "SoD pair",
+       "Approve, revoke, exception"
+      ],
+      "example": "catalog"
+     },
+     {
+      "title": "PAM",
+      "points": [
+       "lab-db-admin",
+       "Two-hour window",
+       "Record, end, rotate"
+      ],
+      "example": "vault"
+     }
+    ]
+   }
+  },
+  {
+   "component": "flow",
+   "title": "One page",
+   "teaches": "Architecture, roles, and the review rows.",
+   "caption": "Tap a box. Teaching diagram only.",
+   "config": {
+    "width": 640,
+    "height": 220,
+    "nodes": [
+     {
+      "id": "arch",
+      "label": "Architecture",
+      "x": 70,
+      "y": 110,
+      "detail": "IdP, catalog, vault."
+     },
+     {
+      "id": "roles",
+      "label": "Roles",
+      "x": 280,
+      "y": 110,
+      "detail": "finance-reader, helpdesk, non-standing admin."
+     },
+     {
+      "id": "ev",
+      "label": "Evidence",
+      "x": 500,
+      "y": 110,
+      "detail": "Three decisions and the late-session line."
+     }
+    ],
+    "edges": [
+     {
+      "source": "arch",
+      "target": "roles"
+     },
+     {
+      "source": "roles",
+      "target": "ev",
+      "animate": true
+     }
+    ]
+   }
+  },
+  {
+   "component": "chart",
+   "title": "Where each sample sits",
+   "teaches": "One mark in the layer that owns it.",
+   "caption": "finance-reader, the revoke row, and lab-db-admin. Illustrative, not a product count.",
+   "config": {
+    "type": "bar",
+    "yLabel": "count",
+    "xLabels": [
+     "IAM role",
+     "IGA review",
+     "PAM checkout"
+    ],
+    "series": [
+     {
+      "name": "Sample items placed",
+      "values": [
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "videos": [
+  {
+   "ref": "c0751ITCi5g",
+   "role": "intro"
+  },
+  {
+   "ref": "DYpQVADvdcs",
+   "role": "deep"
+  },
+  {
+   "ref": "L1XtK7U9G2o",
+   "role": "demo"
+  },
+  {
+   "ref": "li-learning-identity-governance",
+   "role": "course"
+  }
+ ],
+ "docs": [
+  "sailpoint-docs",
+  "saviynt-iga",
+  "cyberark-docs",
+  "entra-pim"
+ ],
+ "exercises": [
+  {
+   "id": "lab-w06-d6",
+   "title": "Publish the architecture, the roles, and the review evidence",
+   "environment": "One page, pam-week6.json, and your Week 5 role notes. No tenant.",
+   "cost": "Free. Do not start an IGA or PAM trial to finish the page.",
+   "steps": [
+    "Draw three layers: IAM, IGA, and PAM. Put the IdP, the catalog, and the vault in the matching layer.",
+    "Write the role notes: sam.lee finance-reader, help desk for jordan.patel and casey.ortiz, lab-db-admin not standing.",
+    "Add the SoD line: riley.okonkwo loses one side of vendor-create and payment-approve.",
+    "Copy the three certification decisions, including the exception owner.",
+    "Add one line for the late session: preserve, end, rotate.",
+    "End with what the page does not prove. Say the full project guide is not this page."
+   ],
+   "expected": "IAM, IGA, and PAM are separate. The roles, the SoD pair, the three decisions, and the late-session line are on the page. The limit sentence is present.",
+   "datasets": [
+    "labs/datasets/pam-week6.json"
+   ]
+  }
+ ],
+ "troubleshooting": [
+  {
+   "problem": "PAM and IGA are one box labeled identity.",
+   "cause": "The three questions were collapsed.",
+   "fix": "Sign-in and roles are IAM. Reviews and SoD are IGA. The vault and the clock are PAM."
+  },
+  {
+   "problem": "The page claims a tenant was configured.",
+   "cause": "The diagram was treated as a deployment.",
+   "fix": "Add the limit sentence. This is evidence for the milestone, not the full guide."
+  }
+ ],
+ "interview": [
+  {
+   "q": "How does IGA differ from PAM?",
+   "a": "IGA governs broad access: which entitlements people have, whether those entitlements are still appropriate, and whether two entitlements conflict. PAM focuses on privileged accounts: vaulting the credential, checking it out just-in-time, rotating it, and keeping the session record. finance-reader is an IGA question. lab-db-admin is a PAM question.",
+   "difficulty": "fundamental"
+  },
+  {
+   "q": "What evidence belongs on this milestone page?",
+   "a": "The three certification decisions, the SoD violation and which side was removed, and the late-session plan that preserves the record before rotation. The role notes say who is finance-reader and who is help desk, and that lab-db-admin is not standing. Each item sits in IAM, IGA, or PAM, not in all three.",
+   "difficulty": "intermediate"
+  },
+  {
+   "q": "What is still not written after this page?",
+   "a": "The full Project 3 guide, including setup and tests at the depth of Project 1. Week 6 did not build a tenant, connect an application, or produce a live recording. The page is the milestone evidence and says so.",
+   "difficulty": "advanced"
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "IAM",
+   "back": "Who signed in, and which role are they in?"
+  },
+  {
+   "front": "IGA",
+   "back": "Are entitlements still right, and do any pairs conflict?"
+  },
+  {
+   "front": "PAM",
+   "back": "Vault, just-in-time checkout, rotation, and the session record."
+  },
+  {
+   "front": "IGA example",
+   "back": "Casey's leftover finance-reader is a revoke."
+  },
+  {
+   "front": "PAM example",
+   "back": "lab-db-admin ends at 17:00 UTC and is not standing."
+  },
+  {
+   "front": "Not the full guide",
+   "back": "This page is Week 6 evidence. Project 3 stays an outline."
+  }
+ ],
+ "assessments": [
+  {
+   "type": "mcq",
+   "q": "Which layer owns the SoD pair?",
+   "options": [
+    "IAM",
+    "IGA",
+    "PAM",
+    "The file server"
+   ],
+   "answer": 1,
+   "explain": "Conflicting entitlements are a governance rule. The vault is PAM.",
+   "topic": "Layers",
+   "visualRef": 0
+  },
+  {
+   "type": "mcq",
+   "q": "lab-db-admin belongs in which layer?",
+   "options": [
+    "IAM only",
+    "IGA only",
+    "PAM",
+    "None. It is standing access"
+   ],
+   "answer": 2,
+   "explain": "The privileged account, the clock, and the record are PAM. It is not standing.",
+   "topic": "Layers",
+   "visualRef": 2
+  },
+  {
+   "type": "order",
+   "topic": "Milestone",
+   "q": "Order the page.",
+   "items": [
+    "Draw IAM, IGA, and PAM",
+    "Write the role notes",
+    "Attach the review decisions and the SoD line",
+    "State what was not proved"
+   ],
+   "explain": "Layers, roles, evidence, then the limit."
+  },
+  {
+   "type": "label",
+   "topic": "Layers",
+   "q": "Label the layers.",
+   "config": {
+    "width": 560,
+    "height": 180,
+    "nodes": [
+     {
+      "id": "a",
+      "label": "?",
+      "x": 70,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "b",
+      "label": "?",
+      "x": 250,
+      "y": 90,
+      "blank": true
+     },
+     {
+      "id": "c",
+      "label": "?",
+      "x": 440,
+      "y": 90,
+      "blank": true
+     }
+    ],
+    "edges": [
+     {
+      "source": "a",
+      "target": "b"
+     },
+     {
+      "source": "b",
+      "target": "c"
+     }
+    ]
+   },
+   "answers": {
+    "a": "IAM",
+    "b": "IGA",
+    "c": "PAM"
+   },
+   "choices": [
+    "IAM",
+    "IGA",
+    "PAM",
+    "VPN"
+   ],
+   "explain": "Sign-in, then the catalog and reviews, then the privileged account."
+  },
+  {
+   "type": "spotpath",
+   "topic": "Scope",
+   "q": "Tap the item this milestone does not include.",
+   "steps": [
+    "Three certification decisions",
+    "The late-session plan",
+    "A full Project 3 setup guide",
+    "The SoD pair"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "The guide stays unwritten. The page is the evidence only."
+  }
+ ],
+ "projectRefs": [
+  {
+   "project": "p3",
+   "milestone": "Week 6 day 6: IAM, IGA, and PAM on one page with roles, SoD, reviews, and the late-session line. Full guide still later."
+  }
+ ],
+ "completion": [
+  "Three layers are distinct",
+  "Review evidence and the SoD line are attached",
+  "The limit sentence is present",
+  "The project guide was not written"
+ ],
+ "certObjectives": [
+  "IAM, IGA, and PAM differences",
+  "Evidence for an identity milestone"
+ ],
+ "authors": [
+  "lead-dev"
+ ]
+}

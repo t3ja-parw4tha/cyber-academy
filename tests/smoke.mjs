@@ -25,6 +25,8 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await go('#/lesson/w04-d6/practice'); ok('w04-d6 practice has assessment', await page.locator('#quiz .qwrap').count() >= 5);
     await go('#/lesson/w05-d1/learn'); ok('w05-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
     await go('#/lesson/w05-d6/practice'); ok('w05-d6 practice has assessment', await page.locator('#quiz .qwrap').count() >= 5);
+    await go('#/lesson/w06-d1/learn'); ok('w06-d1 beginner/intermediate/advanced', /Beginner/.test(await page.locator('#tab').innerText()) && /Intermediate/.test(await page.locator('#tab').innerText()) && /Advanced/.test(await page.locator('#tab').innerText()));
+    await go('#/lesson/w06-d6/practice'); ok('w06-d6 practice has assessment', await page.locator('#quiz .qwrap').count() >= 5);
     await go('#/lesson/w07-b1/visualize'); await page.waitForTimeout(600); ok('DDoS canvas sim rendered', await page.locator('canvas.sim').count() === 1);
     await page.locator('[data-g=mode] .chip', { hasText: 'Volumetric' }).click(); await page.waitForTimeout(800); const over = await page.locator('.viz .detail').first().innerText(); 
     await page.locator('[data-g=mit] .chip', { hasText: 'Scrubbing' }).click(); await page.waitForTimeout(800); const after = await page.locator('.viz .detail').first().innerText();
@@ -46,6 +48,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     await go('#/search/password%20spraying'); ok('search finds results', (await page.locator('main .lesson-row').count()) > 3);
     await go('#/search/service%20account'); ok('search index includes week 4 GCP lesson', await page.evaluate(() => CAApp.query('service account').some(r => String(r.route).indexOf('#/lesson/w04-d1') === 0)));
     await go('#/search/Kerberos'); ok('search index includes week 5 Active Directory lesson', await page.evaluate(() => CAApp.query('Kerberos').some(r => String(r.route).indexOf('#/lesson/w05-d1') === 0)));
+    await go('#/search/just-in-time'); ok('search index includes week 6 PAM lesson', await page.evaluate(() => CAApp.query('just-in-time').some(r => String(r.route).indexOf('#/lesson/w06-d1') === 0)));
     // theme
     await go('#/settings'); await page.locator('[data-theme=dark]').click(); ok('dark mode applies', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
     // export / import
@@ -54,7 +57,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
     page.on('dialog', d => d.accept()); await page.locator('#rst').click(); await page.waitForTimeout(200); ok('reset clears', (await page.evaluate(() => Object.keys(CAStore.get().completed).length)) === 0);
     await page.locator('#imp').setInputFiles(p); await page.waitForTimeout(400); ok('import restores', (await page.evaluate(() => !!CAStore.get().completed['w01-d1'])));
     // outline lesson labeled
-    await go('#/lesson/w06-d1'); ok('outline lesson labeled incomplete', /Outline - full lesson pending/.test(await page.locator('main').innerText()));
+    await go('#/lesson/w07-d1'); ok('outline lesson labeled incomplete', /Outline - full lesson pending/.test(await page.locator('main').innerText()));
     // service worker + offline
     await page.goto(BASE); await page.waitForSelector('body.ready'); const swOk = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; }); ok('service worker active', swOk);
     await page.waitForTimeout(1500); await ctx.setOffline(true); await page.goto(BASE + '#/lesson/w01-d3/learn').catch(() => {}); await page.waitForSelector('body.ready', { timeout: 8000 }).catch(() => {}); ok('offline: lesson loads from cache', (await page.locator('#tab').innerText().catch(() => '')).length > 50); await ctx.setOffline(false);
@@ -143,7 +146,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
 }
 // ============================================================================
 // Visual readability QA (append-only section)
-// Weeks 1-5 and w07-b1, iPhone 390x844 and desktop 1280x900.
+// Weeks 1-6 and w07-b1, iPhone 390x844 and desktop 1280x900.
 // Kept separate from the search/perf checks above.
 // ============================================================================
 {
@@ -151,7 +154,7 @@ for (const vp of [{ name: 'iphone', width: 390, height: 844, mobile: true }, { n
   const path = await import('node:path');
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
   const lessonIds = [];
-  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05']) {
+  for (const week of ['w01', 'w02', 'w03', 'w04', 'w05', 'w06']) {
     for (const f of readdirSync(path.join(root, 'content/lessons', week)).sort()) {
       if (/^w\d\d-d\d\.json$/.test(f)) lessonIds.push(f.replace(/\.json$/, ''));
     }

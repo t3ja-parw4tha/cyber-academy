@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-01 (Week 6)
+
+### Added
+
+- Week 6 lessons `w06-d1`..`w06-d6` (PAM fundamentals, CyberArk, SailPoint, Saviynt, PAM incident, identity governance milestone), review `w06-r`, labs, and synthetic `labs/datasets/pam-week6.json`.
+- Project 3 Week 6 milestones. The full Project 3 guide was not written. Week 7 was not started.
+- YouTube entries confirmed with oEmbed on 2026-12-01 (Microsoft Mechanics, Microsoft Azure, SailPoint, Saviynt, Saviynt University). Catalog CyberArk videos were reused after the same check. Durations for new ids stay `unknown`.
+- Smoke checks for `w06-d1` sections and `w06-d6` assessment, plus a search check that `just-in-time` hits `w06-d1`. The outline check now opens `w07-d1`. Week 6 is included in the visual readability checks. Full suite after rebase: 1379/1379.
+
+### Changed
+
+- Rebased onto `b91ae3d` (visual polish, `ca-2026-11-28-8`). Service worker cache name `ca-2026-11-28-10`. Precache keeps the visual-polish set and adds the six Week 6 lessons and `pam-week6.json`. Week 6 diagrams stay config for the shared renderer. `visuals.js` and CSS were not edited on this branch.
+
 ## 2026-12-01 (visual readability)
 
 ### Changed

@@ -1438,8 +1438,8 @@
      "legacyId": 45,
      "day": 3,
      "title": "Qualys",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w08/w08-d3.json",
      "outline": {
       "concept": "Asset inventory and assessment support vulnerability and compliance programs.",
       "lab": "Create an inventory with owner, criticality and patch status.",

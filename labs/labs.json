@@ -970,10 +970,21 @@
    "id": "lab-w08-d3",
    "lesson": "w08-d3",
    "week": 8,
-   "title": "Create an inventory with owner, criticality and patch status.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write an inventory with owner, criticality, and status",
+   "status": "complete",
+   "steps": [
+    "Copy id, owner, criticality, and exposure for each asset.",
+    "Set lab-web and lab-file to update due.",
+    "Set lab-print to not confirmed, and cite runsTls false.",
+    "Add one sentence: a host with no owner is a coverage gap.",
+    "Label the table fictional."
+   ],
+   "expected": "Three rows with owners. The printer is not confirmed. The other two are update due. No subscription was opened.",
+   "environment": "A three-row table and vuln-week8.json. No Qualys login.",
+   "cost": "Free. Do not start a Qualys trial or upload a network range.",
+   "datasets": [
+    "labs/datasets/vuln-week8.json"
+   ]
   },
   {
    "id": "lab-w08-d4",

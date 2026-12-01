@@ -1256,8 +1256,8 @@
      "legacyId": 40,
      "day": 4,
      "title": "Netskope",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w07/w07-d4.json",
      "outline": {
       "concept": "SSE and CASB capabilities help govern cloud and web access.",
       "lab": "Design a policy for sensitive uploads to unmanaged cloud storage.",

@@ -1539,6 +1539,15 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01. Title: What Is Zero-Trust Network Access (ZTNA)?"
+  },
+  {
+   "id": "netskope-casb",
+   "title": "What is a Cloud Access Security Broker (CASB)?",
+   "url": "https://www.netskope.com/security-defined/what-is-casb",
+   "provider": "Netskope",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01. Title: What is a Cloud Access Security Broker (CASB)?"
   }
  ]
 }

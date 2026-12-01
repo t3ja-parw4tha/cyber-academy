@@ -867,10 +867,21 @@
    "id": "lab-w07-d4",
    "lesson": "w07-d4",
    "week": 7,
-   "title": "Design a policy for sensitive uploads to unmanaged cloud storage.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Write a block-upload policy for unmanaged storage",
+   "status": "complete",
+   "steps": [
+    "Copy user, cloud, object, and action from <code>casb</code>.",
+    "Write the policy as: this user, this cloud, this object, block upload.",
+    "State that blocking the whole app would be a different rule.",
+    "State that you did not test with a real document.",
+    "Label the page a sample. Do not describe a way around the block."
+   ],
+   "expected": "jordan.patel, personal-drive, sample-notes.txt, and block upload are all named. The page says the whole app was not blocked and no tenant was used.",
+   "environment": "Paper and network-week7.json. No Netskope tenant.",
+   "cost": "Free. Do not create a Netskope account or upload a real file.",
+   "datasets": [
+    "labs/datasets/network-week7.json"
+   ]
   },
   {
    "id": "lab-w07-d5",

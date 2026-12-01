@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "w07-d4",
+ "legacyId": 40,
+ "week": 7,
+ "day": 4,
+ "title": "Netskope",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 100},
+ "summary": "A cloud access security broker sits between a person and a cloud app and can allow or block an activity, not only the login. Netskope's CASB page describes that control. This lesson writes one policy: block jordan.patel's upload of sample-notes.txt to personal-drive. It does not connect a cloud tenant.",
+ "prerequisites": ["w07-d3 idea of access to one application", "The difference between seeing an app and controlling an action inside it"],
+ "objectives": [
+  "Define CASB as a control on cloud activity",
+  "Name the user, the unmanaged cloud, the object, and the action",
+  "Separate a block of upload from a block of the whole app",
+  "Label the policy a sample"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>A <b>cloud access security broker (CASB)</b> is a control point between people and cloud services. Netskope's page \"What is a Cloud Access Security Broker (CASB)?\" describes visibility, data controls, and threat controls for those services. The sample is small. <code>jordan.patel</code> may open <code>personal-drive</code>. The upload of <code>sample-notes.txt</code> is blocked. The app itself is not deleted.</p><p>Personal-drive stands in for an unmanaged storage service. The file name is fictional. Do not upload a real document to test the sentence.</p>"},
+  {"heading": "Intermediate", "html": "<p>Write the policy as four fields from <code>casb</code> in the JSON: user, cloud, object, action. The action is <b>block upload</b>. A policy that only says \"block personal-drive\" is coarser than the sample. The sample still lets you name a read, if you want, as out of scope. The blocked action is the upload.</p><p>This is not the ZTNA path from day 3. ZTNA published lab-files. CASB here governs an activity inside a cloud app the company does not run. SASE, on Netskope's other page, is the broader edge idea. You only need the CASB sentence today. Do not create a Netskope tenant.</p>"},
+  {"heading": "Advanced", "html": "<p>Unmanaged cloud storage is the point of the exercise because the file never crosses the day 1 trust-to-untrust web rule in a way you can name. The user is already in the app. The control has to see the activity. A paper policy does not prove the product inspected the bytes. Write that limit.</p><p>Do not include steps for bypassing a cloud control, and do not put a real file's contents on the page. The object name is enough.</p>"}
+ ],
+ "terms": [
+  {"term": "CASB", "definition": "A control point for activity in cloud services, not only for whether the app is reachable."},
+  {"term": "Unmanaged cloud", "definition": "A service the sample calls personal-drive. The company did not publish it."},
+  {"term": "Block upload", "definition": "The sample action. The app may still open. This object may not be uploaded."},
+  {"term": "SASE", "definition": "The broader secure-edge idea on Netskope's SASE page. Not the whole of this lesson."}
+ ],
+ "useCases": [
+  "jordan.patel can be described as opening personal-drive while the upload of sample-notes.txt is blocked.",
+  "Blocking the entire app would be a different, coarser rule than the one in the file."
+ ],
+ "visuals": [
+  {"component": "flow", "title": "One blocked activity", "teaches": "The user and the app stay. The upload of this object does not.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "u", "label": "jordan", "x": 40, "y": 80, "sub": "user", "detail": "jordan.patel."},
+    {"id": "a", "label": "personal-drive", "x": 220, "y": 80, "sub": "cloud", "detail": "Unmanaged storage in the sample."},
+    {"id": "o", "label": "sample-notes", "x": 420, "y": 40, "sub": "object", "detail": "Fictional file name. No real document."},
+    {"id": "b", "label": "Block upload", "x": 420, "y": 150, "sub": "action", "detail": "This activity is the one the policy stops."}
+  ], "edges": [{"source": "u", "target": "a", "label": "open"}, {"source": "a", "target": "b", "label": "upload"}]}},
+  {"component": "compare", "title": "Coarse and specific", "teaches": "Blocking an app and blocking one activity are different policies.", "config": {"columns": [
+    {"title": "Block the app", "points": ["No open", "No upload", "Coarser than the sample"], "example": "deny app"},
+    {"title": "Block the upload", "points": ["App may open", "sample-notes.txt stops", "The sample action"], "example": "block upload"}
+  ]}},
+  {"component": "chart", "title": "What the policy stops", "teaches": "The upload is the blocked action. Opening the app is not the row you were given.", "caption": "1 means the sample blocks it.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["open app", "upload file"], "series": [{"name": "Blocked by the sample", "values": [0, 1]}]}},
+  {"component": "sequence", "title": "The activity", "teaches": "Name the user, the cloud, and the blocked action.", "caption": "Press Next.", "config": {"actors": ["jordan", "personal-drive", "Policy"], "steps": [
+    {"from": "jordan", "to": "personal-drive", "label": "open", "note": "The sample does not say this open is blocked."},
+    {"from": "jordan", "to": "Policy", "label": "upload", "note": "The object is sample-notes.txt."},
+    {"from": "Policy", "to": "jordan", "label": "block", "note": "Block upload. Do not invent a bypass."}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "li-firewall-administration-essential-training-24372", "role": "course"},
+  {"ref": "jVGRHuxHZx0", "role": "intro"},
+  {"ref": "5sFu3JUMwvA", "role": "demo"}
+ ],
+ "docs": ["netskope-casb", "netskope-sase"],
+ "exercises": [{
+  "id": "lab-w07-d4",
+  "title": "Write a block-upload policy for unmanaged storage",
+  "environment": "Paper and network-week7.json. No Netskope tenant.",
+  "cost": "Free. Do not create a Netskope account or upload a real file.",
+  "steps": [
+   "Copy user, cloud, object, and action from <code>casb</code>.",
+   "Write the policy as: this user, this cloud, this object, block upload.",
+   "State that blocking the whole app would be a different rule.",
+   "State that you did not test with a real document.",
+   "Label the page a sample. Do not describe a way around the block."
+  ],
+  "expected": "jordan.patel, personal-drive, sample-notes.txt, and block upload are all named. The page says the whole app was not blocked and no tenant was used.",
+  "datasets": ["labs/datasets/network-week7.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The policy says deny personal-drive entirely.", "cause": "The action was widened.", "fix": "Keep the action as block upload of sample-notes.txt."},
+  {"problem": "You pasted the contents of a real file.", "cause": "The object name was treated as a document to attach.", "fix": "The name is enough. Do not add file contents."}
+ ],
+ "interview": [
+  {"q": "What is CASB?", "a": "A cloud access security broker is a control point between people and cloud services. It can govern an activity inside the service, such as an upload, rather than only whether the network can reach the site. Netskope's CASB page is the reference used here. The lab is one fictional block-upload rule.", "difficulty": "fundamental"},
+  {"q": "Why not simply block the cloud app?", "a": "Blocking the app stops every activity, including ones the sample did not mark. The sample blocks the upload of sample-notes.txt by jordan.patel to personal-drive. That is narrower. A paper rule should say which action it means.", "difficulty": "intermediate"},
+  {"q": "What does this policy fail to prove?", "a": "It does not prove a broker inspected a file, that personal-drive is a real tenant, or that a user was stopped. It proves you can name the user, the unmanaged cloud, the object, and the blocked activity.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "CASB", "back": "Controls an activity in a cloud app, not only the path to it."},
+  {"front": "Sample user", "back": "jordan.patel."},
+  {"front": "personal-drive", "back": "The unmanaged cloud in the file."},
+  {"front": "Blocked action", "back": "Upload of sample-notes.txt."},
+  {"front": "Not blocked", "back": "The sample does not say to block opening the app."},
+  {"front": "SASE", "back": "Broader edge idea. This lesson's rule is the CASB action."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "What does the sample policy block?", "options": ["Opening personal-drive", "Uploading sample-notes.txt", "All of trust", "Dns"], "answer": 1, "explain": "The action in the file is block upload.", "topic": "CASB", "visualRef": 2},
+  {"type": "mcq", "q": "The chart's open-app bar is zero. That means what?", "options": ["The sample does not mark open as blocked", "The user is deleted", "The upload is allowed", "ZTNA replaced CASB"], "answer": 0, "explain": "Zero means the sample policy is not a full-app deny.", "topic": "CASB", "visualRef": 2},
+  {"type": "order", "topic": "CASB", "q": "Order the policy fields.", "items": ["Name jordan.patel", "Name personal-drive", "Name sample-notes.txt", "Set the action to block upload"], "explain": "User, cloud, object, action."},
+  {"type": "label", "topic": "CASB", "q": "Label the block. The middle blank is the cloud. The right blank is the action.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "jordan", "x": 70, "y": 90}, {"id": "b", "label": "?", "x": 250, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 440, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "personal-drive", "c": "block upload"}, "choices": ["personal-drive", "block upload", "lab-files", "allow"], "explain": "The cloud is personal-drive and the action is block upload."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap what this page does not do.", "steps": ["Name the user", "Name the object", "Connect a Netskope tenant", "Name the blocked action"], "answer": [2], "explain": "No tenant was created."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 7 day 4: block upload of sample-notes.txt to personal-drive. The app itself is not the deny."}],
+ "completion": ["User, cloud, object, and action are named", "The rule is narrower than blocking the app", "No tenant was created"],
+ "certObjectives": ["CASB vocabulary", "Activity-level cloud policy"],
+ "authors": ["lead-dev"]
+}

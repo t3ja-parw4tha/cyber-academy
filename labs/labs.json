@@ -595,19 +595,43 @@
    "id": "lab-w05-d3",
    "lesson": "w05-d3",
    "week": 5,
-   "title": "Use a local Keycloak demo or diagram an SSO exchange; label it a simulation.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Diagram an SSO exchange",
+   "status": "complete",
+   "steps": [
+    "Draw three parties: user, IdP, and lab-mail.",
+    "Add a redirect from the app to the IdP and a result coming back. Name the result assertion or ID token.",
+    "Add lab-files as a second app that trusts the same IdP.",
+    "Write one sentence: the password does not go to the app.",
+    "Label the page a simulation. Note that you did not check a signature.",
+    "If you mention Keycloak, say it was not required and you did not put real users in it."
+   ],
+   "expected": "The diagram shows the user, one IdP, and two apps. The result is an assertion or token, not a password. The page is labeled a simulation.",
+   "environment": "Paper. Optional local Keycloak only if you already have it. No signup.",
+   "cost": "Free. Do not create an Okta, Ping, or hosted Keycloak tenant.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d4",
    "lesson": "w05-d4",
    "week": 5,
-   "title": "Draw authorization-code flow with PKCE and label token roles.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Draw the code flow with PKCE",
+   "status": "complete",
+   "steps": [
+    "Draw the app, the browser, and the authorization server.",
+    "Mark where the code challenge is sent and where the code comes back.",
+    "Mark the token request that includes the code verifier.",
+    "Label the access token's audience as the API and the ID token's audience as the app.",
+    "Write one sentence: OAuth alone does not authenticate the user.",
+    "Write one sentence: PKCE means a stolen code still needs the verifier."
+   ],
+   "expected": "The drawing shows code, then an exchange with the verifier, then an access token and an ID token with different audiences. OAuth is not called an authentication protocol.",
+   "environment": "Paper. No OAuth client registration.",
+   "cost": "Free. Do not register a client or paste a real token.",
+   "datasets": [
+    "labs/datasets/identity-week5.json"
+   ]
   },
   {
    "id": "lab-w05-d5",

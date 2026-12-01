@@ -1395,6 +1395,42 @@
    "access": "free",
    "kind": "docs",
    "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "keycloak-guides",
+   "title": "Keycloak guides",
+   "url": "https://www.keycloak.org/guides",
+   "provider": "Keycloak",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "pingfederate",
+   "title": "PingFederate documentation",
+   "url": "https://docs.pingidentity.com/pingfederate/13.1/pf_pf_landing_page.html",
+   "provider": "Ping Identity",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "rfc6749",
+   "title": "RFC 6749 The OAuth 2.0 Authorization Framework",
+   "url": "https://datatracker.ietf.org/doc/html/rfc6749",
+   "provider": "IETF",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
+  },
+  {
+   "id": "rfc7636",
+   "title": "RFC 7636 Proof Key for Code Exchange",
+   "url": "https://datatracker.ietf.org/doc/html/rfc7636",
+   "provider": "IETF",
+   "access": "free",
+   "kind": "docs",
+   "note": "GET 200 on 2026-12-01."
   }
  ]
 }

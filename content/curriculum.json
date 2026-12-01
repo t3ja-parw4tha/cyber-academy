@@ -846,8 +846,8 @@
      "legacyId": 27,
      "day": 3,
      "title": "Okta and Ping Identity",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d3.json",
      "outline": {
       "concept": "Identity providers federate authentication via standards such as SAML and OIDC.",
       "lab": "Use a local Keycloak demo or diagram an SSO exchange; label it a simulation.",
@@ -876,8 +876,8 @@
      "legacyId": 28,
      "day": 4,
      "title": "OAuth and OIDC",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w05/w05-d4.json",
      "outline": {
       "concept": "OAuth delegates authorization; OIDC adds an identity layer.",
       "lab": "Draw authorization-code flow with PKCE and label token roles.",

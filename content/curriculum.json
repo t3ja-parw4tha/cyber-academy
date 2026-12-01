@@ -1725,8 +1725,8 @@
      "legacyId": 54,
      "day": 6,
      "title": "GRC milestone",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w09/w09-d6.json",
      "outline": {
       "concept": "Evidence must support specific control requirements and documented risk decisions.",
       "lab": "Publish a fictional audit package, risk register and POA&M.",

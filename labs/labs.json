@@ -1154,10 +1154,22 @@
    "id": "lab-w09-d6",
    "lesson": "w09-d6",
    "week": 9,
-   "title": "Publish a fictional audit package, risk register and POA&M.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Assemble the fictional audit folder",
+   "status": "complete",
+   "steps": [
+    "Write the risk line: R1, sam.lee, mitigate.",
+    "Write the applicability lines for AC-2 and AU-2.",
+    "Write the policy sentence and, on the next line, the one sign-in.",
+    "Write the POA&M: weakness, jordan.patel, milestone, 2026-12-31.",
+    "Add the line that the filename is not real CUI and that no CMMC level is listed.",
+    "End with what the folder is not: not a certification, not an authorization."
+   ],
+   "expected": "Four pieces are separate. Policy and evidence are different lines. The page refuses the three claims.",
+   "environment": "One page and grc-week9.json. No paid standard and no tenant.",
+   "cost": "Free. Do not buy the ISO standard, file a FedRAMP package, or hire a CMMC assessor for this lab.",
+   "datasets": [
+    "labs/datasets/grc-week9.json"
+   ]
   },
   {
    "id": "lab-w10-d1",

@@ -1876,8 +1876,8 @@
      "legacyId": 59,
      "day": 5,
      "title": "DLP testing",
-     "status": "outline",
-     "file": null,
+     "status": "complete",
+     "file": "content/lessons/w10/w10-d5.json",
      "outline": {
       "concept": "Policy testing requires benign and expected-match examples.",
       "lab": "Create six synthetic documents and predicted outcomes.",

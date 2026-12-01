@@ -1255,10 +1255,22 @@
    "id": "lab-w10-d5",
    "lesson": "w10-d5",
    "week": 10,
-   "title": "Create six synthetic documents and predicted outcomes.",
-   "status": "outline",
-   "steps": [],
-   "expected": ""
+   "title": "Predict six synthetic files",
+   "status": "complete",
+   "steps": [
+    "Make six rows, T1 through T6, using the filenames in the JSON.",
+    "Mark menu, notes, and blank as no match.",
+    "Mark payroll and the public marked file as simulation alerts.",
+    "Mark the split file as a paper-rule miss and call that a false negative of the worksheet.",
+    "Write that none of the alerts is a block.",
+    "Write that the split result is not a claim about Purview."
+   ],
+   "expected": "Six predictions. Two alerts, one paper-rule miss, three non-matches. No blocks and no real personal data.",
+   "environment": "A six-row table and data-week10.json. No DLP product.",
+   "cost": "Free. Do not upload these files, or any real personal data, to a tenant.",
+   "datasets": [
+    "labs/datasets/data-week10.json"
+   ]
   },
   {
    "id": "lab-w10-d6",

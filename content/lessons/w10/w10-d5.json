@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "w10-d5",
+ "legacyId": 59,
+ "week": 10,
+ "day": 5,
+ "title": "DLP testing",
+ "status": "complete",
+ "difficulty": "Intermediate",
+ "estimatedMinutes": {"quick": 15, "standard": 45, "deep": 110},
+ "summary": "A policy test needs examples that should match and examples that should not. A false negative is sensitive activity the rule was supposed to catch and missed. This lab predicts six synthetic files against the paper rule for LAB-TEST-0000. The split marker is a miss of that paper rule, not a claim about Purview's matcher.",
+ "prerequisites": ["w10-d2 paper rule and simulation mode", "The six rows in data-week10.json"],
+ "objectives": [
+  "Define a false negative",
+  "Predict all six files",
+  "Mark the split marker as a paper-rule miss",
+  "Treat the public file that contains the marker as a question, not a block"
+ ],
+ "sections": [
+  {"heading": "Beginner", "html": "<p>A <b>false negative</b> is sensitive activity that should have matched and did not. A match you did not want is the other error: the rule fired on something you meant to allow, or it fired and you still need a person to explain the file. This lab writes a prediction for each of six fictional files. It does not run a tenant.</p><p>The paper rule from the DLP lesson alerts when the whole marker <code>LAB-TEST-0000</code> appears. <code>lab-menu.txt</code> and <code>lab-notes.txt</code> have no marker, so the prediction is no match. <code>lab-payroll.txt</code> has the whole marker, so the prediction is a simulation alert and no block.</p>"},
+  {"heading": "Intermediate", "html": "<p><code>lab-split.txt</code> is labeled confidential, but the marker is broken into <code>LAB-TEST</code> and <code>0000</code>. The paper rule looks for the whole token, so it misses. That miss is a false negative of the worksheet. The DLP Learn page says Purview uses deep content analysis, not a simple text scan. Do not write that Purview would miss the split. Write that the paper rule misses it.</p><p><code>lab-blank.txt</code> is labeled confidential and has no marker. Prediction: no match. The label alone does not trip the paper rule. <code>lab-menu-marked.txt</code> is named like a public menu and contains the whole marker. Prediction: the paper rule matches, and a person asks why a public file has the marker. Do not block it. The mode is still simulation.</p>"},
+  {"heading": "Advanced", "html": "<p>Six rows are the set the project asked for: two clean files, one expected match, one split, one empty confidential file, and one public file with the marker. If you drop a row, the test is incomplete. If you mark every match as a block, you have left simulation mode.</p><p>Keep the filenames exact. A renamed file is a different test. Do not add a seventh file that contains a real card number or a real government identifier.</p>"}
+ ],
+ "terms": [
+  {"term": "False negative", "definition": "Sensitive activity that should match and is missed. Here, the split marker versus the paper rule."},
+  {"term": "Expected match", "definition": "lab-payroll.txt. Whole marker. Simulation alert."},
+  {"term": "Clean file", "definition": "lab-menu.txt and lab-notes.txt. No marker. No match."},
+  {"term": "Question match", "definition": "lab-menu-marked.txt matches, then a person asks why."},
+  {"term": "Not the product", "definition": "These predictions are about the paper rule, not Purview's analyzer."}
+ ],
+ "useCases": [
+  "T4 is a false negative of the paper rule because the marker is split.",
+  "T6 matches and stays a question. Simulation does not block it."
+ ],
+ "visuals": [
+  {"component": "chart", "title": "Paper-rule predictions", "teaches": "Two files match the whole marker. The split does not. Three others have no marker.", "caption": "1 means the paper rule alerts. Not a Purview result.", "config": {"type": "bar", "yLabel": "count", "xLabels": ["menu", "notes", "payroll", "split", "blank", "marked"], "series": [{"name": "Alert", "values": [0, 0, 1, 0, 0, 1]}]}},
+  {"component": "compare", "title": "Miss and question", "teaches": "A miss is a false negative of the paper rule. A match on a public file is a question.", "config": {"columns": [
+    {"title": "lab-split.txt", "points": ["Marker is split", "Paper rule misses", "Not a Purview claim"], "example": "false negative"},
+    {"title": "lab-menu-marked.txt", "points": ["Whole marker", "Paper rule alerts", "Ask why it is public"], "example": "question"}
+  ]}},
+  {"component": "flow", "title": "How to score one file", "teaches": "Look for the whole marker, then say whether a person still has a question.", "caption": "Tap a box.", "config": {"nodes": [
+    {"id": "f", "label": "File", "x": 40, "y": 80, "sub": "one of six", "detail": "Use the filename from the JSON."},
+    {"id": "m", "label": "Whole marker?", "x": 220, "y": 80, "sub": "yes or no", "detail": "A split token is a no for this paper rule."},
+    {"id": "p", "label": "Predict", "x": 430, "y": 80, "sub": "alert or not", "detail": "An alert in simulation is not a block."}
+  ], "edges": [{"source": "f", "target": "m", "label": "read"}, {"source": "m", "target": "p", "label": "then"}]}},
+  {"component": "sequence", "title": "Two files people mix up", "teaches": "The payroll file should alert. The split file should not, for this paper rule only.", "caption": "Press Next.", "config": {"actors": ["Payroll", "Split", "Page"], "steps": [
+    {"from": "Payroll", "to": "Page", "label": "alert", "note": "The whole marker is present. Simulation only."},
+    {"from": "Split", "to": "Page", "label": "miss", "note": "LAB-TEST and 0000 are not the whole token."},
+    {"from": "Page", "to": "Page", "label": "limit", "note": "Say this is the paper rule, not Purview's analyzer."}
+  ]}}
+ ],
+ "videos": [
+  {"ref": "ZbJQBD3cwwk", "role": "demo"},
+  {"ref": "Ynkfu8OF0wQ", "role": "intro"},
+  {"ref": "li-complete-guide-to-microsoft-purview", "role": "course"}
+ ],
+ "docs": ["purview-dlp", "purview-dlp-design"],
+ "exercises": [{
+  "id": "lab-w10-d5",
+  "title": "Predict six synthetic files",
+  "environment": "A six-row table and data-week10.json. No DLP product.",
+  "cost": "Free. Do not upload these files, or any real personal data, to a tenant.",
+  "steps": [
+   "Make six rows, T1 through T6, using the filenames in the JSON.",
+   "Mark menu, notes, and blank as no match.",
+   "Mark payroll and the public marked file as simulation alerts.",
+   "Mark the split file as a paper-rule miss and call that a false negative of the worksheet.",
+   "Write that none of the alerts is a block.",
+   "Write that the split result is not a claim about Purview."
+  ],
+  "expected": "Six predictions. Two alerts, one paper-rule miss, three non-matches. No blocks and no real personal data.",
+  "datasets": ["labs/datasets/data-week10.json"]
+ }],
+ "troubleshooting": [
+  {"problem": "The split file is marked as a Purview bypass.", "cause": "The paper rule was confused with the product.", "fix": "Call it a miss of the whole-token worksheet. The Learn page says Purview's analysis is not a simple text scan."},
+  {"problem": "Only three rows are filled.", "cause": "The clean files felt too obvious.", "fix": "Add menu, notes, and blank. A test set needs the files that should stay quiet."}
+ ],
+ "interview": [
+  {"q": "What is a policy false negative?", "a": "A false negative is sensitive activity that should have matched and was missed. In this worksheet the split file is confidential and contains the marker in two pieces, so the whole-token paper rule misses it. That statement is about the paper rule. The DLP Learn page says Purview uses deep content analysis, not a simple text scan, so the lab does not claim the product would miss the split.", "difficulty": "fundamental"},
+  {"q": "Why include files that should not match?", "a": "menu, notes, and the blank confidential file should stay quiet under the paper rule. Without them you only see alerts and you cannot tell whether the rule fires on everything. The public file that does contain the marker is a third kind of row: it alerts, and a person still has to ask why a public file has the token.", "difficulty": "intermediate"},
+  {"q": "What would make this test set invalid?", "a": "Dropping a row, turning a simulation alert into a block, or adding a real card number. The six filenames and the whole-marker rule are the test. Renaming a file or pasting real personal data makes it a different, and unsafe, exercise.", "difficulty": "advanced"}
+ ],
+ "flashcards": [
+  {"front": "False negative", "back": "Should have matched, and the paper rule missed it. The split file."},
+  {"front": "T3", "back": "lab-payroll.txt alerts in simulation."},
+  {"front": "T4", "back": "Split marker. Paper rule misses. Not a Purview claim."},
+  {"front": "T5", "back": "Confidential and empty. No match."},
+  {"front": "T6", "back": "Public file with the marker. Alert, then ask why."},
+  {"front": "Six rows", "back": "The set is incomplete if one file is missing."}
+ ],
+ "assessments": [
+  {"type": "mcq", "q": "Which file is the paper rule's false negative?", "options": ["lab-menu.txt", "lab-payroll.txt", "lab-split.txt", "lab-menu-marked.txt"], "answer": 2, "explain": "The marker is split, so the whole-token rule misses it.", "topic": "False negative", "visualRef": 1},
+  {"type": "mcq", "q": "What happens to lab-menu-marked.txt?", "options": ["No match", "Simulation alert, then a question", "Immediate block", "A legal hold"], "answer": 1, "explain": "The whole marker is present. Simulation does not block.", "topic": "T6", "visualRef": 0},
+  {"type": "order", "topic": "Testing", "q": "Order a prediction.", "items": ["Read the filename", "Ask if the whole marker is present", "Write alert or no match", "Say simulation does not block"], "explain": "File, token, prediction, limit."},
+  {"type": "label", "topic": "Predictions", "q": "Label the files. The middle blank should alert. The right blank is the paper-rule miss.", "config": {"width": 560, "height": 180, "nodes": [{"id": "a", "label": "tests", "x": 40, "y": 90}, {"id": "b", "label": "?", "x": 230, "y": 90, "blank": true}, {"id": "c", "label": "?", "x": 450, "y": 90, "blank": true}], "edges": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}]}, "answers": {"b": "payroll", "c": "split"}, "choices": ["payroll", "split", "menu", "hold"], "explain": "Payroll has the whole marker. Split is the miss."},
+  {"type": "spotpath", "topic": "Scope", "q": "Tap the claim to refuse.", "steps": ["Six predictions", "Simulation alerts", "Purview would miss the split", "No real card number"], "answer": [2], "explain": "The miss belongs to the paper rule."}
+ ],
+ "projectRefs": [{"project": "p4", "milestone": "Week 10 day 5: six predictions. The split is a paper-rule miss."}],
+ "completion": ["All six files have a prediction", "The false negative is named", "No alert is called a block"],
+ "certObjectives": ["False-negative vocabulary", "Test design"],
+ "authors": ["lead-dev"]
+}
